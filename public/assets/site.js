@@ -41,7 +41,7 @@
         "",
         d.mensagem,
       ].filter((l, i, a) => l !== "" || a[i - 1] !== "").join("\n");
-      window.open("https://wa.me/5562985613482?text=" + encodeURIComponent(texto), "_blank", "noopener");
+      window.open("https://wa.me/5562999671998?text=" + encodeURIComponent(texto), "_blank", "noopener");
     });
   }
 })();

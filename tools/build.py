@@ -5,7 +5,7 @@ Uso: python tools/build.py   (rodar antes de commitar; o resultado em public/ é
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent / "public"
-WA = "https://wa.me/5562985613482"
+WA = "https://wa.me/5562999671998"
 WA_PROJETO = WA + "?text=Ol%C3%A1%2C%20quero%20falar%20com%20um%20especialista%20da%20Rangel%20Tech"
 WA_SUPORTE = WA + "?text=Ol%C3%A1%2C%20preciso%20de%20suporte"
 EMAIL = "comercial@rangeltech.net"
@@ -84,7 +84,7 @@ def cabecalho(ativo: str) -> str:
   <div class="caixa">
     <span>Rangel Tech · Software, dados e inteligência artificial</span>
     <nav aria-label="Atendimento">
-      <a href="tel:+5562985613482">{ic("telefone", "icone icone-p")}+55 62 98561-3482</a>
+      <a href="tel:+5562999671998">{ic("telefone", "icone icone-p")}+55 62 99967-1998</a>
       <a href="mailto:{EMAIL}">{ic("email", "icone icone-p")}{EMAIL}</a>
       <a href="{WA_SUPORTE}" target="_blank" rel="noopener">{ic("headset", "icone icone-p")}Suporte ao cliente</a>
     </nav>
@@ -118,7 +118,7 @@ RODAPE = f"""
       <div><h4>Soluções</h4><a href="/solucoes/#gesthor">Gesthor</a><a href="/solucoes/#luar">LUAR</a><a href="/servicos/#desenvolvimento">Sob medida</a></div>
       <div><h4>Serviços</h4><a href="/servicos/#desenvolvimento">Desenvolvimento</a><a href="/servicos/#dados">Dados e IA</a><a href="/servicos/#integracoes">Integrações</a><a href="/servicos/#suporte">Sustentação</a><a href="/servicos/#infra">Infraestrutura</a></div>
       <div><h4>Empresa</h4><a href="/empresa/">Quem somos</a><a href="/empresa/#lideranca">Liderança</a><a href="/segmentos/">Segmentos</a><a href="/privacidade/">Privacidade e LGPD</a></div>
-      <div><h4>Atendimento</h4><a href="tel:+5562985613482">+55 62 98561-3482</a><a href="mailto:{EMAIL}">{EMAIL}</a><a href="{WA_SUPORTE}" target="_blank" rel="noopener">Suporte ao cliente</a><span>Seg. a sex., 8h às 18h</span></div>
+      <div><h4>Atendimento</h4><a href="tel:+5562999671998">+55 62 99967-1998</a><a href="mailto:{EMAIL}">{EMAIL}</a><a href="{WA_SUPORTE}" target="_blank" rel="noopener">Suporte ao cliente</a><span>Seg. a sex., 8h às 18h</span></div>
     </div>
     <div class="rodape-legal">
       <span>© 2026 RANGEL TECHNOLOGIA E INFORMACAO LTDA · CNPJ 65.505.647/0001-10</span>
@@ -146,8 +146,8 @@ def pagina(rota: str, titulo: str, descricao: str, corpo: str, arquivo: str | No
 <meta property="og:description" content="{descricao}">
 <meta property="og:url" content="{canon}">
 <meta property="og:image" content="https://rangeltech.net/img/simbolo.png">
-<link rel="stylesheet" href="/assets/estilo.css?v=2">
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"Organization","name":"Rangel Tech","legalName":"RANGEL TECHNOLOGIA E INFORMACAO LTDA","taxID":"65.505.647/0001-10","url":"https://rangeltech.net","logo":"https://rangeltech.net/img/simbolo.png","email":"{EMAIL}","telephone":"+55 62 98561-3482","address":{{"@type":"PostalAddress","streetAddress":"Av. Rio Grande do Sul, 343, Sala 03","addressLocality":"Goiânia","addressRegion":"GO","postalCode":"74520-070","addressCountry":"BR"}},"founder":{{"@type":"Person","name":"Lucas Rangel","url":"https://ai.rangeltech.net"}}}}</script>
+<link rel="stylesheet" href="/assets/estilo.css?v=3">
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"Organization","name":"Rangel Tech","legalName":"RANGEL TECHNOLOGIA E INFORMACAO LTDA","taxID":"65.505.647/0001-10","url":"https://rangeltech.net","logo":"https://rangeltech.net/img/simbolo.png","email":"{EMAIL}","telephone":"+55 62 99967-1998","address":{{"@type":"PostalAddress","streetAddress":"Av. Rio Grande do Sul, 343, Sala 03","addressLocality":"Goiânia","addressRegion":"GO","postalCode":"74520-070","addressCountry":"BR"}},"founder":{{"@type":"Person","name":"Lucas Rangel","url":"https://ai.rangeltech.net"}}}}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">{SIMBOLOS}</svg>
@@ -156,7 +156,7 @@ def pagina(rota: str, titulo: str, descricao: str, corpo: str, arquivo: str | No
 {corpo}
 </main>
 {RODAPE}
-<script src="/assets/site.js?v=2" defer></script>
+<script src="/assets/site.js?v=3" defer></script>
 </body>
 </html>
 """
@@ -588,7 +588,7 @@ contato = cabeca_pagina(
       <button class="botao botao-primario" type="submit">Enviar mensagem {ic("seta")}</button>
     </form>
     <aside class="canais">
-      <a class="canal" href="{WA_PROJETO}" target="_blank" rel="noopener"><span class="icone-caixa">{ic("whats")}</span><span><b>Comercial</b>+55 62 98561-3482</span></a>
+      <a class="canal" href="{WA_PROJETO}" target="_blank" rel="noopener"><span class="icone-caixa">{ic("whats")}</span><span><b>Comercial</b>+55 62 99967-1998</span></a>
       <a class="canal" href="mailto:{EMAIL}"><span class="icone-caixa">{ic("email")}</span><span><b>E-mail</b>{EMAIL}</span></a>
       <a class="canal" href="{WA_SUPORTE}" target="_blank" rel="noopener"><span class="icone-caixa">{ic("headset")}</span><span><b>Suporte ao cliente</b>Segunda a sexta, 8h às 18h</span></a>
       <div class="canal"><span class="icone-caixa">{ic("local")}</span><span><b>Sede</b>Av. Rio Grande do Sul, 343, Sala 03, Setor Campinas, Goiânia/GO</span></div>
