@@ -122,7 +122,7 @@ RODAPE = f"""
     </div>
     <div class="rodape-legal">
       <span>© 2026 RANGEL TECHNOLOGIA E INFORMACAO LTDA · CNPJ 65.505.647/0001-10</span>
-      <span>Av. Rio Grande do Sul, 343, Sala 03, Setor Campinas, Goiânia/GO, CEP 74.520-070</span>
+      <span>Rua Jezuíno Francisco dos Santos, Qd. 05, Lt. 35, Setor Morada do Lago, Trindade/GO, CEP 75.393-348</span>
     </div>
   </div>
 </footer>"""
@@ -147,7 +147,7 @@ def pagina(rota: str, titulo: str, descricao: str, corpo: str, arquivo: str | No
 <meta property="og:url" content="{canon}">
 <meta property="og:image" content="https://rangeltech.net/img/simbolo.png">
 <link rel="stylesheet" href="/assets/estilo.css?v=3">
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"Organization","name":"Rangel Tech","legalName":"RANGEL TECHNOLOGIA E INFORMACAO LTDA","taxID":"65.505.647/0001-10","url":"https://rangeltech.net","logo":"https://rangeltech.net/img/simbolo.png","email":"{EMAIL}","telephone":"+55 62 99967-1998","address":{{"@type":"PostalAddress","streetAddress":"Av. Rio Grande do Sul, 343, Sala 03","addressLocality":"Goiânia","addressRegion":"GO","postalCode":"74520-070","addressCountry":"BR"}},"founder":{{"@type":"Person","name":"Lucas Rangel","url":"https://ai.rangeltech.net"}}}}</script>
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://rangeltech.net/#empresa","name":"Rangel Tech","legalName":"RANGEL TECHNOLOGIA E INFORMACAO LTDA","taxID":"65.505.647/0001-10","url":"https://rangeltech.net","logo":"https://rangeltech.net/img/simbolo.png","image":"https://rangeltech.net/img/simbolo.png","description":"Software house, consultoria e suporte em tecnologia: plataformas de gestão e atendimento com IA, desenvolvimento sob medida, dados e sustentação.","email":"{EMAIL}","telephone":"+55 62 99967-1998","address":{{"@type":"PostalAddress","streetAddress":"Rua Jezuíno Francisco dos Santos, Qd. 05, Lt. 35, Setor Morada do Lago","addressLocality":"Trindade","addressRegion":"GO","postalCode":"75393-348","addressCountry":"BR"}},"areaServed":{{"@type":"Country","name":"Brasil"}},"openingHoursSpecification":[{{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"18:00"}}],"priceRange":"$$","founder":{{"@type":"Person","name":"Lucas Rangel","url":"https://ai.rangeltech.net"}}}}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">{SIMBOLOS}</svg>
@@ -496,7 +496,7 @@ segmentos = cabeca_pagina(
 empresa = cabeca_pagina(
     "A empresa",
     "Rangel Tech: software, dados e inteligência artificial.",
-    "Com sede em Goiânia e atuação nacional, a Rangel Tech une produtos próprios, consultoria e sustentação para entregar tecnologia que funciona na rotina das empresas.",
+    "Com sede em Trindade, na região metropolitana de Goiânia, e atuação nacional, a Rangel Tech une produtos próprios, consultoria e sustentação para entregar tecnologia que funciona na rotina das empresas.",
 ) + f"""
 <section class="secao">
   <div class="caixa grade grade-3">
@@ -546,8 +546,8 @@ empresa = cabeca_pagina(
       <span class="icone-caixa">{ic("local")}</span>
       <h3>Sede</h3>
       <dl class="dados">
-        <dt>Endereço</dt><dd>Av. Rio Grande do Sul, 343, Sala 03, Setor Campinas</dd>
-        <dt>Cidade</dt><dd>Goiânia/GO, CEP 74.520-070</dd>
+        <dt>Endereço</dt><dd>Rua Jezuíno Francisco dos Santos, Qd. 05, Lt. 35, Setor Morada do Lago</dd>
+        <dt>Cidade</dt><dd>Trindade/GO, CEP 75.393-348</dd>
         <dt>Atendimento</dt><dd>Segunda a sexta, das 8h às 18h</dd>
       </dl>
     </div>
@@ -591,7 +591,7 @@ contato = cabeca_pagina(
       <a class="canal" href="{WA_PROJETO}" target="_blank" rel="noopener"><span class="icone-caixa">{ic("whats")}</span><span><b>Comercial</b>+55 62 99967-1998</span></a>
       <a class="canal" href="mailto:{EMAIL}"><span class="icone-caixa">{ic("email")}</span><span><b>E-mail</b>{EMAIL}</span></a>
       <a class="canal" href="{WA_SUPORTE}" target="_blank" rel="noopener"><span class="icone-caixa">{ic("headset")}</span><span><b>Suporte ao cliente</b>Segunda a sexta, 8h às 18h</span></a>
-      <div class="canal"><span class="icone-caixa">{ic("local")}</span><span><b>Sede</b>Av. Rio Grande do Sul, 343, Sala 03, Setor Campinas, Goiânia/GO</span></div>
+      <div class="canal"><span class="icone-caixa">{ic("local")}</span><span><b>Sede</b>Rua Jezuíno Francisco dos Santos, Qd. 05, Lt. 35, Setor Morada do Lago, Trindade/GO</span></div>
     </aside>
   </div>
 </section>
@@ -606,7 +606,7 @@ privacidade = cabeca_pagina(
 <section class="secao">
   <div class="caixa texto-legal">
     <h2>1. Controladora</h2>
-    <p>RANGEL TECHNOLOGIA E INFORMACAO LTDA, CNPJ 65.505.647/0001-10, com sede na Av. Rio Grande do Sul, 343, Sala 03, Setor Campinas, Goiânia/GO.</p>
+    <p>RANGEL TECHNOLOGIA E INFORMACAO LTDA, CNPJ 65.505.647/0001-10, com sede na Rua Jezuíno Francisco dos Santos, Qd. 05, Lt. 35, Setor Morada do Lago, Trindade/GO, CEP 75.393-348.</p>
     <h2>2. Dados coletados neste site</h2>
     <p>Este site não usa cookies de rastreamento nem ferramentas de publicidade. Os dados informados no formulário de contato (nome, empresa, e-mail, telefone e mensagem) são enviados por você ao nosso WhatsApp comercial e usados somente para responder ao seu contato.</p>
     <h2>3. Dados tratados nas plataformas</h2>
@@ -640,3 +640,9 @@ if __name__ == "__main__":
     (RAIZ / "sobre").mkdir(exist_ok=True)
     (RAIZ / "sobre" / "index.html").write_text('<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Rangel Tech</title><link rel="canonical" href="https://rangeltech.net/empresa/"><meta http-equiv="refresh" content="0; url=/empresa/"></head><body><a href="/empresa/">A empresa</a></body></html>', encoding="utf-8")
     pagina("/404", "Página não encontrada | Rangel Tech", "Página não encontrada.", erro404, arquivo="404.html")
+    ROTAS = ["/", "/solucoes/", "/servicos/", "/segmentos/", "/empresa/", "/contato/", "/privacidade/"]
+    hoje = __import__("datetime").date.today().isoformat()
+    itens = "".join(f"<url><loc>https://rangeltech.net{r}</loc><lastmod>{hoje}</lastmod><priority>{'1.0' if r == '/' else '0.8'}</priority></url>" for r in ROTAS)
+    (RAIZ / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + itens + '</urlset>\n', encoding="utf-8", newline="\n")
+    (RAIZ / "robots.txt").write_text("User-agent: *\nAllow: /\n\nSitemap: https://rangeltech.net/sitemap.xml\n", encoding="utf-8", newline="\n")
+    print("gerado sitemap.xml e robots.txt")
