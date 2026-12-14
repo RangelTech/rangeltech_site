@@ -4,6 +4,7 @@ O pagamento acontece na nossa página, pela API da Cakto da Rangel Tech. O cart�
 Docs: https://docs.cakto.com.br/api-reference/payments/create-pix, create-card e fees/retrieve."""
 from __future__ import annotations
 
+import math
 import re
 import threading
 import time
@@ -131,11 +132,12 @@ def documento(doc: str) -> tuple[str, str]:
 
 
 def parcelas(valor: float, juros: dict[int, float], maximo: int) -> list[dict]:
-    """Opções de parcelamento iguais às do checkout da Cakto: 1x sem juro; de 2x em diante, valor * (1 + juro) / n."""
+    """Opções de parcelamento iguais às do checkout da Cakto: 1x sem juro; de 2x em diante, valor * (1 + juro) / n, centavo para cima."""
     ops = []
     for n in range(1, max(1, maximo) + 1):
         total = valor if n == 1 else valor * (1 + juros.get(n, 0.0) / 100)
-        ops.append({"n": n, "parcela": round(total / n, 2), "total": round(total, 2)})
+        parcela = math.ceil(round(total / n * 100, 6)) / 100  # a Cakto arredonda a parcela para cima, no centavo
+        ops.append({"n": n, "parcela": parcela, "total": round(total, 2)})
     return ops
 
 

@@ -29,7 +29,7 @@ class FakeCakto:
                 return httpx.Response(500, json={})
             return httpx.Response(200, json={
                 "creditCardInstallments": [{"installments": 1, "interestPercentage": 4.99}, {"installments": 2, "interestPercentage": 8.99},
-                                           {"installments": 12, "interestPercentage": 23.94}],
+                                           {"installments": 5, "interestPercentage": 14.99}, {"installments": 12, "interestPercentage": 23.94}],
                 "customerFees": [{"name": "Taxa de serviço", "amount": "0.99", "paymentMethod": None}]})
         if p == "/public_api/payments/" and req.method == "POST":
             assert req.headers.get("x-idempotency-key")
@@ -62,6 +62,7 @@ def test_dados_do_produto_com_parcelas_iguais_as_da_cakto(ck):
     ps = {p["n"]: p for p in d["parcelas"]}
     assert ps[1] == {"n": 1, "parcela": 4900.0, "total": 4900.0}       # à vista sem juro
     assert ps[2]["parcela"] == 2670.26 and ps[12]["parcela"] == 506.09  # mesmos números do checkout da Cakto
+    assert ps[5]["parcela"] == 1126.91                                  # a Cakto arredonda a parcela para cima
     assert len(d["parcelas"]) == 12
     assert c.get("/api/checkout/nao-existe").status_code == 404
 
@@ -133,4 +134,5 @@ def test_sem_credencial_fica_indisponivel():
 
 def test_cnpj_e_parcelas():
     assert pagamento.cnpj_valido(CNPJ) and not pagamento.cnpj_valido("11.222.333/0001-80")
-    assert pagamento.parcelas(100.0, {}, 3)[2] == {"n": 3, "parcela": 33.33, "total": 100.0}
+    assert pagamento.parcelas(100.0, {}, 3)[2] == {"n": 3, "parcela": 33.34, "total": 100.0}
+    assert pagamento.parcelas(90.0, {}, 3)[2]["parcela"] == 30.0
