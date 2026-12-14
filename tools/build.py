@@ -707,7 +707,7 @@ FAQ = [
     ("Como funciona a IA?", "A IA roda pelas suas próprias contas: chave de API de qualquer provedor (OpenAI, Anthropic, Google, OpenRouter e outros) ou a sua assinatura do ChatGPT ou do Claude ligada por login. Você escolhe o modelo e paga direto ao provedor."),
     ("Em quanto tempo fica pronto?", "Depois que você nos passa o acesso ao servidor e ao domínio, entregamos o sistema no ar em até 5 dias úteis."),
     ("E o suporte aos meus clientes?", "Temos pacotes pré-pagos de chamados (20, 50 ou 100 atendimentos) para a nossa equipe atender os seus clientes por você."),
-    ("Quero só usar o Caixaí na minha loja. Preciso comprar o código?", "Não. Assine o plano Essencial por R$ 129,90 por mês: o sistema já está pronto na nuvem, é só entrar e vender."),
+    ("Quero só usar um sistema na minha loja. Preciso comprar o código?", "Não. Assine o Gesthor Essencial por R$ 129,90 por mês: o sistema já está pronto na nuvem, é só entrar e vender."),
 ]
 
 produtos = cabeca_pagina(
@@ -720,7 +720,7 @@ produtos = cabeca_pagina(
   <div class="caixa plano-grade">
     <div>
       <span class="sobretitulo">Para usar na sua loja</span>
-      <h2>Caixaí Essencial: o sistema da sua loja por R$ 129,90 ao mês.</h2>
+      <h2>Gesthor Essencial: o sistema da sua loja por R$ 129,90 ao mês.</h2>
       <p class="sub">Pronto na nuvem. Você não instala servidor: entra, cadastra os produtos e já passa a primeira venda. Todas as funções incluídas, sem módulo extra.</p>
       <ul class="lista-check lista-2">
         <li>{ic('check', 'icone icone-p')}PDV, NFC-e e NF-e</li>
@@ -734,10 +734,10 @@ produtos = cabeca_pagina(
     <div class="plano-cartao">
       <img src="/img/produtos/caixai-celular.webp" alt="Caixaí no celular, tela de estoque" width="390" height="800" loading="lazy">
       <div class="plano-preco">
-        <small>Plano Essencial</small>
+        <small>Gesthor Essencial</small>
         <strong>R$ 129,90<span>/mês</span></strong>
-        <a class="botao botao-primario" href="/checkout/caixai-essencial-teste/">Testar 3 dias grátis</a>
-        <a class="botao botao-contorno" href="/checkout/caixai-essencial/">Assinar agora</a>
+        <a class="botao botao-primario" href="/checkout/gesthor-essencial-teste/">Testar 3 dias grátis</a>
+        <a class="botao botao-contorno" href="/checkout/gesthor-essencial/">Assinar agora</a>
         <p>Cancele quando quiser. Precisa de mais caixas? Temos Pro, Avançado e Empresa.</p>
       </div>
     </div>
@@ -955,8 +955,8 @@ def landing(slug: str, p: dict) -> str:
 # --------------------------------------------------------------- CHECKOUT PRÓPRIO (pagamento da Cakto dentro do nosso site)
 # cor = acento do produto; escuro = página no tema escuro do produto (Shape e Agentes)
 TEMAS = {
-    "caixai": ("#0f766e", False), "caixai-sem-ia": ("#0f766e", False), "caixai-essencial": ("#0f766e", False),
-    "caixai-essencial-teste": ("#0f766e", False), "cortai": ("#e8461c", False), "atende": ("#16a34a", False),
+    "caixai": ("#0f766e", False), "caixai-sem-ia": ("#0f766e", False), "gesthor-essencial": ("#0f766e", False),
+    "gesthor-essencial-teste": ("#0f766e", False), "cortai": ("#e8461c", False), "atende": ("#16a34a", False),
     "shape": ("#7cffb2", True), "agentes": ("#f26b1d", True),
 }
 ESSENCIAL = [
@@ -979,12 +979,12 @@ def _checkouts() -> dict:
             "depois": "Assim que o pagamento for aprovado, você recebe a confirmação por e-mail e a nossa equipe chama no WhatsApp em até 1 dia útil para marcar o diagnóstico." if servico
             else "Assim que o pagamento for aprovado, você recebe a confirmação por e-mail e a nossa equipe chama no WhatsApp em até 1 dia útil para pegar os acessos do servidor e do domínio.",
         }
-    base = {"nome": "Caixaí Essencial", "img": "/img/produtos/caixai/pdv.webp", "recebe": ESSENCIAL, "voltar": "/produtos/#assinar",
+    base = {"nome": "Gesthor Essencial", "img": "/img/produtos/caixai/pdv.webp", "recebe": ESSENCIAL, "voltar": "/produtos/#assinar",
             "depois": "Assim que o pagamento for aprovado, você recebe por e-mail o acesso para criar a sua senha e já pode passar a primeira venda."}
-    cks["caixai-essencial"] = {**base, "oferta": "copquj9", "tipo": "Assinatura mensal", "preco": "R$ 129,90", "ciclo": "por mês",
+    cks["gesthor-essencial"] = {**base, "oferta": "copquj9", "tipo": "Assinatura mensal", "preco": "R$ 129,90", "ciclo": "por mês",
                                "valor": 129.90, "metodos": ["pix", "credit_card"], "max_parcelas": 1,
                                "nota": "Cobrado todo mês no cartão. Cancele quando quiser."}
-    cks["caixai-essencial-teste"] = {**base, "oferta": "6fk89bo", "tipo": "Teste grátis de 3 dias", "preco": "R$ 0", "ciclo": "nos 3 primeiros dias",
+    cks["gesthor-essencial-teste"] = {**base, "oferta": "6fk89bo", "tipo": "Teste grátis de 3 dias", "preco": "R$ 0", "ciclo": "nos 3 primeiros dias",
                                      "valor": 129.90, "metodos": ["credit_card"], "max_parcelas": 1,
                                      "nota": "Depois, R$ 129,90 por mês no cartão. Cancele antes do 4º dia e não paga nada."}
     return cks
@@ -1088,7 +1088,7 @@ if __name__ == "__main__":
     pagina("/", "Rangel Tech | Software, dados e inteligência artificial", D, home)
     pagina("/solucoes/", "Soluções | Rangel Tech", "Gesthor, gestão empresarial com IA, e LUAR, atendimento multicanal com agentes de IA.", solucoes)
     pagina("/servicos/", "Serviços | Rangel Tech", "Desenvolvimento de software, dados e IA, integrações, sustentação e infraestrutura.", servicos)
-    pagina("/produtos/", "Produtos | Sistemas com IA embarcada | Rangel Tech", "Caixaí, Cortaí, Atende AI e Shape AI: assine para usar ou compre o código-fonte com instalação para revender com a sua marca.", produtos)
+    pagina("/produtos/", "Produtos | Sistemas com IA embarcada | Rangel Tech", "Assine o Gesthor para usar na sua loja ou compre o código-fonte do Caixaí, Cortaí, Atende AI e Shape AI com instalação para revender com a sua marca.", produtos)
     for _slug, _p in PRODUTOS.items():
         pagina(f"/produtos/{_slug}/", f"{_p['nome']}: {_p['categoria']} | Código-fonte | Rangel Tech", _p["lead"][:155], landing(_slug, _p))
     for _slug, _c in CHECKOUTS.items():

@@ -59,8 +59,8 @@
   ],
   "max_parcelas": 12
  },
- "caixai-essencial": {
-  "nome": "Caixaí Essencial",
+ "gesthor-essencial": {
+  "nome": "Gesthor Essencial",
   "oferta": "copquj9",
   "valor": 129.9,
   "metodos": [
@@ -69,8 +69,8 @@
   ],
   "max_parcelas": 1
  },
- "caixai-essencial-teste": {
-  "nome": "Caixaí Essencial",
+ "gesthor-essencial-teste": {
+  "nome": "Gesthor Essencial",
   "oferta": "6fk89bo",
   "valor": 129.9,
   "metodos": [

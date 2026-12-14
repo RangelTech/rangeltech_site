@@ -104,9 +104,9 @@ def test_empresa_compra_com_cnpj_no_cartao_parcelado(ck):
 
 def test_teste_gratis_so_aceita_cartao_e_assinatura_nao_parcela(ck):
     c, fake = ck
-    r = c.post("/api/checkout/caixai-essencial-teste/pagar", json={"metodo": "pix", "cliente": cliente(), "fingerprint": "fp-abcdef123"})
+    r = c.post("/api/checkout/gesthor-essencial-teste/pagar", json={"metodo": "pix", "cliente": cliente(), "fingerprint": "fp-abcdef123"})
     assert r.status_code == 400 and not fake.pagamentos
-    c.post("/api/checkout/caixai-essencial/pagar", json={"metodo": "credit_card", "cliente": cliente(), "fingerprint": "fp-abcdef123",
+    c.post("/api/checkout/gesthor-essencial/pagar", json={"metodo": "credit_card", "cliente": cliente(), "fingerprint": "fp-abcdef123",
                                                          "card_token": "ctk_1", "antifraude": "ref-1", "parcelas": 12})
     assert fake.pagamentos[-1]["installments"] == 1 and fake.pagamentos[-1]["items"][0]["offerId"] == "copquj9"
 
