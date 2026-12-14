@@ -129,7 +129,7 @@ RODAPE = f"""
 </footer>"""
 
 
-def pagina(rota: str, titulo: str, descricao: str, corpo: str, arquivo: str | None = None) -> None:
+def pagina(rota: str, titulo: str, descricao: str, corpo: str, arquivo: str | None = None, cabeca: str = "", scripts: str = "") -> None:
     canon = f"https://rangeltech.net{rota}"
     html = f"""<!DOCTYPE html>
 <html lang="pt-BR">
@@ -147,7 +147,7 @@ def pagina(rota: str, titulo: str, descricao: str, corpo: str, arquivo: str | No
 <meta property="og:description" content="{descricao}">
 <meta property="og:url" content="{canon}">
 <meta property="og:image" content="https://rangeltech.net/img/simbolo.png">
-<link rel="stylesheet" href="/assets/estilo.css?v=5">
+<link rel="stylesheet" href="/assets/estilo.css?v=6">{cabeca}
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://rangeltech.net/#empresa","name":"Rangel Tech","legalName":"RANGEL TECHNOLOGIA E INFORMACAO LTDA","taxID":"65.505.647/0001-10","url":"https://rangeltech.net","logo":"https://rangeltech.net/img/simbolo.png","image":"https://rangeltech.net/img/simbolo.png","description":"Software house, consultoria e suporte em tecnologia: plataformas de gestão e atendimento com IA, desenvolvimento sob medida, dados e sustentação.","email":"{EMAIL}","telephone":"+55 62 99967-1998","address":{{"@type":"PostalAddress","streetAddress":"Rua Jezuíno Francisco dos Santos, Qd. 05, Lt. 35, Setor Morada do Lago","addressLocality":"Trindade","addressRegion":"GO","postalCode":"75393-348","addressCountry":"BR"}},"areaServed":{{"@type":"Country","name":"Brasil"}},"openingHoursSpecification":[{{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"18:00"}}],"priceRange":"$$","founder":{{"@type":"Person","name":"Lucas Rangel","url":"https://ai.rangeltech.net"}}}}</script>
 </head>
 <body>
@@ -157,7 +157,7 @@ def pagina(rota: str, titulo: str, descricao: str, corpo: str, arquivo: str | No
 {corpo}
 </main>
 {RODAPE}
-<script src="/assets/site.js?v=5" defer></script>
+<script src="/assets/site.js?v=6" defer></script>{scripts}
 </body>
 </html>
 """
@@ -692,7 +692,7 @@ def card_produto(p: dict, i: int) -> str:
     <div class="produto-compra">
       <div class="preco"><small>{p.get('rotulo', 'Código-fonte + instalação')}</small><strong>R$ {p['preco']}</strong><span>à vista ou em até {p['parcela']} no cartão</span></div>
       <div class="acoes">
-        <a class="botao botao-primario" href="{PAY}{p['oferta']}" target="_blank" rel="noopener">Comprar agora {ic('seta')}</a>
+        <a class="botao botao-primario" href="/checkout/{p['id']}/">Comprar agora {ic('seta')}</a>
         <a class="botao botao-contorno" href="{wa('Olá, quero falar sobre agentes de IA para a minha empresa' if p['id'] == 'agentes' else 'Olá, quero ver uma demonstração do ' + p['nome'])}" target="_blank" rel="noopener">{ic('whats')}Pedir demonstração</a>
       </div>
     </div>
@@ -735,8 +735,8 @@ produtos = cabeca_pagina(
       <div class="plano-preco">
         <small>Plano Essencial</small>
         <strong>R$ 129,90<span>/mês</span></strong>
-        <a class="botao botao-primario" href="{PAY}6fk89bo" target="_blank" rel="noopener">Testar 3 dias grátis</a>
-        <a class="botao botao-contorno" href="{PAY}copquj9" target="_blank" rel="noopener">Assinar agora</a>
+        <a class="botao botao-primario" href="/checkout/caixai-essencial-teste/">Testar 3 dias grátis</a>
+        <a class="botao botao-contorno" href="/checkout/caixai-essencial/">Assinar agora</a>
         <p>Cancele quando quiser. Precisa de mais caixas? Temos Pro, Avançado e Empresa.</p>
       </div>
     </div>
@@ -760,7 +760,7 @@ produtos = cabeca_pagina(
         <li>{ic('check', 'icone icone-p')}ChatGPT e Claude no mesmo lugar</li>
       </ul>
       <div class="acoes">
-        <a class="botao botao-primario" href="https://pay.cakto.com.br/to43jov" target="_blank" rel="noopener">Assinar o Lite {ic('seta')}</a>
+        <a class="botao botao-primario" href="https://segundocerebro.pro/assinar/?produto=lite_mensal" target="_blank" rel="noopener">Assinar o Lite {ic('seta')}</a>
         <a class="botao botao-contorno" href="https://segundocerebro.pro/#planos" target="_blank" rel="noopener">Ver todos os planos</a>
       </div>
     </div>
@@ -812,7 +812,7 @@ from produtos_dados import PRODUTOS, FAQ_COMUM  # noqa: E402
 
 def landing(slug: str, p: dict) -> str:
     img = lambda n: f"/img/produtos/{slug}/{n}.webp"
-    comprar = f'<a class="botao botao-primario botao-grande" href="{PAY}{p["oferta"]}" target="_blank" rel="noopener">{p.get("cta", "Quero comprar agora")} {ic("seta")}</a>'
+    comprar = f'<a class="botao botao-primario botao-grande" href="/checkout/{slug}/">{p.get("cta", "Quero comprar agora")} {ic("seta")}</a>'
     if p.get("servico"):
         demo = f'<a class="botao botao-contorno" href="{wa("Olá, quero resolver um problema da minha empresa com agentes de IA")}" target="_blank" rel="noopener">{ic("whats")}Contar o meu problema</a>'
     else:
@@ -951,6 +951,94 @@ def landing(slug: str, p: dict) -> str:
 """ + (chamada_final(*p["chamada"]) if p.get("chamada") else chamada_final(f"Quer ver {p.get('art', 'o')} {p['nome']} funcionando?", "Mostramos o sistema rodando ao vivo, tela por tela, e tiramos todas as suas dúvidas antes da compra."))
 
 
+# --------------------------------------------------------------- CHECKOUT PRÓPRIO (pagamento da Cakto dentro do nosso site)
+# cor = acento do produto; escuro = página no tema escuro do produto (Shape e Agentes)
+TEMAS = {
+    "caixai": ("#0f766e", False), "caixai-sem-ia": ("#0f766e", False), "caixai-essencial": ("#0f766e", False),
+    "caixai-essencial-teste": ("#0f766e", False), "cortai": ("#e8461c", False), "atende": ("#16a34a", False),
+    "shape": ("#7cffb2", True), "agentes": ("#f26b1d", True),
+}
+ESSENCIAL = [
+    "PDV, NFC-e e NF-e", "Estoque, financeiro e relatórios", "Delivery, mesas e iFood",
+    "Sócio de IA incluso", "1 loja, 1 caixa e 3 usuários", "Funciona offline e sincroniza sozinho",
+]
+
+
+def _checkouts() -> dict:
+    cks = {}
+    for slug, p in PRODUTOS.items():
+        servico = bool(p.get("servico"))
+        cks[slug] = {
+            "nome": p["nome"], "oferta": p["oferta"], "img": f"/img/produtos/{slug}/{p['hero']}.webp",
+            "tipo": "Projeto base" if servico else "Código-fonte + instalação",
+            "preco": f"R$ {p['preco']}", "ciclo": "pagamento único",
+            "nota": "Pix ou até 12x no cartão. Problemas maiores são orçados antes de começar." if servico else "Pix ou até 12x no cartão. Instalação no seu servidor inclusa.",
+            "recebe": p["recebe"][:6], "voltar": f"/produtos/{slug}/",
+            "depois": "Assim que o pagamento for aprovado, você recebe a confirmação por e-mail e a nossa equipe chama no WhatsApp em até 1 dia útil para marcar o diagnóstico." if servico
+            else "Assim que o pagamento for aprovado, você recebe a confirmação por e-mail e a nossa equipe chama no WhatsApp em até 1 dia útil para pegar os acessos do servidor e do domínio.",
+        }
+    base = {"nome": "Caixaí Essencial", "img": "/img/produtos/caixai/pdv.webp", "recebe": ESSENCIAL, "voltar": "/produtos/#assinar",
+            "depois": "Assim que o pagamento for aprovado, você recebe por e-mail o acesso para criar a sua senha e já pode passar a primeira venda."}
+    cks["caixai-essencial"] = {**base, "oferta": "copquj9", "tipo": "Assinatura mensal", "preco": "R$ 129,90", "ciclo": "por mês",
+                               "nota": "Cobrado todo mês no cartão. Cancele quando quiser."}
+    cks["caixai-essencial-teste"] = {**base, "oferta": "6fk89bo", "tipo": "Teste grátis de 3 dias", "preco": "R$ 0", "ciclo": "nos 3 primeiros dias",
+                                     "nota": "Depois, R$ 129,90 por mês no cartão. Cancele antes do 4º dia e não paga nada."}
+    return cks
+
+
+CHECKOUTS = _checkouts()
+
+
+def ck(slug: str) -> str:
+    return f"/checkout/{slug}/"
+
+
+def checkout(slug: str, c: dict) -> str:
+    cor, escuro = TEMAS[slug]
+    recebe = "".join(f"<li>{ic('check', 'icone icone-p')}{r}</li>" for r in c["recebe"])
+    return f"""
+<section class="ck{' ck-escuro' if escuro else ''}" style="--ck:{cor}" data-oferta="{c['oferta']}">
+  <div class="caixa ck-grade">
+    <aside class="ck-resumo">
+      <a class="voltar" href="{c['voltar']}">{ic("seta", "icone icone-p icone-volta")}Voltar ao {c['nome']}</a>
+      <div class="ck-produto">
+        <img src="{c['img']}" alt="" width="1200" height="750">
+        <div><span class="ck-tipo">{c['tipo']}</span><h1>{c['nome']}</h1></div>
+      </div>
+      <div class="ck-preco"><strong>{c['preco']}</strong><span>{c['ciclo']}</span></div>
+      <p class="ck-nota">{c['nota']}</p>
+      <ul class="lista-check ck-recebe">{recebe}</ul>
+      <form class="ck-form" id="ck-form" novalidate>
+        <label for="ck-nome">Nome completo</label>
+        <input id="ck-nome" type="text" autocomplete="name" maxlength="80" required placeholder="Seu nome">
+        <label for="ck-email">E-mail</label>
+        <input id="ck-email" type="email" autocomplete="email" maxlength="200" required placeholder="voce@empresa.com.br">
+        <label class="ck-aceite"><input id="ck-aceite" type="checkbox"><span>Li e aceito a <a href="/privacidade/" target="_blank" rel="noopener">Política de privacidade</a>.</span></label>
+        <p class="ck-msg" id="ck-msg" role="alert" hidden></p>
+        <button class="botao botao-primario botao-grande ck-botao" id="ck-botao" type="submit">Continuar para o pagamento {ic("seta")}</button>
+      </form>
+      <ul class="ck-selos">
+        <li>{ic("escudo", "icone icone-p")}Pagamento processado pela Cakto</li>
+        <li>{ic("check", "icone icone-p")}Os dados do cartão não passam pelos nossos servidores</li>
+        <li>{ic("headset", "icone icone-p")}Dúvidas? <a href="{wa('Olá, tenho uma dúvida sobre a compra do ' + c['nome'])}" target="_blank" rel="noopener">Fale no WhatsApp</a></li>
+      </ul>
+    </aside>
+    <section class="ck-pagamento" aria-live="polite">
+      <div class="ck-vazio" id="ck-vazio">
+        {ic("escudo", "icone icone-g")}
+        <h2>Pagamento</h2>
+        <p>Preencha o nome e o e-mail ao lado. O pagamento aparece aqui, sem sair do site: Pix ou cartão.</p>
+      </div>
+      <div class="ck-quadro" id="ck-quadro" hidden>
+        <iframe id="ck-iframe" title="Pagamento seguro" allow="payment *; clipboard-write" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation"></iframe>
+        <p class="ck-fallback">O pagamento não apareceu? <a id="ck-aba" href="https://pay.cakto.com.br/{c['oferta']}" target="_blank" rel="noopener">Abra numa nova aba</a>.</p>
+      </div>
+      <p class="ck-depois">{c['depois']}</p>
+    </section>
+  </div>
+</section>"""
+
+
 erro404 = cabeca_pagina(
     "Erro 404",
     "Página não encontrada.",
@@ -966,6 +1054,9 @@ if __name__ == "__main__":
     pagina("/produtos/", "Produtos | Sistemas com IA embarcada | Rangel Tech", "Caixaí, Cortaí, Atende AI e Shape AI: assine para usar ou compre o código-fonte com instalação para revender com a sua marca.", produtos)
     for _slug, _p in PRODUTOS.items():
         pagina(f"/produtos/{_slug}/", f"{_p['nome']}: {_p['categoria']} | Código-fonte | Rangel Tech", _p["lead"][:155], landing(_slug, _p))
+    for _slug, _c in CHECKOUTS.items():
+        pagina(f"/checkout/{_slug}/", f"Comprar {_c['nome']} | Rangel Tech", f"Finalize a compra do {_c['nome']}.", checkout(_slug, _c),
+               cabeca='\n<meta name="robots" content="noindex">', scripts='\n<script src="/assets/checkout.js?v=1" defer></script>')
     pagina("/segmentos/", "Segmentos | Rangel Tech", "Soluções para varejo, alimentação, serviços, distribuição, educação e saúde.", segmentos)
     pagina("/empresa/", "A empresa | Rangel Tech", "Missão, valores, liderança e dados institucionais da Rangel Tech.", empresa)
     pagina("/contato/", "Contato | Rangel Tech", "Fale com um especialista da Rangel Tech.", contato)
