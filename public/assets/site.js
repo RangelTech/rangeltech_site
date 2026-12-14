@@ -14,6 +14,7 @@
   if (botao && menu) {
     botao.addEventListener("click", () => {
       const aberto = menu.classList.toggle("aberto");
+      if (aberto) menu.style.top = document.querySelector(".topo").getBoundingClientRect().bottom + "px";
       botao.setAttribute("aria-expanded", String(aberto));
       document.body.style.overflow = aberto ? "hidden" : "";
     });

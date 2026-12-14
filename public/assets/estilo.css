@@ -292,3 +292,50 @@ a.canal:hover { border-color: #f5b48c; }
   .lead { font-size: 18px; }
 }
 .etiqueta-escura { color: #fff; background: var(--tinta); }
+
+/* loja de produtos */
+.plano-grade { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: center; }
+.plano-cartao { display: grid; grid-template-columns: 200px 1fr; gap: 32px; align-items: center; background: #fff; border: 1px solid var(--linha); border-radius: 24px; padding: 32px; box-shadow: var(--sombra); }
+.plano-cartao img { border-radius: 20px; border: 6px solid var(--tinta); }
+.plano-preco { display: grid; gap: 12px; }
+.plano-preco small { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--laranja-forte); }
+.plano-preco strong { font-size: 40px; line-height: 1; letter-spacing: -0.03em; color: var(--tinta); }
+.plano-preco strong span { font-size: 16px; font-weight: 500; color: var(--suave); letter-spacing: 0; }
+.plano-preco p { font-size: 13px; color: var(--suave); }
+.produtos { display: grid; gap: 32px; }
+.produto { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center; background: #fff; border: 1px solid var(--linha); border-radius: 24px; padding: 32px; }
+.produto-inverso .produto-midia { order: 2; }
+.produto-nome { display: flex; align-items: center; gap: 12px; }
+.produto-nome h3 { font-size: 28px; margin: 0; }
+.produto-selo { font-size: 12px; font-weight: 700; color: var(--laranja-forte); background: var(--laranja-claro); border-radius: 999px; padding: 4px 12px; }
+.produto-titulo { font-size: 18px; font-weight: 600; color: var(--tinta); margin-top: 8px; }
+.produto-texto { color: var(--suave); font-size: 15px; margin-top: 12px; }
+.produto .lista-check { margin-top: 16px; gap: 8px; }
+.produto-compra { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--linha); }
+.produto-compra .acoes { margin-top: 16px; }
+.preco small { display: block; font-size: 13px; color: var(--suave); }
+.preco strong { display: block; font-size: 32px; letter-spacing: -0.03em; color: var(--tinta); line-height: 1.2; }
+.preco span { font-size: 13px; color: var(--suave); }
+.extras { margin-top: 56px; }
+.extras .cartao > .icone { width: 28px; height: 28px; color: var(--laranja-forte); }
+.faq details { background: #fff; border: 1px solid var(--linha); border-radius: 16px; padding: 0 24px; margin-bottom: 12px; max-width: 880px; }
+.faq summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; font-weight: 600; color: var(--tinta); cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq details[open] summary .icone { transform: rotate(180deg); }
+.faq summary .icone { transition: transform 200ms; }
+.faq details p { padding-bottom: 20px; color: var(--suave); font-size: 15px; }
+@media (max-width: 1080px) {
+  .plano-grade, .produto { grid-template-columns: 1fr; gap: 32px; }
+  .produto-inverso .produto-midia { order: 0; }
+}
+@media (max-width: 720px) {
+  .plano-cartao { grid-template-columns: 1fr; padding: 24px; }
+  .plano-cartao img { max-width: 220px; margin: 0 auto; }
+  .produto { padding: 20px; }
+  .produto-compra .botao { width: 100%; }
+}
+/* celular: backdrop-filter faz o topo virar o bloco de contenção do menu fixo (menu abria com 48px e a página rolava para o lado) */
+@media (max-width: 1080px) {
+  .topo { backdrop-filter: none; -webkit-backdrop-filter: none; background: #fff; }
+  .menu { top: 80px; }
+}

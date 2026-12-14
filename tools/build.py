@@ -96,6 +96,7 @@ def cabecalho(ativo: str) -> str:
     <nav class="menu" id="menu" aria-label="Principal">
       {menu_drop("Soluções", MENU_SOLUCOES, "/solucoes/")}
       {menu_drop("Serviços", MENU_SERVICOS, "/servicos/")}
+      {a("/produtos/", "Produtos")}
       {a("/segmentos/", "Segmentos")}
       {a("/empresa/", "A empresa")}
       {a("/contato/", "Contato")}
@@ -115,7 +116,7 @@ RODAPE = f"""
         <p>Software, dados e inteligência artificial para empresas que querem crescer com segurança.</p>
         <a class="botao botao-primario" href="/contato/">Fale com um especialista</a>
       </div>
-      <div><h4>Soluções</h4><a href="/solucoes/#gesthor">Gesthor</a><a href="/solucoes/#luar">LUAR</a><a href="/servicos/#desenvolvimento">Sob medida</a></div>
+      <div><h4>Soluções</h4><a href="/solucoes/#gesthor">Gesthor</a><a href="/solucoes/#luar">LUAR</a><a href="/servicos/#desenvolvimento">Sob medida</a><a href="/produtos/">Loja de sistemas</a></div>
       <div><h4>Serviços</h4><a href="/servicos/#desenvolvimento">Desenvolvimento</a><a href="/servicos/#dados">Dados e IA</a><a href="/servicos/#integracoes">Integrações</a><a href="/servicos/#suporte">Sustentação</a><a href="/servicos/#infra">Infraestrutura</a></div>
       <div><h4>Empresa</h4><a href="/empresa/">Quem somos</a><a href="/empresa/#lideranca">Liderança</a><a href="/segmentos/">Segmentos</a><a href="/privacidade/">Privacidade e LGPD</a></div>
       <div><h4>Atendimento</h4><a href="tel:+5562999671998">+55 62 99967-1998</a><a href="mailto:{EMAIL}">{EMAIL}</a><a href="{WA_SUPORTE}" target="_blank" rel="noopener">Suporte ao cliente</a><span>Seg. a sex., 8h às 18h</span></div>
@@ -146,7 +147,7 @@ def pagina(rota: str, titulo: str, descricao: str, corpo: str, arquivo: str | No
 <meta property="og:description" content="{descricao}">
 <meta property="og:url" content="{canon}">
 <meta property="og:image" content="https://rangeltech.net/img/simbolo.png">
-<link rel="stylesheet" href="/assets/estilo.css?v=3">
+<link rel="stylesheet" href="/assets/estilo.css?v=4">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://rangeltech.net/#empresa","name":"Rangel Tech","legalName":"RANGEL TECHNOLOGIA E INFORMACAO LTDA","taxID":"65.505.647/0001-10","url":"https://rangeltech.net","logo":"https://rangeltech.net/img/simbolo.png","image":"https://rangeltech.net/img/simbolo.png","description":"Software house, consultoria e suporte em tecnologia: plataformas de gestão e atendimento com IA, desenvolvimento sob medida, dados e sustentação.","email":"{EMAIL}","telephone":"+55 62 99967-1998","address":{{"@type":"PostalAddress","streetAddress":"Rua Jezuíno Francisco dos Santos, Qd. 05, Lt. 35, Setor Morada do Lago","addressLocality":"Trindade","addressRegion":"GO","postalCode":"75393-348","addressCountry":"BR"}},"areaServed":{{"@type":"Country","name":"Brasil"}},"openingHoursSpecification":[{{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"18:00"}}],"priceRange":"$$","founder":{{"@type":"Person","name":"Lucas Rangel","url":"https://ai.rangeltech.net"}}}}</script>
 </head>
 <body>
@@ -156,7 +157,7 @@ def pagina(rota: str, titulo: str, descricao: str, corpo: str, arquivo: str | No
 {corpo}
 </main>
 {RODAPE}
-<script src="/assets/site.js?v=3" defer></script>
+<script src="/assets/site.js?v=4" defer></script>
 </body>
 </html>
 """
@@ -621,6 +622,157 @@ privacidade = cabeca_pagina(
 </section>
 """
 
+# --------------------------------------------------------------- PRODUTOS (venda direta pela Cakto)
+PAY = "https://pay.cakto.com.br/"
+
+
+def wa(texto: str) -> str:
+    return WA + "?text=" + __import__("urllib.parse").parse.quote(texto)
+
+
+CODIGO_FONTE = [
+    {
+        "id": "caixai", "nome": "Caixaí", "selo": "Mais vendido", "img": "caixai",
+        "titulo": "ERP e PDV com inteligência artificial embarcada",
+        "texto": "Frente de caixa, nota fiscal, estoque, delivery e financeiro, com o Sócio de IA que lança nota, conta e cadastro a partir de foto, planilha ou áudio.",
+        "itens": ["PDV rápido, offline, para Windows, Mac, Linux e Android", "NFC-e, NF-e e CT-e nas 27 UFs", "Impressora térmica, balança, gaveta e TEF", "Delivery, iFood, mesas e cardápio por QR Code", "Sócio de IA: conversa em português e faz o trabalho"],
+        "preco": "5.290", "parcela": "12x", "oferta": "mcj4t4a",
+    },
+    {
+        "id": "caixai-sem-ia", "nome": "Caixaí sem IA", "selo": "", "img": "caixai-sem-ia",
+        "titulo": "ERP e PDV completo para loja, sem o módulo de IA",
+        "texto": "O mesmo sistema de gestão, sem o Sócio de IA. Ideal para começar a vender o seu próprio ERP gastando menos.",
+        "itens": ["PDV, estoque, financeiro e relatórios", "NFC-e e NF-e com painel da SEFAZ", "Funciona offline e sincroniza sozinho", "Planos e cobrança recorrente prontos para você revender"],
+        "preco": "2.090", "parcela": "12x", "oferta": "jux9dt7",
+    },
+    {
+        "id": "cortai", "nome": "Cortaí", "selo": "", "img": "cortai",
+        "titulo": "Plataforma de cortes virais com IA",
+        "texto": "Cola o link da live ou do vídeo: a IA acha os melhores momentos, legenda, corta no formato vertical e agenda a postagem.",
+        "itens": ["Cortes com legenda sincronizada em português", "Biblioteca de cortes prontos para postar", "Agenda e postagem nas redes", "Planos e créditos prontos para vender assinatura"],
+        "preco": "1.290", "parcela": "12x", "oferta": "mybv5nm",
+    },
+    {
+        "id": "atende", "nome": "Atende AI", "selo": "", "img": "atende",
+        "titulo": "Atendimento no WhatsApp com IA",
+        "texto": "A IA responde os clientes da empresa 24 horas, por texto ou áudio, com as regras de cada negócio. O dono assume a conversa quando quiser.",
+        "itens": ["Responde por texto e por áudio, na voz da marca", "Skills com as regras de cada negócio", "Painel de conversas com IA ligada ou desligada", "Planos prontos para revender por assinatura"],
+        "preco": "1.090", "parcela": "12x", "oferta": "jdstu5s",
+    },
+    {
+        "id": "shape", "nome": "Shape AI", "selo": "", "img": "shape",
+        "titulo": "App de dieta e treino com IA",
+        "texto": "Personal e nutricionista de IA que o seu cliente assina todo mês: treino, dieta, medidas, fotos de evolução, ranking e coach.",
+        "itens": ["Treino da semana com vídeo de cada exercício", "Dieta montada pela meta e pela rotina", "Medidas, fotos de evolução e ranking gamificado", "Coach de IA que responde a qualquer hora"],
+        "preco": "1.290", "parcela": "12x", "oferta": "jx3vq8m",
+    },
+]
+
+
+def card_produto(p: dict, i: int) -> str:
+    itens = "".join(f"<li>{ic('check', 'icone icone-p')}{t}</li>" for t in p["itens"])
+    selo = f'<span class="produto-selo">{p["selo"]}</span>' if p["selo"] else ""
+    inverte = " produto-inverso" if i % 2 else ""
+    return f"""
+<article class="produto{inverte}" id="{p['id']}">
+  <div class="produto-midia">{navegador(f"/img/produtos/{p['img']}.webp", f"Tela do {p['nome']}", p['nome'].lower().replace(' ', '') + '.suamarca.com.br')}</div>
+  <div class="produto-info">
+    <div class="produto-nome"><h3>{p['nome']}</h3>{selo}</div>
+    <p class="produto-titulo">{p['titulo']}</p>
+    <p class="produto-texto">{p['texto']}</p>
+    <ul class="lista-check">{itens}</ul>
+    <div class="produto-compra">
+      <div class="preco"><small>Código-fonte + instalação</small><strong>R$ {p['preco']}</strong><span>à vista ou em até {p['parcela']} no cartão</span></div>
+      <div class="acoes">
+        <a class="botao botao-primario" href="{PAY}{p['oferta']}" target="_blank" rel="noopener">Comprar agora {ic('seta')}</a>
+        <a class="botao botao-contorno" href="{wa('Olá, quero ver uma demonstração do ' + p['nome'])}" target="_blank" rel="noopener">{ic('whats')}Pedir demonstração</a>
+      </div>
+    </div>
+  </div>
+</article>"""
+
+
+FAQ = [
+    ("Eu recebo o código-fonte mesmo?", "Sim. Você recebe o código completo e o sistema instalado no seu servidor, com o seu domínio e a sua marca. É seu para usar e revender como assinatura."),
+    ("Preciso ter servidor?", "Você contrata um servidor (VPS, de preferência no Brasil) e um domínio, e nós instalamos tudo. Se preferir não cuidar disso, o Plano Gerenciado custa R$ 500 por mês: hospedamos, mantemos atualizado e damos suporte."),
+    ("Como funciona a IA?", "A IA roda pelas suas próprias contas: chave de API de qualquer provedor (OpenAI, Anthropic, Google, OpenRouter e outros) ou a sua assinatura do ChatGPT ou do Claude ligada por login. Você escolhe o modelo e paga direto ao provedor."),
+    ("Em quanto tempo fica pronto?", "Depois que você nos passa o acesso ao servidor e ao domínio, entregamos o sistema no ar em até 5 dias úteis."),
+    ("E o suporte aos meus clientes?", "Temos pacotes pré-pagos de chamados (20, 50 ou 100 atendimentos) para a nossa equipe atender os seus clientes por você."),
+    ("Quero só usar o Caixaí na minha loja. Preciso comprar o código?", "Não. Assine o plano Essencial por R$ 129,90 por mês: o sistema já está pronto na nuvem, é só entrar e vender."),
+]
+
+produtos = cabeca_pagina(
+    "Loja Rangel Tech",
+    "Sistemas prontos com inteligência artificial embarcada.",
+    "Compre direto de quem desenvolveu. Assine para usar na sua loja ou leve o código-fonte com instalação para vender com a sua marca.",
+    f'<div class="acoes"><a class="botao botao-primario" href="#assinar">Usar na minha loja {ic("seta")}</a><a class="botao botao-contorno" href="#codigo-fonte">Revender com a minha marca</a></div>',
+) + f"""
+<section class="secao" id="assinar">
+  <div class="caixa plano-grade">
+    <div>
+      <span class="sobretitulo">Para usar na sua loja</span>
+      <h2>Caixaí Essencial: o sistema da sua loja por R$ 129,90 ao mês.</h2>
+      <p class="sub">Pronto na nuvem. Você não instala servidor: entra, cadastra os produtos e já passa a primeira venda. Todas as funções incluídas, sem módulo extra.</p>
+      <ul class="lista-check lista-2">
+        <li>{ic('check', 'icone icone-p')}PDV, NFC-e e NF-e</li>
+        <li>{ic('check', 'icone icone-p')}Estoque e financeiro</li>
+        <li>{ic('check', 'icone icone-p')}Delivery, mesas e iFood</li>
+        <li>{ic('check', 'icone icone-p')}Sócio de IA incluso</li>
+        <li>{ic('check', 'icone icone-p')}Funciona offline</li>
+        <li>{ic('check', 'icone icone-p')}1 loja, 1 caixa e 3 usuários</li>
+      </ul>
+    </div>
+    <div class="plano-cartao">
+      <img src="/img/produtos/caixai-celular.webp" alt="Caixaí no celular, tela de estoque" width="390" height="800" loading="lazy">
+      <div class="plano-preco">
+        <small>Plano Essencial</small>
+        <strong>R$ 129,90<span>/mês</span></strong>
+        <a class="botao botao-primario" href="{PAY}6fk89bo" target="_blank" rel="noopener">Testar 3 dias grátis</a>
+        <a class="botao botao-contorno" href="{PAY}copquj9" target="_blank" rel="noopener">Assinar agora</a>
+        <p>Cancele quando quiser. Precisa de mais caixas? Temos Pro, Avançado e Empresa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="secao secao-cinza" id="codigo-fonte">
+  <div class="caixa">
+    <div class="cabeca-secao">
+      <span class="sobretitulo">Para revender com a sua marca</span>
+      <h2>Código-fonte completo, instalado no seu servidor.</h2>
+      <p class="sub">Sistemas que já rodam em produção. Você compra uma vez, coloca a sua marca e vende assinatura todo mês para os seus clientes.</p>
+    </div>
+    <div class="produtos">{''.join(card_produto(p, i) for i, p in enumerate(CODIGO_FONTE))}</div>
+  </div>
+</section>
+
+<section class="secao">
+  <div class="caixa">
+    <div class="cabeca-secao">
+      <span class="sobretitulo">Como funciona</span>
+      <h2>Do pagamento ao sistema no ar, com a sua marca.</h2>
+    </div>
+    <ol class="etapas">
+      <li><span>01</span><h3>Compre aqui</h3><p>Pix ou cartão em até 12x, pelo checkout seguro da Cakto.</p></li>
+      <li><span>02</span><h3>Mande os acessos</h3><p>Seu domínio e seu servidor (VPS), de preferência no Brasil.</p></li>
+      <li><span>03</span><h3>Nós instalamos</h3><p>Configuramos tudo e entregamos funcionando em até 5 dias úteis.</p></li>
+      <li><span>04</span><h3>Comece a vender</h3><p>Coloque a sua marca, defina os seus preços e cadastre o primeiro cliente.</p></li>
+    </ol>
+    <div class="grade grade-2 extras">
+      <div class="cartao">{ic('nuvem', 'icone')}<h3>Plano Gerenciado, R$ 500/mês</h3><p>Não quer cuidar de servidor? Hospedamos, registramos o domínio, mantemos atualizado e damos suporte da plataforma em horário comercial.</p><a class="link" href="{wa('Olá, quero o Plano Gerenciado')}" target="_blank" rel="noopener">Falar sobre o plano {ic('seta')}</a></div>
+      <div class="cartao">{ic('headset', 'icone')}<h3>Suporte aos seus clientes</h3><p>Pacotes pré-pagos de 20, 50 ou 100 chamados: a nossa equipe atende os seus clientes por você.</p><a class="link" href="{wa('Olá, quero um pacote de chamados de suporte')}" target="_blank" rel="noopener">Ver pacotes {ic('seta')}</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="secao secao-cinza">
+  <div class="caixa faq">
+    <div class="cabeca-secao"><span class="sobretitulo">Dúvidas</span><h2>Perguntas frequentes</h2></div>
+    {''.join(f'<details><summary>{q}{ic("baixo", "icone icone-p")}</summary><p>{r}</p></details>' for q, r in FAQ)}
+  </div>
+</section>
+""" + chamada_final("Quer ver funcionando antes de comprar?", "Peça uma demonstração ao vivo: mostramos o sistema rodando, tela por tela, e tiramos as suas dúvidas.")
+
 erro404 = cabeca_pagina(
     "Erro 404",
     "Página não encontrada.",
@@ -633,6 +785,7 @@ if __name__ == "__main__":
     pagina("/", "Rangel Tech | Software, dados e inteligência artificial", D, home)
     pagina("/solucoes/", "Soluções | Rangel Tech", "Gesthor, gestão empresarial com IA, e LUAR, atendimento multicanal com agentes de IA.", solucoes)
     pagina("/servicos/", "Serviços | Rangel Tech", "Desenvolvimento de software, dados e IA, integrações, sustentação e infraestrutura.", servicos)
+    pagina("/produtos/", "Produtos | Sistemas com IA embarcada | Rangel Tech", "Caixaí, Cortaí, Atende AI e Shape AI: assine para usar ou compre o código-fonte com instalação para revender com a sua marca.", produtos)
     pagina("/segmentos/", "Segmentos | Rangel Tech", "Soluções para varejo, alimentação, serviços, distribuição, educação e saúde.", segmentos)
     pagina("/empresa/", "A empresa | Rangel Tech", "Missão, valores, liderança e dados institucionais da Rangel Tech.", empresa)
     pagina("/contato/", "Contato | Rangel Tech", "Fale com um especialista da Rangel Tech.", contato)
@@ -640,7 +793,7 @@ if __name__ == "__main__":
     (RAIZ / "sobre").mkdir(exist_ok=True)
     (RAIZ / "sobre" / "index.html").write_text('<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Rangel Tech</title><link rel="canonical" href="https://rangeltech.net/empresa/"><meta http-equiv="refresh" content="0; url=/empresa/"></head><body><a href="/empresa/">A empresa</a></body></html>', encoding="utf-8")
     pagina("/404", "Página não encontrada | Rangel Tech", "Página não encontrada.", erro404, arquivo="404.html")
-    ROTAS = ["/", "/solucoes/", "/servicos/", "/segmentos/", "/empresa/", "/contato/", "/privacidade/"]
+    ROTAS = ["/", "/solucoes/", "/produtos/", "/servicos/", "/segmentos/", "/empresa/", "/contato/", "/privacidade/"]
     hoje = __import__("datetime").date.today().isoformat()
     itens = "".join(f"<url><loc>https://rangeltech.net{r}</loc><lastmod>{hoje}</lastmod><priority>{'1.0' if r == '/' else '0.8'}</priority></url>" for r in ROTAS)
     (RAIZ / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + itens + '</urlset>\n', encoding="utf-8", newline="\n")
