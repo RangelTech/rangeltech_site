@@ -1,0 +1,81 @@
+{
+ "caixai": {
+  "nome": "Caixaí",
+  "oferta": "mcj4t4a",
+  "valor": 5290.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12
+ },
+ "caixai-sem-ia": {
+  "nome": "Caixaí sem IA",
+  "oferta": "jux9dt7",
+  "valor": 2090.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12
+ },
+ "cortai": {
+  "nome": "Cortaí",
+  "oferta": "mybv5nm",
+  "valor": 1290.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12
+ },
+ "atende": {
+  "nome": "Atende AI",
+  "oferta": "jdstu5s",
+  "valor": 1090.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12
+ },
+ "shape": {
+  "nome": "Shape AI",
+  "oferta": "jx3vq8m",
+  "valor": 1290.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12
+ },
+ "agentes": {
+  "nome": "Agentes de IA sob medida",
+  "oferta": "os9kkng",
+  "valor": 4900.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12
+ },
+ "caixai-essencial": {
+  "nome": "Caixaí Essencial",
+  "oferta": "copquj9",
+  "valor": 129.9,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 1
+ },
+ "caixai-essencial-teste": {
+  "nome": "Caixaí Essencial",
+  "oferta": "6fk89bo",
+  "valor": 129.9,
+  "metodos": [
+   "credit_card"
+  ],
+  "max_parcelas": 1
+ }
+}

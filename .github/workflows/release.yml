@@ -32,9 +32,32 @@ jobs:
                "env": {"required": []}, "resources": {"memory": "64m", "cpus": "0.25"}}
           json.dump(m, open("release-manifest.json", "w"), indent=2)
           PY
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Testes, build da API do checkout e manifesto
+        run: |
+          V="${{ inputs.version }}"
+          pip install -q -r checkout_api/requirements.txt pytest
+          python -m pytest -q checkout_api/tests
+          docker build -t "rangeltech-checkout:${V}" checkout_api
+          docker save "rangeltech-checkout:${V}" | gzip -9 > checkout.image.tar.gz
+          export C_IMAGE_ID="sha256:$(gunzip -c checkout.image.tar.gz | tar -xO manifest.json | python3 -c "import sys,json,re;print(re.sub(r'^.*/','',json.load(sys.stdin)[0]['Config']).replace('.json',''))")"
+          export C_SHA="$(sha256sum checkout.image.tar.gz | cut -d' ' -f1)"
+          python3 - <<'PY'
+          import json, os, datetime
+          v = "${{ inputs.version }}"
+          m = {"schema": 1, "service": "rangeltech-checkout", "repo": "RangelTech/rangeltech_site", "commit": os.environ["GITHUB_SHA"][:7], "version": v,
+               "artifact": {"type": "docker-archive", "asset": "checkout.image.tar.gz", "sha256": os.environ["C_SHA"], "image_id": os.environ["C_IMAGE_ID"], "tag": "rangeltech-checkout:" + v},
+               "built_at": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
+               "healthcheck": {"path": "/health", "expect": 200, "timeout_s": 60, "port": 8080},
+               "env": {"required": ["CAKTO_CLIENT_ID", "CAKTO_CLIENT_SECRET"]}, "resources": {"memory": "160m", "cpus": "0.5"}}
+          json.dump(m, open("release-manifest.checkout.json", "w"), indent=2)
+          PY
       - name: GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           V="${{ inputs.version }}"
-          gh release create "$V" release-manifest.json image.tar.gz --title "$V" --notes "Artefato docker-archive. Deploy: somente vps_rt_infra." --target "${GITHUB_SHA}" || gh release upload "$V" release-manifest.json image.tar.gz --clobber
+          FILES="release-manifest.json image.tar.gz release-manifest.checkout.json checkout.image.tar.gz"
+          gh release create "$V" $FILES --title "$V" --notes "Artefatos docker-archive (site e API do checkout). Deploy: somente vps_rt_infra." --target "${GITHUB_SHA}" || gh release upload "$V" $FILES --clobber

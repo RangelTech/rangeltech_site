@@ -48,7 +48,7 @@
 </header>
 <main>
 
-<section class="ck" style="--ck:#e8461c" data-oferta="mybv5nm">
+<section class="ck" style="--ck:#e8461c" data-produto="cortai">
   <div class="caixa ck-grade">
     <aside class="ck-resumo">
       <a class="voltar" href="/produtos/cortai/"><svg class="icone icone-p icone-volta" aria-hidden="true"><use href="#i-seta"/></svg>Voltar ao Cortaí</a>
@@ -59,30 +59,54 @@
       <div class="ck-preco"><strong>R$ 1.290</strong><span>pagamento único</span></div>
       <p class="ck-nota">Pix ou até 12x no cartão. Instalação no seu servidor inclusa.</p>
       <ul class="lista-check ck-recebe"><li><svg class="icone icone-p" aria-hidden="true"><use href="#i-check"/></svg>Código-fonte completo: Python (FastAPI), ffmpeg, Remotion e Whisper</li><li><svg class="icone icone-p" aria-hidden="true"><use href="#i-check"/></svg>Motor de cortes, legenda e postagem</li><li><svg class="icone icone-p" aria-hidden="true"><use href="#i-check"/></svg>Landing page de venda e painel de administração</li><li><svg class="icone icone-p" aria-hidden="true"><use href="#i-check"/></svg>Instalação no seu servidor, com a sua marca</li><li><svg class="icone icone-p" aria-hidden="true"><use href="#i-check"/></svg>Sistema no ar, pronto para vender</li></ul>
-      <form class="ck-form" id="ck-form" novalidate>
-        <label for="ck-nome">Nome completo</label>
-        <input id="ck-nome" type="text" autocomplete="name" maxlength="80" required placeholder="Seu nome">
-        <label for="ck-email">E-mail</label>
-        <input id="ck-email" type="email" autocomplete="email" maxlength="200" required placeholder="voce@empresa.com.br">
-        <label class="ck-aceite"><input id="ck-aceite" type="checkbox"><span>Li e aceito a <a href="/privacidade/" target="_blank" rel="noopener">Política de privacidade</a>.</span></label>
-        <p class="ck-msg" id="ck-msg" role="alert" hidden></p>
-        <button class="botao botao-primario botao-grande ck-botao" id="ck-botao" type="submit">Continuar para o pagamento <svg class="icone" aria-hidden="true"><use href="#i-seta"/></svg></button>
-      </form>
       <ul class="ck-selos">
-        <li><svg class="icone icone-p" aria-hidden="true"><use href="#i-escudo"/></svg>Pagamento processado pela Cakto</li>
-        <li><svg class="icone icone-p" aria-hidden="true"><use href="#i-check"/></svg>Os dados do cartão não passam pelos nossos servidores</li>
+        <li><svg class="icone icone-p" aria-hidden="true"><use href="#i-escudo"/></svg>Pagamento processado pela Cakto, com antifraude</li>
+        <li><svg class="icone icone-p" aria-hidden="true"><use href="#i-check"/></svg>O número do cartão não passa pelos nossos servidores</li>
         <li><svg class="icone icone-p" aria-hidden="true"><use href="#i-headset"/></svg>Dúvidas? <a href="https://wa.me/5562999671998?text=Ol%C3%A1%2C%20tenho%20uma%20d%C3%BAvida%20sobre%20a%20compra%20do%20Corta%C3%AD" target="_blank" rel="noopener">Fale no WhatsApp</a></li>
       </ul>
     </aside>
     <section class="ck-pagamento" aria-live="polite">
-      <div class="ck-vazio" id="ck-vazio">
-        <svg class="icone icone-g" aria-hidden="true"><use href="#i-escudo"/></svg>
+      <div id="ck-v-form">
         <h2>Pagamento</h2>
-        <p>Preencha o nome e o e-mail ao lado. O pagamento aparece aqui, sem sair do site: Pix ou cartão.</p>
+        <form class="ck-form" id="ck-form" novalidate>
+          <label for="ck-nome">Nome completo</label>
+          <input id="ck-nome" type="text" autocomplete="name" maxlength="120" required placeholder="Seu nome completo">
+          <label for="ck-email">E-mail</label>
+          <input id="ck-email" type="email" autocomplete="email" maxlength="160" required placeholder="voce@empresa.com.br">
+          <div class="ck-dupla">
+            <div><label for="ck-whats">WhatsApp</label><input id="ck-whats" type="text" inputmode="tel" autocomplete="tel" placeholder="(62) 99999-9999" required></div>
+            <div><label for="ck-doc">CPF ou CNPJ</label><input id="ck-doc" type="text" inputmode="numeric" placeholder="Para a nota fiscal" required></div>
+          </div>
+          <div class="ck-abas" role="group" aria-label="Forma de pagamento"><button type="button" data-m="pix" aria-pressed="true"><svg class="icone icone-p" aria-hidden="true"><use href="#i-brilho"/></svg>Pix</button><button type="button" data-m="credit_card" aria-pressed="false"><svg class="icone icone-p" aria-hidden="true"><use href="#i-escudo"/></svg>Cartão</button></div>
+          <div id="ck-cartao" hidden>
+            <label for="ck-cnum">Número do cartão</label>
+            <input id="ck-cnum" type="text" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000">
+            <label for="ck-cnome">Nome impresso no cartão</label>
+            <input id="ck-cnome" type="text" autocomplete="cc-name" placeholder="Como está no cartão">
+            <div class="ck-dupla">
+              <div><label for="ck-cval">Validade</label><input id="ck-cval" type="text" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/AA"></div>
+              <div><label for="ck-ccvv">CVV</label><input id="ck-ccvv" type="text" inputmode="numeric" autocomplete="cc-csc" placeholder="123"></div>
+            </div>
+            <div id="ck-parc-campo" hidden><label for="ck-parc">Parcelas</label><select id="ck-parc"></select></div>
+          </div>
+          <div class="ck-total"><span>Total</span><strong id="ck-total">R$ 1.290</strong></div>
+          <p class="ck-taxa" id="ck-taxa" hidden></p>
+          <label class="ck-aceite"><input id="ck-aceite" type="checkbox"><span>Li e aceito a <a href="/privacidade/" target="_blank" rel="noopener">Política de privacidade</a>.</span></label>
+          <p class="ck-msg" id="ck-msg" role="alert" hidden></p>
+          <button class="botao botao-primario botao-grande ck-botao" id="ck-botao" type="submit">Gerar o Pix</button>
+        </form>
       </div>
-      <div class="ck-quadro" id="ck-quadro" hidden>
-        <iframe id="ck-iframe" title="Pagamento seguro" allow="payment *; clipboard-write" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation"></iframe>
-        <p class="ck-fallback">O pagamento não apareceu? <a id="ck-aba" href="https://pay.cakto.com.br/mybv5nm" target="_blank" rel="noopener">Abra numa nova aba</a>.</p>
+      <div class="ck-pix" id="ck-v-pix" hidden>
+        <h2>Pague com Pix</h2>
+        <p>Abra o app do seu banco, escolha Pix e leia o QR Code, ou use o copia e cola. A confirmação aparece aqui sozinha.</p>
+        <div class="ck-qr" id="ck-qr"></div>
+        <div class="ck-copia"><input id="ck-copia" readonly aria-label="Pix copia e cola"><button class="botao botao-contorno" type="button" id="ck-copiar">Copiar</button></div>
+        <p class="ck-espera"><svg class="icone icone-p" aria-hidden="true"><use href="#i-pulso"/></svg>Aguardando o pagamento. O código vale 30 minutos.</p>
+      </div>
+      <div class="ck-ok" id="ck-v-ok" hidden>
+        <svg class="icone icone-g" aria-hidden="true"><use href="#i-check"/></svg>
+        <h2>Pagamento aprovado!</h2>
+        <p>Enviamos a confirmação para <b id="ck-ok-email"></b>.</p>
       </div>
       <p class="ck-depois">Assim que o pagamento for aprovado, você recebe a confirmação por e-mail e a nossa equipe chama no WhatsApp em até 1 dia útil para pegar os acessos do servidor e do domínio.</p>
     </section>
@@ -110,6 +134,7 @@
   </div>
 </footer>
 <script src="/assets/site.js?v=6" defer></script>
-<script src="/assets/checkout.js?v=1" defer></script>
+<script src="https://cakto-sdk.pages.dev/cakto-sdk.min.js" defer></script>
+<script src="/assets/checkout.js?v=2" defer></script>
 </body>
 </html>

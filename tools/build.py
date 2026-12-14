@@ -2,6 +2,7 @@
 
 Uso: python tools/build.py   (rodar antes de commitar; o resultado em public/ é o que vai para a imagem)
 """
+import json
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent / "public"
@@ -974,19 +975,26 @@ def _checkouts() -> dict:
             "preco": f"R$ {p['preco']}", "ciclo": "pagamento único",
             "nota": "Pix ou até 12x no cartão. Problemas maiores são orçados antes de começar." if servico else "Pix ou até 12x no cartão. Instalação no seu servidor inclusa.",
             "recebe": p["recebe"][:6], "voltar": f"/produtos/{slug}/",
+            "valor": float(p["preco"].replace(".", "").replace(",", ".")), "metodos": ["pix", "credit_card"], "max_parcelas": 12,
             "depois": "Assim que o pagamento for aprovado, você recebe a confirmação por e-mail e a nossa equipe chama no WhatsApp em até 1 dia útil para marcar o diagnóstico." if servico
             else "Assim que o pagamento for aprovado, você recebe a confirmação por e-mail e a nossa equipe chama no WhatsApp em até 1 dia útil para pegar os acessos do servidor e do domínio.",
         }
     base = {"nome": "Caixaí Essencial", "img": "/img/produtos/caixai/pdv.webp", "recebe": ESSENCIAL, "voltar": "/produtos/#assinar",
             "depois": "Assim que o pagamento for aprovado, você recebe por e-mail o acesso para criar a sua senha e já pode passar a primeira venda."}
     cks["caixai-essencial"] = {**base, "oferta": "copquj9", "tipo": "Assinatura mensal", "preco": "R$ 129,90", "ciclo": "por mês",
+                               "valor": 129.90, "metodos": ["pix", "credit_card"], "max_parcelas": 1,
                                "nota": "Cobrado todo mês no cartão. Cancele quando quiser."}
     cks["caixai-essencial-teste"] = {**base, "oferta": "6fk89bo", "tipo": "Teste grátis de 3 dias", "preco": "R$ 0", "ciclo": "nos 3 primeiros dias",
+                                     "valor": 129.90, "metodos": ["credit_card"], "max_parcelas": 1,
                                      "nota": "Depois, R$ 129,90 por mês no cartão. Cancele antes do 4º dia e não paga nada."}
     return cks
 
 
 CHECKOUTS = _checkouts()
+# a API do checkout (checkout_api/) cobra pelo mesmo arquivo: preço da página = preço cobrado
+(Path(__file__).resolve().parent.parent / "checkout_api" / "ofertas.json").write_text(json.dumps(
+    {k: {c: v[c] for c in ("nome", "oferta", "valor", "metodos", "max_parcelas")} for k, v in CHECKOUTS.items()},
+    ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 
 def ck(slug: str) -> str:
@@ -996,8 +1004,13 @@ def ck(slug: str) -> str:
 def checkout(slug: str, c: dict) -> str:
     cor, escuro = TEMAS[slug]
     recebe = "".join(f"<li>{ic('check', 'icone icone-p')}{r}</li>" for r in c["recebe"])
+    pix = "pix" in c["metodos"]
+    abas = "".join(
+        f'<button type="button" data-m="{m}" aria-pressed="{"true" if k == 0 else "false"}">{ic(i, "icone icone-p")}{t}</button>'
+        for k, (m, i, t) in enumerate([x for x in (("pix", "brilho", "Pix"), ("credit_card", "escudo", "Cartão")) if x[0] in c["metodos"]])
+    )
     return f"""
-<section class="ck{' ck-escuro' if escuro else ''}" style="--ck:{cor}" data-oferta="{c['oferta']}">
+<section class="ck{' ck-escuro' if escuro else ''}" style="--ck:{cor}" data-produto="{slug}">
   <div class="caixa ck-grade">
     <aside class="ck-resumo">
       <a class="voltar" href="{c['voltar']}">{ic("seta", "icone icone-p icone-volta")}Voltar ao {c['nome']}</a>
@@ -1008,30 +1021,54 @@ def checkout(slug: str, c: dict) -> str:
       <div class="ck-preco"><strong>{c['preco']}</strong><span>{c['ciclo']}</span></div>
       <p class="ck-nota">{c['nota']}</p>
       <ul class="lista-check ck-recebe">{recebe}</ul>
-      <form class="ck-form" id="ck-form" novalidate>
-        <label for="ck-nome">Nome completo</label>
-        <input id="ck-nome" type="text" autocomplete="name" maxlength="80" required placeholder="Seu nome">
-        <label for="ck-email">E-mail</label>
-        <input id="ck-email" type="email" autocomplete="email" maxlength="200" required placeholder="voce@empresa.com.br">
-        <label class="ck-aceite"><input id="ck-aceite" type="checkbox"><span>Li e aceito a <a href="/privacidade/" target="_blank" rel="noopener">Política de privacidade</a>.</span></label>
-        <p class="ck-msg" id="ck-msg" role="alert" hidden></p>
-        <button class="botao botao-primario botao-grande ck-botao" id="ck-botao" type="submit">Continuar para o pagamento {ic("seta")}</button>
-      </form>
       <ul class="ck-selos">
-        <li>{ic("escudo", "icone icone-p")}Pagamento processado pela Cakto</li>
-        <li>{ic("check", "icone icone-p")}Os dados do cartão não passam pelos nossos servidores</li>
+        <li>{ic("escudo", "icone icone-p")}Pagamento processado pela Cakto, com antifraude</li>
+        <li>{ic("check", "icone icone-p")}O número do cartão não passa pelos nossos servidores</li>
         <li>{ic("headset", "icone icone-p")}Dúvidas? <a href="{wa('Olá, tenho uma dúvida sobre a compra do ' + c['nome'])}" target="_blank" rel="noopener">Fale no WhatsApp</a></li>
       </ul>
     </aside>
     <section class="ck-pagamento" aria-live="polite">
-      <div class="ck-vazio" id="ck-vazio">
-        {ic("escudo", "icone icone-g")}
+      <div id="ck-v-form">
         <h2>Pagamento</h2>
-        <p>Preencha o nome e o e-mail ao lado. O pagamento aparece aqui, sem sair do site: Pix ou cartão.</p>
+        <form class="ck-form" id="ck-form" novalidate>
+          <label for="ck-nome">Nome completo</label>
+          <input id="ck-nome" type="text" autocomplete="name" maxlength="120" required placeholder="Seu nome completo">
+          <label for="ck-email">E-mail</label>
+          <input id="ck-email" type="email" autocomplete="email" maxlength="160" required placeholder="voce@empresa.com.br">
+          <div class="ck-dupla">
+            <div><label for="ck-whats">WhatsApp</label><input id="ck-whats" type="text" inputmode="tel" autocomplete="tel" placeholder="(62) 99999-9999" required></div>
+            <div><label for="ck-doc">CPF ou CNPJ</label><input id="ck-doc" type="text" inputmode="numeric" placeholder="Para a nota fiscal" required></div>
+          </div>
+          <div class="ck-abas" role="group" aria-label="Forma de pagamento"{' hidden' if len(c["metodos"]) < 2 else ''}>{abas}</div>
+          <div id="ck-cartao"{' hidden' if pix else ''}>
+            <label for="ck-cnum">Número do cartão</label>
+            <input id="ck-cnum" type="text" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000">
+            <label for="ck-cnome">Nome impresso no cartão</label>
+            <input id="ck-cnome" type="text" autocomplete="cc-name" placeholder="Como está no cartão">
+            <div class="ck-dupla">
+              <div><label for="ck-cval">Validade</label><input id="ck-cval" type="text" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/AA"></div>
+              <div><label for="ck-ccvv">CVV</label><input id="ck-ccvv" type="text" inputmode="numeric" autocomplete="cc-csc" placeholder="123"></div>
+            </div>
+            <div id="ck-parc-campo" hidden><label for="ck-parc">Parcelas</label><select id="ck-parc"></select></div>
+          </div>
+          <div class="ck-total"><span>Total</span><strong id="ck-total">{c['preco']}</strong></div>
+          <p class="ck-taxa" id="ck-taxa" hidden></p>
+          <label class="ck-aceite"><input id="ck-aceite" type="checkbox"><span>Li e aceito a <a href="/privacidade/" target="_blank" rel="noopener">Política de privacidade</a>.</span></label>
+          <p class="ck-msg" id="ck-msg" role="alert" hidden></p>
+          <button class="botao botao-primario botao-grande ck-botao" id="ck-botao" type="submit">{'Gerar o Pix' if pix else 'Pagar com cartão'}</button>
+        </form>
       </div>
-      <div class="ck-quadro" id="ck-quadro" hidden>
-        <iframe id="ck-iframe" title="Pagamento seguro" allow="payment *; clipboard-write" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation"></iframe>
-        <p class="ck-fallback">O pagamento não apareceu? <a id="ck-aba" href="https://pay.cakto.com.br/{c['oferta']}" target="_blank" rel="noopener">Abra numa nova aba</a>.</p>
+      <div class="ck-pix" id="ck-v-pix" hidden>
+        <h2>Pague com Pix</h2>
+        <p>Abra o app do seu banco, escolha Pix e leia o QR Code, ou use o copia e cola. A confirmação aparece aqui sozinha.</p>
+        <div class="ck-qr" id="ck-qr"></div>
+        <div class="ck-copia"><input id="ck-copia" readonly aria-label="Pix copia e cola"><button class="botao botao-contorno" type="button" id="ck-copiar">Copiar</button></div>
+        <p class="ck-espera">{ic("pulso", "icone icone-p")}Aguardando o pagamento. O código vale 30 minutos.</p>
+      </div>
+      <div class="ck-ok" id="ck-v-ok" hidden>
+        {ic("check", "icone icone-g")}
+        <h2>Pagamento aprovado!</h2>
+        <p>Enviamos a confirmação para <b id="ck-ok-email"></b>.</p>
       </div>
       <p class="ck-depois">{c['depois']}</p>
     </section>
@@ -1056,7 +1093,7 @@ if __name__ == "__main__":
         pagina(f"/produtos/{_slug}/", f"{_p['nome']}: {_p['categoria']} | Código-fonte | Rangel Tech", _p["lead"][:155], landing(_slug, _p))
     for _slug, _c in CHECKOUTS.items():
         pagina(f"/checkout/{_slug}/", f"Comprar {_c['nome']} | Rangel Tech", f"Finalize a compra do {_c['nome']}.", checkout(_slug, _c),
-               cabeca='\n<meta name="robots" content="noindex">', scripts='\n<script src="/assets/checkout.js?v=1" defer></script>')
+               cabeca='\n<meta name="robots" content="noindex">', scripts='\n<script src="https://cakto-sdk.pages.dev/cakto-sdk.min.js" defer></script>\n<script src="/assets/checkout.js?v=2" defer></script>')
     pagina("/segmentos/", "Segmentos | Rangel Tech", "Soluções para varejo, alimentação, serviços, distribuição, educação e saúde.", segmentos)
     pagina("/empresa/", "A empresa | Rangel Tech", "Missão, valores, liderança e dados institucionais da Rangel Tech.", empresa)
     pagina("/contato/", "Contato | Rangel Tech", "Fale com um especialista da Rangel Tech.", contato)
