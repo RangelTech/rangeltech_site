@@ -852,6 +852,19 @@ def landing(slug: str, p: dict) -> str:
     <div><span class="sobretitulo">Inteligência artificial</span><h2>A IA é sua, do jeito que você quiser.</h2><p class="sub">{p["ia"]}</p></div>
   </div>
 </section>""" if p["ia"] else ""
+    req = ""
+    if p.get("requisitos"):
+        rq = p["requisitos"]
+        cols = "".join(f'<div class="cartao"><h3>{t}</h3><ul class="lista-check">' + "".join(f"<li>{ic('check', 'icone icone-p')}{x}</li>" for x in xs) + "</ul></div>" for t, xs in rq["colunas"])
+        dicas = "".join(f"<li>{ic('brilho', 'icone icone-p')}{d}</li>" for d in rq["dicas"])
+        req = f"""
+<section class="secao secao-cinza">
+  <div class="caixa">
+    <div class="cabeca-secao"><span class="sobretitulo">Antes de comprar</span><h2>{rq["titulo"]}</h2><p class="sub">A plataforma roda no seu servidor. Veja o que ele precisa ter.</p></div>
+    <div class="grade grade-2">{cols}</div>
+    <div class="dicas"><h3>Dicas para economizar</h3><ul class="lista-check">{dicas}</ul></div>
+  </div>
+</section>"""
     recebe = "".join(f"<li>{ic('check', 'icone icone-p')}{r}</li>" for r in p["recebe"])
     faq = "".join(f'<details><summary>{q}{ic("baixo", "icone icone-p")}</summary><p>{r}</p></details>' for q, r in p["faq"] + FAQ_COMUM)
     return f"""
@@ -892,6 +905,7 @@ def landing(slug: str, p: dict) -> str:
 </section>
 {negocio}
 {ia}
+{req}
 <section class="secao secao-cinza">
   <div class="caixa lp-oferta">
     <div>
