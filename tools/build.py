@@ -147,7 +147,7 @@ def pagina(rota: str, titulo: str, descricao: str, corpo: str, arquivo: str | No
 <meta property="og:description" content="{descricao}">
 <meta property="og:url" content="{canon}">
 <meta property="og:image" content="https://rangeltech.net/img/simbolo.png">
-<link rel="stylesheet" href="/assets/estilo.css?v=4">
+<link rel="stylesheet" href="/assets/estilo.css?v=5">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://rangeltech.net/#empresa","name":"Rangel Tech","legalName":"RANGEL TECHNOLOGIA E INFORMACAO LTDA","taxID":"65.505.647/0001-10","url":"https://rangeltech.net","logo":"https://rangeltech.net/img/simbolo.png","image":"https://rangeltech.net/img/simbolo.png","description":"Software house, consultoria e suporte em tecnologia: plataformas de gestão e atendimento com IA, desenvolvimento sob medida, dados e sustentação.","email":"{EMAIL}","telephone":"+55 62 99967-1998","address":{{"@type":"PostalAddress","streetAddress":"Rua Jezuíno Francisco dos Santos, Qd. 05, Lt. 35, Setor Morada do Lago","addressLocality":"Trindade","addressRegion":"GO","postalCode":"75393-348","addressCountry":"BR"}},"areaServed":{{"@type":"Country","name":"Brasil"}},"openingHoursSpecification":[{{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"18:00"}}],"priceRange":"$$","founder":{{"@type":"Person","name":"Lucas Rangel","url":"https://ai.rangeltech.net"}}}}</script>
 </head>
 <body>
@@ -157,7 +157,7 @@ def pagina(rota: str, titulo: str, descricao: str, corpo: str, arquivo: str | No
 {corpo}
 </main>
 {RODAPE}
-<script src="/assets/site.js?v=4" defer></script>
+<script src="/assets/site.js?v=5" defer></script>
 </body>
 </html>
 """
@@ -632,6 +632,13 @@ def wa(texto: str) -> str:
 
 CODIGO_FONTE = [
     {
+        "id": "agentes", "nome": "Plataforma de Agentes de IA", "selo": "Novo", "img": "agentes/resposta",
+        "titulo": "Agentes de IA só da sua empresa, com a sua própria IA",
+        "texto": "Agentes que leem arquivos, navegam, rodam comandos e seguem as regras do seu negócio. Use a IA de mercado ou a nossa IA obliterada, sem travas de recusa, rodando dentro da sua máquina.",
+        "itens": ["Nossa IA obliterada: responde e executa sem recusa", "Roda na sua VM: os dados não saem da empresa", "Ou mais de 40 IAs de mercado, com as suas contas", "Skills com o processo da sua empresa", "Navegador, arquivos e comandos"],
+        "preco": "4.900", "parcela": "12x", "oferta": "os9kkng",
+    },
+    {
         "id": "caixai", "nome": "Caixaí", "selo": "Mais vendido", "img": "caixai",
         "titulo": "ERP e PDV com inteligência artificial embarcada",
         "texto": "Frente de caixa, nota fiscal, estoque, delivery e financeiro, com o Sócio de IA que lança nota, conta e cadastro a partir de foto, planilha ou áudio.",
@@ -675,17 +682,18 @@ def card_produto(p: dict, i: int) -> str:
     inverte = " produto-inverso" if i % 2 else ""
     return f"""
 <article class="produto{inverte}" id="{p['id']}">
-  <div class="produto-midia">{navegador(f"/img/produtos/{p['img']}.webp", f"Tela do {p['nome']}", p['nome'].lower().replace(' ', '') + '.suamarca.com.br')}</div>
+  <a class="produto-midia" href="/produtos/{p['id']}/" aria-label="Ver tudo sobre {p['nome']}">{navegador(f"/img/produtos/{p['img']}.webp", f"Tela do {p['nome']}", p['nome'].lower().replace(' ', '') + '.suamarca.com.br')}</a>
   <div class="produto-info">
-    <div class="produto-nome"><h3>{p['nome']}</h3>{selo}</div>
+    <a class="produto-nome" href="/produtos/{p['id']}/"><h3>{p['nome']}</h3>{selo}</a>
     <p class="produto-titulo">{p['titulo']}</p>
     <p class="produto-texto">{p['texto']}</p>
     <ul class="lista-check">{itens}</ul>
+    <a class="link produto-ver" href="/produtos/{p['id']}/">Ver tudo o que vem {'na' if p['id'] == 'agentes' else 'no'} {p['nome']} {ic('seta')}</a>
     <div class="produto-compra">
       <div class="preco"><small>Código-fonte + instalação</small><strong>R$ {p['preco']}</strong><span>à vista ou em até {p['parcela']} no cartão</span></div>
       <div class="acoes">
         <a class="botao botao-primario" href="{PAY}{p['oferta']}" target="_blank" rel="noopener">Comprar agora {ic('seta')}</a>
-        <a class="botao botao-contorno" href="{wa('Olá, quero ver uma demonstração do ' + p['nome'])}" target="_blank" rel="noopener">{ic('whats')}Pedir demonstração</a>
+        <a class="botao botao-contorno" href="{wa('Olá, quero ver uma demonstração ' + ('da ' if p['id'] == 'agentes' else 'do ') + p['nome'])}" target="_blank" rel="noopener">{ic('whats')}Pedir demonstração</a>
       </div>
     </div>
   </div>
@@ -735,7 +743,31 @@ produtos = cabeca_pagina(
   </div>
 </section>
 
-<section class="secao secao-cinza" id="codigo-fonte">
+
+<section class="secao secao-cinza" id="cerebro-pro">
+  <div class="caixa plano-grade plano-inverso">
+    <div class="plano-cartao plano-cartao-largo">
+      <a href="https://segundocerebro.pro" target="_blank" rel="noopener">{navegador("/img/produtos/agentes/resposta.webp", "Cérebro Pro respondendo no computador", "segundocerebro.pro")}</a>
+    </div>
+    <div>
+      <span class="sobretitulo">Assinatura · Cérebro Pro</span>
+      <h2>Um agente de IA no seu computador, a partir de R$ 119 por mês.</h2>
+      <p class="sub">Lê arquivos, navega, cria documentos e sites, e conversa com a nossa IA sem recusa. Instala no Windows, Mac ou Linux e usa também pela web.</p>
+      <ul class="lista-check lista-2">
+        <li>{ic('check', 'icone icone-p')}Lite: R$ 119/mês</li>
+        <li>{ic('check', 'icone icone-p')}Max: R$ 497/mês, sem censura</li>
+        <li>{ic('check', 'icone icone-p')}Ultra: R$ 1.197/mês, 20x de uso</li>
+        <li>{ic('check', 'icone icone-p')}ChatGPT e Claude no mesmo lugar</li>
+      </ul>
+      <div class="acoes">
+        <a class="botao botao-primario" href="https://pay.cakto.com.br/to43jov" target="_blank" rel="noopener">Assinar o Lite {ic('seta')}</a>
+        <a class="botao botao-contorno" href="https://segundocerebro.pro/#planos" target="_blank" rel="noopener">Ver todos os planos</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="secao" id="codigo-fonte">
   <div class="caixa">
     <div class="cabeca-secao">
       <span class="sobretitulo">Para revender com a sua marca</span>
@@ -746,7 +778,7 @@ produtos = cabeca_pagina(
   </div>
 </section>
 
-<section class="secao">
+<section class="secao secao-cinza">
   <div class="caixa">
     <div class="cabeca-secao">
       <span class="sobretitulo">Como funciona</span>
@@ -765,13 +797,145 @@ produtos = cabeca_pagina(
   </div>
 </section>
 
-<section class="secao secao-cinza">
+<section class="secao">
   <div class="caixa faq">
     <div class="cabeca-secao"><span class="sobretitulo">Dúvidas</span><h2>Perguntas frequentes</h2></div>
     {''.join(f'<details><summary>{q}{ic("baixo", "icone icone-p")}</summary><p>{r}</p></details>' for q, r in FAQ)}
   </div>
 </section>
 """ + chamada_final("Quer ver funcionando antes de comprar?", "Peça uma demonstração ao vivo: mostramos o sistema rodando, tela por tela, e tiramos as suas dúvidas.")
+
+
+# --------------------------------------------------------------- LANDING DE CADA PRODUTO (código-fonte)
+from produtos_dados import PRODUTOS, FAQ_COMUM  # noqa: E402
+
+
+def landing(slug: str, p: dict) -> str:
+    img = lambda n: f"/img/produtos/{slug}/{n}.webp"
+    comprar = f'<a class="botao botao-primario botao-grande" href="{PAY}{p["oferta"]}" target="_blank" rel="noopener">Quero comprar agora {ic("seta")}</a>'
+    demo = f'<a class="botao botao-contorno" href="{wa("Olá, quero ver uma demonstração " + ("da " if p.get("art") == "a" else "do ") + p["nome"])}" target="_blank" rel="noopener">{ic("whats")}Ver funcionando antes</a>'
+    numeros = "".join(f'<div><strong>{n}</strong><span>{t}</span></div>' for n, t in p["numeros"])
+    modulos = "".join(
+        f'<article class="modulo">{ic(i, "icone")}<h3>{t}</h3><p>{d}</p><ul class="lista-check">'
+        + "".join(f"<li>{ic('check', 'icone icone-p')}{b}</li>" for b in bs) + "</ul></article>"
+        for i, t, d, bs in p["modulos"]
+    )
+    telas = "".join(
+        f'<div class="tela{" tela-inversa" if k % 2 else ""}"><div class="tela-img">{navegador(img(n), t, p["nome"].lower().replace(" ", "") + ".suamarca.com.br")}</div>'
+        f'<div class="tela-txt"><span class="tela-num">{k + 1:02d}</span><h3>{t}</h3><p>{d}</p></div></div>'
+        for k, (n, t, d) in enumerate(p["telas"])
+    )
+    negocio = ""
+    if p["mensal"]:
+        mensal = float(p["mensal"].replace(".", "").replace(",", "."))
+        total = mensal * p["clientes"]
+        fmt = lambda v: f"{v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+        negocio = f"""
+<section class="secao secao-escura">
+  <div class="caixa negocio">
+    <div>
+      <span class="sobretitulo sobretitulo-claro">Faça a conta</span>
+      <h2>Você paga uma vez. Seus clientes pagam todo mês.</h2>
+      <p class="sub">Simulação: {p["clientes"]} clientes assinando a R$ {p["mensal"]} por mês. O preço quem define é você.</p>
+    </div>
+    <div class="negocio-conta">
+      <div><small>Por mês</small><strong>R$ {fmt(total)}</strong></div>
+      <div><small>Em um ano</small><strong>R$ {fmt(total * 12)}</strong></div>
+      <div><small>Investimento único</small><strong>R$ {p["preco"]}</strong></div>
+    </div>
+  </div>
+</section>"""
+    ia = f"""
+<section class="secao">
+  <div class="caixa ia-bloco">
+    {ic("brilho", "icone icone-g")}
+    <div><span class="sobretitulo">Inteligência artificial</span><h2>A IA é sua, do jeito que você quiser.</h2><p class="sub">{p["ia"]}</p></div>
+  </div>
+</section>""" if p["ia"] else ""
+    recebe = "".join(f"<li>{ic('check', 'icone icone-p')}{r}</li>" for r in p["recebe"])
+    faq = "".join(f'<details><summary>{q}{ic("baixo", "icone icone-p")}</summary><p>{r}</p></details>' for q, r in p["faq"] + FAQ_COMUM)
+    return f"""
+<section class="lp-hero">
+  <div class="caixa lp-hero-grade">
+    <div>
+      <a class="voltar" href="/produtos/">{ic("seta", "icone icone-p icone-volta")}Todos os produtos</a>
+      <span class="sobretitulo">{p["categoria"]} · código-fonte</span>
+      <h1>{p["h1"]}</h1>
+      <p class="lead">{p["lead"]}</p>
+      <div class="lp-preco"><strong>R$ {p["preco"]}</strong><span>pagamento único · Pix ou até 12x no cartão · instalação inclusa</span></div>
+      <div class="acoes">{comprar}{demo}</div>
+    </div>
+    <div class="lp-hero-img">{navegador(img(p["hero"]), "Tela do " + p["nome"], p["nome"].lower().replace(" ", "") + ".suamarca.com.br")}</div>
+  </div>
+  <div class="caixa lp-numeros">{numeros}</div>
+</section>
+
+<section class="secao">
+  <div class="caixa lp-dor">
+    <h2>{p["dor"][0]}</h2>
+    <p class="sub">{p["dor"][1]}</p>
+  </div>
+</section>
+
+<section class="secao secao-cinza">
+  <div class="caixa">
+    <div class="cabeca-secao"><span class="sobretitulo">Tudo o que vem dentro</span><h2>Destrinchando {p.get("art", "o")} {p["nome"]}, módulo por módulo.</h2></div>
+    <div class="modulos">{modulos}</div>
+  </div>
+</section>
+
+<section class="secao">
+  <div class="caixa">
+    <div class="cabeca-secao"><span class="sobretitulo">Telas reais</span><h2>Nada de maquete: é o sistema rodando.</h2><p class="sub">Prints tirados do sistema em produção.</p></div>
+    <div class="telas">{telas}</div>
+  </div>
+</section>
+{negocio}
+{ia}
+<section class="secao secao-cinza">
+  <div class="caixa lp-oferta">
+    <div>
+      <span class="sobretitulo">O que você recebe</span>
+      <h2>Tudo pronto para começar a vender.</h2>
+      <ul class="lista-check">{recebe}</ul>
+    </div>
+    <div class="oferta-cartao">
+      <small>{p["nome"]} · código-fonte + instalação</small>
+      <strong>R$ {p["preco"]}</strong>
+      <span>pagamento único, Pix ou até 12x no cartão</span>
+      {comprar}
+      {demo}
+      <ul class="oferta-garantias">
+        <li>{ic("escudo", "icone icone-p")}Pagamento seguro</li>
+        <li>{ic("headset", "icone icone-p")}Instalação feita por nós</li>
+        <li>{ic("nuvem", "icone icone-p")}Plano Gerenciado opcional: R$ 500/mês</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="secao">
+  <div class="caixa">
+    <div class="cabeca-secao"><span class="sobretitulo">Como funciona</span><h2>Do pagamento ao sistema no ar.</h2></div>
+    <ol class="etapas">
+      <li><span>01</span><h3>Compre aqui</h3><p>Pix ou cartão em até 12x, em ambiente seguro.</p></li>
+      <li><span>02</span><h3>Mande os acessos</h3><p>Seu domínio e seu servidor, de preferência no Brasil.</p></li>
+      <li><span>03</span><h3>Nós instalamos</h3><p>Entregamos funcionando em até 5 dias úteis.</p></li>
+      <li><span>04</span><h3>Comece a vender</h3><p>Coloque a sua marca e cadastre o primeiro cliente.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="secao secao-cinza">
+  <div class="caixa faq">
+    <div class="cabeca-secao"><span class="sobretitulo">Dúvidas</span><h2>Perguntas frequentes</h2></div>
+    {faq}
+  </div>
+</section>
+
+<div class="barra-compra"><div class="caixa"><span><b>{p["nome"]}</b> · R$ {p["preco"]}</span>{comprar}</div></div>
+""" + chamada_final(f"Quer ver {p.get('art', 'o')} {p['nome']} funcionando?", "Mostramos o sistema rodando ao vivo, tela por tela, e tiramos todas as suas dúvidas antes da compra.")
+
 
 erro404 = cabeca_pagina(
     "Erro 404",
@@ -786,6 +950,8 @@ if __name__ == "__main__":
     pagina("/solucoes/", "Soluções | Rangel Tech", "Gesthor, gestão empresarial com IA, e LUAR, atendimento multicanal com agentes de IA.", solucoes)
     pagina("/servicos/", "Serviços | Rangel Tech", "Desenvolvimento de software, dados e IA, integrações, sustentação e infraestrutura.", servicos)
     pagina("/produtos/", "Produtos | Sistemas com IA embarcada | Rangel Tech", "Caixaí, Cortaí, Atende AI e Shape AI: assine para usar ou compre o código-fonte com instalação para revender com a sua marca.", produtos)
+    for _slug, _p in PRODUTOS.items():
+        pagina(f"/produtos/{_slug}/", f"{_p['nome']}: {_p['categoria']} | Código-fonte | Rangel Tech", _p["lead"][:155], landing(_slug, _p))
     pagina("/segmentos/", "Segmentos | Rangel Tech", "Soluções para varejo, alimentação, serviços, distribuição, educação e saúde.", segmentos)
     pagina("/empresa/", "A empresa | Rangel Tech", "Missão, valores, liderança e dados institucionais da Rangel Tech.", empresa)
     pagina("/contato/", "Contato | Rangel Tech", "Fale com um especialista da Rangel Tech.", contato)
@@ -793,7 +959,7 @@ if __name__ == "__main__":
     (RAIZ / "sobre").mkdir(exist_ok=True)
     (RAIZ / "sobre" / "index.html").write_text('<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Rangel Tech</title><link rel="canonical" href="https://rangeltech.net/empresa/"><meta http-equiv="refresh" content="0; url=/empresa/"></head><body><a href="/empresa/">A empresa</a></body></html>', encoding="utf-8")
     pagina("/404", "Página não encontrada | Rangel Tech", "Página não encontrada.", erro404, arquivo="404.html")
-    ROTAS = ["/", "/solucoes/", "/produtos/", "/servicos/", "/segmentos/", "/empresa/", "/contato/", "/privacidade/"]
+    ROTAS = ["/", "/solucoes/", "/produtos/"] + [f"/produtos/{k}/" for k in PRODUTOS] + [ "/servicos/", "/segmentos/", "/empresa/", "/contato/", "/privacidade/"]
     hoje = __import__("datetime").date.today().isoformat()
     itens = "".join(f"<url><loc>https://rangeltech.net{r}</loc><lastmod>{hoje}</lastmod><priority>{'1.0' if r == '/' else '0.8'}</priority></url>" for r in ROTAS)
     (RAIZ / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + itens + '</urlset>\n', encoding="utf-8", newline="\n")

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caixaí: ERP e PDV com IA embarcada | Código-fonte | Rangel Tech</title>
+<meta name="description" content="O sistema de gestão que o lojista sonha, com a sua marca: PDV que não para quando a internet cai, nota fiscal em todo o Brasil e um Sócio de IA que trabalh">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" href="/img/simbolo.png">
+<link rel="canonical" href="https://rangeltech.net/produtos/caixai/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rangel Tech">
+<meta property="og:title" content="Caixaí: ERP e PDV com IA embarcada | Código-fonte | Rangel Tech">
+<meta property="og:description" content="O sistema de gestão que o lojista sonha, com a sua marca: PDV que não para quando a internet cai, nota fiscal em todo o Brasil e um Sócio de IA que trabalh">
+<meta property="og:url" content="https://rangeltech.net/produtos/caixai/">
+<meta property="og:image" content="https://rangeltech.net/img/simbolo.png">
+<link rel="stylesheet" href="/assets/estilo.css?v=5">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://rangeltech.net/#empresa","name":"Rangel Tech","legalName":"RANGEL TECHNOLOGIA E INFORMACAO LTDA","taxID":"65.505.647/0001-10","url":"https://rangeltech.net","logo":"https://rangeltech.net/img/simbolo.png","image":"https://rangeltech.net/img/simbolo.png","description":"Software house, consultoria e suporte em tecnologia: plataformas de gestão e atendimento com IA, desenvolvimento sob medida, dados e sustentação.","email":"comercial@rangeltech.net","telephone":"+55 62 99967-1998","address":{"@type":"PostalAddress","streetAddress":"Rua Jezuíno Francisco dos Santos, Qd. 05, Lt. 35, Setor Morada do Lago","addressLocality":"Trindade","addressRegion":"GO","postalCode":"75393-348","addressCountry":"BR"},"areaServed":{"@type":"Country","name":"Brasil"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"18:00"}],"priceRange":"$$","founder":{"@type":"Person","name":"Lucas Rangel","url":"https://ai.rangeltech.net"}}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol><symbol id="i-externo" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol><symbol id="i-baixo" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><line x1="4" x2="20" y1="7" y2="7"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="17" y2="17"/></symbol><symbol id="i-fechar" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol><symbol id="i-codigo" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol><symbol id="i-dados" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></symbol><symbol id="i-plug" viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></symbol><symbol id="i-headset" viewBox="0 0 24 24"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></symbol><symbol id="i-nuvem" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></symbol><symbol id="i-escudo" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-pulso" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol><symbol id="i-brilho" viewBox="0 0 24 24"><path d="M9.94 14.06 8.5 20l-1.44-5.94L1 12.5l6.06-1.44L8.5 5l1.44 6.06L16 12.5z"/><path d="M19 2v5"/><path d="M21.5 4.5h-5"/></symbol><symbol id="i-loja" viewBox="0 0 24 24"><path d="M2 7h20l-2-5H4Z"/><path d="M4 7v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7"/><path d="M9 22v-6h6v6"/></symbol><symbol id="i-talher" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></symbol><symbol id="i-chave" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol><symbol id="i-caminhao" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol><symbol id="i-educacao" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol><symbol id="i-saude" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></symbol><symbol id="i-predio" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></symbol><symbol id="i-alvo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol><symbol id="i-olho" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-pessoas" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol><symbol id="i-cadeado" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol><symbol id="i-telefone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol><symbol id="i-email" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol><symbol id="i-local" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol><symbol id="i-whats" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol><symbol id="i-camadas" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></symbol></svg>
+
+<div class="barra-topo">
+  <div class="caixa">
+    <span>Rangel Tech · Software, dados e inteligência artificial</span>
+    <nav aria-label="Atendimento">
+      <a href="tel:+5562999671998"><svg class="icone icone-p" aria-hidden="true"><use href="#i-telefone"/></svg>+55 62 99967-1998</a>
+      <a href="mailto:comercial@rangeltech.net"><svg class="icone icone-p" aria-hidden="true"><use href="#i-email"/></svg>comercial@rangeltech.net</a>
+      <a href="https://wa.me/5562999671998?text=Ol%C3%A1%2C%20preciso%20de%20suporte" target="_blank" rel="noopener"><svg class="icone icone-p" aria-hidden="true"><use href="#i-headset"/></svg>Suporte ao cliente</a>
+    </nav>
+  </div>
+</div>
+<header class="topo">
+  <div class="caixa">
+    <a class="marca" href="/" aria-label="Rangel Tech, início"><img src="/img/simbolo-escuro.svg" alt="" width="32" height="34"><span>Rangel <b>Tech</b></span></a>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <div class="item-menu"><a class="gatilho" href="/solucoes/">Soluções <svg class="icone icone-p" aria-hidden="true"><use href="#i-baixo"/></svg></a><div class="painel"><a href="/solucoes/#gesthor"><strong>Gesthor</strong><span>Gestão completa para pequenas e médias empresas, com IA</span></a><a href="/solucoes/#luar"><strong>LUAR</strong><span>Atendimento multicanal e operação com agentes de IA</span></a><a href="/servicos/#desenvolvimento"><strong>Soluções sob medida</strong><span>Plataformas desenhadas para o seu processo</span></a></div></div>
+      <div class="item-menu"><a class="gatilho" href="/servicos/">Serviços <svg class="icone icone-p" aria-hidden="true"><use href="#i-baixo"/></svg></a><div class="painel"><a href="/servicos/#desenvolvimento"><strong>Desenvolvimento de software</strong><span>Sistemas web, aplicativos e plataformas</span></a><a href="/servicos/#dados"><strong>Dados e inteligência artificial</strong><span>Engenharia de dados, BI e IA aplicada</span></a><a href="/servicos/#integracoes"><strong>Integrações e APIs</strong><span>ERPs, bancos, marketplaces e meios de pagamento</span></a><a href="/servicos/#suporte"><strong>Sustentação e suporte</strong><span>Operação contínua com acordo de nível de serviço</span></a><a href="/servicos/#infra"><strong>Infraestrutura e cloud</strong><span>Ambientes seguros, monitorados e com backup</span></a></div></div>
+      <a href="/produtos/">Produtos</a>
+      <a href="/segmentos/">Segmentos</a>
+      <a href="/empresa/">A empresa</a>
+      <a href="/contato/">Contato</a>
+      <a class="botao botao-primario menu-cta" href="/contato/">Fale com um especialista</a>
+    </nav>
+    <button class="abrir-menu" type="button" aria-label="Abrir menu" aria-controls="menu" aria-expanded="false"><svg class="icone" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+<main>
+
+<section class="lp-hero">
+  <div class="caixa lp-hero-grade">
+    <div>
+      <a class="voltar" href="/produtos/"><svg class="icone icone-p icone-volta" aria-hidden="true"><use href="#i-seta"/></svg>Todos os produtos</a>
+      <span class="sobretitulo">ERP e PDV com IA embarcada · código-fonte</span>
+      <h1>Tenha o seu próprio ERP com inteligência artificial embarcada.</h1>
+      <p class="lead">O sistema de gestão que o lojista sonha, com a sua marca: PDV que não para quando a internet cai, nota fiscal em todo o Brasil e um Sócio de IA que trabalha por ele. Você leva o código-fonte completo e nós colocamos no ar.</p>
+      <div class="lp-preco"><strong>R$ 5.290</strong><span>pagamento único · Pix ou até 12x no cartão · instalação inclusa</span></div>
+      <div class="acoes"><a class="botao botao-primario botao-grande" href="https://pay.cakto.com.br/mcj4t4a" target="_blank" rel="noopener">Quero comprar agora <svg class="icone" aria-hidden="true"><use href="#i-seta"/></svg></a><a class="botao botao-contorno" href="https://wa.me/5562999671998?text=Ol%C3%A1%2C%20quero%20ver%20uma%20demonstra%C3%A7%C3%A3o%20do%20Caixa%C3%AD" target="_blank" rel="noopener"><svg class="icone" aria-hidden="true"><use href="#i-whats"/></svg>Ver funcionando antes</a></div>
+    </div>
+    <div class="lp-hero-img">
+<div class="navegador">
+  <div class="navegador-barra"><span></span><span></span><span></span><em>caixaí.suamarca.com.br</em></div>
+  <img src="/img/produtos/caixai/pdv.webp" alt="Tela do Caixaí" loading="lazy" width="1200" height="758">
+</div></div>
+  </div>
+  <div class="caixa lp-numeros"><div><strong>27</strong><span>estados com NFC-e, NF-e e CT-e</span></div><div><strong>4</strong><span>sistemas: Windows, Mac, Linux e Android</span></div><div><strong>100%</strong><span>offline no caixa, sincroniza depois</span></div><div><strong>0</strong><span>módulos extras: tudo incluso</span></div></div>
+</section>
+
+<section class="secao">
+  <div class="caixa lp-dor">
+    <h2>O comércio brasileiro paga caro por sistema ruim.</h2>
+    <p class="sub">Lojista troca de ERP todo ano porque o caixa trava, a nota não sai e cada função nova vira um módulo pago. É aí que você entra: com um sistema completo, bonito e com IA, vendido com a sua marca pelo preço que você quiser.</p>
+  </div>
+</section>
+
+<section class="secao secao-cinza">
+  <div class="caixa">
+    <div class="cabeca-secao"><span class="sobretitulo">Tudo o que vem dentro</span><h2>Destrinchando o Caixaí, módulo por módulo.</h2></div>
+    <div class="modulos"><article class="modulo"><svg class="icone" aria-hidden="true"><use href="#i-loja"/></svg><h3>Frente de caixa (PDV)</h3><p>Venda rápida no balcão, do jeito que o operador gosta.</p><ul class="lista-check"><li><svg class="icone icone-p" aria-hidden="true"><use href="#i-check"/></svg>Leitor de código de barras e busca por nome</li><li><svg class="icone icone-p" aria-hidden="true"><use href="#i-check"/></svg>Pix, cartão, dinheiro e venda fiada</li><li><svg class="icone icone-p" aria-hidden="true"><use href="#i-check"/></svg>Sangria, suprimento, troca de operador e pausa</li><li><svg class="icone icone-p" aria-hidden="true"><use href="#i-check"/></svg>Vários caixas por loja, cada um com o seu operador</li></ul></article><article class="modulo"><svg class="icone" aria-hidden="true"><use href="#i-plug"/></svg><h3>Impressora, balança e TEF</h3><p>Liga no que a loja já tem.</p><ul class="lista-check"><li><svg class="icone icone-p" aria-hidden="true"><use href="#i-check"/></svg>Impressora térmica Epson TM-T20 e Elgin i9</li><li><svg class="icone icone-p" aria-hidden="true"><use href="#i-check"/></svg>Balança Toledo Prix 3 e etiqueta de balança</li><li><svg class="icone icone-p" aria-hidden="true"><use href="#i-check"/></svg>Gaveta de dinheiro e leitor</li><li><svg class="icone icone-p" aria-hidden="true"><use href="#i-check"/></svg>TEF integrado: cartão na maquininha direto do caixa</li></ul></article><article class="modulo"><svg class="icone" aria-hidden="true"><use href="#i-nuvem"/></svg><h3>App instalado e offline</h3><p>Caiu a internet? O caixa continua vendendo.</p><ul class="lista-check"><li><svg class="icone icone-p" aria-hidden="true"><use href="#i-check"/></svg>Instaladores para Windows, Mac e Linux</li><li><svg class="icone icone-p" aria-hidden="true"><use href="#i-check"/></svg>App Android para garçom, vendedor e balcão</li><li><svg class="icone icone-p" aria-hidden="true"><use href="#i-check"/></svg>Sincroniza sozinho quando a conexão volta</li><li><svg class="icone icone-p" aria-hidden="true"><use href="#i-check"/></svg>Atualização automática em todas as máquinas</li></ul></article><article class="modulo"><svg class="icone" aria-hidden="true"><use href="#i-brilho"/></svg><h3>Sócio de IA</h3><p>O lojista fala em português e a IA faz o trabalho.</p><ul class="lista-check"><li><svg class="icone icone-p" aria-hidden="true"><use href="#i-check"/></svg>Lança nota, conta e cadastro por foto, planilha ou áudio</li><li><svg class="icone icone-p" aria-hidden="true"><use href="#i-check"/></svg>Responde sobre vendas, estoque e financeiro</li><li><svg class="icone icone-p" aria-hidden="true"><use href="#i-check"/></svg>Monta pedido, orçamento e agenda</li><li><svg class="icone icone-p" aria-hidden="true"><use href="#i-check"/></svg>Usa a conta de IA que você escolher</li></ul></article><article class="modulo"><svg class="icone" aria-hidden="true"><use href="#i-camadas"/></svg><h3>Nota fiscal nas 27 UFs</h3><p>Fiscal resolvido, sem dor de cabeça.</p><ul class="lista-check"><li><svg class="icone icone-p" aria-hidden="true"><use href="#i-check"/></svg>NFC-e, NF-e, CT-e e NFS-e</li><li><svg class="icone icone-p" aria-hidden="true"><use href="#i-check"/></svg>Painel de situação da SEFAZ em tempo real</li><li><svg class="icone icone-p" aria-hidden="true"><use href="#i-check"/></svg>Cancelamento, devolução, inutilização e XML</li><li><svg class="icone icone-p" aria-hidden="true"><use href="#i-check"/></svg>Contingência quando a SEFAZ cai</li></ul></article><article class="modulo"><svg class="icone" aria-hidden="true"><use href="#i-dados"/></svg><h3>Estoque e compras</h3><p>Saldo certo sem planilha.</p><ul class="lista-check"><li><svg class="icone icone-p" aria-hidden="true"><use href="#i-check"/></svg>Entrada por XML da nota do fornecedor</li><li><svg class="icone icone-p" aria-hidden="true"><use href="#i-check"/></svg>Pedido de compra, lote e validade</li><li><svg class="icone icone-p" aria-hidden="true"><use href="#i-check"/></svg>Inventário e estoque mínimo com alerta</li><li><svg class="icone icone-p" aria-hidden="true"><use href="#i-check"/></svg>SNGPC para farmácia</li></ul></article><article class="modulo"><svg class="icone" aria-hidden="true"><use href="#i-caminhao"/></svg><h3>Delivery, mesas e iFood</h3><p>Do balcão até a porta do cliente.</p><ul class="lista-check"><li><svg class="icone icone-p" aria-hidden="true"><use href="#i-check"/></svg>Pedidos do iFood caindo direto no sistema</li><li><svg class="icone icone-p" aria-hidden="true"><use href="#i-check"/></svg>Quadro de pedidos, entregadores e rotas</li><li><svg class="icone icone-p" aria-hidden="true"><use href="#i-check"/></svg>Mesas, comandas e tela da cozinha</li><li><svg class="icone icone-p" aria-hidden="true"><use href="#i-check"/></svg>Cardápio digital por QR Code</li></ul></article><article class="modulo"><svg class="icone" aria-hidden="true"><use href="#i-pulso"/></svg><h3>Financeiro completo</h3><p>O dono sabe quanto ganha de verdade.</p><ul class="lista-check"><li><svg class="icone icone-p" aria-hidden="true"><use href="#i-check"/></svg>Contas a pagar e a receber, crediário</li><li><svg class="icone icone-p" aria-hidden="true"><use href="#i-check"/></svg>Aviso automático de vencimento por e-mail e WhatsApp</li><li><svg class="icone icone-p" aria-hidden="true"><use href="#i-check"/></svg>Fluxo de caixa, fechamento e relatórios</li><li><svg class="icone icone-p" aria-hidden="true"><use href="#i-check"/></svg>Link de pagamento e Pix</li></ul></article><article class="modulo"><svg class="icone" aria-hidden="true"><use href="#i-pessoas"/></svg><h3>Feito para vender assinatura</h3><p>Você já começa faturando.</p><ul class="lista-check"><li><svg class="icone icone-p" aria-hidden="true"><use href="#i-check"/></svg>Planos, teste grátis e cobrança recorrente prontos</li><li><svg class="icone icone-p" aria-hidden="true"><use href="#i-check"/></svg>Várias lojas e caixas por empresa</li><li><svg class="icone icone-p" aria-hidden="true"><use href="#i-check"/></svg>Permissão por tela para cada funcionário</li><li><svg class="icone icone-p" aria-hidden="true"><use href="#i-check"/></svg>Central de ajuda e landing page prontas</li></ul></article></div>
+  </div>
+</section>
+
+<section class="secao">
+  <div class="caixa">
+    <div class="cabeca-secao"><span class="sobretitulo">Telas reais</span><h2>Nada de maquete: é o sistema rodando.</h2><p class="sub">Prints tirados do sistema em produção.</p></div>
+    <div class="telas"><div class="tela"><div class="tela-img">
+<div class="navegador">
+  <div class="navegador-barra"><span></span><span></span><span></span><em>caixaí.suamarca.com.br</em></div>
+  <img src="/img/produtos/caixai/pdv.webp" alt="PDV rápido no balcão" loading="lazy" width="1200" height="758">
+</div></div><div class="tela-txt"><span class="tela-num">01</span><h3>PDV rápido no balcão</h3><p>Passa o produto, fecha a venda e imprime. Atalhos de teclado, Pix conferido na hora e operador identificado.</p></div></div><div class="tela tela-inversa"><div class="tela-img">
+<div class="navegador">
+  <div class="navegador-barra"><span></span><span></span><span></span><em>caixaí.suamarca.com.br</em></div>
+  <img src="/img/produtos/caixai/perifericos.webp" alt="Impressora e balança de verdade" loading="lazy" width="1200" height="758">
+</div></div><div class="tela-txt"><span class="tela-num">02</span><h3>Impressora e balança de verdade</h3><p>Configura impressora térmica, balança e gaveta em poucos cliques, e continua funcionando sem internet.</p></div></div><div class="tela"><div class="tela-img">
+<div class="navegador">
+  <div class="navegador-barra"><span></span><span></span><span></span><em>caixaí.suamarca.com.br</em></div>
+  <img src="/img/produtos/caixai/socio.webp" alt="O Sócio de IA trabalhando" loading="lazy" width="1200" height="758">
+</div></div><div class="tela-txt"><span class="tela-num">03</span><h3>O Sócio de IA trabalhando</h3><p>Manda a foto da nota e ele lança. Pergunta quanto vendeu ontem e ele responde. Em português, como um sócio.</p></div></div><div class="tela tela-inversa"><div class="tela-img">
+<div class="navegador">
+  <div class="navegador-barra"><span></span><span></span><span></span><em>caixaí.suamarca.com.br</em></div>
+  <img src="/img/produtos/caixai/notas.webp" alt="Nota fiscal em todo o Brasil" loading="lazy" width="1200" height="758">
+</div></div><div class="tela-txt"><span class="tela-num">04</span><h3>Nota fiscal em todo o Brasil</h3><p>Painel da SEFAZ por estado, histórico de notas e tudo o que o contador pede, num lugar só.</p></div></div><div class="tela"><div class="tela-img">
+<div class="navegador">
+  <div class="navegador-barra"><span></span><span></span><span></span><em>caixaí.suamarca.com.br</em></div>
+  <img src="/img/produtos/caixai/estoque.webp" alt="Estoque que se mantém sozinho" loading="lazy" width="1200" height="758">
+</div></div><div class="tela-txt"><span class="tela-num">05</span><h3>Estoque que se mantém sozinho</h3><p>Vendas descontam, notas de entrada somam e o sistema avisa o que está acabando.</p></div></div><div class="tela tela-inversa"><div class="tela-img">
+<div class="navegador">
+  <div class="navegador-barra"><span></span><span></span><span></span><em>caixaí.suamarca.com.br</em></div>
+  <img src="/img/produtos/caixai/delivery.webp" alt="Delivery organizado" loading="lazy" width="1200" height="758">
+</div></div><div class="tela-txt"><span class="tela-num">06</span><h3>Delivery organizado</h3><p>Quadro de pedidos do preparo até a entrega, com entregador, rota e acerto do dia.</p></div></div><div class="tela"><div class="tela-img">
+<div class="navegador">
+  <div class="navegador-barra"><span></span><span></span><span></span><em>caixaí.suamarca.com.br</em></div>
+  <img src="/img/produtos/caixai/receber.webp" alt="Financeiro que cobra sozinho" loading="lazy" width="1200" height="758">
+</div></div><div class="tela-txt"><span class="tela-num">07</span><h3>Financeiro que cobra sozinho</h3><p>Contas a receber com aviso automático antes do vencimento e link de pagamento.</p></div></div><div class="tela tela-inversa"><div class="tela-img">
+<div class="navegador">
+  <div class="navegador-barra"><span></span><span></span><span></span><em>caixaí.suamarca.com.br</em></div>
+  <img src="/img/produtos/caixai/aparelhos.webp" alt="Instalado em qualquer máquina" loading="lazy" width="1200" height="758">
+</div></div><div class="tela-txt"><span class="tela-num">08</span><h3>Instalado em qualquer máquina</h3><p>Baixa o instalador, entra com o e-mail e o caixa está pronto. Também no celular Android.</p></div></div></div>
+  </div>
+</section>
+
+<section class="secao secao-escura">
+  <div class="caixa negocio">
+    <div>
+      <span class="sobretitulo sobretitulo-claro">Faça a conta</span>
+      <h2>Você paga uma vez. Seus clientes pagam todo mês.</h2>
+      <p class="sub">Simulação: 40 clientes assinando a R$ 129,90 por mês. O preço quem define é você.</p>
+    </div>
+    <div class="negocio-conta">
+      <div><small>Por mês</small><strong>R$ 5.196,00</strong></div>
+      <div><small>Em um ano</small><strong>R$ 62.352,00</strong></div>
+      <div><small>Investimento único</small><strong>R$ 5.290</strong></div>
+    </div>
+  </div>
+</section>
+
+<section class="secao">
+  <div class="caixa ia-bloco">
+    <svg class="icone icone-g" aria-hidden="true"><use href="#i-brilho"/></svg>
+    <div><span class="sobretitulo">Inteligência artificial</span><h2>A IA é sua, do jeito que você quiser.</h2><p class="sub">A IA roda pelo nosso roteador de modelos com as suas próprias contas: chave de API de qualquer provedor (OpenAI, Anthropic, Google, OpenRouter e mais de 40 outros) ou a sua assinatura do ChatGPT ou do Claude ligada por login. Você escolhe o modelo, troca quando quiser e paga direto ao provedor, sem intermediário.</p></div>
+  </div>
+</section>
+<section class="secao secao-cinza">
+  <div class="caixa lp-oferta">
+    <div>
+      <span class="sobretitulo">O que você recebe</span>
+      <h2>Tudo pronto para começar a vender.</h2>
+      <ul class="lista-check"><li><svg class="icone icone-p" aria-hidden="true"><use href="#i-check"/></svg>Código-fonte completo: TypeScript de ponta a ponta, React, Postgres e SQLite</li><li><svg class="icone icone-p" aria-hidden="true"><use href="#i-check"/></svg>App desktop (Windows, Mac, Linux) e app Android</li><li><svg class="icone icone-p" aria-hidden="true"><use href="#i-check"/></svg>Integrações fiscais, TEF, iFood e impressão</li><li><svg class="icone icone-p" aria-hidden="true"><use href="#i-check"/></svg>Instalação no seu servidor, com o seu domínio e a sua marca</li><li><svg class="icone icone-p" aria-hidden="true"><use href="#i-check"/></svg>Sistema no ar, pronto para cadastrar o primeiro cliente</li></ul>
+    </div>
+    <div class="oferta-cartao">
+      <small>Caixaí · código-fonte + instalação</small>
+      <strong>R$ 5.290</strong>
+      <span>pagamento único, Pix ou até 12x no cartão</span>
+      <a class="botao botao-primario botao-grande" href="https://pay.cakto.com.br/mcj4t4a" target="_blank" rel="noopener">Quero comprar agora <svg class="icone" aria-hidden="true"><use href="#i-seta"/></svg></a>
+      <a class="botao botao-contorno" href="https://wa.me/5562999671998?text=Ol%C3%A1%2C%20quero%20ver%20uma%20demonstra%C3%A7%C3%A3o%20do%20Caixa%C3%AD" target="_blank" rel="noopener"><svg class="icone" aria-hidden="true"><use href="#i-whats"/></svg>Ver funcionando antes</a>
+      <ul class="oferta-garantias">
+        <li><svg class="icone icone-p" aria-hidden="true"><use href="#i-escudo"/></svg>Pagamento seguro</li>
+        <li><svg class="icone icone-p" aria-hidden="true"><use href="#i-headset"/></svg>Instalação feita por nós</li>
+        <li><svg class="icone icone-p" aria-hidden="true"><use href="#i-nuvem"/></svg>Plano Gerenciado opcional: R$ 500/mês</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="secao">
+  <div class="caixa">
+    <div class="cabeca-secao"><span class="sobretitulo">Como funciona</span><h2>Do pagamento ao sistema no ar.</h2></div>
+    <ol class="etapas">
+      <li><span>01</span><h3>Compre aqui</h3><p>Pix ou cartão em até 12x, em ambiente seguro.</p></li>
+      <li><span>02</span><h3>Mande os acessos</h3><p>Seu domínio e seu servidor, de preferência no Brasil.</p></li>
+      <li><span>03</span><h3>Nós instalamos</h3><p>Entregamos funcionando em até 5 dias úteis.</p></li>
+      <li><span>04</span><h3>Comece a vender</h3><p>Coloque a sua marca e cadastre o primeiro cliente.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="secao secao-cinza">
+  <div class="caixa faq">
+    <div class="cabeca-secao"><span class="sobretitulo">Dúvidas</span><h2>Perguntas frequentes</h2></div>
+    <details><summary>A IA tem custo mensal para mim?<svg class="icone icone-p" aria-hidden="true"><use href="#i-baixo"/></svg></summary><p>Você paga direto ao provedor que escolher, pelo que usar. Pode usar uma assinatura do ChatGPT ou do Claude que já tenha. Não cobramos nada sobre isso.</p></details><details><summary>Existe versão sem IA?<svg class="icone icone-p" aria-hidden="true"><use href="#i-baixo"/></svg></summary><p>Sim, o Caixaí sem IA por R$ 2.090. Dá para fazer o upgrade depois pagando a diferença.</p></details><details><summary>Eu recebo o código-fonte mesmo?<svg class="icone icone-p" aria-hidden="true"><use href="#i-baixo"/></svg></summary><p>Sim. Código completo, sem trava e sem mensalidade para nós. O sistema fica no seu servidor, com o seu domínio e a sua marca. É seu para usar, adaptar e revender.</p></details><details><summary>Preciso saber programar?<svg class="icone icone-p" aria-hidden="true"><use href="#i-baixo"/></svg></summary><p>Não. Nós instalamos, configuramos e entregamos no ar. Você só coloca a sua marca, define os seus preços e começa a vender. O código fica com você para quando quiser evoluir.</p></details><details><summary>Preciso ter servidor?<svg class="icone icone-p" aria-hidden="true"><use href="#i-baixo"/></svg></summary><p>Você contrata um servidor (VPS, de preferência no Brasil) e um domínio, e nós instalamos. Prefere não cuidar disso? O Plano Gerenciado custa R$ 500 por mês: hospedamos, mantemos atualizado e damos suporte.</p></details><details><summary>Em quanto tempo fica pronto?<svg class="icone icone-p" aria-hidden="true"><use href="#i-baixo"/></svg></summary><p>Depois que você nos passa o acesso ao servidor e ao domínio, entregamos o sistema funcionando em até 5 dias úteis.</p></details><details><summary>Quem atende os meus clientes?<svg class="icone icone-p" aria-hidden="true"><use href="#i-baixo"/></svg></summary><p>Você, ou a nossa equipe: temos pacotes pré-pagos de 20, 50 ou 100 chamados para atendermos os seus clientes por você.</p></details><details><summary>Posso ver funcionando antes?<svg class="icone icone-p" aria-hidden="true"><use href="#i-baixo"/></svg></summary><p>Pode e deve. Chame no WhatsApp e mostramos o sistema rodando ao vivo, tela por tela.</p></details>
+  </div>
+</section>
+
+<div class="barra-compra"><div class="caixa"><span><b>Caixaí</b> · R$ 5.290</span><a class="botao botao-primario botao-grande" href="https://pay.cakto.com.br/mcj4t4a" target="_blank" rel="noopener">Quero comprar agora <svg class="icone" aria-hidden="true"><use href="#i-seta"/></svg></a></div></div>
+
+<section class="secao secao-escura">
+  <div class="caixa chamada">
+    <div>
+      <h2>Quer ver o Caixaí funcionando?</h2>
+      <p class="sub">Mostramos o sistema rodando ao vivo, tela por tela, e tiramos todas as suas dúvidas antes da compra.</p>
+    </div>
+    <div class="acoes">
+      <a class="botao botao-primario" href="/contato/">Fale com um especialista <svg class="icone" aria-hidden="true"><use href="#i-seta"/></svg></a>
+      <a class="botao botao-contorno-claro" href="https://wa.me/5562999671998?text=Ol%C3%A1%2C%20quero%20falar%20com%20um%20especialista%20da%20Rangel%20Tech" target="_blank" rel="noopener"><svg class="icone" aria-hidden="true"><use href="#i-whats"/></svg>WhatsApp comercial</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="caixa">
+    <div class="rodape-grade">
+      <div class="rodape-marca">
+        <a class="marca marca-clara" href="/"><img src="/img/simbolo.svg" alt="" width="32" height="34"><span>Rangel <b>Tech</b></span></a>
+        <p>Software, dados e inteligência artificial para empresas que querem crescer com segurança.</p>
+        <a class="botao botao-primario" href="/contato/">Fale com um especialista</a>
+      </div>
+      <div><h4>Soluções</h4><a href="/solucoes/#gesthor">Gesthor</a><a href="/solucoes/#luar">LUAR</a><a href="/servicos/#desenvolvimento">Sob medida</a><a href="/produtos/">Loja de sistemas</a></div>
+      <div><h4>Serviços</h4><a href="/servicos/#desenvolvimento">Desenvolvimento</a><a href="/servicos/#dados">Dados e IA</a><a href="/servicos/#integracoes">Integrações</a><a href="/servicos/#suporte">Sustentação</a><a href="/servicos/#infra">Infraestrutura</a></div>
+      <div><h4>Empresa</h4><a href="/empresa/">Quem somos</a><a href="/empresa/#lideranca">Liderança</a><a href="/segmentos/">Segmentos</a><a href="/privacidade/">Privacidade e LGPD</a></div>
+      <div><h4>Atendimento</h4><a href="tel:+5562999671998">+55 62 99967-1998</a><a href="mailto:comercial@rangeltech.net">comercial@rangeltech.net</a><a href="https://wa.me/5562999671998?text=Ol%C3%A1%2C%20preciso%20de%20suporte" target="_blank" rel="noopener">Suporte ao cliente</a><span>Seg. a sex., 8h às 18h</span></div>
+    </div>
+    <div class="rodape-legal">
+      <span>© 2026 RANGEL TECHNOLOGIA E INFORMACAO LTDA · CNPJ 65.505.647/0001-10</span>
+      <span>Rua Jezuíno Francisco dos Santos, Qd. 05, Lt. 35, Setor Morada do Lago, Trindade/GO, CEP 75.393-348</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/site.js?v=5" defer></script>
+</body>
+</html>

@@ -46,3 +46,11 @@
     });
   }
 })();
+
+// landing de produto: barra de compra aparece depois que o topo sai da tela
+(() => {
+  const barra = document.querySelector(".barra-compra");
+  const hero = document.querySelector(".lp-hero");
+  if (!barra || !hero) return;
+  new IntersectionObserver(([e]) => barra.classList.toggle("visivel", !e.isIntersecting)).observe(hero);
+})();
