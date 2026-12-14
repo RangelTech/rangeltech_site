@@ -632,11 +632,11 @@ def wa(texto: str) -> str:
 
 CODIGO_FONTE = [
     {
-        "id": "agentes", "nome": "Plataforma de Agentes de IA", "selo": "Novo", "img": "agentes/resposta",
-        "titulo": "Agentes de IA só da sua empresa, com a sua própria IA",
-        "texto": "Agentes que leem arquivos, navegam, rodam comandos e seguem as regras do seu negócio. Use a IA de mercado ou a nossa IA obliterada, sem travas de recusa, rodando dentro da sua máquina.",
-        "itens": ["Nossa IA obliterada: responde e executa sem recusa", "Roda na sua VM: os dados não saem da empresa", "Ou mais de 40 IAs de mercado, com as suas contas", "Skills com o processo da sua empresa", "Navegador, arquivos e comandos"],
-        "preco": "4.900", "parcela": "12x", "oferta": "os9kkng",
+        "id": "agentes", "nome": "Agentes de IA sob medida", "selo": "Novo", "img": "agentes/arquitetura",
+        "titulo": "A gente monta os agentes de IA para o problema da sua empresa",
+        "texto": "Desenhamos e construímos a arquitetura de agentes do seu jeito: quantos agentes precisar, cada um com a sua função, ligados aos seus sistemas e rodando no seu servidor.",
+        "itens": ["Vários agentes trabalhando juntos, com supervisor", "Ligados ao seu ERP, CRM, planilhas e WhatsApp", "Nossa IA obliterada, sem recusa, na sua máquina", "Ou mais de 40 IAs de mercado, com as suas contas", "Nada roda na nossa infraestrutura"],
+        "preco": "4.900", "parcela": "12x", "oferta": "os9kkng", "rotulo": "Projeto base, a partir de", "ver": "Ver como a gente monta",
     },
     {
         "id": "caixai", "nome": "Caixaí", "selo": "Mais vendido", "img": "caixai",
@@ -688,12 +688,12 @@ def card_produto(p: dict, i: int) -> str:
     <p class="produto-titulo">{p['titulo']}</p>
     <p class="produto-texto">{p['texto']}</p>
     <ul class="lista-check">{itens}</ul>
-    <a class="link produto-ver" href="/produtos/{p['id']}/">Ver tudo o que vem {'na' if p['id'] == 'agentes' else 'no'} {p['nome']} {ic('seta')}</a>
+    <a class="link produto-ver" href="/produtos/{p['id']}/">{p.get('ver') or 'Ver tudo o que vem no ' + p['nome']} {ic('seta')}</a>
     <div class="produto-compra">
-      <div class="preco"><small>Código-fonte + instalação</small><strong>R$ {p['preco']}</strong><span>à vista ou em até {p['parcela']} no cartão</span></div>
+      <div class="preco"><small>{p.get('rotulo', 'Código-fonte + instalação')}</small><strong>R$ {p['preco']}</strong><span>à vista ou em até {p['parcela']} no cartão</span></div>
       <div class="acoes">
         <a class="botao botao-primario" href="{PAY}{p['oferta']}" target="_blank" rel="noopener">Comprar agora {ic('seta')}</a>
-        <a class="botao botao-contorno" href="{wa('Olá, quero ver uma demonstração ' + ('da ' if p['id'] == 'agentes' else 'do ') + p['nome'])}" target="_blank" rel="noopener">{ic('whats')}Pedir demonstração</a>
+        <a class="botao botao-contorno" href="{wa('Olá, quero falar sobre agentes de IA para a minha empresa' if p['id'] == 'agentes' else 'Olá, quero ver uma demonstração do ' + p['nome'])}" target="_blank" rel="noopener">{ic('whats')}Pedir demonstração</a>
       </div>
     </div>
   </div>
@@ -812,8 +812,11 @@ from produtos_dados import PRODUTOS, FAQ_COMUM  # noqa: E402
 
 def landing(slug: str, p: dict) -> str:
     img = lambda n: f"/img/produtos/{slug}/{n}.webp"
-    comprar = f'<a class="botao botao-primario botao-grande" href="{PAY}{p["oferta"]}" target="_blank" rel="noopener">Quero comprar agora {ic("seta")}</a>'
-    demo = f'<a class="botao botao-contorno" href="{wa("Olá, quero ver uma demonstração " + ("da " if p.get("art") == "a" else "do ") + p["nome"])}" target="_blank" rel="noopener">{ic("whats")}Ver funcionando antes</a>'
+    comprar = f'<a class="botao botao-primario botao-grande" href="{PAY}{p["oferta"]}" target="_blank" rel="noopener">{p.get("cta", "Quero comprar agora")} {ic("seta")}</a>'
+    if p.get("servico"):
+        demo = f'<a class="botao botao-contorno" href="{wa("Olá, quero resolver um problema da minha empresa com agentes de IA")}" target="_blank" rel="noopener">{ic("whats")}Contar o meu problema</a>'
+    else:
+        demo = f'<a class="botao botao-contorno" href="{wa("Olá, quero ver uma demonstração do " + p["nome"])}" target="_blank" rel="noopener">{ic("whats")}Ver funcionando antes</a>'
     numeros = "".join(f'<div><strong>{n}</strong><span>{t}</span></div>' for n, t in p["numeros"])
     modulos = "".join(
         f'<article class="modulo">{ic(i, "icone")}<h3>{t}</h3><p>{d}</p><ul class="lista-check">'
@@ -866,16 +869,18 @@ def landing(slug: str, p: dict) -> str:
   </div>
 </section>"""
     recebe = "".join(f"<li>{ic('check', 'icone icone-p')}{r}</li>" for r in p["recebe"])
-    faq = "".join(f'<details><summary>{q}{ic("baixo", "icone icone-p")}</summary><p>{r}</p></details>' for q, r in p["faq"] + FAQ_COMUM)
+    faq = "".join(f'<details><summary>{q}{ic("baixo", "icone icone-p")}</summary><p>{r}</p></details>' for q, r in p["faq"] + ([] if p.get("servico") else FAQ_COMUM))
+    etapas = p.get("etapas") or [("Compre aqui", "Pix ou cartão em até 12x, em ambiente seguro."), ("Mande os acessos", "Seu domínio e seu servidor, de preferência no Brasil."), ("Nós instalamos", "Entregamos funcionando em até 5 dias úteis."), ("Comece a vender", "Coloque a sua marca e cadastre o primeiro cliente.")]
+    etapas_html = "".join(f"<li><span>{k + 1:02d}</span><h3>{t}</h3><p>{d}</p></li>" for k, (t, d) in enumerate(etapas))
     return f"""
 <section class="lp-hero">
   <div class="caixa lp-hero-grade">
     <div>
       <a class="voltar" href="/produtos/">{ic("seta", "icone icone-p icone-volta")}Todos os produtos</a>
-      <span class="sobretitulo">{p["categoria"]} · código-fonte</span>
+      <span class="sobretitulo">{p["categoria"]}{"" if p.get("servico") else " · código-fonte"}</span>
       <h1>{p["h1"]}</h1>
       <p class="lead">{p["lead"]}</p>
-      <div class="lp-preco"><strong>R$ {p["preco"]}</strong><span>pagamento único · Pix ou até 12x no cartão · instalação inclusa</span></div>
+      <div class="lp-preco"><strong>{"a partir de " if p.get("servico") else ""}R$ {p["preco"]}</strong><span>{p.get("preco_nota", "pagamento único · Pix ou até 12x no cartão · instalação inclusa")}</span></div>
       <div class="acoes">{comprar}{demo}</div>
     </div>
     <div class="lp-hero-img">{navegador(img(p["hero"]), "Tela do " + p["nome"], p["nome"].lower().replace(" ", "") + ".suamarca.com.br")}</div>
@@ -892,14 +897,14 @@ def landing(slug: str, p: dict) -> str:
 
 <section class="secao secao-cinza">
   <div class="caixa">
-    <div class="cabeca-secao"><span class="sobretitulo">Tudo o que vem dentro</span><h2>Destrinchando {p.get("art", "o")} {p["nome"]}, módulo por módulo.</h2></div>
+    <div class="cabeca-secao"><span class="sobretitulo">Tudo o que vem dentro</span><h2>{p.get("titulo_modulos") or ("Destrinchando " + p.get("art", "o") + " " + p["nome"] + ", módulo por módulo.")}</h2></div>
     <div class="modulos">{modulos}</div>
   </div>
 </section>
 
 <section class="secao">
   <div class="caixa">
-    <div class="cabeca-secao"><span class="sobretitulo">Telas reais</span><h2>Nada de maquete: é o sistema rodando.</h2><p class="sub">Prints tirados do sistema em produção.</p></div>
+    <div class="cabeca-secao"><span class="sobretitulo">{p.get("telas_selo", "Telas reais")}</span><h2>{p.get("telas_titulo", "Nada de maquete: é o sistema rodando.")}</h2><p class="sub">{p.get("telas_sub", "Prints tirados do sistema em produção.")}</p></div>
     <div class="telas">{telas}</div>
   </div>
 </section>
@@ -910,13 +915,13 @@ def landing(slug: str, p: dict) -> str:
   <div class="caixa lp-oferta">
     <div>
       <span class="sobretitulo">O que você recebe</span>
-      <h2>Tudo pronto para começar a vender.</h2>
+      <h2>{p.get("recebe_titulo", "Tudo pronto para começar a vender.")}</h2>
       <ul class="lista-check">{recebe}</ul>
     </div>
     <div class="oferta-cartao">
-      <small>{p["nome"]} · código-fonte + instalação</small>
-      <strong>R$ {p["preco"]}</strong>
-      <span>pagamento único, Pix ou até 12x no cartão</span>
+      <small>{p["nome"]}{"" if p.get("servico") else " · código-fonte + instalação"}</small>
+      <strong>{"a partir de " if p.get("servico") else ""}R$ {p["preco"]}</strong>
+      <span>{p.get("preco_nota", "pagamento único, Pix ou até 12x no cartão")}</span>
       {comprar}
       {demo}
       <ul class="oferta-garantias">
@@ -930,13 +935,8 @@ def landing(slug: str, p: dict) -> str:
 
 <section class="secao">
   <div class="caixa">
-    <div class="cabeca-secao"><span class="sobretitulo">Como funciona</span><h2>Do pagamento ao sistema no ar.</h2></div>
-    <ol class="etapas">
-      <li><span>01</span><h3>Compre aqui</h3><p>Pix ou cartão em até 12x, em ambiente seguro.</p></li>
-      <li><span>02</span><h3>Mande os acessos</h3><p>Seu domínio e seu servidor, de preferência no Brasil.</p></li>
-      <li><span>03</span><h3>Nós instalamos</h3><p>Entregamos funcionando em até 5 dias úteis.</p></li>
-      <li><span>04</span><h3>Comece a vender</h3><p>Coloque a sua marca e cadastre o primeiro cliente.</p></li>
-    </ol>
+    <div class="cabeca-secao"><span class="sobretitulo">Como funciona</span><h2>{p.get("etapas_titulo", "Do pagamento ao sistema no ar.")}</h2></div>
+    <ol class="etapas">{etapas_html}</ol>
   </div>
 </section>
 
@@ -947,8 +947,8 @@ def landing(slug: str, p: dict) -> str:
   </div>
 </section>
 
-<div class="barra-compra"><div class="caixa"><span><b>{p["nome"]}</b> · R$ {p["preco"]}</span>{comprar}</div></div>
-""" + chamada_final(f"Quer ver {p.get('art', 'o')} {p['nome']} funcionando?", "Mostramos o sistema rodando ao vivo, tela por tela, e tiramos todas as suas dúvidas antes da compra.")
+<div class="barra-compra"><div class="caixa"><span><b>{p["nome"]}</b> · {"a partir de " if p.get("servico") else ""}R$ {p["preco"]}</span>{comprar}</div></div>
+""" + (chamada_final(*p["chamada"]) if p.get("chamada") else chamada_final(f"Quer ver {p.get('art', 'o')} {p['nome']} funcionando?", "Mostramos o sistema rodando ao vivo, tela por tela, e tiramos todas as suas dúvidas antes da compra."))
 
 
 erro404 = cabeca_pagina(
