@@ -150,7 +150,7 @@ def pagina_diagnostico() -> None:
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/lucas/img/hero.webp">
-<link rel="stylesheet" href="/lucas/diagnostico/raiox.css?v=1">
+<link rel="stylesheet" href="/lucas/diagnostico/raiox.css?v=2">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Service","name":"Raio-X de IA","provider":{{"@type":"Organization","name":"Rangel Tech","url":"https://rangeltech.net"}},"areaServed":"BR","description":"{desc}","offers":{{"@type":"Offer","price":"0","priceCurrency":"BRL"}}}}</script>
 </head>
 <body>
@@ -172,7 +172,7 @@ def pagina_diagnostico() -> None:
 <button class="btn ouro" type="button" id="fecha-g">Voltar pro meu Raio-X</button>
 </aside>
 <script src="/assets/rastro.js?v=1" defer></script>
-<script src="/lucas/diagnostico/raiox.js?v=1" defer></script>
+<script src="/lucas/diagnostico/raiox.js?v=2" defer></script>
 </body>
 </html>
 """

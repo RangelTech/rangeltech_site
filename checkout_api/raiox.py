@@ -77,15 +77,24 @@ class IA:
     def ligada(self) -> bool:
         return bool(self.url and self.chave)
 
-    def pedir(self, texto: str, max_tokens: int = 260) -> str:
+    def pedir(self, texto: str, max_tokens: int = 260, rapido: bool = False) -> str:
+        """rapido=True: fala e texto livre (a pessoa espera) vão no combo Claude (~1 s; o Qwen é a reserva dentro dele).
+        Senão alterna Claude e Qwen; se o primeiro falhar, tenta o outro uma vez."""
         if not self.ligada:
             return ""
+        if rapido:
+            return self._chama("rt-site-claude", texto, max_tokens, 6.0)
         with self._trava:
-            modelo = next(self._roda)
+            primeiro = next(self._roda)
+        segundo = "rt-site-qwen" if primeiro == "rt-site-claude" else "rt-site-claude"
+        return self._chama(primeiro, texto, max_tokens, 5.0) or self._chama(segundo, texto, max_tokens, 4.0)
+
+    def _chama(self, modelo: str, texto: str, max_tokens: int, limite: float) -> str:
         corpo = {"model": modelo, "max_tokens": max_tokens, "stream": False, "thinking": {"type": "disabled"},
                  "system": SISTEMA + " " + FATOS, "messages": [{"role": "user", "content": texto}]}
         try:
-            r = self.http.post(self.url, json=corpo, headers={"x-api-key": self.chave, "anthropic-version": "2023-06-01"})
+            r = self.http.post(self.url, json=corpo, headers={"x-api-key": self.chave, "anthropic-version": "2023-06-01"},
+                               timeout=httpx.Timeout(limite, connect=3.0))
             if r.status_code != 200:
                 log.warning("ia %s -> %s", modelo, r.status_code)
                 return ""
@@ -122,7 +131,7 @@ def fala(ia: IA, base: str, ctx: dict) -> str:
     t = ia.pedir(
         "Reescreva a fala abaixo para esta pessoa, mantendo o mesmo sentido, o mesmo número (se houver) e o mesmo tamanho "
         f"(no máximo 2 frases). Use o ramo e a cidade se ajudarem. Responda só com a fala.\nContexto: {contexto_txt(ctx)}\nFala: {base}",
-        max_tokens=160)
+        max_tokens=160, rapido=True)
     t = _limpa(t, 300)
     return t if len(t) > 20 else base
 
@@ -131,15 +140,18 @@ def livre(ia: IA, pergunta: str, opcoes: list[str], texto: str, ctx: dict) -> di
     opcoes = [_curto(o, 80) for o in opcoes[:8]]
     lista = "\n".join(f"{i}: {o}" for i, o in enumerate(opcoes))
     t = ia.pedir(
-        "Num quiz, a pessoa respondeu com texto livre. Decida se o texto responde a pergunta (escolha a opção mais próxima) "
-        "ou se é uma dúvida/comentário (ex.: quem é você, é golpe, quanto custa). Responda APENAS um JSON: "
+        "Num quiz, a pessoa respondeu com texto livre. Decida se o texto responde a pergunta, mesmo que de forma indireta "
+        "(ex.: 'tenho uma padaria' responde 'sou dono'; 'uns 80 mil' responde a faixa de 50 a 200 mil), e então escolha a opção "
+        "mais próxima; ou se é uma dúvida/comentário (ex.: quem é você, é golpe, quanto custa). Responda APENAS um JSON: "
         '{"opcao": numero ou null, "duvida": true/false, "texto": "resposta curta na voz do Lucas, 1 ou 2 frases"}. '
         "Se for dúvida, responda a dúvida e convide a seguir o Raio-X. Se escolheu opção, o texto valida a resposta.\n"
         f"Contexto: {contexto_txt(ctx)}\nPergunta: {_curto(pergunta, 200)}\nOpções:\n{lista}\nTexto da pessoa: {_curto(texto, 300)}",
-        max_tokens=220)
+        max_tokens=220, rapido=True)
     j = _json_de(t)
     op = j.get("opcao")
-    if not (isinstance(op, int) and 0 <= op < len(opcoes)):
+    if isinstance(op, str) and op.strip().isdigit():
+        op = int(op)
+    if not (isinstance(op, int) and not isinstance(op, bool) and 0 <= op < len(opcoes)):
         op = None
     return {"opcao": op, "duvida": bool(j.get("duvida")) and op is None, "texto": _limpa(j.get("texto") or "", 320)}
 

@@ -75,11 +75,7 @@ def test_fala_ajustada_pela_ia_e_cai_na_pronta_se_falhar(rx):
     c, f, _ = rx
     r = c.post("/api/raiox/fala", json={"base": "Boa. Dono que procura IA sai na frente.", "contexto": {"ramo": "oficina", "cidade": "Goiânia"}})
     assert r.json()["texto"].startswith("Boa, dono de oficina")
-    assert f.ia_pedidos[-1]["model"] in ("rt-site-claude", "rt-site-qwen")
-    modelos = {f.ia_pedidos[-1]["model"]}
-    c.post("/api/raiox/fala", json={"base": "x" * 30})
-    modelos.add(f.ia_pedidos[-1]["model"])
-    assert modelos == {"rt-site-claude", "rt-site-qwen"}  # round robin
+    assert f.ia_pedidos[-1]["model"] == "rt-site-claude"  # fala tem pressa: combo Claude (Qwen é reserva dentro dele)
     f.ia_status = 500
     assert c.post("/api/raiox/fala", json={"base": "Fala pronta que vale sempre."}).json()["texto"] == "Fala pronta que vale sempre."
 
@@ -215,3 +211,26 @@ def test_ofertas_tem_bumps_e_pos_compra():
         assert o[base]["bump"] == combo and o[combo]["valor"] > o[base]["valor"]
     assert o["caixai"]["valor"] == 5990.0 and o["caixai-sem-ia"]["valor"] == 2490.0
     assert o["acompanhamento"]["valor"] == 197.0 and o["caixai"]["pos"] == "acompanhamento"
+
+
+def test_resultado_alterna_modelos_e_tenta_o_outro_se_falhar():
+    pedidos, falha = [], {"modelo": ""}
+
+    def ia(req):
+        j = json.loads(req.content); pedidos.append(j["model"])
+        if j["model"] == falha["modelo"]:
+            return httpx.Response(500)
+        return httpx.Response(200, json={"content": [{"type": "text", "text": '{"passos": ["Passo um bem claro", "Passo dois bem claro", "Passo tres bem claro"]}'}]})
+
+    cli = raiox.IA("https://ia/v1/messages", "k", httpx.MockTransport(ia))
+    assert len(raiox.resultado(cli, {}, "x")) == 3
+    assert len(raiox.resultado(cli, {}, "x")) == 3
+    assert set(pedidos) == {"rt-site-claude", "rt-site-qwen"}  # alterna
+    pedidos.clear(); falha["modelo"] = "rt-site-qwen"
+    raiox.resultado(cli, {}, "x"); raiox.resultado(cli, {}, "x")
+    assert len(raiox.resultado(cli, {}, "x")) == 3 and pedidos.count("rt-site-claude") == 3  # Qwen falhou: Claude cobre
+
+
+def test_texto_livre_aceita_opcao_como_texto():
+    cli = raiox.IA("https://ia/v1/messages", "k", httpx.MockTransport(lambda r: httpx.Response(200, json={"content": [{"type": "text", "text": '{"opcao": "0", "duvida": false, "texto": "Boa, dono."}'}]})))
+    assert raiox.livre(cli, "Quem é você?", ["Sou dono", "Trabalho"], "tenho uma padaria", {})["opcao"] == 0

@@ -388,7 +388,7 @@
     var n = calcula(); numero = n
     rt('RaioXAnalise', { ramo: R.perfil, oferta: k })
     post('/api/raiox/progresso', { sessao: sessao, passo: 99, perfil: R.perfil, respostas: R, oferta: k, origem: origem, concluiu: true }, 6000).catch(function () {})
-    var pIA = post('/api/raiox/resultado', { contexto: ctx(), oferta: oferta.h }, 9000).then(function (j) { return j.passos || [] }).catch(function () { return [] })
+    var pIA = post('/api/raiox/resultado', { contexto: ctx(), oferta: oferta.h }, 10000).then(function (j) { return j.passos || [] }).catch(function () { return [] })
     var linhas = R.perfil === 'A' ? ['Lendo seu faturamento', 'Comparando com empresas do seu ramo', 'Somando onde o dinheiro escapa', 'Montando o que eu faria no seu lugar']
       : R.perfil === 'B' && R.objetivo !== 'fora' ? ['Lendo o seu momento', 'Comparando com quem já sobe com IA', 'Calculando quanto a empresa deixa na mesa', 'Montando o que eu faria no seu lugar']
         : ['Lendo o seu momento', 'Comparando com quem já ganha com IA', 'Calculando quanto você pode faturar', 'Montando o que eu faria no seu lugar']
@@ -401,7 +401,7 @@
       ps.forEach(function (e, i) { var lim = (i + 1) * 25; e.className = 'passo' + (p >= lim ? ' ok' : p >= lim - 25 ? ' ag' : '') })
       if (p >= 100) {
         clearInterval(id)
-        Promise.race([pIA, espera(3500).then(function () { return [] })]).then(function (ps2) {
+        Promise.race([pIA, espera(5500).then(function () { return [] })]).then(function (ps2) {
           passosIA = ps2 && ps2.length === 3 ? ps2 : passosPadrao(k)
           captura()
         })
