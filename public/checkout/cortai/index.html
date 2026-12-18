@@ -14,7 +14,7 @@
 <meta property="og:description" content="Finalize a compra do Cortaí.">
 <meta property="og:url" content="https://rangeltech.net/checkout/cortai/">
 <meta property="og:image" content="https://rangeltech.net/img/simbolo.png">
-<link rel="stylesheet" href="/assets/estilo.css?v=6">
+<link rel="stylesheet" href="/assets/estilo.css?v=7">
 <meta name="robots" content="noindex">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://rangeltech.net/#empresa","name":"Rangel Tech","legalName":"RANGEL TECHNOLOGIA E INFORMACAO LTDA","taxID":"65.505.647/0001-10","url":"https://rangeltech.net","logo":"https://rangeltech.net/img/simbolo.png","image":"https://rangeltech.net/img/simbolo.png","description":"Software house, consultoria e suporte em tecnologia: plataformas de gestão e atendimento com IA, desenvolvimento sob medida, dados e sustentação.","email":"comercial@rangeltech.net","telephone":"+55 62 99967-1998","address":{"@type":"PostalAddress","streetAddress":"Rua Jezuíno Francisco dos Santos, Qd. 05, Lt. 35, Setor Morada do Lago","addressLocality":"Trindade","addressRegion":"GO","postalCode":"75393-348","addressCountry":"BR"},"areaServed":{"@type":"Country","name":"Brasil"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"18:00"}],"priceRange":"$$","founder":{"@type":"Person","name":"Lucas Rangel","url":"https://ai.rangeltech.net"}}</script>
 </head>
@@ -89,6 +89,7 @@
             </div>
             <div id="ck-parc-campo" hidden><label for="ck-parc">Parcelas</label><select id="ck-parc"></select></div>
           </div>
+          
           <div class="ck-total"><span>Total</span><strong id="ck-total">R$ 1.290</strong></div>
           <p class="ck-taxa" id="ck-taxa" hidden></p>
           <label class="ck-aceite"><input id="ck-aceite" type="checkbox"><span>Li e aceito a <a href="/privacidade/" target="_blank" rel="noopener">Política de privacidade</a>.</span></label>
@@ -107,6 +108,8 @@
         <svg class="icone icone-g" aria-hidden="true"><use href="#i-check"/></svg>
         <h2>Pagamento aprovado!</h2>
         <p>Enviamos a confirmação para <b id="ck-ok-email"></b>.</p>
+        <div class="ck-entregas" id="ck-entregas" hidden></div>
+        
       </div>
       <p class="ck-depois">Assim que o pagamento for aprovado, você recebe a confirmação por e-mail e a nossa equipe chama no WhatsApp em até 1 dia útil para pegar os acessos do servidor e do domínio.</p>
     </section>
@@ -135,6 +138,7 @@
 </footer>
 <script src="/assets/site.js?v=6" defer></script>
 <script src="https://cakto-sdk.pages.dev/cakto-sdk.min.js" defer></script>
-<script src="/assets/checkout.js?v=2" defer></script>
+<script src="/assets/rastro.js?v=1" defer></script>
+<script src="/assets/checkout.js?v=3" defer></script>
 </body>
 </html>

@@ -494,3 +494,20 @@ main:has(.barra-compra) { padding-bottom: 76px; }
 .ck-ok p { color: var(--ck-suave); }
 .ck-depois { font-size: 14px; color: var(--ck-suave); margin: 24px 0 0; padding-top: 16px; border-top: 1px solid var(--ck-linha); }
 @media (max-width: 520px) { .ck-dupla { grid-template-columns: 1fr; gap: 0; } }
+/* bump, entrega e oferta pós-compra do checkout (spec 111 §18.6) */
+.ck-bump { display: flex !important; gap: 12px; align-items: flex-start; margin: 16px 0 4px !important; padding: 14px 16px; border: 1.5px dashed var(--ck); border-radius: 14px; background: color-mix(in srgb, var(--ck) 8%, transparent); cursor: pointer; font-weight: 400 !important; transition: background .2s; }
+.ck-bump:has(input:checked) { background: color-mix(in srgb, var(--ck) 16%, transparent); border-style: solid; }
+.ck-bump input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--ck); flex: none; }
+.ck-bump-tx { display: grid; gap: 4px; }
+.ck-bump-tx b { color: var(--ck-texto); font-size: 15px; }
+.ck-bump-tx small { color: var(--ck-suave); font-size: 13px; line-height: 1.45; }
+.ck-bump-tx em { font-style: normal; font-size: 14px; color: var(--ck); font-weight: 700; }
+.ck-bump-tx s { color: var(--ck-suave); font-weight: 400; margin-right: 4px; }
+.ck-entregas { display: grid; gap: 8px; margin: 16px 0; }
+.ck-entregas a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px; border: 1px solid var(--ck-linha); border-radius: 12px; text-decoration: none !important; font-weight: 600; }
+.ck-entregas a:hover { border-color: var(--ck); }
+.ck-pos { margin-top: 20px; padding: 20px; border: 1.5px solid var(--ck); border-radius: 16px; text-align: left; background: color-mix(in srgb, var(--ck) 7%, transparent); }
+.ck-pos h3 { margin: 6px 0; font-size: 20px; color: var(--ck-texto); }
+.ck-pos p { color: var(--ck-suave); font-size: 14px; margin: 0 0 14px; }
+.ck-pos-nao { background: none; border: 0; color: var(--ck-suave); font: inherit; font-size: 14px; margin-top: 10px; width: 100%; cursor: pointer; text-decoration: underline; }
+.ck-pos-pix { margin-top: 14px; }

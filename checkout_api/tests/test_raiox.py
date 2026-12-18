@@ -1,0 +1,217 @@
+"""Chat Raio-X (spec 111 §18): IA, lead, agenda, eventos, entrega do bump. Tudo simulado (sem rede)."""
+import json
+import sys
+import time
+from datetime import datetime, timedelta
+from pathlib import Path
+
+import httpx
+import pytest
+from fastapi.testclient import TestClient
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import app as api  # noqa: E402
+import raiox  # noqa: E402
+
+
+class Fakes:
+    def __init__(self):
+        self.ia_resposta, self.ia_status, self.ia_pedidos = "Boa, dono de oficina em Goiânia que já fatura sai na frente.", 200, []
+        self.capi, self.ocupado, self.marcados = [], [], []
+        self.pedido_status, self.pedido_oferta = "paid", "3fp3mje"
+
+    def ia(self, req):
+        self.ia_pedidos.append(json.loads(req.content))
+        if self.ia_status != 200:
+            return httpx.Response(self.ia_status, json={})
+        return httpx.Response(200, json={"content": [{"type": "text", "text": self.ia_resposta}]})
+
+    def meta(self, req):
+        self.capi.append(dict(httpx.QueryParams(req.content.decode())))
+        return httpx.Response(200, json={"events_received": 1})
+
+    def agenda(self, req):
+        b = json.loads(req.content)
+        assert b["segredo"] == "seg"
+        if b["acao"] == "ocupado":
+            return httpx.Response(200, json={"ocupado": self.ocupado})
+        if b["acao"] == "marcar":
+            self.marcados.append(b)
+            return httpx.Response(200, json={"id": "ev1", "meet": "https://meet.google.com/abc", "link": "x"})
+        return httpx.Response(200, json={"erro": "acao"})
+
+    def cakto(self, req):
+        p = req.url.path
+        if p == "/public_api/token/":
+            return httpx.Response(200, json={"access_token": "tok", "expires_in": 36000})
+        if p.startswith("/public_api/orders/"):
+            return httpx.Response(200, json={"id": p.split("/")[-2], "status": self.pedido_status, "offer": {"id": self.pedido_oferta}})
+        return httpx.Response(404, json={})
+
+
+@pytest.fixture
+def rx():
+    f = Fakes()
+    correio = raiox.Correio("", 465, "", "", "comercial@rangeltech.net")
+    app = api.criar_app("cid", "sec", httpx.MockTransport(f.cakto),
+                        ia=raiox.IA("https://ia/v1/messages", "k", httpx.MockTransport(f.ia)),
+                        meta=raiox.Meta("px", "tk", httpx.MockTransport(f.meta)), correio=correio,
+                        entregas={"claude": "https://e/claude/", "prompts": "https://e/prompts/", "agentes9": "https://e/a9/"},
+                        segredo_webhook="wh", agenda=raiox.Agenda("https://agenda", "seg", httpx.MockTransport(f.agenda)),
+                        banco=raiox.Banco(""))
+    return TestClient(app), f, correio
+
+
+def esperar(cond, s=2.0):
+    t = time.time()
+    while time.time() - t < s:
+        if cond():
+            return True
+        time.sleep(0.02)
+    return False
+
+
+def test_fala_ajustada_pela_ia_e_cai_na_pronta_se_falhar(rx):
+    c, f, _ = rx
+    r = c.post("/api/raiox/fala", json={"base": "Boa. Dono que procura IA sai na frente.", "contexto": {"ramo": "oficina", "cidade": "Goiânia"}})
+    assert r.json()["texto"].startswith("Boa, dono de oficina")
+    assert f.ia_pedidos[-1]["model"] in ("rt-site-claude", "rt-site-qwen")
+    modelos = {f.ia_pedidos[-1]["model"]}
+    c.post("/api/raiox/fala", json={"base": "x" * 30})
+    modelos.add(f.ia_pedidos[-1]["model"])
+    assert modelos == {"rt-site-claude", "rt-site-qwen"}  # round robin
+    f.ia_status = 500
+    assert c.post("/api/raiox/fala", json={"base": "Fala pronta que vale sempre."}).json()["texto"] == "Fala pronta que vale sempre."
+
+
+def test_fala_tira_emoji_e_travessao(rx):
+    c, f, _ = rx
+    f.ia_resposta = "Boa — você está no caminho certo 🚀 e sai na frente."
+    t = c.post("/api/raiox/fala", json={"base": "Boa, caminho certo."}).json()["texto"]
+    assert "—" not in t and "🚀" not in t
+
+
+def test_texto_livre_encaixa_opcao_ou_responde_duvida(rx):
+    c, f, _ = rx
+    f.ia_resposta = 'ok {"opcao": 1, "duvida": false, "texto": "Boa, comércio é onde a IA paga mais rápido."}'
+    r = c.post("/api/raiox/livre", json={"pergunta": "Qual o ramo?", "opcoes": ["Serviço", "Comércio"], "texto": "tenho uma loja de roupa"}).json()
+    assert r["opcao"] == 1 and not r["duvida"]
+    f.ia_resposta = '{"opcao": null, "duvida": true, "texto": "Não é golpe: a Rangel Tech tem CNPJ ativo em Goiânia."}'
+    r = c.post("/api/raiox/livre", json={"pergunta": "Qual o ramo?", "opcoes": ["Serviço"], "texto": "isso é golpe?"}).json()
+    assert r["opcao"] is None and r["duvida"] and "CNPJ" in r["texto"]
+    f.ia_resposta = '{"opcao": 9}'
+    assert c.post("/api/raiox/livre", json={"opcoes": ["a"], "texto": "x"}).json()["opcao"] is None
+    assert c.post("/api/raiox/livre", json={"opcoes": ["a"], "texto": ""}).status_code == 400
+
+
+def test_resultado_tres_passos(rx):
+    c, f, _ = rx
+    f.ia_resposta = '{"passos": ["Mapear onde o caixa vaza hoje", "Colocar o agente no WhatsApp das vendas", "Marcar o Raio-X para fechar o plano"]}'
+    assert len(c.post("/api/raiox/resultado", json={"contexto": {}, "oferta": "Raio-X"}).json()["passos"]) == 3
+    f.ia_status = 500
+    assert c.post("/api/raiox/resultado", json={"contexto": {}}).json()["passos"] == []
+
+
+def test_nota_do_lead():
+    assert raiox.nota({"perfil": "A", "investe": "15kmais", "fatura": "1mmais", "dores": ["a", "b", "c", "d"], "perda": "50kmais", "prazo": "30d"}) == 100
+    assert raiox.nota({"investe": "ate100"}) == 5
+    assert raiox.nota({}) == 0
+
+
+def test_lead_manda_ficha_e_evento(rx):
+    c, f, correio = rx
+    r = c.post("/api/raiox/lead", json={"nome": "Marcos Lima", "whatsapp": "(62) 98888-7777", "oferta": "Raio-X → projeto",
+                                        "respostas": {"perfil": "A", "investe": "15kmais", "fatura": "ate200k", "ramo": "oficina"},
+                                        "rotulos": {"ramo": "Oficina mecânica"}, "event_id": "ev-1", "fbp": "fb.1.1.1"})
+    assert r.status_code == 200 and r.json()["nota"] == 76
+    m = correio.enviados[-1]
+    assert "[Raio-X 76] Marcos Lima" in m["Subject"] and "Oficina mecânica" in m.get_body(("html",)).get_content()
+    assert esperar(lambda: f.capi)
+    ev = json.loads(f.capi[-1]["data"])[0]
+    assert ev["event_name"] == "Lead" and ev["event_id"] == "ev-1" and len(ev["user_data"]["ph"][0]) == 64
+    assert c.post("/api/raiox/lead", json={"nome": "A", "whatsapp": "1"}).status_code == 400
+
+
+def test_lead_limite_por_ip(rx):
+    c, _, _ = rx
+    for _ in range(6):
+        c.post("/api/raiox/lead", json={"nome": "Ana Souza", "whatsapp": "62999999999"})
+    assert c.post("/api/raiox/lead", json={"nome": "Ana Souza", "whatsapp": "62999999999"}).status_code == 429
+
+
+def test_evento_so_da_lista(rx):
+    c, f, _ = rx
+    assert c.post("/api/raiox/evento", json={"evento": "RaioXPasso", "event_id": "e", "dados": {"passo": 3}}).status_code == 200
+    assert c.post("/api/raiox/evento", json={"evento": "Purchase"}).status_code == 400
+
+
+def test_horarios_respeitam_janela_folga_e_ocupado():
+    f = Fakes()
+    ag = raiox.Agenda("https://agenda", "seg", httpx.MockTransport(f.agenda))
+    seg = datetime(2026, 12, 21, 8, 0, tzinfo=raiox.BRT)  # segunda 8h
+    f.ocupado = [["2026-12-21T15:30:00-03:00", "2026-12-21T16:00:00-03:00"]]
+    dias = ag.horarios(agora=seg, dias_uteis=3)
+    hoje = dias[0]["horarios"]
+    horas = [h["hora"] for h in hoje]
+    assert horas[0] == "14:00"  # aviso mínimo de 4 h: antes das 12h não dá
+    assert "15:00" not in horas and "15:30" not in horas and "16:00" not in horas and "16:30" in horas  # folga de 15 min
+    assert dias[1]["rotulo"] == "terça, 22/12" and len(dias[1]["horarios"]) == 14
+    assert [d["data"] for d in dias] == ["2026-12-21", "2026-12-22", "2026-12-23"]  # 24 e 25 são feriado
+
+
+def test_agendar_marca_com_meet_e_manda_ficha(rx):
+    c, f, correio = rx
+    seg = datetime.now(raiox.BRT) + timedelta(days=7)
+    while seg.weekday() >= 5 or seg.date() in raiox.FERIADOS:
+        seg += timedelta(days=1)
+    inicio = seg.replace(hour=10, minute=0, second=0, microsecond=0)
+    r = c.post("/api/raiox/agendar", json={"nome": "Marcos Lima", "whatsapp": "62988887777", "email": "marcos@ex.com",
+                                           "inicio": inicio.isoformat(), "respostas": {"perfil": "A", "investe": "ate15k"}})
+    assert r.status_code == 200, r.text
+    assert r.json()["meet"] == "https://meet.google.com/abc" and "10:00" in r.json()["quando"]
+    assert f.marcados[-1]["email"] == "marcos@ex.com" and "Nota do lead" in f.marcados[-1]["descricao"]
+    assert "Call marcada" in correio.enviados[-1]["Subject"]
+    # horário que foi ocupado no meio do caminho
+    f.ocupado = [[inicio.isoformat(), (inicio + timedelta(minutes=30)).isoformat()]]
+    assert c.post("/api/raiox/agendar", json={"nome": "Ana Souza", "whatsapp": "62999999999", "email": "a@b.com", "inicio": inicio.isoformat()}).status_code == 409
+    # sábado, fora da janela, sem e-mail
+    sab = inicio + timedelta(days=(5 - inicio.weekday()))
+    assert c.post("/api/raiox/agendar", json={"nome": "Ana Souza", "whatsapp": "62999999999", "email": "a@b.com", "inicio": sab.isoformat()}).status_code == 400
+    assert c.post("/api/raiox/agendar", json={"nome": "Ana Souza", "whatsapp": "62999999999", "email": "a@b.com",
+                                              "inicio": inicio.replace(hour=13).isoformat()}).status_code == 400
+    assert c.post("/api/raiox/agendar", json={"nome": "Ana Souza", "whatsapp": "62999999999", "email": "",
+                                              "inicio": inicio.isoformat()}).status_code == 400
+
+
+def test_status_pago_mostra_entregas_do_combo(rx):
+    c, f, _ = rx
+    pid = "11111111-2222-3333-4444-555555555555"
+    e = c.get(f"/api/checkout/status/{pid}?p=claude-code-prompts").json()
+    assert e["pago"] and [x["url"] for x in e["entregas"]] == ["https://e/claude/", "https://e/prompts/"]
+    # oferta do pedido não bate com o produto pedido: não mostra
+    assert "entregas" not in c.get(f"/api/checkout/status/{pid}?p=claude-code").json()
+    f.pedido_status = "waiting_payment"
+    assert "entregas" not in c.get(f"/api/checkout/status/{pid}?p=claude-code-prompts").json()
+
+
+def test_webhook_entrega_o_bump_por_email(rx):
+    c, f, correio = rx
+    corpo = {"secret": "wh", "event": "purchase_approved", "data": {"id": "p1", "amount": 124, "offer": {"id": "3fp3mje"},
+                                                                    "customer": {"name": "Ana Souza", "email": "ana@ex.com", "phone": "62999999999"}}}
+    assert c.post("/api/checkout/webhook", json={**corpo, "secret": "errado"}).status_code == 403
+    assert c.post("/api/checkout/webhook", json=corpo).json() == {"ok": True}
+    para = [(m["To"], m["Subject"]) for m in correio.enviados]
+    assert ("ana@ex.com", "Seu acesso: Claude Code: do zero ao sistema no ar") in para
+    corpo_bump = next(m for m in correio.enviados if m["To"] == "ana@ex.com").get_body(("html",)).get_content()
+    assert "https://e/prompts/" in corpo_bump and "https://e/claude/" not in corpo_bump  # o principal a Cakto já entrega
+    assert any("[Venda]" in s for _, s in para)
+    assert c.post("/api/checkout/webhook", json=corpo).json().get("repetido")
+    assert esperar(lambda: any(json.loads(x["data"])[0]["event_name"] == "Purchase" for x in f.capi))
+
+
+def test_ofertas_tem_bumps_e_pos_compra():
+    o = api.OFERTAS
+    for base, combo in (("claude-code", "claude-code-prompts"), ("mentoria-whatsapp", "mentoria-whatsapp-agentes"), ("caixai", "caixai-agentes")):
+        assert o[base]["bump"] == combo and o[combo]["valor"] > o[base]["valor"]
+    assert o["caixai"]["valor"] == 5990.0 and o["caixai-sem-ia"]["valor"] == 2490.0
+    assert o["acompanhamento"]["valor"] == 197.0 and o["caixai"]["pos"] == "acompanhamento"

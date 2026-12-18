@@ -3,7 +3,11 @@
 (function () {
   var raiz = document.querySelector('.ck')
   if (!raiz) return
-  var produto = raiz.getAttribute('data-produto')
+  var base = raiz.getAttribute('data-produto'), produto = base, bumpSlug = raiz.getAttribute('data-bump'), posSlug = raiz.getAttribute('data-pos')
+  var cache = {}, cobrado = base, ultimoCliente = null
+  var rastro = function (nome, d) {
+    try { window.rt && rt(nome, Object.assign({ produto: produto }, d || {}), { servidor: nome === 'InitiateCheckout' }) } catch (e) {}
+  }
   var $ = function (id) { return document.getElementById(id) }
   var dig = function (s) { return String(s || '').replace(/\D/g, '') }
   var brl = function (v) { return 'R$ ' + Number(v).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }
@@ -69,22 +73,50 @@
   var q = new URLSearchParams(location.search)
   if (q.get('email')) $('ck-email').value = q.get('email')
   if (q.get('nome')) $('ck-nome').value = q.get('nome')
+  if (q.get('w')) { $('ck-whats').value = q.get('w'); $('ck-whats').dispatchEvent(new Event('input')) }
 
-  fetch('/api/checkout/' + produto).then(function (r) { return r.ok ? r.json() : Promise.reject() }).then(function (j) {
+  function carregar(slug) {
+    if (cache[slug]) return Promise.resolve(cache[slug])
+    return fetch('/api/checkout/' + slug).then(function (r) { return r.ok ? r.json() : Promise.reject() }).then(function (j) { cache[slug] = j; return j })
+  }
+  function aplicar(j) {
     dados = j
     var sel = $('ck-parc')
     sel.innerHTML = j.parcelas.map(function (p) {
       return '<option value="' + p.n + '">' + p.n + 'x de ' + brl(p.parcela) + (p.n === 1 ? ' (à vista)' : '') + '</option>'
     }).join('')
     $('ck-parc-campo').hidden = j.parcelas.length < 2
-    if (j.sdk_client_id && window.Cakto) {
+    if (!sdk && j.sdk_client_id && window.Cakto) {
       try { sdk = new Cakto.CaktoSDK({ client_id: j.sdk_client_id }); sdk.initAntifraud() } catch (e) { sdk = null }
     }
-    escolher(j.metodos[0])
+    escolher(metodo && j.metodos.indexOf(metodo) >= 0 ? metodo : j.metodos[0])
     if (!j.ativo) msg('O pagamento está indisponível agora. Tente de novo em instantes.')
-  }).catch(function () { msg('Não consegui carregar o pagamento. Recarregue a página.') })
+  }
+  carregar(base).then(function (j) { if (produto === base) aplicar(j); rastro('InitiateCheckout', { value: j.valor, currency: 'BRL' }) })
+    .catch(function () { msg('Não consegui carregar o pagamento. Recarregue a página.') })
+  if (bumpSlug) carregar(bumpSlug).catch(function () {})
+  var caixaBump = $('ck-bump')
+  if (caixaBump) caixaBump.addEventListener('change', function () {
+    produto = caixaBump.checked ? bumpSlug : base
+    carregar(produto).then(aplicar).catch(function () { msg('Não consegui carregar o pagamento. Recarregue a página.') })
+    rastro(caixaBump.checked ? 'bump_marcado' : 'bump_desmarcado')
+  })
+  // vindo do chat Raio-X com a caixinha marcada: já abre com o bump
+  if (caixaBump && q.get('bump') === '1' && !caixaBump.checked) { caixaBump.checked = true; caixaBump.dispatchEvent(new Event('change')) }
 
-  function aprovado() {
+  function entregas(id) {
+    fetch('/api/checkout/status/' + id + '?p=' + encodeURIComponent(cobrado)).then(function (r) { return r.json() }).then(function (s) {
+      var e = s.entregas || [], box = $('ck-entregas')
+      if (!e.length) return
+      box.innerHTML = e.map(function (x) { return '<a href="' + x.url + '" target="_blank" rel="noopener">' + x.nome + '<span>Baixar</span></a>' }).join('')
+      box.hidden = false
+    }).catch(function () {})
+  }
+  var pagoId = ''
+  function aprovado(id) {
+    if (id) pagoId = id
+    if (pagoId) entregas(pagoId)
+    rastro('Purchase', { value: dados ? dados.valor : 0, currency: 'BRL' })
     clearTimeout(tempo)
     $('ck-ok-email').textContent = $('ck-email').value.trim()
     mostrar('ck-v-ok'); raiz.scrollIntoView({ behavior: 'smooth' })
@@ -92,7 +124,7 @@
   }
   function acompanhar(id, inicio) {
     fetch('/api/checkout/status/' + id).then(function (r) { return r.json() }).then(function (s) {
-      if (s.pago) return aprovado()
+      if (s.pago) return aprovado(id)
       if (s.recusado) { mostrar('ck-v-form'); return msg('O pagamento não foi aprovado. Confira os dados ou tente outra forma de pagamento.') }
       if (Date.now() - inicio < 40 * 60 * 1000) tempo = setTimeout(function () { acompanhar(id, inicio) }, 4000)
     }).catch(function () { tempo = setTimeout(function () { acompanhar(id, inicio) }, 6000) })
@@ -129,7 +161,8 @@
     }).then(function (r) {
       var j = r.j
       if (!r.ok) throw new Error(typeof j.detail === 'string' ? j.detail : 'Não deu para concluir o pagamento. Tente de novo.')
-      if (j.status === 'paid' || j.status === 'authorized') return aprovado()
+      ultimoCliente = corpo.cliente; cobrado = produto
+      if (j.status === 'paid' || j.status === 'authorized') return aprovado(j.id)
       if (j.pix) {
         $('ck-qr').innerHTML = j.pix.qr_svg; $('ck-copia').value = j.pix.copia_e_cola
         mostrar('ck-v-pix'); raiz.scrollIntoView({ behavior: 'smooth' })
@@ -142,4 +175,44 @@
       msg(err && err.message ? err.message : 'Não deu para concluir o pagamento. Tente de novo.')
     }).then(function () { b.disabled = false; if (b.textContent === 'Processando…') atualizarTotal() })
   })
+
+  // oferta logo depois da compra (1 clique): usa os mesmos dados; cartão é tokenizado de novo com o que está no formulário
+  var pos = $('ck-pos')
+  if (pos) {
+    $('ck-pos-nao').addEventListener('click', function () { pos.hidden = true; rastro('pos_recusou', { oferta: posSlug }) })
+    $('ck-pos-botao').addEventListener('click', function () {
+      var b = $('ck-pos-botao'), pm = $('ck-pos-msg'), t0 = b.textContent
+      var erro = function (t) { pm.textContent = t; pm.hidden = false; b.disabled = false; b.textContent = t0 }
+      if (!ultimoCliente) return erro('Recarregue a página e tente de novo.')
+      b.disabled = true; b.textContent = 'Processando…'; pm.hidden = true
+      rastro('pos_aceitou', { oferta: posSlug })
+      var corpo = { metodo: metodo, cliente: ultimoCliente, fingerprint: fp, parcelas: 1 }
+      var antes = Promise.resolve()
+      if (metodo === 'credit_card' && sdk) {
+        var val = $('ck-cval').value.split('/')
+        antes = sdk.createToken({ holderName: $('ck-cnome').value.trim() || ultimoCliente.nome, cardNumber: dig($('ck-cnum').value), cvv: dig($('ck-ccvv').value),
+          expMonth: (val[0] || '').padStart(2, '0'), expYear: val[1] || '' })
+          .then(function (tk) { corpo.card_token = tk.cardToken || tk.token || ''; return sdk.completeAntifraudProfile() })
+          .then(function () { corpo.antifraude = sdk.getAntifraudReference() })
+      } else corpo.metodo = 'pix'
+      antes.then(function () {
+        return fetch('/api/checkout/' + posSlug + '/pagar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) })
+      }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j } }) }).then(function (r) {
+        var j = r.j
+        if (!r.ok) return erro(typeof j.detail === 'string' ? j.detail : 'Não deu certo. Tente de novo.')
+        var feito = function () { pos.innerHTML = '<h3>Pronto, está incluído!</h3><p>A confirmação chega no seu e-mail e a equipe chama você no WhatsApp.</p>'; rastro('Purchase', { oferta: posSlug }) }
+        if (j.status === 'paid' || j.status === 'authorized') return feito()
+        if (j.pix) {
+          $('ck-pos-qr').innerHTML = j.pix.qr_svg; $('ck-pos-copia').value = j.pix.copia_e_cola; $('ck-pos-pix').hidden = false
+          b.hidden = true
+          var olha = function () {
+            fetch('/api/checkout/status/' + j.id).then(function (x) { return x.json() }).then(function (s) { s.pago ? feito() : setTimeout(olha, 4000) })
+              .catch(function () { setTimeout(olha, 6000) })
+          }
+          return olha()
+        }
+        erro('O banco não aprovou. Tente pelo Pix.')
+      }).catch(function () { erro('Não deu certo. Tente de novo.') })
+    })
+  }
 })()

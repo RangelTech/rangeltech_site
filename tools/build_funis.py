@@ -122,46 +122,61 @@ def pagina_lucas() -> None:
 
 
 # =============================================================== /lucas/diagnostico/
-def op(texto: str, v: int | float = 0) -> str:
-    return f'<button type="button" class="op" data-v="{v}">{texto}</button>'
-
-
+# Chat Raio-X de IA (spec 111 §18). A lógica fica em public/lucas/diagnostico/raiox.js; aqui só a casca.
 def pagina_diagnostico() -> None:
-    passos = [
-        ("ramo", "Qual é o ramo da sua empresa?", "Para eu chegar na call já sabendo onde a IA entra.", ["Comércio ou varejo", "Serviços (clínica, escritório, agência)", "Indústria ou distribuidora", "Restaurante ou food", "Outro"], [0] * 5, True),
-        ("tamanho", "Quantas pessoas trabalham aí?", "Contando você.", ["1 a 4", "5 a 20", "21 a 50", "51 a 200", "Mais de 200"], [0] * 5, True),
-        ("pessoas", "Quantas pessoas passam o dia em tarefa repetitiva?", "Responder WhatsApp, digitar pedido, lançar nota, montar relatório, copiar e colar.", ["1 pessoa", "2 a 3 pessoas", "4 a 6 pessoas", "7 ou mais"], [1, 2.5, 5, 8], True),
-        ("horas", "Quantas horas por semana cada uma gasta nisso?", "Chute honesto. Quase todo mundo erra para menos.", ["Até 5 h", "6 a 15 h", "16 a 25 h", "Mais de 25 h"], [5, 10, 20, 30], True),
-        ("salario", "Quanto custa, em média, cada uma por mês?", "Salário + encargos. Serve só para a conta.", ["Até R$ 2.500", "R$ 2.500 a 4.000", "R$ 4.000 a 7.000", "Mais de R$ 7.000"], [18, 28, 45, 65], True),
-        ("dor", "O que mais trava a sua empresa hoje?", "Escolha a principal.", ["Atendimento no WhatsApp que não dá conta", "Venda que depende de gente correndo atrás", "Digitação: pedido, nota, documento", "Relatório e controle que ninguém faz", "Tudo depende de mim"], [0] * 5, False),
-        ("prazo", "Se fizer sentido, quando você quer começar?", "Eu abro 4 implantações por mês.", ["Agora, este mês", "Nos próximos 3 meses", "Só estou pesquisando"], [0] * 3, True),
-    ]
-    html_passos = []
-    for chave, h, dica, ops_, vals, c2 in passos:
-        bot = "".join(op(t, v) for t, v in zip(ops_, vals))
-        volta = '<div class="nav-quiz"><button type="button" class="voltar" data-voltar>← voltar</button><span></span></div>' if html_passos else ""
-        html_passos.append(f'<div class="passo" data-chave="{chave}"><h3>{h}</h3><p class="dica">{dica}</p><div class="ops{" c2" if c2 else ""}">{bot}</div>{volta}</div>')
-    html_passos.append("""<div class="passo" data-chave="_contato"><h3>Para onde eu mando o resultado?</h3><p class="dica">Último passo. Ninguém recebe spam: quem fala com você sou eu.</p>
-<input class="campo" id="d-nome" placeholder="Seu nome" autocomplete="name"><input class="campo" id="d-empresa" placeholder="Nome da empresa" autocomplete="organization">
-<p id="d-erro" class="dica" style="color:#f87171" hidden>Preencha o nome e a empresa.</p>
-<button type="button" class="btn btn-ac btn-g" data-fim style="width:100%">Ver quanto minha empresa perde →</button>
-<div class="nav-quiz"><button type="button" class="voltar" data-voltar>← voltar</button><span></span></div></div>""")
-    html_passos.append("""<div class="passo resultado"><p class="selo" style="margin:0 auto 10px">Seu resultado</p><h3>A sua empresa perde, no manual, cerca de</h3>
-<div class="perda" data-perda>R$ 0</div><p class="ano">por mês. Em 12 meses: <b data-perda-ano></b>.</p>
-<ul class="check"><li>Essa é a conta conservadora: só 70% das horas repetitivas</li><li>Não entra venda perdida por demora no atendimento</li><li>No diagnóstico de 30 minutos eu te mostro <b>quais 3 processos</b> a IA assume primeiro</li></ul>
-<a class="btn btn-zap btn-g" data-enviar href="#" target="_blank" rel="noopener">Quero meu diagnóstico de 30 min (grátis) →</a>
-<p class="mini">Abre o WhatsApp com as suas respostas. Eu respondo pessoalmente.</p></div>""")
-    corpo = f"""<header class="topo"><div class="w"><a class="marca" href="/lucas/"><img src="/lucas/img/lucas-rosto.webp" alt=""><span>Lucas Rangel</span></a><span class="mini" style="margin:0">Diagnóstico grátis</span></div></header>
-<section class="heroi" style="padding-bottom:24px"><div class="w centro">
-<span class="escassez">4 diagnósticos por semana · abertos agora</span>
-<h1 class="grande">Quanto a sua empresa <em>perde por mês</em> fazendo na mão?</h1>
-<p class="lead">7 perguntas, 2 minutos. No fim você vê o número e pode marcar 30 minutos comigo para eu te mostrar onde a IA entra primeiro. <b>Sem custo e sem compromisso.</b></p>
-</div></section>
-<section style="padding:0 0 70px"><div class="w"><div class="quiz" id="quiz"><div class="barra"><i></i></div>{''.join(html_passos)}</div></div></section>
-<section class="faixa-logos"><div class="w"><p>Já coloquei IA na operação de</p>{logos_html()}</div></section>
-<section class="bloco"><div class="w"><div class="deps">{''.join(dep(*d) for d in DEP_MENTORIA)}</div></div></section>
-{RODAPE}"""
-    grava("/lucas/diagnostico/", doc("Diagnóstico grátis: quanto sua empresa perde no manual · Lucas Rangel", "Responda 7 perguntas e descubra quanto a sua empresa perde por mês em tarefa repetitiva que a IA faz sozinha.", corpo, og="/lucas/img/lucas.webp", canonical="/lucas/diagnostico/"))
+    imgs = ["01_clinica_carla.webp", "02_distribuidora_marcelo.webp", "05_lanchonete_aline.webp", "06_autocenter_sergio.webp",
+            "08_agentes_fabio.webp", "09_claude_code_renata.webp", "04_mercadinho_rogerio.webp", "03_contabilidade_patricia.webp", "07_prompts_daniela.webp"]
+    prints = "".join(f'<img src="/funil/provas/{a}" alt="Mensagem de cliente no WhatsApp" loading="lazy">' for a in imgs)
+    logos = "".join(f'<img src="/lucas/logos/{a}" alt="{n}" loading="lazy">' for a, n in LOGOS)
+    titulo = "Raio-X de IA grátis: quanto sua empresa perde no escuro · Lucas Rangel"
+    desc = "Responda 7 perguntas em 2 minutos e veja quanto dinheiro sua empresa perde sem IA, com o que eu faria no seu lugar. De R$ 997 por R$ 0 até o fim do mês."
+    html = f"""<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{titulo}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="https://rangeltech.net/lucas/diagnostico/">
+<meta name="theme-color" content="#0B0B0E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{titulo}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="https://rangeltech.net/lucas/diagnostico/">
+<meta property="og:image" content="https://rangeltech.net/lucas/img/og-raiox.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/lucas/img/avatar.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/lucas/img/hero.webp">
+<link rel="stylesheet" href="/lucas/diagnostico/raiox.css?v=1">
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"Service","name":"Raio-X de IA","provider":{{"@type":"Organization","name":"Rangel Tech","url":"https://rangeltech.net"}},"areaServed":"BR","description":"{desc}","offers":{{"@type":"Offer","price":"0","priceCurrency":"BRL"}}}}</script>
+</head>
+<body>
+<canvas id="rede" aria-hidden="true"></canvas>
+<div class="rx-app">
+<header class="rx-topo"><button class="rx-quem" type="button" data-gaveta><span class="av"></span><span><b>Lucas Rangel</b><small>online agora</small></span></button><button class="rx-chip" type="button" data-gaveta>Quem é o Lucas?</button></header>
+<main class="rx-tela" id="tela" aria-live="polite"><noscript><p class="carregando">Ative o JavaScript para fazer o Raio-X, ou fale comigo no <a href="https://wa.me/5562999671998">WhatsApp</a>.</p></noscript></main>
+<footer class="rx-rod">{CNPJ} · Goiânia, GO<br><a href="/privacidade/">Privacidade e termos</a></footer>
+</div>
+<div class="fundo-g" id="fundo-g" hidden></div>
+<aside class="gaveta" id="gaveta" hidden tabindex="-1" role="dialog" aria-modal="true" aria-label="Quem é o Lucas Rangel">
+<div class="puxador"></div>
+<div class="g-topo"><span class="av"></span><div><h2>Lucas Rangel</h2><p>Coloco IA rodando dentro de empresas</p></div></div>
+<p class="g-tx"><b>12 anos trabalhando só com dados e IA</b>, em empresas como Bradesco, Cielo e Drogasil. Criei o Gesthor, sistema com IA que roda em loja de verdade, e hoje a minha equipe na Rangel Tech coloca IA na operação de empresas de todo tamanho. Pai de 3, de Goiânia.</p>
+<div class="nums"><div><b>12</b><span>anos com IA</span></div><div><b>+50</b><span>empresas</span></div><div><b>111</b><span>problemas resolvidos</span></div></div>
+<div class="logos">{logos}</div>
+<div class="prints">{prints}</div>
+<p class="cnpj">{CNPJ} · ativo · Goiânia, GO</p>
+<button class="btn ouro" type="button" id="fecha-g">Voltar pro meu Raio-X</button>
+</aside>
+<script src="/assets/rastro.js?v=1" defer></script>
+<script src="/lucas/diagnostico/raiox.js?v=1" defer></script>
+</body>
+</html>
+"""
+    grava("/lucas/diagnostico/", html)
 
 
 # =============================================================== /lucas/implantacao/

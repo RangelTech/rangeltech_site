@@ -19,7 +19,7 @@ FAQ_COMUM = [
 
 PRODUTOS = {
     "caixai": {
-        "nome": "Caixaí", "oferta": "mcj4t4a", "preco": "5.290", "categoria": "ERP e PDV com IA embarcada",
+        "nome": "Caixaí", "oferta": "mcj4t4a", "preco": "5.990", "categoria": "ERP e PDV com IA embarcada",
         "h1": "Tenha o seu próprio ERP com inteligência artificial embarcada.",
         "lead": "O sistema de gestão que o lojista sonha, com a sua marca: PDV que não para quando a internet cai, nota fiscal em todo o Brasil e um Sócio de IA que trabalha por ele. Você leva o código-fonte completo e nós colocamos no ar.",
         "hero": "pdv",
@@ -49,14 +49,14 @@ PRODUTOS = {
         "mensal": "129,90", "clientes": 40,
         "recebe": ["Código-fonte completo: TypeScript de ponta a ponta, React, Postgres e SQLite", "App desktop (Windows, Mac, Linux) e app Android", "Integrações fiscais, TEF, iFood e impressão", "Instalação no seu servidor, com o seu domínio e a sua marca", "Sistema no ar, pronto para cadastrar o primeiro cliente"],
         "ia": IA_MERCADO,
-        "faq": [("A IA tem custo mensal para mim?", "Você paga direto ao provedor que escolher, pelo que usar. Pode usar uma assinatura do ChatGPT ou do Claude que já tenha. Não cobramos nada sobre isso."), ("Existe versão sem IA?", "Sim, o Caixaí sem IA por R$ 2.090. Dá para fazer o upgrade depois pagando a diferença.")],
+        "faq": [("A IA tem custo mensal para mim?", "Você paga direto ao provedor que escolher, pelo que usar. Pode usar uma assinatura do ChatGPT ou do Claude que já tenha. Não cobramos nada sobre isso."), ("Existe versão sem IA?", "Sim, o Caixaí sem IA por R$ 2.490. Dá para fazer o upgrade depois pagando a diferença.")],
     },
     "caixai-sem-ia": {
-        "nome": "Caixaí sem IA", "oferta": "jux9dt7", "preco": "2.090", "categoria": "ERP e PDV completo",
+        "nome": "Caixaí sem IA", "oferta": "jux9dt7", "preco": "2.490", "categoria": "ERP e PDV completo",
         "h1": "Comece a vender o seu próprio ERP gastando pouco.",
         "lead": "O mesmo sistema de gestão do Caixaí, sem o módulo de IA: PDV offline, nota fiscal nas 27 UFs, estoque, delivery e financeiro. Código-fonte completo, instalado no seu servidor e com a sua marca.",
         "hero": "pdv",
-        "numeros": [("27", "estados com NFC-e e NF-e"), ("4", "sistemas: Windows, Mac, Linux e Android"), ("100%", "offline no caixa"), ("2.090", "reais, pagos uma vez")],
+        "numeros": [("27", "estados com NFC-e e NF-e"), ("4", "sistemas: Windows, Mac, Linux e Android"), ("100%", "offline no caixa"), ("2.490", "reais, pagos uma vez")],
         "dor": ("Todo comércio precisa de sistema. Poucos têm um bom.", "Mercado, loja, lanchonete, oficina, farmácia: todos pagam mensalidade de ERP. Com o Caixaí você entra nesse mercado com um produto pronto, testado em produção, sem gastar anos desenvolvendo."),
         "modulos": [
             ("loja", "Frente de caixa (PDV)", "Venda rápida no balcão.", ["Leitor de código de barras e busca por nome", "Pix, cartão, dinheiro e fiado", "Sangria, suprimento e troca de operador", "Vários caixas por loja"]),

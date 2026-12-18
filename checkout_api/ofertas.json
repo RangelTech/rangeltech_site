@@ -2,22 +2,30 @@
  "caixai": {
   "nome": "Caixaí",
   "oferta": "mcj4t4a",
-  "valor": 5290.0,
+  "valor": 5990.0,
   "metodos": [
    "pix",
    "credit_card"
   ],
-  "max_parcelas": 12
+  "max_parcelas": 12,
+  "itens": [],
+  "extras": [],
+  "pos": "acompanhamento",
+  "bump": "caixai-agentes"
  },
  "caixai-sem-ia": {
   "nome": "Caixaí sem IA",
   "oferta": "jux9dt7",
-  "valor": 2090.0,
+  "valor": 2490.0,
   "metodos": [
    "pix",
    "credit_card"
   ],
-  "max_parcelas": 12
+  "max_parcelas": 12,
+  "itens": [],
+  "extras": [],
+  "pos": "acompanhamento",
+  "bump": "caixai-sem-ia-agentes"
  },
  "cortai": {
   "nome": "Cortaí",
@@ -27,7 +35,11 @@
    "pix",
    "credit_card"
   ],
-  "max_parcelas": 12
+  "max_parcelas": 12,
+  "itens": [],
+  "extras": [],
+  "pos": "",
+  "bump": ""
  },
  "atende": {
   "nome": "Atende AI",
@@ -37,7 +49,11 @@
    "pix",
    "credit_card"
   ],
-  "max_parcelas": 12
+  "max_parcelas": 12,
+  "itens": [],
+  "extras": [],
+  "pos": "",
+  "bump": ""
  },
  "shape": {
   "nome": "Shape AI",
@@ -47,7 +63,11 @@
    "pix",
    "credit_card"
   ],
-  "max_parcelas": 12
+  "max_parcelas": 12,
+  "itens": [],
+  "extras": [],
+  "pos": "",
+  "bump": ""
  },
  "agentes": {
   "nome": "Agentes de IA sob medida",
@@ -57,7 +77,11 @@
    "pix",
    "credit_card"
   ],
-  "max_parcelas": 12
+  "max_parcelas": 12,
+  "itens": [],
+  "extras": [],
+  "pos": "",
+  "bump": ""
  },
  "gesthor-essencial": {
   "nome": "Gesthor Essencial",
@@ -67,7 +91,11 @@
    "pix",
    "credit_card"
   ],
-  "max_parcelas": 1
+  "max_parcelas": 1,
+  "itens": [],
+  "extras": [],
+  "pos": "kit-agentes",
+  "bump": ""
  },
  "gesthor-essencial-teste": {
   "nome": "Gesthor Essencial",
@@ -76,6 +104,189 @@
   "metodos": [
    "credit_card"
   ],
-  "max_parcelas": 1
+  "max_parcelas": 1,
+  "itens": [],
+  "extras": [],
+  "pos": "kit-agentes",
+  "bump": ""
+ },
+ "claude-code": {
+  "nome": "Claude Code: do zero ao sistema no ar",
+  "oferta": "38qa97p",
+  "valor": 97.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "claude"
+  ],
+  "extras": [],
+  "pos": "pack-agentes",
+  "bump": "claude-code-prompts"
+ },
+ "mentoria-whatsapp": {
+  "nome": "Mentoria no WhatsApp com o Lucas Rangel",
+  "oferta": "qddg2xq",
+  "valor": 997.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [],
+  "extras": [],
+  "pos": "",
+  "bump": "mentoria-whatsapp-agentes"
+ },
+ "acompanhamento": {
+  "nome": "Acompanhamento no WhatsApp, 60 dias",
+  "oferta": "m8uqa36",
+  "valor": 197.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [],
+  "extras": [],
+  "pos": "",
+  "bump": ""
+ },
+ "software-house": {
+  "nome": "Software house pronta",
+  "oferta": "rbd355n",
+  "valor": 9900.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [],
+  "extras": [],
+  "pos": "acompanhamento",
+  "bump": ""
+ },
+ "kit-agentes": {
+  "nome": "Kit 3 agentes de IA prontos",
+  "oferta": "qbbutpw",
+  "valor": 47.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 3,
+  "itens": [
+   "agentes3"
+  ],
+  "extras": [],
+  "pos": "",
+  "bump": ""
+ },
+ "pack-agentes": {
+  "nome": "Pack 9 agentes de IA prontos",
+  "oferta": "34dshbp",
+  "valor": 197.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "agentes9"
+  ],
+  "extras": [],
+  "pos": "",
+  "bump": ""
+ },
+ "prompts": {
+  "nome": "100 prompts que fazem o trabalho da sua equipe",
+  "oferta": "7hs2rmx",
+  "valor": 27.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 3,
+  "itens": [
+   "prompts"
+  ],
+  "extras": [],
+  "pos": "",
+  "bump": ""
+ },
+ "claude-code-prompts": {
+  "nome": "Claude Code: do zero ao sistema no ar",
+  "oferta": "3fp3mje",
+  "valor": 124.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "claude",
+   "prompts"
+  ],
+  "extras": [
+   "prompts"
+  ],
+  "pos": "pack-agentes",
+  "bump": "claude-code-prompts"
+ },
+ "mentoria-whatsapp-agentes": {
+  "nome": "Mentoria no WhatsApp com o Lucas Rangel",
+  "oferta": "i3gmej4",
+  "valor": 1194.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "agentes9"
+  ],
+  "extras": [
+   "agentes9"
+  ],
+  "pos": "",
+  "bump": "mentoria-whatsapp-agentes"
+ },
+ "caixai-agentes": {
+  "nome": "Caixaí",
+  "oferta": "33g8we2",
+  "valor": 6187.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "agentes9"
+  ],
+  "extras": [
+   "agentes9"
+  ],
+  "pos": "acompanhamento",
+  "bump": "caixai-agentes"
+ },
+ "caixai-sem-ia-agentes": {
+  "nome": "Caixaí sem IA",
+  "oferta": "384qrad",
+  "valor": 2687.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "agentes9"
+  ],
+  "extras": [
+   "agentes9"
+  ],
+  "pos": "acompanhamento",
+  "bump": "caixai-sem-ia-agentes"
  }
 }

@@ -148,7 +148,7 @@ def pagina(rota: str, titulo: str, descricao: str, corpo: str, arquivo: str | No
 <meta property="og:description" content="{descricao}">
 <meta property="og:url" content="{canon}">
 <meta property="og:image" content="https://rangeltech.net/img/simbolo.png">
-<link rel="stylesheet" href="/assets/estilo.css?v=6">{cabeca}
+<link rel="stylesheet" href="/assets/estilo.css?v=7">{cabeca}
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://rangeltech.net/#empresa","name":"Rangel Tech","legalName":"RANGEL TECHNOLOGIA E INFORMACAO LTDA","taxID":"65.505.647/0001-10","url":"https://rangeltech.net","logo":"https://rangeltech.net/img/simbolo.png","image":"https://rangeltech.net/img/simbolo.png","description":"Software house, consultoria e suporte em tecnologia: plataformas de gestão e atendimento com IA, desenvolvimento sob medida, dados e sustentação.","email":"{EMAIL}","telephone":"+55 62 99967-1998","address":{{"@type":"PostalAddress","streetAddress":"Rua Jezuíno Francisco dos Santos, Qd. 05, Lt. 35, Setor Morada do Lago","addressLocality":"Trindade","addressRegion":"GO","postalCode":"75393-348","addressCountry":"BR"}},"areaServed":{{"@type":"Country","name":"Brasil"}},"openingHoursSpecification":[{{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"18:00"}}],"priceRange":"$$","founder":{{"@type":"Person","name":"Lucas Rangel","url":"https://ai.rangeltech.net"}}}}</script>
 </head>
 <body>
@@ -644,14 +644,14 @@ CODIGO_FONTE = [
         "titulo": "ERP e PDV com inteligência artificial embarcada",
         "texto": "Frente de caixa, nota fiscal, estoque, delivery e financeiro, com o Sócio de IA que lança nota, conta e cadastro a partir de foto, planilha ou áudio.",
         "itens": ["PDV rápido, offline, para Windows, Mac, Linux e Android", "NFC-e, NF-e e CT-e nas 27 UFs", "Impressora térmica, balança, gaveta e TEF", "Delivery, iFood, mesas e cardápio por QR Code", "Sócio de IA: conversa em português e faz o trabalho"],
-        "preco": "5.290", "parcela": "12x", "oferta": "mcj4t4a",
+        "preco": "5.990", "parcela": "12x", "oferta": "mcj4t4a",
     },
     {
         "id": "caixai-sem-ia", "nome": "Caixaí sem IA", "selo": "", "img": "caixai-sem-ia",
         "titulo": "ERP e PDV completo para loja, sem o módulo de IA",
         "texto": "O mesmo sistema de gestão, sem o Sócio de IA. Ideal para começar a vender o seu próprio ERP gastando menos.",
         "itens": ["PDV, estoque, financeiro e relatórios", "NFC-e e NF-e com painel da SEFAZ", "Funciona offline e sincroniza sozinho", "Planos e cobrança recorrente prontos para você revender"],
-        "preco": "2.090", "parcela": "12x", "oferta": "jux9dt7",
+        "preco": "2.490", "parcela": "12x", "oferta": "jux9dt7",
     },
     {
         "id": "cortai", "nome": "Cortaí", "selo": "", "img": "cortai",
@@ -987,13 +987,80 @@ def _checkouts() -> dict:
     cks["gesthor-essencial-teste"] = {**base, "oferta": "6fk89bo", "tipo": "Teste grátis de 3 dias", "preco": "R$ 0", "ciclo": "nos 3 primeiros dias",
                                      "valor": 129.90, "metodos": ["credit_card"], "max_parcelas": 1,
                                      "nota": "Depois, R$ 129,90 por mês no cartão. Cancele antes do 4º dia e não paga nada."}
+    cks.update(_checkouts_lucas())
+    # bump do código do Gesthor (spec 111 §18.6): Pack 9 agentes na mesma cobrança
+    for slug, combo, oferta, valor in (("caixai", "caixai-agentes", "33g8we2", 6187.0), ("caixai-sem-ia", "caixai-sem-ia-agentes", "384qrad", 2687.0)):
+        cks[slug]["itens"] = []
+        cks[slug]["bump"] = {"slug": combo, **BUMP_AGENTES9}
+        cks[slug]["pos"] = "acompanhamento"
+        cks[combo] = {**cks[slug], "oferta": oferta, "valor": valor, "itens": ["agentes9"], "extras": ["agentes9"], "oculto": True}
+    cks["gesthor-essencial-teste"]["pos"] = "kit-agentes"
+    cks["gesthor-essencial"]["pos"] = "kit-agentes"
+    return cks
+
+
+BUMP_AGENTES9 = {"nome": "Pack 9 agentes de IA prontos", "preco": "R$ 197", "de": "R$ 397",
+                 "texto": "Atendimento, vendas, conteúdo, financeiro, contratos, recrutador e mais 3: instruções prontas para colar no Claude ou no ChatGPT."}
+LUCAS_IMG = "/lucas/img/lucas.webp"
+LUCAS_DEPOIS = "Assim que o pagamento for aprovado, o acesso chega no seu e-mail e aparece aqui nesta tela."
+
+
+def _checkouts_lucas() -> dict:  # noqa: C901
+    """Checkouts dos produtos do Lucas (chat Raio-X, spec 111 §18.4 e §18.6). Combo = bump na mesma cobrança (oferta própria na Cakto)."""
+    lt = dict(metodos=["pix", "credit_card"], tipo="Acesso imediato", ciclo="pagamento único", tema="lucas")
+    cks = {
+        "claude-code": {**lt, "nome": "Claude Code: do zero ao sistema no ar", "oferta": "38qa97p", "valor": 97.0, "preco": "R$ 97", "max_parcelas": 12,
+                        "img": "/ofertas/img/lt-claude-0.webp", "voltar": "/ofertas/claude-code/", "itens": ["claude"],
+                        "nota": "Guia em PDF com 12 capítulos. Pix ou até 12x no cartão. Garantia de 7 dias.",
+                        "recebe": ["Instalação em 5 minutos (Windows, Mac ou Linux)", "A fórmula do pedido que a IA acerta de primeira",
+                                   "Construir um sistema de verdade, do zero", "Publicar com o seu domínio", "Os 10 erros que todo iniciante comete"],
+                        "bump": {"slug": "claude-code-prompts", "nome": "100 prompts que fazem o trabalho da sua equipe", "preco": "R$ 27", "de": "R$ 97",
+                                 "texto": "Atendimento, vendas, marketing, financeiro e mais 6 áreas, prontos para copiar."}, "depois": LUCAS_DEPOIS},
+        "mentoria-whatsapp": {**lt, "nome": "Mentoria no WhatsApp com o Lucas Rangel", "oferta": "qddg2xq", "valor": 997.0, "preco": "R$ 997", "max_parcelas": 12,
+                              "tipo": "Mentoria", "img": LUCAS_IMG, "voltar": "/lucas/", "itens": [],
+                              "nota": "12x de R$ 99,70 no cartão ou Pix. Garantia de 7 dias.",
+                              "recebe": ["Grupo com o Lucas e a equipe para montar a sua IA", "Plataforma com as aulas gravadas", "Revisão do que você construir",
+                                         "Resposta em até 1 dia útil", "Acesso por e-mail logo depois do pagamento"],
+                              "bump": {"slug": "mentoria-whatsapp-agentes", **BUMP_AGENTES9},
+                              "depois": "Assim que o pagamento for aprovado, você recebe por e-mail o acesso à plataforma e a nossa equipe chama no WhatsApp para entrar no grupo."},
+        "acompanhamento": {**lt, "nome": "Acompanhamento no WhatsApp, 60 dias", "oferta": "m8uqa36", "valor": 197.0, "preco": "R$ 197", "max_parcelas": 12,
+                           "tipo": "Grupo privado", "img": LUCAS_IMG, "voltar": "/lucas/", "itens": [],
+                           "nota": "Grupo só seu com o Lucas e a equipe, por 60 dias. Pix ou até 12x.",
+                           "recebe": ["Grupo privado no WhatsApp: você, o Lucas e a equipe", "Dúvidas sobre o que você comprou, sem limite",
+                                      "Resposta em até 1 dia útil", "60 dias a partir da criação do grupo"],
+                           "depois": "Assim que o pagamento for aprovado, a nossa equipe cria o seu grupo e chama você no WhatsApp em até 1 dia útil."},
+        "software-house": {**lt, "nome": "Software house pronta", "oferta": "rbd355n", "valor": 9900.0, "preco": "R$ 9.900", "max_parcelas": 12,
+                           "tipo": "Código + marca + mentoria", "img": "/img/produtos/caixai/pdv.webp", "voltar": "/lucas/", "itens": [],
+                           "nota": "Pix ou até 12x no cartão. Instalação no seu servidor inclusa.",
+                           "recebe": ["Código-fonte de sistemas com IA instalados com a sua marca", "Gesthor (ERP com IA) pronto para revender",
+                                      "Mentoria para montar a oferta e vender", "Os primeiros contatos para você abordar", "Instalação no seu servidor e domínio"],
+                           "pos": "acompanhamento",
+                           "depois": "Assim que o pagamento for aprovado, a nossa equipe chama no WhatsApp em até 1 dia útil para pegar os acessos e começar."},
+        "kit-agentes": {**lt, "nome": "Kit 3 agentes de IA prontos", "oferta": "qbbutpw", "valor": 47.0, "preco": "R$ 47", "max_parcelas": 3,
+                        "img": "/ofertas/img/lt-agentes-0.webp", "voltar": "/ofertas/agentes-prontos/", "itens": ["agentes3"],
+                        "nota": "PDF com acesso imediato. Garantia de 7 dias.",
+                        "recebe": ["Atendente de WhatsApp", "Vendedor de follow-up", "Criador de conteúdo"], "depois": LUCAS_DEPOIS},
+        "pack-agentes": {**lt, "nome": "Pack 9 agentes de IA prontos", "oferta": "34dshbp", "valor": 197.0, "preco": "R$ 197", "max_parcelas": 12,
+                         "img": "/ofertas/img/lt-agentes-0.webp", "voltar": "/ofertas/agentes-prontos/", "itens": ["agentes9"],
+                         "nota": "PDF com acesso imediato. Garantia de 7 dias.", "recebe": ["Os 9 agentes que fazem o trabalho do dia a dia", "Instruções para colar no Claude, ChatGPT ou Gemini", "Acesso imediato no e-mail"],
+                         "depois": LUCAS_DEPOIS},
+        "prompts": {**lt, "nome": "100 prompts que fazem o trabalho da sua equipe", "oferta": "7hs2rmx", "valor": 27.0, "preco": "R$ 27", "max_parcelas": 3,
+                    "img": "/ofertas/img/lt-prompts-0.webp", "voltar": "/ofertas/prompts/", "itens": ["prompts"],
+                    "nota": "PDF com acesso imediato. Garantia de 7 dias.", "recebe": ["100 prompts em 10 áreas", "Quando usar cada um", "Funciona na versão grátis do ChatGPT e do Claude"],
+                    "depois": LUCAS_DEPOIS},
+    }
+    cks["claude-code"]["pos"] = "pack-agentes"
+    cks["claude-code-prompts"] = {**cks["claude-code"], "oferta": "3fp3mje", "valor": 124.0, "itens": ["claude", "prompts"], "extras": ["prompts"], "oculto": True}
+    cks["mentoria-whatsapp-agentes"] = {**cks["mentoria-whatsapp"], "oferta": "i3gmej4", "valor": 1194.0, "itens": ["agentes9"], "extras": ["agentes9"], "oculto": True}
     return cks
 
 
 CHECKOUTS = _checkouts()
+CHECKOUTS_LUCAS = CHECKOUTS
 # a API do checkout (checkout_api/) cobra pelo mesmo arquivo: preço da página = preço cobrado
 (Path(__file__).resolve().parent.parent / "checkout_api" / "ofertas.json").write_text(json.dumps(
-    {k: {c: v[c] for c in ("nome", "oferta", "valor", "metodos", "max_parcelas")} for k, v in CHECKOUTS.items()},
+    {k: {**{c: v[c] for c in ("nome", "oferta", "valor", "metodos", "max_parcelas")}, "itens": v.get("itens", []), "extras": v.get("extras", []), "pos": v.get("pos", ""),
+         "bump": (v.get("bump") or {}).get("slug", "")} for k, v in CHECKOUTS.items()},
     ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 
@@ -1001,8 +1068,29 @@ def ck(slug: str) -> str:
     return f"/checkout/{slug}/"
 
 
+def _bump_html(c: dict) -> str:
+    b = c.get("bump")
+    if not b:
+        return ""
+    return (f'<label class="ck-bump" for="ck-bump"><input id="ck-bump" type="checkbox"><span class="ck-bump-tx">'
+            f'<b>Sim, leva junto: {b["nome"]}</b><small>{b["texto"]}</small>'
+            f'<em><s>{b["de"]}</s> só {b["preco"]} a mais, nesta compra</em></span></label>')
+
+
+def _pos_html(c: dict) -> str:
+    pos = c.get("pos")
+    if not pos:
+        return ""
+    p = CHECKOUTS_LUCAS.get(pos) or {}
+    return (f'<div class="ck-pos" id="ck-pos" data-slug="{pos}"><span class="ck-tipo">Oferta só desta tela</span>'
+            f'<h3>{p.get("nome", "")}</h3><p>{p.get("nota", "")}</p>'
+            f'<button class="botao botao-primario ck-botao" type="button" id="ck-pos-botao">Quero por {p.get("preco", "")} com 1 clique</button>'
+            f'<button class="ck-pos-nao" type="button" id="ck-pos-nao">Não, obrigado</button><p class="ck-msg" id="ck-pos-msg" hidden></p>'
+            f'<div class="ck-pos-pix" id="ck-pos-pix" hidden><div class="ck-qr" id="ck-pos-qr"></div><div class="ck-copia"><input id="ck-pos-copia" readonly aria-label="Pix copia e cola"></div></div></div>')
+
+
 def checkout(slug: str, c: dict) -> str:
-    cor, escuro = TEMAS[slug]
+    cor, escuro = TEMAS.get(slug) or ({"lucas": ("#E0A84A", True)}.get(c.get("tema", "")) or TEMAS[slug.removesuffix("-agentes")])
     recebe = "".join(f"<li>{ic('check', 'icone icone-p')}{r}</li>" for r in c["recebe"])
     pix = "pix" in c["metodos"]
     abas = "".join(
@@ -1010,7 +1098,7 @@ def checkout(slug: str, c: dict) -> str:
         for k, (m, i, t) in enumerate([x for x in (("pix", "brilho", "Pix"), ("credit_card", "escudo", "Cartão")) if x[0] in c["metodos"]])
     )
     return f"""
-<section class="ck{' ck-escuro' if escuro else ''}" style="--ck:{cor}" data-produto="{slug}">
+<section class="ck{' ck-escuro' if escuro else ''}" style="--ck:{cor}" data-produto="{slug}"{f' data-bump="{c["bump"]["slug"]}"' if c.get("bump") else ""}{f' data-pos="{c["pos"]}"' if c.get("pos") else ""}>
   <div class="caixa ck-grade">
     <aside class="ck-resumo">
       <a class="voltar" href="{c['voltar']}">{ic("seta", "icone icone-p icone-volta")}Voltar ao {c['nome']}</a>
@@ -1051,6 +1139,7 @@ def checkout(slug: str, c: dict) -> str:
             </div>
             <div id="ck-parc-campo" hidden><label for="ck-parc">Parcelas</label><select id="ck-parc"></select></div>
           </div>
+          {_bump_html(c)}
           <div class="ck-total"><span>Total</span><strong id="ck-total">{c['preco']}</strong></div>
           <p class="ck-taxa" id="ck-taxa" hidden></p>
           <label class="ck-aceite"><input id="ck-aceite" type="checkbox"><span>Li e aceito a <a href="/privacidade/" target="_blank" rel="noopener">Política de privacidade</a>.</span></label>
@@ -1069,6 +1158,8 @@ def checkout(slug: str, c: dict) -> str:
         {ic("check", "icone icone-g")}
         <h2>Pagamento aprovado!</h2>
         <p>Enviamos a confirmação para <b id="ck-ok-email"></b>.</p>
+        <div class="ck-entregas" id="ck-entregas" hidden></div>
+        {_pos_html(c)}
       </div>
       <p class="ck-depois">{c['depois']}</p>
     </section>
@@ -1092,8 +1183,10 @@ if __name__ == "__main__":
     for _slug, _p in PRODUTOS.items():
         pagina(f"/produtos/{_slug}/", f"{_p['nome']}: {_p['categoria']} | Código-fonte | Rangel Tech", _p["lead"][:155], landing(_slug, _p))
     for _slug, _c in CHECKOUTS.items():
+        if _c.get("oculto"):
+            continue
         pagina(f"/checkout/{_slug}/", f"Comprar {_c['nome']} | Rangel Tech", f"Finalize a compra do {_c['nome']}.", checkout(_slug, _c),
-               cabeca='\n<meta name="robots" content="noindex">', scripts='\n<script src="https://cakto-sdk.pages.dev/cakto-sdk.min.js" defer></script>\n<script src="/assets/checkout.js?v=2" defer></script>')
+               cabeca='\n<meta name="robots" content="noindex">', scripts='\n<script src="https://cakto-sdk.pages.dev/cakto-sdk.min.js" defer></script>\n<script src="/assets/rastro.js?v=1" defer></script>\n<script src="/assets/checkout.js?v=3" defer></script>')
     pagina("/segmentos/", "Segmentos | Rangel Tech", "Soluções para varejo, alimentação, serviços, distribuição, educação e saúde.", segmentos)
     pagina("/empresa/", "A empresa | Rangel Tech", "Missão, valores, liderança e dados institucionais da Rangel Tech.", empresa)
     pagina("/contato/", "Contato | Rangel Tech", "Fale com um especialista da Rangel Tech.", contato)
