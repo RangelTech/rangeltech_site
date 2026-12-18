@@ -149,7 +149,7 @@ def pagina(rota: str, titulo: str, descricao: str, corpo: str, arquivo: str | No
 <meta property="og:url" content="{canon}">
 <meta property="og:image" content="https://rangeltech.net/img/simbolo.png">
 <link rel="stylesheet" href="/assets/estilo.css?v=7">{cabeca}
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://rangeltech.net/#empresa","name":"Rangel Tech","legalName":"RANGEL TECHNOLOGIA E INFORMACAO LTDA","taxID":"65.505.647/0001-10","url":"https://rangeltech.net","logo":"https://rangeltech.net/img/simbolo.png","image":"https://rangeltech.net/img/simbolo.png","description":"Software house, consultoria e suporte em tecnologia: plataformas de gestão e atendimento com IA, desenvolvimento sob medida, dados e sustentação.","email":"{EMAIL}","telephone":"+55 62 99967-1998","address":{{"@type":"PostalAddress","streetAddress":"Rua Jezuíno Francisco dos Santos, Qd. 05, Lt. 35, Setor Morada do Lago","addressLocality":"Trindade","addressRegion":"GO","postalCode":"75393-348","addressCountry":"BR"}},"areaServed":{{"@type":"Country","name":"Brasil"}},"openingHoursSpecification":[{{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"18:00"}}],"priceRange":"$$","founder":{{"@type":"Person","name":"Lucas Rangel","url":"https://ai.rangeltech.net"}}}}</script>
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://rangeltech.net/#empresa","name":"Rangel Tech","legalName":"RANGEL TECHNOLOGIA E INFORMACAO LTDA","taxID":"65.505.647/0001-10","url":"https://rangeltech.net","logo":"https://rangeltech.net/img/simbolo.png","image":"https://rangeltech.net/img/simbolo.png","description":"Software house, consultoria e suporte em tecnologia: plataformas de gestão e atendimento com IA, desenvolvimento sob medida, dados e sustentação.","email":"{EMAIL}","telephone":"+55 62 99967-1998","address":{{"@type":"PostalAddress","streetAddress":"Rua Jezuíno Francisco dos Santos, Qd. 05, Lt. 35, Setor Morada do Lago","addressLocality":"Trindade","addressRegion":"GO","postalCode":"75393-348","addressCountry":"BR"}},"areaServed":{{"@type":"Country","name":"Brasil"}},"openingHoursSpecification":[{{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"18:00"}}],"priceRange":"$$","founder":{{"@type":"Person","name":"Lucas Rangel","url":"https://lucas.rangeltech.net"}}}}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">{SIMBOLOS}</svg>
@@ -527,7 +527,7 @@ empresa = cabeca_pagina(
         <h3>Lucas Rangel</h3>
         <p>Com 20 anos de carreira em tecnologia, 12 deles dedicados à inteligência artificial, Lucas liderou projetos de engenharia de dados, plataformas de IA e sistemas de gestão para empresas de diferentes portes e setores.</p>
         <p>Na Rangel Tech, responde pela estratégia, pela arquitetura das plataformas e pelo relacionamento com os clientes. Também conduz um programa de mentoria individual em inteligência artificial para profissionais e empresários.</p>
-        <div class="acoes"><a class="botao botao-escuro" href="https://ai.rangeltech.net" target="_blank" rel="noopener">Mentoria com Lucas Rangel {ic("externo")}</a></div>
+        <div class="acoes"><a class="botao botao-escuro" href="/checkout/mentoria-whatsapp/">Mentoria com Lucas Rangel</a></div>
       </div>
     </div>
   </div>

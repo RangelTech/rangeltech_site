@@ -100,9 +100,9 @@ def pagina_lucas() -> None:
 <p class="bio"><b>Eu coloco IA rodando dentro da sua empresa.</b><br>12 anos de IA · Bradesco, Cielo, Drogasil · criador do Gesthor · pai de 3</p>
 <div class="chips"><span class="chip"><b>+50</b> empresas</span><span class="chip"><b>111</b> problemas resolvidos</span><span class="chip"><b>12</b> anos só com IA</span></div>
 <div class="lista">
-{lk('/diagnostico/', 'search', 'Diagnóstico grátis: quanto sua empresa perde no manual', '2 minutos · resultado na hora · sem custo', 'top pulso')}
+{lk('/diagnostico/', 'search', 'Descubra quanto dinheiro você está perdendo', 'Raio-X grátis · 2 minutos · resultado na hora', 'top pulso')}
 {lk('/lucas/implantacao/', 'workflow', 'IA rodando na sua empresa em 90 dias', 'Raio-X + implantação feita por mim e minha equipe')}
-{lk('https://ai.rangeltech.net/', 'compass', 'Mentoria: monte sua IA comigo', 'Pelo WhatsApp ou cara a cara · garantia de 7 dias')}
+{lk('/checkout/mentoria-whatsapp/', 'compass', 'Mentoria: monte sua IA comigo', 'Pelo WhatsApp ou cara a cara · garantia de 7 dias')}
 {lk('/lucas/7-processos/', 'file-down', 'PDF grátis: 7 processos que a IA assume amanhã', 'com prompt para testar hoje')}
 <p class="tit-lista">Comece hoje, gastando pouco</p>
 {lk('/ofertas/prompts/', 'file-text', '100 prompts que fazem o trabalho da sua equipe', 'R$ 27 · acesso na hora')}
@@ -149,7 +149,7 @@ def pagina_diagnostico() -> None:
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/lucas/img/hero.webp">
 <link rel="stylesheet" href="/diagnostico/raiox.css?v=6">
-<link rel="stylesheet" href="/diagnostico/stories.css?v=7">
+<link rel="stylesheet" href="/diagnostico/stories.css?v=8">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Service","name":"Raio-X de IA","provider":{{"@type":"Organization","name":"Rangel Tech","url":"https://rangeltech.net"}},"areaServed":"BR","description":"{desc}","offers":{{"@type":"Offer","price":"0","priceCurrency":"BRL"}}}}</script>
 </head>
 <body>
@@ -162,7 +162,7 @@ def pagina_diagnostico() -> None:
 <div class="st" id="st" hidden role="dialog" aria-modal="true" aria-label="Quem é o Lucas Rangel"></div>
 <script type="application/json" id="st-dados">{st_dados}</script>
 <script src="/assets/rastro.js?v=1" defer></script>
-<script src="/diagnostico/stories.js?v=5" defer></script>
+<script src="/diagnostico/stories.js?v=6" defer></script>
 <script src="/diagnostico/raiox.js?v=10" defer></script>
 </body>
 </html>

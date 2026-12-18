@@ -87,13 +87,19 @@ def dados(p: dict, cnpj: str) -> dict:
     caixa = lambda d: {"t": "caixinha", "txt": d["texto"], "nome": d["nome"], "q": d["cargo"], "ms": 9000}
     tela = lambda img, h, m, rot=0, foco="left center", alt="": {"t": "story", "print": img, "rot": rot, "foco": foco, "alt": alt or h, "tx": [["h", h], ["m", m]], "ms": 6500}
     return {"topicos": [
-        {"id": "eu", "nome": "Sobre mim", "capa": "/lucas/img/lucas-rosto.webp", "cards": [
+        {"id": "eu", "nome": "Sobre mim", "capa": "/diagnostico/st/familia-capa.webp", "cards": [
             {"t": "story", "fundo": "/img/lucas.webp", "pos": "center 30%", "local": "Goiânia, GO", "ms": 7000,
              "tx": [["t", "Lucas Rangel"], ["h", "Especialista em IA"], ["h", "Especialista em dados"], ["a", "Fundador da Rangel Tech"]]},
             {"t": "story", "fundo": "/lucas/img/lucas.webp", "onde": "topo", "ms": 6500,
              "tx": [["h", "20 anos em tecnologia."], ["a", "12 deles só com dados e IA."]]},
+            {"t": "story", "print": "/diagnostico/st/familia.webp", "rot": -2, "alt": "Família do Lucas", "ms": 6500,
+             "tx": [["t", "Pai de 3."], ["h", "Agora somos 5"]]},
+            {"t": "story", "print": "/diagnostico/st/casamento.webp", "rot": 2, "alt": "Casamento do Lucas", "ms": 6500,
+             "tx": [["h", "Casado com o amor da minha vida"]]},
+            {"t": "story", "print": "/diagnostico/st/fe.webp", "rot": -1, "alt": "Lucas Rangel", "ms": 7500,
+             "tx": [["a", "Sou de Deus"], ["m", "“A sabedoria dá vida ao seu possuidor.” Eclesiastes 7:12"]]},
             {"t": "story", "fundo": "/lucas/img/hero.webp", "pos": "center 20%", "ms": 7000,
-             "tx": [["t", "Pai de 3."], ["h", "Aqui quem te responde sou eu."], ["m", "Rangel Tech · CNPJ " + re.search(r"\d{2}\.\d{3}\.\d{3}/\d{4}-\d{2}", cnpj)[0]]]}]},
+             "tx": [["h", "Aqui quem te responde sou eu."], ["m", "Rangel Tech · CNPJ " + re.search(r"\d{2}\.\d{3}\.\d{3}/\d{4}-\d{2}", cnpj)[0]]]}]},
         {"id": "emp", "nome": "Empresas", "capa": "/lucas/logos/bradesco.png", "capaClara": True, "cards": [
             {"t": "story", "g": 1, "onde": "topo", "logos": logos[:meio], "ms": 6500, "tx": [["h", "Empresas por onde eu passei"]]},
             {"t": "story", "g": 1, "onde": "topo", "logos": logos[meio:], "ms": 6500, "tx": [["h", "De banco a empresa de bairro"]]}]},
