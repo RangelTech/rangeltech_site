@@ -193,7 +193,7 @@ def criar_app(client_id: str | None = None, client_secret: str | None = None, tr
         lead = {**j, "nome": nome, "respostas": resp, "origem": f"{str(j.get('url') or '')[:160]} · IP {ip}"}
         desc = (f"Raio-X de IA (grátis) com {nome}. WhatsApp: {tel}. Nota do lead: {n}/100. Caminho: {str(j.get('oferta') or '')[:100]}.\n\n"
                 + "\n".join(f"{raiox.ROTULOS.get(k, k)}: {(j.get('rotulos') or {}).get(k) or v}" for k, v in resp.items() if k in raiox.ROTULOS)
-                + "\n\nMarcado pelo chat rangeltech.net/lucas/diagnostico")
+                + "\n\nMarcado pelo chat rangeltech.net/diagnostico")
         try:
             ev = await asyncio.to_thread(agenda.marcar, inicio, f"Raio-X de IA · {nome}", desc, email, nome)
         except ValueError as e:

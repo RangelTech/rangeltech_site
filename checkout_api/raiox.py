@@ -1,4 +1,4 @@
-"""Chat Raio-X do Lucas (/lucas/diagnostico/): o que precisa de servidor (spec 111 §18).
+"""Chat Raio-X do Lucas (/diagnostico/): o que precisa de servidor (spec 111 §18).
 
 - IA (9Router do Gesthor, chave rt-site): ajustar a fala pronta, encaixar texto livre numa opção, responder dúvida e
   escrever "o que eu faria no seu lugar". Tudo com prazo curto: se falhar, o chat usa a fala pronta e segue.
@@ -298,7 +298,7 @@ class Meta:
         if email:
             ud["em"] = [_hash(email)]
         ev = {"event_name": nome, "event_time": int(time.time()), "event_id": _curto(ev_id, 64) or None, "action_source": "website",
-              "event_source_url": _curto(url, 300) or "https://rangeltech.net/lucas/diagnostico/", "user_data": ud,
+              "event_source_url": _curto(url, 300) or "https://rangeltech.net/diagnostico/", "user_data": ud,
               "custom_data": {k: v for k, v in (dados or {}).items() if isinstance(v, (str, int, float))}}
 
         def manda():

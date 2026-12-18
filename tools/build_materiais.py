@@ -15,7 +15,7 @@ RAIZ = Path(__file__).resolve().parent.parent / "public"
 SAIDA = RAIZ / "lucas" / "materiais"
 CHROME = os.environ.get("CHROME", r"C:\Program Files\Google\Chrome\Application\chrome.exe")
 HERO = (RAIZ / "lucas" / "img" / "hero.webp").as_uri()
-LINK = "rangeltech.net/lucas/diagnostico"
+LINK = "rangeltech.net/diagnostico"
 ZAP = "(62) 99967-1998"
 
 CSS = """

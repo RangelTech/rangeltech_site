@@ -1,4 +1,4 @@
-"""Gera os funis do Instagram (spec 109): /lucas/, /lucas/diagnostico/, /lucas/implantacao/ e /gesthor/.
+"""Gera os funis do Instagram (spec 109): /lucas/, /diagnostico/, /lucas/implantacao/ e /gesthor/.
 
 Uso: python tools/build_funis.py   (depois do build.py; escreve só nessas pastas)
 Estilo em public/funil/funil.css, comportamento em public/funil/funil.js.
@@ -99,7 +99,7 @@ def pagina_lucas() -> None:
 <p class="bio"><b>Eu coloco IA rodando dentro da sua empresa.</b><br>12 anos de IA · Bradesco, Cielo, Drogasil · criador do Gesthor · pai de 3</p>
 <div class="chips"><span class="chip"><b>+50</b> empresas</span><span class="chip"><b>111</b> problemas resolvidos</span><span class="chip"><b>12</b> anos só com IA</span></div>
 <div class="lista">
-{lk('/lucas/diagnostico/', 'search', 'Diagnóstico grátis: quanto sua empresa perde no manual', '2 minutos · resultado na hora · sem custo', 'top pulso')}
+{lk('/diagnostico/', 'search', 'Diagnóstico grátis: quanto sua empresa perde no manual', '2 minutos · resultado na hora · sem custo', 'top pulso')}
 {lk('/lucas/implantacao/', 'workflow', 'IA rodando na sua empresa em 90 dias', 'Raio-X + implantação feita por mim e minha equipe')}
 {lk('https://ai.rangeltech.net/', 'compass', 'Mentoria: monte sua IA comigo', 'Pelo WhatsApp ou cara a cara · garantia de 7 dias')}
 {lk('/lucas/7-processos/', 'file-down', 'PDF grátis: 7 processos que a IA assume amanhã', 'com prompt para testar hoje')}
@@ -121,8 +121,8 @@ def pagina_lucas() -> None:
     grava("/lucas/", doc("Lucas Rangel · IA rodando dentro da sua empresa", "Diagnóstico grátis, implantação de IA em 90 dias, mentoria e produtos de IA do Lucas Rangel.", corpo, og="/lucas/img/lucas.webp", canonical="/lucas/", classe="pg-links"))
 
 
-# =============================================================== /lucas/diagnostico/
-# Chat Raio-X de IA (spec 111 §18). A lógica fica em public/lucas/diagnostico/raiox.js; aqui só a casca.
+# =============================================================== /diagnostico/
+# Chat Raio-X de IA (spec 111 §18). A lógica fica em public/diagnostico/raiox.js; aqui só a casca.
 def pagina_diagnostico() -> None:
     imgs = ["01_clinica_carla.webp", "02_distribuidora_marcelo.webp", "05_lanchonete_aline.webp", "06_autocenter_sergio.webp",
             "08_agentes_fabio.webp", "09_claude_code_renata.webp", "04_mercadinho_rogerio.webp", "03_contabilidade_patricia.webp", "07_prompts_daniela.webp"]
@@ -137,12 +137,12 @@ def pagina_diagnostico() -> None:
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{titulo}</title>
 <meta name="description" content="{desc}">
-<link rel="canonical" href="https://rangeltech.net/lucas/diagnostico/">
+<link rel="canonical" href="https://rangeltech.net/diagnostico/">
 <meta name="theme-color" content="#0B0B0E">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{titulo}">
 <meta property="og:description" content="{desc}">
-<meta property="og:url" content="https://rangeltech.net/lucas/diagnostico/">
+<meta property="og:url" content="https://rangeltech.net/diagnostico/">
 <meta property="og:image" content="https://rangeltech.net/lucas/img/og-raiox.jpg">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
@@ -150,7 +150,7 @@ def pagina_diagnostico() -> None:
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/lucas/img/hero.webp">
-<link rel="stylesheet" href="/lucas/diagnostico/raiox.css?v=2">
+<link rel="stylesheet" href="/diagnostico/raiox.css?v=3">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Service","name":"Raio-X de IA","provider":{{"@type":"Organization","name":"Rangel Tech","url":"https://rangeltech.net"}},"areaServed":"BR","description":"{desc}","offers":{{"@type":"Offer","price":"0","priceCurrency":"BRL"}}}}</script>
 </head>
 <body>
@@ -172,11 +172,11 @@ def pagina_diagnostico() -> None:
 <button class="btn ouro" type="button" id="fecha-g">Voltar pro meu Raio-X</button>
 </aside>
 <script src="/assets/rastro.js?v=1" defer></script>
-<script src="/lucas/diagnostico/raiox.js?v=3" defer></script>
+<script src="/diagnostico/raiox.js?v=4" defer></script>
 </body>
 </html>
 """
-    grava("/lucas/diagnostico/", html)
+    grava("/diagnostico/", html)
 
 
 # =============================================================== /lucas/implantacao/
@@ -204,7 +204,7 @@ def painel_operacao() -> str:
 
 
 def pagina_implantacao() -> None:
-    cta = '<a class="btn btn-ac" href="/lucas/diagnostico/">Fazer meu diagnóstico grátis →</a>'
+    cta = '<a class="btn btn-ac" href="/diagnostico/">Fazer meu diagnóstico grátis →</a>'
     casos = "".join(
         f'<div class="caso rev"><span class="ramo">{r}</span><div class="res">{n}</div><b>{u}</b><p>{t}</p><blockquote>“{q}”<cite>{c}</cite></blockquote>{prova_zap(p, c)}</div>'
         for r, n, u, t, q, c, p in CASOS
@@ -234,7 +234,7 @@ def pagina_implantacao() -> None:
            ("Por que só 4 por mês?", "Porque eu participo de cada implantação. Sou eu e a minha equipe dentro da sua empresa.")]
     corpo = f"""<header class="topo"><div class="w"><a class="marca" href="/lucas/"><img src="/lucas/img/lucas-rosto.webp" alt=""><span>Lucas Rangel</span></a>
 <nav class="nav-links"><a href="#como">O que a IA faz</a><a href="#metodo">Método</a><a href="#casos">Casos</a><a href="#investimento">Investimento</a></nav>
-<a class="btn btn-ac btn-p" href="/lucas/diagnostico/">Diagnóstico grátis</a></div></header>
+<a class="btn btn-ac btn-p" href="/diagnostico/">Diagnóstico grátis</a></div></header>
 <section class="h2-heroi"><div class="w">
 <span class="mono">Implantação de IA · empresas de 5 a 200 pessoas</span>
 <h1 class="mega">Sua equipe para de fazer trabalho de robô. A IA assume.</h1>
@@ -262,7 +262,7 @@ def pagina_implantacao() -> None:
 <div class="vsl" id="vsl"><div><div class="play">{ic("play")}</div><b>Vídeo em breve</b></div></div></div></div></div></section>
 <section class="bloco alt" id="investimento"><div class="w"><span class="mono">Investimento</span><h2>O Raio-X é a porta.</h2><p class="sub">Se fizer sentido, ele vira desconto na implantação.</p>
 <div class="precos">
-<div class="preco rev"><h3>Raio-X de IA</h3><p class="nota">1 semana · o mapa do dinheiro</p><div class="v">R$ 997</div><p class="nota">100% abatido na implantação</p><ul><li>Entrevista com quem faz o trabalho</li><li>Custo de cada processo, em reais</li><li>Os 3 processos que a IA assume primeiro</li><li>Retorno esperado e prazo</li><li>Seu, mesmo se não seguir comigo</li></ul><a class="btn btn-sec" href="/lucas/diagnostico/">Começar pelo diagnóstico</a></div>
+<div class="preco rev"><h3>Raio-X de IA</h3><p class="nota">1 semana · o mapa do dinheiro</p><div class="v">R$ 997</div><p class="nota">100% abatido na implantação</p><ul><li>Entrevista com quem faz o trabalho</li><li>Custo de cada processo, em reais</li><li>Os 3 processos que a IA assume primeiro</li><li>Retorno esperado e prazo</li><li>Seu, mesmo se não seguir comigo</li></ul><a class="btn btn-sec" href="/diagnostico/">Começar pelo diagnóstico</a></div>
 <div class="preco dest rev"><span class="rot">Mais escolhido</span><h3>Implantação Acompanhada</h3><p class="nota">90 dias · IA rodando na operação</p><div class="de">R$ 18.000</div><div class="v">R$ 12.000</div><p class="nota">ou 12x no cartão · valor final definido no Raio-X</p><ul><li>Tudo do Raio-X</li><li>Agentes construídos para os seus processos</li><li>Ligação com WhatsApp, ERP, e-mail e planilhas</li><li>Equipe treinada e manual de operação</li><li>Painel de horas e dinheiro devolvidos</li><li>WhatsApp direto comigo e com a minha equipe</li></ul>{cta}</div>
 <div class="preco rev"><h3>Operação mensal</h3><p class="nota">depois da implantação</p><div class="v">R$ 1.500<small> a 3.000/mês</small></div><p class="nota">conforme o número de agentes</p><ul><li>Ajustes e novos fluxos todo mês</li><li>Monitoramento e correção</li><li>Relatório mensal de retorno</li><li>Prioridade no suporte</li></ul><a class="btn btn-sec" data-zap data-msg="Oi Lucas! Quero saber da operação mensal de IA." href="#">Falar no WhatsApp</a></div>
 </div>
@@ -271,7 +271,7 @@ def pagina_implantacao() -> None:
 <div class="faq">{''.join(f'<details><summary>{q}</summary><p>{r}</p></details>' for q, r in faq)}</div></div></div></section>
 <section class="final"><div class="w"><span class="escassez">4 implantações por mês</span><h2>Toda empresa vai ter IA.<br><em>Antes ou depois do seu concorrente?</em></h2><p class="lead" style="margin:0 auto 32px">Comece pelo diagnóstico grátis. 2 minutos para ver o número, 30 minutos comigo para ver o caminho.</p>{cta}</div></section>
 {RODAPE}
-<div class="fixo"><a class="btn btn-ac" href="/lucas/diagnostico/">Diagnóstico grátis →</a></div>"""
+<div class="fixo"><a class="btn btn-ac" href="/diagnostico/">Diagnóstico grátis →</a></div>"""
     grava("/lucas/implantacao/", doc("Implantação de IA na sua empresa em 90 dias · Lucas Rangel", "Raio-X de IA e implantação acompanhada: atendimento, pedidos, documentos, cobrança e relatórios rodando com IA em 90 dias.", corpo, og="/lucas/img/lucas.webp", canonical="/lucas/implantacao/", classe="pg-impl"))
 
 
@@ -392,7 +392,7 @@ def pagina_lt(slug: str, k: str) -> None:
 <div class="selos"><span>{ic("lock")}Pagamento seguro</span><span>{ic("credit-card")}Pix ou cartão</span><span>{ic("shield-check")}Garantia de 7 dias</span></div></div>
 <div class="garantia rev"><div class="sel">{ic("shield-check")}</div><div><h3>Não gostou? Devolvo 100%.</h3><p>Você tem 7 dias para testar. Se não fizer sentido, pede o reembolso direto na plataforma, sem pergunta.</p></div></div></div></section>
 <section class="bloco alt"><div class="w"><h2 class="rev centro">Perguntas</h2><div class="faq">{''.join(f'<details><summary>{q}</summary><p>{r}</p></details>' for q, r in c['faq'])}
-<details><summary>E se eu quiser a IA rodando sozinha na minha empresa?</summary><p>Aí é implantação: eu e a minha equipe colocamos a IA no seu WhatsApp, ERP e planilhas. Comece pelo <a href="/lucas/diagnostico/">diagnóstico gratuito</a>.</p></details></div></div></section>
+<details><summary>E se eu quiser a IA rodando sozinha na minha empresa?</summary><p>Aí é implantação: eu e a minha equipe colocamos a IA no seu WhatsApp, ERP e planilhas. Comece pelo <a href="/diagnostico/">diagnóstico gratuito</a>.</p></details></div></div></section>
 <section class="final"><div class="w"><h2>Comece hoje por <em>R$ {c['por']}.</em></h2><p class="lead" style="margin:0 auto 28px">Acesso na hora. Garantia de 7 dias.</p>{btn}</div></section>
 {RODAPE}<div class="fixo">{btn}</div>"""
     grava(f"/ofertas/{slug}/", doc(f"{c['titulo']} · Lucas Rangel", re_tags(c['lead']), corpo, cor=c['cor'][0], cor2=c['cor'][1], og=f"/ofertas/img/{c['img']}-0.webp", canonical=f"/ofertas/{slug}/"))
@@ -403,7 +403,7 @@ def pagina_processos() -> None:
     imgs = "".join(f'<img src="/ofertas/img/lt-processos-{i}.webp" alt="" width="744" height="1052">' for i in range(3))
     itens = ["Responder WhatsApp", "Digitar pedido no sistema", "Follow-up de orçamento", "Lançar nota, boleto e extrato",
              "Cobrar quem atrasou", "Montar o relatório do mês", "Responder “quanto vendeu hoje?”"]
-    corpo = f"""<header class="topo"><div class="w"><a class="marca" href="/lucas/"><img src="/lucas/img/lucas-rosto.webp" alt=""><span>Lucas Rangel</span></a><a class="btn btn-ac btn-p" href="/lucas/diagnostico/">Diagnóstico grátis</a></div></header>
+    corpo = f"""<header class="topo"><div class="w"><a class="marca" href="/lucas/"><img src="/lucas/img/lucas-rosto.webp" alt=""><span>Lucas Rangel</span></a><a class="btn btn-ac btn-p" href="/diagnostico/">Diagnóstico grátis</a></div></header>
 <section class="heroi"><div class="w g">
 <div><span class="selo">Material gratuito</span><h1 class="grande">7 processos que a IA <em>assume</em> na sua empresa amanhã.</h1>
 <p class="lead">Quanto cada um custa hoje, como a IA faz, um prompt para você testar ainda hoje e como fica quando roda sozinho.</p>
@@ -414,7 +414,7 @@ def pagina_processos() -> None:
 <div class="card rev"><div class="emo">R$</div><h3>Tabela de custo</h3><p>Quanto cada processo tira do seu caixa por mês. Na empresa típica: <b>43 horas por semana</b>.</p></div></div></div></section>
 <section class="bloco alt"><div class="w"><h2 class="rev centro">Testou e funcionou? <em>Próximo passo:</em></h2>
 <div class="vitrine" style="margin-top:28px">
-<a class="prod rev" href="/lucas/diagnostico/"><div class="tx"><b>Diagnóstico grátis</b><span>2 minutos para saber quanto a sua empresa perde no manual e por onde começar.</span><em>grátis · resultado na hora</em></div></a>
+<a class="prod rev" href="/diagnostico/"><div class="tx"><b>Diagnóstico grátis</b><span>2 minutos para saber quanto a sua empresa perde no manual e por onde começar.</span><em>grátis · resultado na hora</em></div></a>
 <a class="prod rev" href="/ofertas/prompts/"><div class="tx"><b>100 prompts da equipe</b><span>Atendimento, vendas, financeiro, RH e mais, prontos para copiar.</span><em>R$ 27</em></div></a>
 <a class="prod rev" href="/lucas/implantacao/"><div class="tx"><b>IA rodando em 90 dias</b><span>Eu e a minha equipe colocamos os 7 processos rodando sozinhos.</span><em>a partir do Raio-X</em></div></a>
 </div></div></section>
@@ -475,7 +475,7 @@ def pagina_vitrine() -> None:
             card("/ofertas/recepcionista/", "/ofertas/img/recep-clinica.webp", "Recepcionista de IA", "Atende, agenda e responde no seu WhatsApp, 24 horas.", "a partir de R$ 29,90/mês"),
             card("https://gesthor.rangeltech.net/", "/img/gesthor-tela.webp", "Gesthor", "Caixa, nota fiscal, Pix, delivery e um Sócio de IA para a sua loja.", "R$ 129,90/mês · 3 dias grátis"),
             card("/lucas/implantacao/", "/lucas/img/lucas.webp", "Implantação de IA na sua empresa", "Eu e a minha equipe colocamos a IA rodando na sua operação em 90 dias.", "diagnóstico grátis")]
-    corpo = f"""<header class="topo"><div class="w"><a class="marca" href="/lucas/"><img src="/lucas/img/lucas-rosto.webp" alt=""><span>Lucas Rangel</span></a><a class="btn btn-ac btn-p" href="/lucas/diagnostico/">Diagnóstico grátis</a></div></header>
+    corpo = f"""<header class="topo"><div class="w"><a class="marca" href="/lucas/"><img src="/lucas/img/lucas-rosto.webp" alt=""><span>Lucas Rangel</span></a><a class="btn btn-ac btn-p" href="/diagnostico/">Diagnóstico grátis</a></div></header>
 <section class="heroi" style="padding-bottom:20px"><div class="w centro"><span class="selo">Loja do Lucas Rangel</span><h1 class="grande">IA para usar <em>hoje</em>, do jeito mais barato.</h1>
 <p class="lead">Comece com um produto de R$ 27 ou ponha uma ferramenta pronta para trabalhar no seu WhatsApp. Quando quiser a IA rodando sozinha na empresa, a gente implanta.</p></div></section>
 <section class="bloco" style="padding-top:30px"><div class="w"><h2 class="rev">Aprenda e use IA <em>agora</em></h2><div class="vitrine">{''.join(lucas)}</div></div></section>
