@@ -31,7 +31,7 @@ def doc(titulo: str, desc: str, corpo: str, *, cor: str = "#18181b", cor2: str =
 <link rel="canonical" href="https://rangeltech.net{canonical}"><meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/img/simbolo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/funil/funil.css"><style>:root{{--ac:{cor};--ac-2:{cor2}}}</style></head>
 <body{pix}{cls}>
 {corpo}
@@ -165,63 +165,99 @@ def pagina_diagnostico() -> None:
 
 
 # =============================================================== /lucas/implantacao/
+def painel_operacao() -> str:
+    """Painel de exemplo da operação com IA (HTML puro): mostra o produto funcionando, não um ícone."""
+    semanas = [22, 31, 38, 44, 52, 61, 66, 74, 79, 85, 91, 96]
+    barras = "".join(f'<i style="height:{v}%"></i>' for v in semanas)
+    feed = [("09:42", "Atendimento", "Agendou consulta para Mariana S. às 15h e confirmou no WhatsApp"),
+            ("09:38", "Pedidos", "Leu o áudio do cliente Mercado Bom Preço e lançou pedido #4821 no ERP"),
+            ("09:31", "Financeiro", "Conciliou 37 lançamentos do extrato do Itaú. 2 aguardam revisão"),
+            ("09:20", "Vendas", "Retomou 6 orçamentos parados há mais de 3 dias"),
+            ("08:00", "Relatório", "Enviou o resumo de ontem ao dono: R$ 18.420 em vendas, +12%")]
+    itens = "".join(f'<li><time>{h}</time><span class="tag-ag">{a}</span><p>{t}</p></li>' for h, a, t in feed)
+    menu = "".join(f'<span class="{"on" if i == 0 else ""}">{ic(n, "i-s")}{t}</span>' for i, (n, t) in enumerate(
+        [("layout-grid", "Visão geral"), ("message-circle", "Atendimento"), ("package", "Pedidos"), ("wallet", "Financeiro"), ("chart-column", "Relatórios")]))
+    return f"""<div class="app rev" aria-label="Exemplo do painel da operação com IA">
+<div class="app-bar"><span class="pts"><i></i><i></i><i></i></span><span class="app-tit">Operação com IA · Clínica Vida</span><span class="vivo">Ao vivo</span></div>
+<div class="app-corpo"><nav class="app-menu">{menu}</nav>
+<div class="app-main">
+<div class="kpis"><div><span>Mensagens respondidas hoje</span><b>1.284</b><em>+18% vs. ontem</em></div><div><span>Horas devolvidas no mês</span><b>312 h</b><em>≈ 2 pessoas</em></div>
+<div><span>Pedidos lançados</span><b>486</b><em>0 digitados à mão</em></div><div><span>Tempo de resposta</span><b>14 s</b><em>era 2 h 40 min</em></div></div>
+<div class="app-g"><div class="app-card"><div class="app-card-t">Horas devolvidas por semana</div><div class="graf">{barras}</div><div class="graf-x"><span>Sem. 1</span><span>Sem. 12</span></div></div>
+<div class="app-card"><div class="app-card-t">Atividade dos agentes</div><ul class="feed">{itens}</ul></div></div>
+</div></div></div>"""
+
+
 def pagina_implantacao() -> None:
     cta = '<a class="btn btn-ac" href="/lucas/diagnostico/">Fazer meu diagnóstico grátis →</a>'
     casos = "".join(
         f'<div class="caso rev"><span class="ramo">{r}</span><div class="res">{n}</div><b>{u}</b><p>{t}</p><blockquote>“{q}”<cite>{c}</cite></blockquote>{prova_zap(p, c)}</div>'
         for r, n, u, t, q, c, p in CASOS
     )
-    assume = [("message-circle", "Atendimento no WhatsApp", "Responde, agenda, faz orçamento e passa para um humano só quando precisa. 24 horas."),
-              ("scan-text", "Pedido, nota e documento", "Lê áudio, foto, PDF e planilha e lança no seu sistema. Ninguém mais digita."),
-              ("trending-up", "Vendas e follow-up", "Chama o lead que esfriou, cobra o orçamento parado e avisa o vendedor na hora certa."),
-              ("wallet", "Financeiro e cobrança", "Concilia, cobra o atrasado com educação e te manda o resumo do dia."),
-              ("chart-column", "Relatório que ninguém fazia", "Você pergunta em português e recebe o número. Todo dia às 8h, no seu WhatsApp."),
-              ("settings", "O jeito da sua empresa", "Treinada com os seus processos, preços e regras. Roda no seu ambiente, com os seus dados.")]
-    corpo = f"""<header class="topo"><div class="w"><a class="marca" href="/lucas/"><img src="/lucas/img/lucas-rosto.webp" alt=""><span>Lucas Rangel</span></a><a class="btn btn-ac btn-p" href="/lucas/diagnostico/">Diagnóstico grátis</a></div></header>
-<section class="heroi"><div class="w g">
-<div><span class="selo">Implantação de IA · empresas de 5 a 200 pessoas</span>
-<h1 class="grande">Sua empresa está pagando salário para fazer <em>trabalho de robô.</em></h1>
-<p class="lead">Eu entro na sua empresa, encontro onde o dinheiro está vazando e deixo a <b>IA rodando dentro da operação em 90 dias</b>: atendimento, pedido, documento, cobrança e relatório. A mesma IA que já coloquei para rodar em Bradesco, Cielo e Drogasil.</p>
-<div class="acoes">{cta}<a class="btn btn-sec" href="#como">Como funciona</a></div>
-<p class="mini">Diagnóstico de 30 min, sem custo · 4 implantações por mês</p></div>
-<div class="foto-heroi rev"><img src="/lucas/img/lucas.webp" alt="Lucas Rangel" width="800" height="1000"><div class="tag"><b>12 anos</b> só com inteligência artificial</div></div>
+    bento = f"""<div class="bento">
+<div class="tile t-lg rev"><div class="tile-tx"><span class="mono">01 · Atendimento</span><h3>Responde, agenda e vende no WhatsApp. 24 horas.</h3><p>Passa para uma pessoa só quando é negociação, reclamação ou exceção.</p></div>
+<div class="chat"><div class="msg cli">Oi, vocês têm horário amanhã à tarde?</div><div class="msg ia">Temos sim: 15h com a Dra. Ana ou 16h30 com o Dr. Paulo. Qual prefere?</div><div class="msg cli">15h</div><div class="msg ia">Confirmado: amanhã, 15h, com a Dra. Ana. Te lembro 2 horas antes.</div></div></div>
+<div class="tile t-lg rev"><div class="tile-tx"><span class="mono">02 · Documentos</span><h3>Lê nota, boleto e extrato e lança sozinha.</h3></div>
+<div class="doc"><div class="doc-arq">{ic("file-text", "i-s")}nota_fornecedor_4821.pdf</div><dl><div><dt>Fornecedor</dt><dd>Distribuidora Centro-Oeste</dd></div><div><dt>Valor</dt><dd>R$ 4.280,00</dd></div><div><dt>Vencimento</dt><dd>22/12</dd></div><div><dt>Categoria</dt><dd>Mercadoria</dd></div></dl><div class="doc-ok">{ic("check", "i-s")}Lançado no contas a pagar</div></div></div>
+<div class="tile rev"><div class="tile-tx"><span class="mono">03 · Vendas</span><h3>Follow-up até o cliente responder.</h3></div>
+<div class="seq"><span><b>Dia 1</b>Lembrete do orçamento</span><span><b>Dia 3</b>Condição nova</span><span><b>Dia 7</b>Última chamada</span><span class="ok"><b>Respondeu</b>Vendedor avisado</span></div></div>
+<div class="tile rev"><div class="tile-tx"><span class="mono">04 · Financeiro</span><h3>Cobra no tom certo e dá baixa sozinha.</h3></div>
+<div class="cob"><div><span>João P.</span><em class="pago">Pago</em></div><div><span>Ana R.</span><em class="lemb">Lembrete enviado</em></div><div><span>Mercado Sol</span><em class="acordo">Acordo em 3x</em></div></div></div>
+<div class="tile rev"><div class="tile-tx"><span class="mono">05 · Gestão</span><h3>O número da empresa chega no seu WhatsApp às 8h.</h3><p>E você pergunta o que quiser, em português, a qualquer hora.</p></div>
+<div class="chat"><div class="msg ia">Bom dia! Ontem: <b>R$ 18.420</b> em vendas (+12%). Estoque de embalagem acaba em 4 dias.</div><div class="msg cli">Quem está atrás da meta?</div><div class="msg ia">O Carlos, com 61%. Os outros passam de 80%.</div></div></div>
+</div>"""
+    passos = [("Semana 1", "Raio-X", "Entrevisto quem faz o trabalho, meço o tempo de cada processo e calculo quanto cada um custa."),
+              ("Semana 2", "Escolha", "Você recebe o mapa: os 3 processos que mais devolvem dinheiro e o retorno esperado de cada um."),
+              ("Semanas 3 a 10", "Construção", "Minha equipe monta os agentes, liga no seu WhatsApp, ERP e planilhas e testa com o seu time."),
+              ("Semanas 11 e 12", "Operação", "IA no ar, equipe treinada e painel com as horas e o dinheiro devolvidos.")]
+    linha = "".join(f'<li class="rev"><span class="mono">{i+1:02d}</span><div><small>{s}</small><h3>{t}</h3><p>{d}</p></div></li>' for i, (s, t, d) in enumerate(passos))
+    faq = [("Minha empresa é pequena. Serve?", "Se você tem pelo menos uma pessoa passando o dia em tarefa repetitiva, serve. O Raio-X mostra se a conta fecha antes de qualquer investimento grande."),
+           ("Preciso trocar meu sistema?", "Não. A IA trabalha em cima do que você já usa: WhatsApp, ERP, planilha, e-mail. Se não houver integração pronta, a gente constrói."),
+           ("Meus dados ficam seguros?", "Ficam no seu ambiente. Para dado sensível, a IA pode rodar no seu próprio servidor, sem nada sair da empresa."),
+           ("E se a IA errar?", "Ação sensível (pagar, cancelar, emitir) passa por aprovação humana. Tudo que o agente faz fica registrado."),
+           ("Quanto tempo até ver resultado?", "O primeiro processo costuma entrar no ar entre a 4ª e a 6ª semana. Em 90 dias os 3 processos escolhidos estão rodando."),
+           ("Por que só 4 por mês?", "Porque eu participo de cada implantação. Sou eu e a minha equipe dentro da sua empresa.")]
+    corpo = f"""<header class="topo"><div class="w"><a class="marca" href="/lucas/"><img src="/lucas/img/lucas-rosto.webp" alt=""><span>Lucas Rangel</span></a>
+<nav class="nav-links"><a href="#como">O que a IA faz</a><a href="#metodo">Método</a><a href="#casos">Casos</a><a href="#investimento">Investimento</a></nav>
+<a class="btn btn-ac btn-p" href="/lucas/diagnostico/">Diagnóstico grátis</a></div></header>
+<section class="h2-heroi"><div class="w">
+<span class="mono">Implantação de IA · empresas de 5 a 200 pessoas</span>
+<h1 class="mega">Sua equipe para de fazer trabalho de robô. A IA assume.</h1>
+<div class="h2-g"><p class="lead">Eu entro na sua empresa, acho onde o dinheiro está vazando e deixo a IA rodando dentro da operação em 90 dias: atendimento, pedido, documento, cobrança e relatório.</p>
+<div><div class="acoes">{cta}<a class="btn btn-sec" href="#metodo">Ver o método</a></div><p class="mini">Diagnóstico de 30 min, sem custo · 4 implantações por mês</p></div></div>
+{painel_operacao()}
+<p class="nota-painel">Exemplo de painel de uma clínica depois da implantação.</p>
 </div></section>
-<section class="faixa-logos"><div class="w"><p>IA que eu já coloquei na operação de</p>{logos_html()}</div></section>
-<section class="bloco"><div class="w centro"><h2 class="rev">Veja em 3 minutos <em>como eu faço.</em></h2><p class="sub rev">Do diagnóstico à IA rodando, com casos reais.</p>
-<div class="vsl rev" id="vsl"><div><div class="play">{ic("play")}</div><b>Vídeo em breve</b></div></div></div></section>
-<section class="bloco alt"><div class="w"><h2 class="rev">Toda empresa que roda no manual <em>perde dinheiro todo dia.</em></h2><p class="sub rev">Você não precisa de mais um curso de IA nem de um ChatGPT aberto numa aba. Precisa de IA trabalhando.</p>
+<section class="faixa-logos"><div class="w"><p>A mesma IA que eu já coloquei na operação de</p>{logos_html()}</div></section>
+<section class="bloco"><div class="w"><div class="split">
+<div><span class="mono">O problema</span><h2>Toda empresa que roda no manual perde dinheiro todo dia.</h2><p class="sub">Você não precisa de mais um curso de IA nem de um ChatGPT aberto numa aba. Precisa de IA trabalhando.</p></div>
 <div class="dor"><div class="card ruim rev"><h3>Hoje</h3><ul><li>3 pessoas respondendo WhatsApp e o cliente ainda espera</li><li>Pedido digitado na mão, com erro, toda semana</li><li>Lead que esfriou porque ninguém chamou de volta</li><li>Relatório que só sai quando você cobra</li><li>A empresa só funciona com você lá</li></ul></div>
-<div class="card bom rev"><h3>Depois da implantação</h3><ul><li>A IA atende, agenda e vende 24 horas</li><li>Pedido, nota e documento lançados sozinhos</li><li>Follow-up automático até o cliente responder</li><li>Número da empresa no seu WhatsApp às 8h</li><li>Sua equipe fazendo o que dá dinheiro</li></ul></div></div></div></section>
-<section class="bloco" id="como"><div class="w"><h2 class="rev">O que a IA <em>assume</em> na sua empresa</h2><p class="sub rev">Cada empresa é diferente. No Raio-X a gente escolhe os processos que pagam a implantação primeiro.</p>
-<div class="grade">{''.join(f'<div class="card rev"><div class="emo">{ic(e)}</div><h3>{t}</h3><p>{d}</p></div>' for e, t, d in assume)}</div></div></section>
-<section class="bloco alt"><div class="w"><h2 class="rev">O método: <em>4 etapas, 90 dias.</em></h2><p class="sub rev">Escalar processo errado com IA é caos automatizado. Por isso eu começo pelo Raio-X.</p>
-<div class="passos">
-<div class="card rev"><div class="n">Semana 1</div><h3>Raio-X</h3><p>Eu entrevisto quem faz o trabalho, meço o tempo de cada processo e calculo quanto cada um custa.</p></div>
-<div class="card rev"><div class="n">Semana 2</div><h3>Escolha</h3><p>Você recebe o mapa: os 3 processos que mais devolvem dinheiro, o que a IA faz em cada um e o retorno esperado.</p></div>
-<div class="card rev"><div class="n">Semanas 3 a 10</div><h3>Construção</h3><p>Minha equipe monta os agentes, liga no seu WhatsApp, ERP e planilhas, e testa com o seu time.</p></div>
-<div class="card rev"><div class="n">Semanas 11 e 12</div><h3>Operação</h3><p>IA no ar, equipe treinada e painel com as horas e o dinheiro devolvidos. Daí em diante, a gente acompanha.</p></div>
-</div></div></section>
-<section class="bloco"><div class="w"><h2 class="rev">Quem já <em>tirou a empresa do manual</em></h2><p class="sub rev">Resultados de clientes. Nome da empresa só com autorização.</p><div class="casos">{casos}</div></div></section>
-<section class="bloco alt"><div class="w"><div class="numeros"><div class="rev"><b>+50</b><span>empresas atendidas</span></div><div class="rev"><b>111</b><span>problemas resolvidos com IA</span></div><div class="rev"><b>12 anos</b><span>só com inteligência artificial</span></div><div class="rev"><b>150+</b><span>artigos técnicos publicados</span></div></div></div></section>
-<section class="bloco" id="investimento"><div class="w"><h2 class="rev centro">Investimento</h2><p class="sub rev centro">O Raio-X é a porta. Se fizer sentido, ele vira desconto na implantação.</p>
+<div class="card bom rev"><h3>Depois da implantação</h3><ul><li>A IA atende, agenda e vende 24 horas</li><li>Pedido, nota e documento lançados sozinhos</li><li>Follow-up automático até o cliente responder</li><li>Número da empresa no seu WhatsApp às 8h</li><li>Sua equipe fazendo o que dá dinheiro</li></ul></div></div></div></div></section>
+<section class="bloco alt" id="como"><div class="w"><span class="mono">O que a IA assume</span><h2>Cinco frentes. Você escolhe por onde começar.</h2><p class="sub">No Raio-X a gente escolhe os processos que pagam a implantação primeiro.</p>{bento}</div></section>
+<section class="bloco" id="metodo"><div class="w"><div class="split">
+<div><span class="mono">Método</span><h2>4 etapas, 90 dias.</h2><p class="sub">Escalar processo errado com IA é caos automatizado. Por isso eu começo pelo Raio-X.</p>{cta}</div>
+<ol class="linha">{linha}</ol></div></div></section>
+<section class="bloco alt" id="casos"><div class="w"><span class="mono">Casos</span><h2>Quem já tirou a empresa do manual.</h2><p class="sub">Resultados de clientes. Nome da empresa só com autorização.</p><div class="casos">{casos}</div>
+<div class="numeros" style="margin-top:40px"><div class="rev"><b>+50</b><span>empresas atendidas</span></div><div class="rev"><b>111</b><span>problemas resolvidos com IA</span></div><div class="rev"><b>12 anos</b><span>só com inteligência artificial</span></div><div class="rev"><b>150+</b><span>artigos técnicos publicados</span></div></div></div></section>
+<section class="bloco"><div class="w"><div class="fundador">
+<div class="foto rev"><img src="/lucas/img/lucas.webp" alt="Lucas Rangel" width="800" height="1000" loading="lazy"></div>
+<div class="rev"><span class="mono">Quem implanta</span><h2>Lucas Rangel</h2>
+<p class="citacao">“Eu não vendo curso nem ferramenta. Eu entro na sua empresa com a minha equipe e só saio quando a IA está rodando e a conta fecha.”</p>
+<ul class="cred"><li><b>12 anos</b> só com inteligência artificial</li><li><b>Bradesco, Cielo e Drogasil</b> com IA na operação</li><li><b>Criador do Gesthor</b>, sistema com IA que emite nota nos 27 estados</li><li><b>+50 empresas</b> atendidas, de clínica a distribuidora</li></ul>
+<div class="vsl" id="vsl"><div><div class="play">{ic("play")}</div><b>Vídeo em breve</b></div></div></div></div></div></section>
+<section class="bloco alt" id="investimento"><div class="w"><span class="mono">Investimento</span><h2>O Raio-X é a porta.</h2><p class="sub">Se fizer sentido, ele vira desconto na implantação.</p>
 <div class="precos">
 <div class="preco rev"><h3>Raio-X de IA</h3><p class="nota">1 semana · o mapa do dinheiro</p><div class="v">R$ 997</div><p class="nota">100% abatido na implantação</p><ul><li>Entrevista com quem faz o trabalho</li><li>Custo de cada processo, em reais</li><li>Os 3 processos que a IA assume primeiro</li><li>Retorno esperado e prazo</li><li>Seu, mesmo se não seguir comigo</li></ul><a class="btn btn-sec" href="/lucas/diagnostico/">Começar pelo diagnóstico</a></div>
 <div class="preco dest rev"><span class="rot">Mais escolhido</span><h3>Implantação Acompanhada</h3><p class="nota">90 dias · IA rodando na operação</p><div class="de">R$ 18.000</div><div class="v">R$ 12.000</div><p class="nota">ou 12x no cartão · valor final definido no Raio-X</p><ul><li>Tudo do Raio-X</li><li>Agentes construídos para os seus processos</li><li>Ligação com WhatsApp, ERP, e-mail e planilhas</li><li>Equipe treinada e manual de operação</li><li>Painel de horas e dinheiro devolvidos</li><li>WhatsApp direto comigo e com a minha equipe</li></ul>{cta}</div>
 <div class="preco rev"><h3>Operação mensal</h3><p class="nota">depois da implantação</p><div class="v">R$ 1.500<small> a 3.000/mês</small></div><p class="nota">conforme o número de agentes</p><ul><li>Ajustes e novos fluxos todo mês</li><li>Monitoramento e correção</li><li>Relatório mensal de retorno</li><li>Prioridade no suporte</li></ul><a class="btn btn-sec" data-zap data-msg="Oi Lucas! Quero saber da operação mensal de IA." href="#">Falar no WhatsApp</a></div>
 </div>
 <div class="garantia rev"><div class="sel">{ic("shield-check")}</div><div><h3>Se eu não achar um processo que pague a implantação, eu digo para você não fazer.</h3><p>E você fica com o mapa do Raio-X do mesmo jeito. Eu só implanto onde a conta fecha.</p></div></div></div></section>
-<section class="bloco alt"><div class="w"><h2 class="rev centro">Perguntas</h2><div class="faq">
-<details><summary>Minha empresa é pequena. Serve?</summary><p>Se você tem pelo menos uma pessoa passando o dia em tarefa repetitiva, serve. O Raio-X mostra se a conta fecha antes de qualquer investimento grande.</p></details>
-<details><summary>Preciso trocar meu sistema?</summary><p>Não. A IA trabalha em cima do que você já usa: WhatsApp, ERP, planilha, e-mail. Se não houver integração pronta, a gente constrói.</p></details>
-<details><summary>Meus dados ficam seguros?</summary><p>Ficam no seu ambiente. Para dado sensível, a IA pode rodar no seu próprio servidor, sem nada sair da empresa.</p></details>
-<details><summary>E se a IA errar?</summary><p>Ação sensível (pagar, cancelar, emitir) passa por aprovação humana. Tudo que o agente faz fica registrado.</p></details>
-<details><summary>Quanto tempo até ver resultado?</summary><p>O primeiro processo costuma entrar no ar entre a 4ª e a 6ª semana. Em 90 dias os 3 processos escolhidos estão rodando.</p></details>
-<details><summary>Por que só 4 por mês?</summary><p>Porque eu participo de cada implantação. Não é robô vendendo curso: sou eu e a minha equipe dentro da sua empresa.</p></details>
-</div></div></section>
-<section class="final"><div class="w"><span class="escassez">4 implantações por mês</span><h2>Toda empresa vai ter IA.<br><em>Antes ou depois do seu concorrente?</em></h2><p class="lead" style="margin:0 auto 28px">Comece pelo diagnóstico grátis. 2 minutos para ver o número, 30 minutos comigo para ver o caminho.</p>{cta}</div></section>
+<section class="bloco"><div class="w"><div class="split"><div><span class="mono">Perguntas</span><h2>O que todo dono pergunta antes.</h2><p class="sub">Ficou outra dúvida? <a href="#" data-zap data-msg="Oi Lucas! Tenho uma dúvida sobre a implantação de IA.">Fala comigo no WhatsApp</a>.</p></div>
+<div class="faq">{''.join(f'<details><summary>{q}</summary><p>{r}</p></details>' for q, r in faq)}</div></div></div></section>
+<section class="final"><div class="w"><span class="escassez">4 implantações por mês</span><h2>Toda empresa vai ter IA.<br><em>Antes ou depois do seu concorrente?</em></h2><p class="lead" style="margin:0 auto 32px">Comece pelo diagnóstico grátis. 2 minutos para ver o número, 30 minutos comigo para ver o caminho.</p>{cta}</div></section>
 {RODAPE}
 <div class="fixo"><a class="btn btn-ac" href="/lucas/diagnostico/">Diagnóstico grátis →</a></div>"""
-    grava("/lucas/implantacao/", doc("Implantação de IA na sua empresa em 90 dias · Lucas Rangel", "Raio-X de IA e implantação acompanhada: atendimento, pedidos, documentos, cobrança e relatórios rodando com IA em 90 dias.", corpo, og="/lucas/img/lucas.webp", canonical="/lucas/implantacao/"))
+    grava("/lucas/implantacao/", doc("Implantação de IA na sua empresa em 90 dias · Lucas Rangel", "Raio-X de IA e implantação acompanhada: atendimento, pedidos, documentos, cobrança e relatórios rodando com IA em 90 dias.", corpo, og="/lucas/img/lucas.webp", canonical="/lucas/implantacao/", classe="pg-impl"))
 
 
 # =============================================================== /gesthor/ (link da bio do @gesthor)
