@@ -126,14 +126,81 @@ def contexto_txt(ctx: dict) -> str:
     return "; ".join(partes)
 
 
+# ------------------------------------------------------------------ loop agêntico leve: gera, revisa por regra, refaz 1 vez
+# Um harness completo (Cérebro/Sócio) leva dezenas de segundos; o quiz precisa de 1 a 3 s. Então: a IA gera, o revisor
+# abaixo confere as regras da casa em código (rápido e sem custo), e se algo falhar a IA refaz uma vez com a crítica.
+# Falhou de novo: vale o texto pronto.
+TERCEIROS = re.compile(r"\b(freela\w*|terceiriz\w*|outra empresa|consultori[ao] externa|contrat\w+ (um|uma) (dev|programador|desenvolvedor|agência|empresa)|chatgpt|gemini|copilot|zapier|make\.com|n8n)\b", re.I)
+CALL = re.compile(r"\b(call|raio-x|reuni\w+|agend\w+|marc\w+ (um|uma|o|a) (horário|conversa))\b", re.I)
+PRECO = re.compile(r"R\$\s?[\d.,]+")
+
+
+def _numeros(t: str) -> set[str]:
+    return set(re.findall(r"\d+(?:[.,]\d+)?", t or ""))
+
+
+def _cidade_inventada(t: str, ctx: dict) -> bool:
+    cid = str(ctx.get("cidade") or "").lower()
+    return any(c in t.lower() and c not in cid for c in ("goiânia", "goiania", "aqui em ", "da sua cidade"))
+
+
+def revisa_fala(base: str, t: str, ctx: dict) -> list[str]:
+    erros = []
+    if len(t) < 20:
+        erros.append("resposta vazia ou curta demais")
+    falta = _numeros(base) - _numeros(t)
+    if falta:
+        erros.append(f"faltou manter estes números da fala original: {', '.join(sorted(falta))}")
+    if _cidade_inventada(t, ctx):
+        erros.append("citou cidade que não está no contexto")
+    if TERCEIROS.search(t):
+        erros.append("indicou terceiro ou ferramenta de fora")
+    if len(t) > len(base) * 1.8 + 40:
+        erros.append("ficou longa demais, mantenha o tamanho da original")
+    return erros
+
+
+def revisa_passos(passos: list[str], oferta: str, ctx: dict) -> list[str]:
+    erros = []
+    if len(passos) != 3:
+        erros.append("precisa de exatamente 3 passos")
+    tudo = " ".join(passos)
+    if TERCEIROS.search(tudo):
+        erros.append("indicou outra pessoa, freelancer, empresa ou ferramenta de fora; quem resolve é o Lucas e a equipe")
+    if "sem call" in oferta and CALL.search(tudo):
+        erros.append("falou de call, Raio-X ou agendar, mas o caminho é compra direta sem call")
+    if PRECO.search(tudo):
+        erros.append("citou preço")
+    if _cidade_inventada(tudo, ctx):
+        erros.append("citou cidade que não está no contexto")
+    if any(len(p.split()) > 24 for p in passos):
+        erros.append("algum passo passou de 18 palavras")
+    return erros
+
+
+def revisa_livre(texto: str) -> list[str]:
+    erros = []
+    precos = {p.replace(" ", "") for p in PRECO.findall(texto)} - {"R$997", "R$0"}
+    if precos:
+        erros.append("citou preço que não está nos fatos: " + ", ".join(sorted(precos)) + ". Diga que o preço certo aparece no resultado")
+    if TERCEIROS.search(texto):
+        erros.append("indicou terceiro ou ferramenta de fora")
+    return erros
+
+
 def fala(ia: IA, base: str, ctx: dict) -> str:
     base = _curto(base, 400)
-    t = ia.pedir(
-        "Reescreva a fala abaixo para esta pessoa, mantendo o mesmo sentido, o mesmo número (se houver) e o mesmo tamanho "
-        f"(no máximo 2 frases). Use o ramo se ajudar; cidade só se estiver no contexto (nunca invente cidade). Responda só com a fala.\nContexto: {contexto_txt(ctx)}\nFala: {base}",
-        max_tokens=160, rapido=True)
-    t = _limpa(t, 300)
-    return t if len(t) > 20 else base
+    pedido = ("Reescreva a fala abaixo para esta pessoa, mantendo o mesmo sentido, os mesmos números e o mesmo tamanho "
+              f"(no máximo 2 frases). Use o ramo se ajudar; cidade só se estiver no contexto (nunca invente cidade). Responda só com a fala.\nContexto: {contexto_txt(ctx)}\nFala: {base}")
+    t = _limpa(ia.pedir(pedido, max_tokens=160, rapido=True), 300)
+    erros = revisa_fala(base, t, ctx)
+    if erros and t:
+        t = _limpa(ia.pedir(pedido + f"\n\nSua versão anterior: {t}\nProblemas: {'; '.join(erros)}. Corrija.", max_tokens=160, rapido=True), 300)
+        erros = revisa_fala(base, t, ctx)
+    if erros:
+        log.info("fala revisada caiu na pronta: %s", "; ".join(erros))
+        return base
+    return t
 
 
 def livre(ia: IA, pergunta: str, opcoes: list[str], texto: str, ctx: dict) -> dict:
@@ -148,6 +215,13 @@ def livre(ia: IA, pergunta: str, opcoes: list[str], texto: str, ctx: dict) -> di
         f"Contexto: {contexto_txt(ctx)}\nPergunta: {_curto(pergunta, 200)}\nOpções:\n{lista}\nTexto da pessoa: {_curto(texto, 300)}",
         max_tokens=220, rapido=True)
     j = _json_de(t)
+    erros = revisa_livre(str(j.get("texto") or ""))
+    if erros:
+        j2 = _json_de(ia.pedir("Responda de novo o pedido abaixo corrigindo: " + "; ".join(erros) + ".\n\nPedido: Pergunta do quiz: "
+                               f"{_curto(pergunta, 200)}\nOpções:\n{lista}\nTexto da pessoa: {_curto(texto, 300)}\n"
+                               'Responda APENAS um JSON: {"opcao": numero ou null, "duvida": true/false, "texto": "1 ou 2 frases"}.',
+                               max_tokens=220, rapido=True))
+        j = j2 if j2 and not revisa_livre(str(j2.get("texto") or "")) else {**j, "texto": ""}
     op = j.get("opcao")
     if isinstance(op, str) and op.strip().isdigit():
         op = int(op)
@@ -157,15 +231,26 @@ def livre(ia: IA, pergunta: str, opcoes: list[str], texto: str, ctx: dict) -> di
 
 
 def resultado(ia: IA, ctx: dict, oferta: str) -> list[str]:
-    t = ia.pedir(
+    pedido = (
         "Escreva o que você faria no lugar desta pessoa, em exatamente 3 passos curtos (uma frase cada, máximo 18 palavras), "
         "concretos para o caso dela, sem preço. Os passos levam ao caminho indicado e o 3º passo é esse caminho. Nunca indique "
         "outra pessoa, freelancer, empresa ou ferramenta de fora: quem resolve é você e a sua equipe. Só fale de call ou Raio-X "
         "se o caminho indicado for uma call. Nunca invente cidade. Responda APENAS um JSON: "
-        f'{{"passos": ["...", "...", "..."]}}.\nContexto: {contexto_txt(ctx)}\nCaminho indicado: {_curto(oferta, 200)}',
-        max_tokens=320)
-    passos = [_limpa(p, 160) for p in (_json_de(t).get("passos") or []) if isinstance(p, str)]
-    return [p for p in passos if len(p) > 10][:3]
+        f'{{"passos": ["...", "...", "..."]}}.\nContexto: {contexto_txt(ctx)}\nCaminho indicado: {_curto(oferta, 200)}')
+
+    def ler(t: str) -> list[str]:
+        return [p for p in (_limpa(x, 160) for x in (_json_de(t).get("passos") or []) if isinstance(x, str)) if len(p) > 10][:3]
+
+    passos = ler(ia.pedir(pedido, max_tokens=320))
+    erros = revisa_passos(passos, oferta, ctx)
+    if erros and passos:
+        passos = ler(ia.pedir(pedido + f"\n\nSua versão anterior: {json.dumps(passos, ensure_ascii=False)}\nProblemas: {'; '.join(erros)}. Corrija.",
+                              max_tokens=320, rapido=True))
+        erros = revisa_passos(passos, oferta, ctx)
+    if erros:
+        log.info("resultado revisado caiu no padrão: %s", "; ".join(erros))
+        return []
+    return passos
 
 
 def nota(resp: dict) -> int:

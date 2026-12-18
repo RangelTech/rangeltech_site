@@ -234,3 +234,39 @@ def test_resultado_alterna_modelos_e_tenta_o_outro_se_falhar():
 def test_texto_livre_aceita_opcao_como_texto():
     cli = raiox.IA("https://ia/v1/messages", "k", httpx.MockTransport(lambda r: httpx.Response(200, json={"content": [{"type": "text", "text": '{"opcao": "0", "duvida": false, "texto": "Boa, dono."}'}]})))
     assert raiox.livre(cli, "Quem é você?", ["Sou dono", "Trabalho"], "tenho uma padaria", {})["opcao"] == 0
+
+
+def _ia_sequencia(respostas):
+    """IA falsa que devolve as respostas em ordem (para testar o revisor + refação)."""
+    fila, pedidos = list(respostas), []
+
+    def h(req):
+        pedidos.append(json.loads(req.content)["messages"][0]["content"])
+        return httpx.Response(200, json={"content": [{"type": "text", "text": fila.pop(0) if fila else ""}]})
+    return raiox.IA("https://ia/v1/messages", "k", httpx.MockTransport(h)), pedidos
+
+
+def test_fala_revisada_refaz_quando_perde_o_numero_e_cai_na_pronta_se_insistir():
+    base = "Só 3 em cada 10 donos sabem quanto vão faturar."
+    ia, ped = _ia_sequencia(["Poucos donos sabem quanto vão faturar no mês.", "Só 3 em cada 10 donos de oficina sabem quanto vão faturar."])
+    assert raiox.fala(ia, base, {"ramo": "oficina"}) == "Só 3 em cada 10 donos de oficina sabem quanto vão faturar."
+    assert "faltou manter" in ped[1]
+    ia, _ = _ia_sequencia(["Aqui em Goiânia poucos sabem, 3 em cada 10.", "Aqui em Goiânia, 3 em cada 10 sabem."])
+    assert raiox.fala(ia, base, {}) == base  # cidade inventada duas vezes: vale a pronta
+
+
+def test_resultado_revisado_nao_indica_terceiro_nem_call_em_compra_direta():
+    ruim = '{"passos": ["Contrate um dev freelancer para o banco", "Teste com usuarios reais por uma semana", "Marque um Raio-X comigo"]}'
+    bom = '{"passos": ["Organizar banco e login com o meu passo a passo", "Testar com usuarios reais por uma semana", "Seguir na mentoria comigo no WhatsApp"]}'
+    ia, ped = _ia_sequencia([ruim, bom])
+    assert raiox.resultado(ia, {}, "Mentoria: Mentoria no WhatsApp (compra direta no site, sem call)")[0].startswith("Organizar")
+    assert "freelancer" in ped[1] and "sem call" in ped[1]
+    ia, _ = _ia_sequencia([ruim, ruim])
+    assert raiox.resultado(ia, {}, "Mentoria (compra direta no site, sem call)") == []  # front usa os passos padrão
+
+
+def test_texto_livre_revisado_nao_inventa_preco():
+    ia, _ = _ia_sequencia(['{"opcao": null, "duvida": true, "texto": "Custa R$ 1.500 por mes."}',
+                           '{"opcao": null, "duvida": true, "texto": "O preco certo aparece no seu resultado, em 2 minutos."}'])
+    r = raiox.livre(ia, "Quanto fatura?", ["Ate 20 mil"], "quanto custa?", {})
+    assert r["duvida"] and "R$" not in r["texto"]
