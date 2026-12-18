@@ -180,3 +180,26 @@ footer.rodape a{color:var(--mut)}
 }
 @media (max-width:520px){.ops.c2{grid-template-columns:1fr}.quiz{padding:20px}}
 @media (prefers-reduced-motion:reduce){.rev{opacity:1;transform:none;transition:none}.pulso::after{animation:none}}
+
+/* ---------- low tickets: pilha de páginas do PDF ---------- */
+.pilha{position:relative;height:460px;width:100%;max-width:420px;margin:0 auto}
+.heroi{overflow:hidden}
+.pilha img{position:absolute;width:64%;height:auto;border-radius:10px;box-shadow:0 30px 60px -20px #000;border:1px solid #2a2f3b}
+.pilha img:nth-child(1){left:18%;top:0;z-index:3;transform:rotate(-2deg)}
+.pilha img:nth-child(2){left:0;top:50px;z-index:2;transform:rotate(-9deg);filter:brightness(.85)}
+.pilha img:nth-child(3){right:0;top:60px;z-index:1;transform:rotate(7deg);filter:brightness(.8)}
+.preco-box{background:var(--card);border:2px solid var(--ac);border-radius:26px;padding:30px;max-width:520px;margin:0 auto;text-align:center;box-shadow:0 30px 80px -40px var(--ac)}
+.preco-box .de{color:var(--mut);text-decoration:line-through}
+.preco-box .v{font-size:56px;font-weight:800;letter-spacing:-.04em;line-height:1.05}
+.preco-box ul{text-align:left;margin:18px 0 24px}
+.selos{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;color:var(--mut);font-size:13.5px;margin-top:14px}
+.vitrine{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.prod{background:var(--card);border:1px solid var(--bd);border-radius:22px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+.prod:hover{transform:translateY(-3px);border-color:var(--ac)}
+.prod .im{aspect-ratio:16/10;background:var(--bg2);overflow:hidden}
+.prod .im img{width:100%;height:100%;object-fit:cover}
+.prod .tx{padding:18px 20px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+.prod .tx b{font-size:17px}.prod .tx span{color:var(--mut);font-size:14.5px;flex:1}
+.prod .tx em{font-style:normal;font-weight:800;color:var(--ac-2)}
+@media (max-width:900px){.vitrine{grid-template-columns:1fr}.pilha{height:380px}}
+html,body{overflow-x:clip}
