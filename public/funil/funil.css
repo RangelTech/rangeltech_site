@@ -39,8 +39,8 @@ main,header,footer,section{position:relative;z-index:1}
 .logos{display:flex;flex-wrap:wrap;gap:18px 26px;justify-content:center;align-items:center;margin:26px 0 6px;opacity:.85}
 .logos img{height:22px;width:auto;filter:grayscale(1) brightness(0) invert(1);opacity:.75}
 .mini-dep{margin-top:26px;display:grid;gap:12px}
-.dep{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px 18px;text-align:left}
-.dep p{margin:0 0 10px;font-size:15px}
+.dep{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px 18px;text-align:left;display:flex;flex-direction:column}
+.dep p{margin:0 0 10px;font-size:15px;flex:1}
 .dep .quem{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--mut)}
 .dep .ini{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:color-mix(in srgb,var(--ac) 22%,transparent);color:var(--fg)}
 .estrelas{color:#fbbf24;letter-spacing:2px;font-size:14px}
@@ -203,3 +203,14 @@ footer.rodape a{color:var(--mut)}
 .prod .tx em{font-style:normal;font-weight:800;color:var(--ac-2)}
 @media (max-width:900px){.vitrine{grid-template-columns:1fr}.pilha{height:380px}}
 html,body{overflow-x:clip}
+
+/* ---------- prints de prova social (WhatsApp) ---------- */
+.prova-zap{display:block;width:100%;margin-top:14px;padding:0;border:1px solid var(--bd);border-radius:14px;overflow:hidden;background:#F5F1EB;cursor:zoom-in;position:relative;transition:transform .2s,border-color .2s}
+.prova-zap:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--ac) 65%,var(--bd))}
+.prova-zap img{width:100%;height:auto;display:block}
+.prova-zoom{position:absolute;right:10px;bottom:10px;background:rgba(7,8,11,.8);color:#fff;backdrop-filter:blur(8px);font:700 12px/1 inherit;padding:6px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.16);pointer-events:none}
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(7,8,11,.9);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:24px}
+.lightbox.aberto{display:flex}
+.lightbox img{max-width:min(560px,92vw);max-height:88vh;width:auto;height:auto;border-radius:18px;box-shadow:0 30px 90px rgba(0,0,0,.85);border:1px solid rgba(255,255,255,.14)}
+.lightbox .fechar{position:fixed;top:16px;right:16px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(18,21,28,.9);color:#fff;font:700 18px/1 inherit;cursor:pointer;display:grid;place-items:center}
+.lightbox .fechar:hover{border-color:#fff}

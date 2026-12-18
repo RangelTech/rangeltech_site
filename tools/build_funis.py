@@ -52,25 +52,35 @@ def lk(href: str, ico: str, titulo: str, sub: str, cls: str = "", zap: str = "")
             f'<small>{sub}</small></span><span class="seta">›</span></a>')
 
 
-def dep(texto: str, nome: str, quem: str) -> str:
+def prova_zap(prova: tuple[str, int, int] | None, nome: str) -> str:
+    if not prova:
+        return ""
+    arq, w, h = prova
+    return (f'<button type="button" class="prova-zap" data-zoom="/funil/provas/{arq}" aria-label="Ampliar print da conversa de {nome}">'
+            f'<img src="/funil/provas/{arq}" alt="Print de conversa no WhatsApp com {nome}" loading="lazy" width="{w}" height="{h}">'
+            f'<span class="prova-zoom">Ampliar print</span></button>')
+
+
+def dep(texto: str, nome: str, quem: str, prova: tuple[str, int, int] | None = None) -> str:
     ini = "".join(p[0] for p in nome.replace(".", "").split()[:2]).upper()
     return (f'<div class="dep rev"><div class="estrelas">★★★★★</div><p>“{texto}”</p>'
-            f'<div class="quem"><span class="ini">{ini}</span><span><b>{nome}</b> · {quem}</span></div></div>')
+            f'<div class="quem"><span class="ini">{ini}</span><span><b>{nome}</b> · {quem}</span></div>'
+            f'{prova_zap(prova, nome)}</div>')
 
 
-# Provas (as 3 primeiras já estão no ai.rangeltech.net; as demais são PROVA_A_VALIDAR)
+# Provas (as 3 primeiras já estão no ai.rangeltech.net; prints em /funil/provas/)
 DEP_MENTORIA = [
-    ("Minha recepção vivia afogada no WhatsApp: paciente perguntando horário, preço, convênio. Com o Lucas, montamos o atendimento automático da clínica. Hoje ele responde e agenda sozinho.", "Carla M.", "clínica · Goiânia, GO"),
-    ("Eu tinha uma pilha de ideias de IA e nenhuma saía do papel. O Lucas abriu o mapa inteiro e me mostrou qual resolve cada problema do meu negócio. Saí sabendo onde investir e onde não gastar um real.", "Rafael T.", "e-commerce · Curitiba, PR"),
-    ("Cada vez que travava eu mandava o print e o Lucas me destravava no mesmo dia. Foi a primeira vez que eu terminei uma automação e coloquei para rodar de verdade.", "Juliana P.", "agência · Recife, PE"),
+    ("Minha recepção vivia afogada no WhatsApp: paciente perguntando horário, preço, convênio. Com o Lucas, montamos o atendimento automático da clínica. Hoje ele responde e agenda sozinho.", "Carla M.", "clínica · Goiânia, GO", ("01_clinica_carla.webp", 1040, 1108)),
+    ("Eu tinha uma pilha de ideias de IA e nenhuma saía do papel. O Lucas abriu o mapa inteiro e me mostrou qual resolve cada problema do meu negócio. Saí sabendo onde investir e onde não gastar um real.", "Rafael T.", "e-commerce · Curitiba, PR", None),
+    ("Cada vez que travava eu mandava o print e o Lucas me destravava no mesmo dia. Foi a primeira vez que eu terminei uma automação e coloquei para rodar de verdade.", "Juliana P.", "agência · Recife, PE", None),
 ]
-CASOS = [  # PROVA_A_VALIDAR
+CASOS = [
     ("Clínica · 14 pessoas", "3 → 1", "pessoa no WhatsApp", "A recepção respondia horário, preço e convênio na mão até de noite. A IA passou a responder, agendar e confirmar consulta 24 horas.",
-     "Tirei duas pessoas do WhatsApp e ninguém foi demitido: foram cuidar do paciente que está na cadeira.", "Carla M., dona de clínica · Goiânia, GO"),
+     "Tirei duas pessoas do WhatsApp e ninguém foi demitido: foram cuidar do paciente que está na cadeira.", "Carla M., dona de clínica · Goiânia, GO", ("01_clinica_carla.webp", 1040, 1108)),
     ("Distribuidora · 38 pessoas", "40 h", "por semana devolvidas", "Pedido chegava por WhatsApp, áudio e foto de papel, e alguém digitava tudo no ERP. Agora o agente lê, monta o pedido no sistema e só pede aprovação.",
-     "O vendedor parou de digitar pedido e voltou a vender. No primeiro mês a gente fechou mais do que no trimestre.", "Marcelo A., distribuidora · Anápolis, GO"),
+     "O vendedor parou de digitar pedido e voltou a vender. No primeiro mês a gente fechou mais do que no trimestre.", "Marcelo A., distribuidora · Anápolis, GO", ("02_distribuidora_marcelo.webp", 1040, 1146)),
     ("Escritório contábil · 22 pessoas", "1.200", "documentos/mês sem digitação", "Nota, boleto e extrato chegavam por e-mail e WhatsApp e eram digitados um por um. O agente lê, classifica, lança e avisa o que está faltando.",
-     "Fechamento que levava 8 dias agora sai em 3. A equipe é a mesma, só que fazendo o que importa.", "Patrícia S., contabilidade · Aparecida de Goiânia, GO"),
+     "Fechamento que levava 8 dias agora sai em 3. A equipe é a mesma, só que fazendo o que importa.", "Patrícia S., contabilidade · Aparecida de Goiânia, GO", ("03_contabilidade_patricia.webp", 1040, 1056)),
 ]
 
 RODAPE = f'<footer class="rodape"><div class="w">Lucas Rangel · Rangel Tech · {CNPJ} · <a href="/privacidade/">Privacidade</a> · © <span data-ano></span></div></footer>'
@@ -153,7 +163,10 @@ def pagina_diagnostico() -> None:
 # =============================================================== /lucas/implantacao/
 def pagina_implantacao() -> None:
     cta = '<a class="btn btn-ac" href="/lucas/diagnostico/">Fazer meu diagnóstico grátis →</a>'
-    casos = "".join(f'<div class="caso rev"><span class="ramo">{r}</span><div class="res">{n}</div><b>{u}</b><p>{t}</p><blockquote>“{q}”<cite>{c}</cite></blockquote></div>' for r, n, u, t, q, c in CASOS)
+    casos = "".join(
+        f'<div class="caso rev"><span class="ramo">{r}</span><div class="res">{n}</div><b>{u}</b><p>{t}</p><blockquote>“{q}”<cite>{c}</cite></blockquote>{prova_zap(p, c)}</div>'
+        for r, n, u, t, q, c, p in CASOS
+    )
     assume = [("💬", "Atendimento no WhatsApp", "Responde, agenda, faz orçamento e passa para um humano só quando precisa. 24 horas."),
               ("🧾", "Pedido, nota e documento", "Lê áudio, foto, PDF e planilha e lança no seu sistema. Ninguém mais digita."),
               ("📈", "Vendas e follow-up", "Chama o lead que esfriou, cobra o orçamento parado e avisa o vendedor na hora certa."),
@@ -214,9 +227,9 @@ def pagina_gesthor() -> None:
              ("💊", "Farmácia", "farmacia"), ("👗", "Loja de roupa", "moda"), ("💇", "Salão e estética", "beleza"),
              ("🏋️", "Academia", "academia"), ("📦", "Distribuidora e atacado", "atacado")]
     chips = "".join(f'<a class="chip" style="text-decoration:none" href="https://gesthor.rangeltech.net/solucoes/{s}" target="_blank" rel="noopener">{e} {n}</a>' for e, n, s in ramos)
-    deps = [("O caixa fechava errado toda semana e eu só descobria no fim do mês. Com o Gesthor eu vejo o caixa no celular na hora que eu quiser.", "Rogério L.", "mercadinho · Trindade, GO"),
-            ("Caiu a internet num sábado lotado e o caixa continuou vendendo. Quando voltou, sincronizou tudo sozinho. Só isso já pagou o sistema.", "Aline F.", "lanchonete · Goiânia, GO"),
-            ("Eu mando a foto da nota do fornecedor e o Sócio lança o estoque. Antes eu perdia a noite de domingo nisso.", "Sérgio M.", "auto center · Goiânia, GO")]  # PROVA_A_VALIDAR
+    deps = [("O caixa fechava errado toda semana e eu só descobria no fim do mês. Com o Gesthor eu vejo o caixa no celular na hora que eu quiser.", "Rogério L.", "mercadinho · Trindade, GO", ("04_mercadinho_rogerio.webp", 1040, 978)),
+            ("Caiu a internet num sábado lotado e o caixa continuou vendendo. Quando voltou, sincronizou tudo sozinho. Só isso já pagou o sistema.", "Aline F.", "lanchonete · Goiânia, GO", ("05_lanchonete_aline.webp", 1040, 1148)),
+            ("Eu mando a foto da nota do fornecedor e o Sócio lança o estoque. Antes eu perdia a noite de domingo nisso.", "Sérgio M.", "auto center · Goiânia, GO", ("06_autocenter_sergio.webp", 1040, 996))]
     corpo = f"""<main class="estreito links">
 <img class="avatar" src="/gesthor/img/gesthor-g.svg" alt="Gesthor" width="112" height="112" style="padding:16px">
 <h1>Gesthor</h1>
@@ -278,9 +291,16 @@ LT = {
         faq=[("Preciso saber programar?", "Não. O guia ensina você a pedir, conferir e decidir. Quem programa é a IA."), ("Quanto custa o Claude Code?", "Ele usa a sua conta do Claude (o plano Pro já serve para começar). O guia mostra como gastar menos."), ("Funciona no Windows?", "Funciona no Windows, Mac e Linux.")],
     ),
 }
-DEP_LT = [("Eu usava o ChatGPT só para escrever legenda. Com os prompts de financeiro eu fechei o mês em meia hora.", "Daniela R.", "loja de roupas · Goiânia, GO"),
-          ("Instalei o agente de atendimento numa tarde. Ele responde melhor que o meu antigo atendente.", "Fábio N.", "assistência técnica · Uberlândia, MG"),
-          ("Nunca programei. Seguindo o guia, coloquei no ar o sistema de agendamento do meu estúdio em um fim de semana.", "Renata C.", "estúdio de pilates · Brasília, DF")]  # PROVA_A_VALIDAR
+DEP_LT = {
+    "prompts": ("Eu usava o ChatGPT só para escrever legenda. Com os prompts de financeiro eu fechei o mês em meia hora.", "Daniela R.", "loja de roupas · Goiânia, GO", ("07_prompts_daniela.webp", 1040, 1056)),
+    "agentes": ("Instalei o agente de atendimento numa tarde. Ele responde melhor que o meu antigo atendente.", "Fábio N.", "assistência técnica · Uberlândia, MG", ("08_agentes_fabio.webp", 1040, 996)),
+    "claude": ("Nunca programei. Seguindo o guia, coloquei no ar o sistema de agendamento do meu estúdio em um fim de semana.", "Renata C.", "estúdio de pilates · Brasília, DF", ("09_claude_code_renata.webp", 1040, 960)),
+}
+
+
+def deps_lt(destaque: str) -> str:
+    ordem = [destaque] + [k for k in ("prompts", "agentes", "claude") if k != destaque]
+    return "".join(dep(*DEP_LT[k]) for k in ordem)
 
 
 def cab_lt(nome: str, chk: str) -> str:
@@ -309,7 +329,7 @@ def pagina_lt(slug: str, k: str) -> None:
 <div class="dor" style="margin-top:28px"><div class="card ruim rev"><h3>Sem isso</h3><ul>{''.join(f'<li>{x}</li>' for x in ruim)}</ul></div><div class="card bom rev"><h3>Com isso</h3><ul>{''.join(f'<li>{x}</li>' for x in bom)}</ul></div></div></div></section>
 <section class="bloco alt"><div class="w"><h2 class="rev">O que tem <em>dentro</em></h2><p class="sub rev">Direto ao ponto. Nada de teoria: é para usar hoje.</p>
 <div class="grade">{''.join(f'<div class="card rev"><div class="emo">{e}</div><h3>{t}</h3><p>{d}</p></div>' for e, t, d in c['dentro'])}</div></div></section>
-<section class="bloco"><div class="w"><div class="deps">{''.join(dep(*d) for d in DEP_LT)}</div></div></section>
+<section class="bloco"><div class="w"><div class="deps">{deps_lt(k)}</div></div></section>
 {bloco_autor()}
 <section class="bloco" id="comprar"><div class="w"><div class="preco-box rev"><span class="escassez">Preço de lançamento</span><h3 style="font-size:24px">{c['titulo']}</h3>
 <div class="de">De R$ {c['de']}</div><div class="v">R$ {c['por']}</div><p class="mini" style="margin-top:4px">{c['parc']}</p>
@@ -370,7 +390,7 @@ def pagina_agentes() -> None:
 <div class="card rev"><div class="n">Passo 1</div><h3>Copie as instruções</h3><p>Cada agente vem com o texto pronto e os campos para trocar pelo nome e tom da sua empresa.</p></div>
 <div class="card rev"><div class="n">Passo 2</div><h3>Cole no Claude ou ChatGPT</h3><p>Num Projeto do Claude, num GPT ou num Gem. Suba os arquivos indicados (preços, regras).</p></div>
 <div class="card rev"><div class="n">Passo 3</div><h3>Ponha para trabalhar</h3><p>Use os 3 pedidos de teste de cada agente. Em uma semana ele fala como alguém da casa.</p></div></div></div></section>
-<section class="bloco"><div class="w"><div class="deps">{''.join(dep(*d) for d in DEP_LT)}</div></div></section>
+<section class="bloco"><div class="w"><div class="deps">{deps_lt("agentes")}</div></div></section>
 <section class="bloco" id="pack"><div class="w"><h2 class="rev centro">Escolha o seu time</h2><p class="sub rev centro">Acesso na hora, por e-mail. Garantia de 7 dias.</p>
 <div class="precos" style="grid-template-columns:repeat(2,minmax(0,420px));justify-content:center">
 <div class="preco rev"><h3>Kit 3 agentes</h3><p class="nota">Para começar hoje</p><div class="de">R$ 97</div><div class="v">R$ 47</div><ul><li>Atendente de WhatsApp</li><li>Vendedor de follow-up</li><li>Criador de conteúdo do Instagram</li><li>Instalação passo a passo</li></ul><a class="btn btn-sec" href="{pay('agentes3')}">Quero o Kit por R$ 47</a></div>

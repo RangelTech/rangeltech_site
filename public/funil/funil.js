@@ -83,3 +83,28 @@ if (quiz) {
 
 // Download de isca gratuita conta como Lead
 document.querySelectorAll('[data-lead]').forEach(a => a.addEventListener('click', () => evento('Lead', { content_name: document.title })))
+
+// Lightbox para ampliar prints de prova social
+const zooms = document.querySelectorAll('[data-zoom]')
+if (zooms.length) {
+  const lb = document.createElement('div')
+  lb.className = 'lightbox'
+  lb.setAttribute('role', 'dialog')
+  lb.setAttribute('aria-modal', 'true')
+  lb.innerHTML = '<button type="button" class="fechar" aria-label="Fechar">✕</button><img alt="">'
+  document.body.appendChild(lb)
+  const lbImg = lb.querySelector('img')
+  const lbClose = lb.querySelector('.fechar')
+  let ultimo = null
+  const fecha = () => { lb.classList.remove('aberto'); lbImg.removeAttribute('src'); ultimo?.focus() }
+  zooms.forEach((b) => b.addEventListener('click', () => {
+    ultimo = b
+    lbImg.src = b.dataset.zoom
+    lbImg.alt = b.querySelector('img')?.alt || ''
+    lb.classList.add('aberto')
+    lbClose.focus()
+  }))
+  lbClose.addEventListener('click', fecha)
+  lb.addEventListener('click', (e) => { if (e.target === lb) fecha() })
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && lb.classList.contains('aberto')) fecha() })
+}
