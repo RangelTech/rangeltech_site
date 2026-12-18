@@ -1,5 +1,6 @@
 /* "Quem é o Lucas" em stories (spec 111 §18.17): mesma mecânica do Instagram */
 html.st-aberto,html.st-aberto body{overflow:hidden}
+.st[hidden]{display:none!important}
 .st{position:fixed;inset:0;z-index:60;background:#18181b;opacity:0;transition:opacity .22s;display:flex;flex-direction:column}
 .st.on{opacity:1}
 .st-palco{flex:1;display:flex;align-items:center;justify-content:center;gap:22px;min-height:0;padding:16px 0 6px}

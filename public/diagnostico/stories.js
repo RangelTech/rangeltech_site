@@ -29,7 +29,7 @@
       case 'tela': return '<div class="sc-tela">' + k + h + '<div class="sc-nav"><i></i><i></i><i></i></div><img src="' + c.img + '" alt="' + esc(c.h) + '">' + p + '</div>'
       case 'celular': return '<div class="sc-tela cel">' + k + h + '<div class="sc-fone"><img src="' + c.img + '" alt="' + esc(c.h) + '"></div>' + p + '</div>'
       case 'texto': return '<div class="sc-texto"><span class="sc-ic">' + (IC[c.ic] || '') + '</span>' + k + h + p + '</div>'
-      case 'print': return '<div class="sc-bg borrado" style="background-image:url(' + c.img + ')"></div><div class="sc-print"><img src="' + c.img + '" alt="Mensagem de cliente no WhatsApp"><p>' + esc(c.leg) + '</p><small>mensagem real, publicada com autorização</small></div>'
+      case 'print': return '<div class="sc-bg borrado" style="background-image:url(' + c.img + ')"></div><div class="sc-print"><img src="' + c.img + '" alt="Feedback de cliente no WhatsApp"></div>'
       case 'citacao': return '<div class="sc-cit"><span class="sc-aspas">“</span><p>' + esc(c.txt) + '</p><b>' + esc(c.nome) + '</b><small>' + esc(c.q) + '</small></div>'
       case 'mapa': return '<div class="sc-mapa">' + k + h + '<img src="' + c.img + '" alt="Mapa do Brasil com mentorados e empresas atendidas">' + p +
         '<div class="sc-leg"><span><i class="m"></i>mentorados</span><span><i class="e"></i>empresas</span></div></div>'

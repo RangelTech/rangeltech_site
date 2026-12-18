@@ -262,6 +262,7 @@
     pwc: { n: 'PwC, Global AI Jobs Barometer', d: 'junho de 2025', u: 'https://www.pwc.com/gx/en/news-room/press-releases/2025/ai-linked-to-a-fourfold-increase-in-productivity-growth.html' },
     ms: { n: 'Microsoft e LinkedIn, Work Trend Index', d: '08/05/2024', u: 'https://blogs.microsoft.com/blog/2024/05/08/microsoft-and-linkedin-release-the-2024-work-trend-index-on-the-state-of-ai-at-work/' }
   }
+  function print(img, quem) { return { t: 'foto', src: '/funil/provas/' + img + '.webp', leg: '', print: true } }
   var IMP = {
     br_eua: { k: 'PARABÉNS', h: 'Você está no grupo que mexe com IA antes do concorrente.', f: 'sebrae',
       vis: { t: 'barras', tit: 'Pequenos negócios que usaram IA nas últimas 2 semanas', itens: [['Brasil', 52, 1], ['Estados Unidos', 21]] },
@@ -311,6 +312,24 @@
       vis: { t: 'foto', src: '/lucas/img/lucas.webp', leg: 'Lucas Rangel, fundador da Rangel Tech' },
       p: ['São <b>20 anos em tecnologia, 12 só com dados e IA</b>, em empresas como Bradesco, Cielo e Drogasil.',
         'Hoje eu e minha equipe colocamos IA rodando dentro de empresas. <b>61 mentorados em 25 estados</b> já passaram por esse olhar.'] },
+    p_mercado: { k: 'FEEDBACK DE CLIENTE', h: '"O caixa fechava errado e eu só descobria no fim do mês."', vis: print('04_mercadinho_rogerio'),
+      p: ['Estoque, caixa e WhatsApp: são os três lugares em que o comércio mais perde e onde a IA <b>vira dinheiro em semanas</b>.'] },
+    p_food: { k: 'FEEDBACK DE CLIENTE', h: '"Caiu a internet num sábado lotado e o caixa continuou vendendo."', vis: print('05_lanchonete_aline'),
+      p: ['No food, cada pedido perdido é margem que não volta. A IA <b>atende, anota e lembra</b>, e você cuida do que importa.'] },
+    p_oficina: { k: 'FEEDBACK DE CLIENTE', h: '"Antes eu ficava domingo à noite inteira cadastrando peça."', vis: print('06_autocenter_sergio'),
+      p: ['Nota de fornecedor, orçamento parado e cliente que some. A IA <b>lança, cobra e lembra</b>, todo dia, sem você.'] },
+    p_servico: { k: 'FEEDBACK DE CLIENTE', h: '"Tirei duas pessoas do WhatsApp e ninguém foi demitido."', vis: print('01_clinica_carla'),
+      p: ['Agenda, confirmação, dúvida de preço: a IA resolve no WhatsApp <b>até de madrugada</b>, e só chama a equipe quando precisa.'] },
+    p_outro: { k: 'FEEDBACK DE CLIENTE', h: '"O fechamento que levava 8 dias agora sai em 3."', vis: print('03_contabilidade_patricia'),
+      p: ['Não importa o ramo: onde tem gente digitando, copiando e respondendo a mesma coisa, a IA <b>devolve horas</b> para a equipe.'] },
+    p_distribuidora: { k: 'FEEDBACK DE CLIENTE', h: '"O vendedor parou de digitar e voltou a vender."', vis: print('02_distribuidora_marcelo'),
+      p: ['A IA lê o pedido que chega por áudio e foto, lança no sistema e <b>só pede aprovação</b>.'] },
+    p_agentes: { k: 'FEEDBACK DE CLIENTE', h: '"Instalei o agente numa tarde e ele responde melhor que o meu antigo atendente."', vis: print('08_agentes_fabio'),
+      p: ['Agente de IA é o funcionário digital que <b>faz o trabalho repetitivo</b>. Quem sabe montar um vira a pessoa que todo mundo chama.'] },
+    p_renata: { k: 'FEEDBACK DE CLIENTE', h: '"Nunca programei e coloquei no ar o sistema do meu negócio em um fim de semana."', vis: print('09_claude_code_renata'),
+      p: ['O caminho é o mesmo para todo mundo: <b>um problema real, uma solução no ar</b>, e depois o próximo cliente.'] },
+    p_daniela: { k: 'FEEDBACK DE CLIENTE', h: '"Com os prompts de financeiro eu fechei o mês em meia hora."', vis: print('07_prompts_daniela'),
+      p: ['Começar pequeno e certo vale mais do que começar grande e travado. <b>Um passo por vez</b>, com resultado em cada um.'] },
     cit_carla: { k: 'DEPOIMENTO', h: '"Hoje ele responde e agenda sozinho."',
       vis: { t: 'citacao', txt: 'Minha recepção vivia afogada no WhatsApp: paciente perguntando horário, preço, convênio, e a gente respondendo na mão até de noite. Com o Lucas, montamos o atendimento automático da clínica. Hoje ele responde e agenda sozinho, e quando precisa ajustar, eu mesma ajusto.', nome: 'Carla M.', q: 'clínica · Goiânia, GO' },
       p: ['Agenda, confirmação, dúvida de preço e convênio: a IA resolve no WhatsApp <b>até de madrugada</b>, e só chama a equipe quando precisa.'] },
@@ -342,19 +361,19 @@
   function opcoesImp(p, vals) {
     var v = vals[0], k = p.chave, has = function (x) { return vals.indexOf(x) >= 0 }
     if (k === 'perfil') return { dono: ['br_eua'], gestor: ['mck'], func: ['ms'], ganhar: ['demanda'] }[v]
-    if (k === 'ramo') return { comercio: ['br_eua', 'hbr'], food: ['hbr', 'br_eua'], servico: ['cit_carla', 'hbr'], oficina: ['hbr60', 'hbr'], industria: ['ind', 'mck'], outro: ['br_eua', 'cit_rafael'] }[v]
+    if (k === 'ramo') return { comercio: ['p_mercado', 'br_eua'], food: ['p_food', 'hbr'], servico: ['p_servico', 'hbr'], oficina: ['p_oficina', 'hbr60'], industria: ['ind', 'p_distribuidora'], outro: ['p_outro', 'br_eua'] }[v]
     if (k === 'fatura' || k === 'fatura_empresa') return [porte(v) || 'mck', 'lucas']
     if (k === 'investe') return ['lucas', 'mck', 'cit_rafael']
-    if (k === 'dores') return has('atendimento') ? ['cit_carla', 'hbr', 'hbr60', 'fecha'] : has('vendas') ? ['hbr', 'hbr60', 'fecha'] : ['fecha', 'mck', 'cit_rafael']
+    if (k === 'dores') return has('atendimento') ? ['hbr', 'cit_carla', 'hbr60', 'fecha'] : has('vendas') ? ['hbr', 'hbr60', 'fecha'] : ['fecha', 'mck', 'cit_rafael']
     if (k === 'perda') { var o = p.ops.filter(function (x) { return x.v === v })[0]; return o && o.m ? [perdaImp(o.m)] : ['fecha', 'mck'] }
     if (k === 'objetivo') return { empresa: ['mck', 'ms'], cargo: ['pwc'], fora: ['demanda'] }[v]
-    if (k === 'area') return v === 'ti' ? ['mck', 'pwc'] : v === 'vendas' || v === 'atendimento' ? ['hbr', 'pwc'] : ['pwc', 'ms', 'cit_rafael']
-    if (k === 'dev') return v === 'sim' ? ['producao', 'mck'] : ['cit_rafael', 'pwc']
-    if (k === 'trava') return ['cit_juliana', 'lucas']
+    if (k === 'area') return v === 'ti' ? ['mck', 'pwc'] : v === 'vendas' || v === 'atendimento' ? ['hbr', 'pwc'] : ['pwc', 'ms', 'p_agentes']
+    if (k === 'dev') return v === 'sim' ? ['producao', 'mck'] : ['p_agentes', 'pwc']
+    if (k === 'trava') return ['p_renata', 'cit_juliana', 'lucas']
     if (k === 'hoje') return { clt: ['pwc', 'ms'], autonomo: ['demanda', 'br_eua'], dev: ['dev', 'pwc'], negocio: ['br_eua', 'demanda'] }[v]
     if (k === 'quer') return { aprender: ['ms', 'pwc'], producao: ['producao', 'mck'], softwarehouse: ['demanda', 'br_eua', 'mck', 'pwc'], produto: ['demanda', 'br_eua', 'mck', 'pwc'] }[v]
-    if (k === 'usa_ia') return ['cit_juliana', 'dev', 'cit_rafael']
-    if (k === 'prazo') return ['lucas', 'cit_juliana', 'cit_rafael']
+    if (k === 'usa_ia') return ['p_renata', 'p_agentes', 'cit_juliana', 'dev']
+    if (k === 'prazo') return ['p_daniela', 'p_renata', 'lucas', 'cit_juliana']
     return []
   }
   var impVistos = {}
@@ -376,7 +395,7 @@
     if (v.t === 'manchete') return '<div class="vis manchete"><div class="mc-topo"><span>' + esc(v.veic) + '</span></div><h3>' + esc(v.tit) + '</h3>' + (v.res ? '<p>' + esc(v.res) + '</p>' : '') +
       (v.barras ? '<div class="mc-barras">' + v.barras.map(function (b) { return '<div class="' + (b[2] ? 'eu' : '') + '"><i style="height:' + (b[1] * 2) + '%"></i><b>' + String(b[1]).replace('.', ',') + '%</b><span>' + b[0] + '</span></div>' }).join('') + '</div>' : '') + '</div>'
     if (v.t === 'citacao') return '<figure class="vis citacao"><span class="aspas">“</span><blockquote>' + esc(v.txt) + '</blockquote><figcaption><b>' + esc(v.nome) + '</b> · ' + esc(v.q) + '</figcaption></figure>'
-    if (v.t === 'foto') return '<figure class="vis foto' + (v.print ? ' print' : '') + '"><img src="' + v.src + '" alt="' + esc(v.leg) + '" loading="eager"><figcaption>' + esc(v.leg) + '</figcaption></figure>'
+    if (v.t === 'foto') return '<figure class="vis foto' + (v.print ? ' print' : '') + '"><img src="' + v.src + '" alt="' + (v.print ? 'Feedback de cliente no WhatsApp' : esc(v.leg)) + '" loading="eager">' + (v.leg ? '<figcaption>' + esc(v.leg) + '</figcaption>' : '') + '</figure>'
     return ''
   }
   function contaSobe(el) {

@@ -78,6 +78,12 @@ def dados(p: dict, cnpj: str) -> dict:
     logos = [{"src": "/lucas/logos/" + logo_arquivo(l["arquivo"]), "n": l["nome"], "esc": logo_branco(logo_arquivo(l["arquivo"]))} for l in p["logos"]]
     meio = (len(logos) + 1) // 2
     deps = [{"t": "citacao", "txt": d["texto"], "nome": d["nome"], "q": d["cargo"], "ms": 9000} for d in p.get("depoimentos", [])]
+    prints = [("01_clinica_carla", "Carla, clínica · Goiânia, GO"), ("02_distribuidora_marcelo", "Marcelo, distribuidora · Anápolis, GO"),
+              ("03_contabilidade_patricia", "Patrícia, contabilidade · Aparecida de Goiânia, GO"), ("04_mercadinho_rogerio", "Rogério, mercadinho · Trindade, GO"),
+              ("05_lanchonete_aline", "Aline, lanchonete · Goiânia, GO"), ("06_autocenter_sergio", "Sérgio, auto center · Goiânia, GO")]
+    alunos = [("08_agentes_fabio", "Fábio, assistência técnica · Uberlândia, MG"), ("09_claude_code_renata", "Renata, estúdio de pilates · Brasília, DF"),
+              ("07_prompts_daniela", "Daniela, loja de roupas · Goiânia, GO")]
+    pr = lambda a, q: {"t": "print", "img": f"/funil/provas/{a}.webp", "leg": q, "ms": 7000}
     return {"topicos": [
         {"id": "exp", "nome": "Experiência", "capa": "/lucas/img/lucas-rosto.webp", "cards": [
             {"t": "capa", "img": "/lucas/img/lucas.webp", "k": "LUCAS RANGEL", "h": "20 anos em tecnologia. 12 deles só com dados e IA.",
@@ -104,12 +110,13 @@ def dados(p: dict, cnpj: str) -> dict:
             {"t": "tela", "img": "/img/produtos/caixai.webp", "k": "GESTHOR · CAIXA", "h": "Frente de caixa rápida, com Pix e nota", "p": "Atalho de teclado em tudo. Feito para fila andando.", "ms": 6000},
             {"t": "celular", "img": "/img/produtos/caixai-celular.webp", "k": "GESTHOR · CELULAR", "h": "Funciona até sem internet",
              "p": "Garçom, técnico e vendedor usam no celular. Quando a internet volta, ele sincroniza sozinho.", "ms": 6500}]},
-        {"id": "dep", "nome": "Depoimentos", "capa": "/lucas/img/avatar.webp", "img0": "/lucas/img/hero.webp", "cards": deps},
+        {"id": "dep", "nome": "Feedback dos clientes", "capa": "/funil/provas/01_clinica_carla.webp", "cards": [pr(a, q) for a, q in prints] + deps},
         {"id": "ment", "nome": "Mentorados", "capa": "/diagnostico/mapa.svg", "cards": [
             {"t": "mapa", "img": "/diagnostico/mapa.svg", "k": "MENTORADOS PELO BRASIL", "h": f"{n['mentorados']} mentorados em {n['estados']} estados",
              "p": f"Cada ponto dourado é uma pessoa que montou IA comigo. Os verdes são as {n['empresas']} empresas atendidas.", "ms": 7500},
             {"t": "numeros", "k": "MENTORIA", "h": "Do Amapá ao Rio Grande do Sul", "itens": [[str(n["mentorados"]), "mentorados"], [str(n["estados"]), "estados"],
-                                                                                          [str(n["empresas"]), "empresas atendidas"], ["7 dias", "de garantia na mentoria"]]}]},
+                                                                                          [str(n["empresas"]), "empresas atendidas"], ["7 dias", "de garantia na mentoria"]]}]
+            + [pr(a, q) for a, q in alunos]},
     ]}
 
 
