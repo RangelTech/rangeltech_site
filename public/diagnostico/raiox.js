@@ -9,7 +9,6 @@
   var ROT = {}          // rótulo legível de cada resposta
   var hist = []         // pilha para "voltar"
   var selo = ''
-  var provaVista = false
   var lead = { nome: '', whatsapp: '', email: '' }
   var oferta = null, numero = 0, passosIA = null
   var sessao = (function () {
@@ -52,13 +51,13 @@
     ['ate1k', 'Até R$ 1.000', 'Faixa de quem quer resultado rápido e sem risco. <b>É onde a maioria começa.</b>'],
     ['ate6k', 'Até R$ 6.000', 'Isso já resolve <b>uma dor inteira</b> da empresa, do começo ao fim.'],
     ['ate15k', 'Até R$ 15.000', 'Com isso dá para fazer <b>sob medida</b>, do jeito da sua operação.', 'Pronto para escalar'],
-    ['15kmais', 'R$ 15 mil ou mais', 'Você está no grupo dos <b>3 em cada 100</b> que tratam IA como investimento, não como gasto.', 'Perfil de projeto', 'TOP 3%']
+    ['15kmais', 'R$ 15 mil ou mais', 'Você trata IA como <b>investimento, não como gasto</b>. É assim que ela rende.', 'Perfil de projeto', 'PERFIL DE PROJETO']
   ]
   var INVESTE_BC = [['ate100', 'Até R$ 100', 'Começar pequeno é inteligente. <b>Eu comecei assim também.</b>']].concat([
     ['ate1k', 'Até R$ 1.000', 'Faixa de quem quer resultado rápido e sem risco. <b>É onde a maioria começa.</b>'],
     ['ate6k', 'Até R$ 6.000', 'Com isso você já sai do básico e <b>monta algo de verdade</b>.'],
     ['ate15k', 'Até R$ 15.000', 'Com isso dá para ter <b>atenção individual</b> e ir bem mais rápido.', 'Perfil de alto nível'],
-    ['15kmais', 'R$ 15 mil ou mais', 'Você está no grupo dos <b>3 em cada 100</b> que tratam IA como investimento, não como gasto.', 'Perfil de projeto', 'TOP 3%']
+    ['15kmais', 'R$ 15 mil ou mais', 'Você trata IA como <b>investimento, não como gasto</b>. É assim que ela rende.', 'Perfil de projeto', 'PERFIL DE PROJETO']
   ])
   var DORES = [
     ['atendimento', 'WhatsApp que ninguém dá conta'],
@@ -70,23 +69,23 @@
   ]
   var FATURA = [
     ['ate20k', 'Até R$ 20 mil', 'Fase de crescer com pouco. Aqui a IA faz o papel do <b>funcionário que você ainda não contratou</b>.', 'Empresário em crescimento'],
-    ['ate50k', 'R$ 20 a 50 mil', 'Você está no grupo que <b>mais cresce com IA</b>: empresa que já vende, mas ainda decide no feeling.', 'Empresário em crescimento', '7 EM CADA 10'],
-    ['ate200k', 'R$ 50 a 200 mil', 'Empresa desse tamanho costuma perder <b>de 5% a 12% do faturamento</b> em processo manual. Guarda isso.', 'Empresário pronto para escalar'],
+    ['ate50k', 'R$ 20 a 50 mil', 'Empresa que já vende, mas ainda decide no feeling: é <b>onde a IA mais muda o jogo</b>.', 'Empresário em crescimento'],
+    ['ate200k', 'R$ 50 a 200 mil', 'Nesse porte, <b>processo manual come margem</b> todo mês, sem ninguém ver.', 'Empresário pronto para escalar'],
     ['ate1m', 'R$ 200 mil a 1 milhão', 'Nesse porte, cada ponto de margem vale <b>dezenas de milhares por ano</b>. A IA mira exatamente aí.', 'Empresário pronto para escalar'],
-    ['1mmais', 'Mais de R$ 1 milhão', 'Operação grande: aqui um projeto de IA bem feito <b>se paga no primeiro trimestre</b>.', 'Operação de alto nível']
+    ['1mmais', 'Mais de R$ 1 milhão', 'Operação grande: aqui um projeto de IA bem feito <b>se paga em poucos meses</b>.', 'Operação de alto nível']
   ]
   function ops(lista) { return lista.map(function (o) { return { v: o[0], t: o[1], fb: o[2], selo: o[3], chip: o[4] } }) }
 
   var P = {
     perfil: { q: 'Quem é você?', ops: [
-      { v: 'dono', t: 'Sou dono ou sócio', fb: 'Boa. Dono que procura IA antes do concorrente sai na frente. <b>7 em cada 10 empresas</b> ainda nem começaram.', selo: 'Empresário atento', chip: 'SAIU NA FRENTE' },
-      { v: 'gestor', t: 'Sou diretor ou gestor', fb: 'Ótimo. Gestor que leva IA para dentro vira a peça mais importante da empresa. Só <b>2 em cada 10</b> fazem isso.', selo: 'Gestor estratégico' },
+      { v: 'dono', t: 'Sou dono ou sócio', fb: 'Boa. Dono que procura IA <b>antes do concorrente</b> sai na frente.', selo: 'Empresário atento', chip: 'SAIU NA FRENTE' },
+      { v: 'gestor', t: 'Sou diretor ou gestor', fb: 'Ótimo. Gestor que leva IA para dentro vira <b>a peça mais importante</b> da empresa.', selo: 'Gestor estratégico' },
       { v: 'func', t: 'Trabalho numa empresa', fb: 'Gostei. Quem trabalha na empresa e já pensa em IA está <b>dois passos à frente</b> do resto do time.', selo: 'Profissional em ascensão' },
       { v: 'ganhar', t: 'Quero ganhar dinheiro com IA', fb: 'Boa. Nunca foi tão barato começar: hoje dá para vender IA com <b>menos de R$ 100</b> de ferramenta.', selo: 'Empreendedor de IA' }] },
     ramo: { q: 'Qual é o ramo da empresa?', ops: [
       { v: 'comercio', t: 'Comércio ou loja', fb: 'Comércio é onde a IA paga a conta mais rápido: <b>estoque, caixa e WhatsApp</b> viram dinheiro em semanas.' },
-      { v: 'food', t: 'Restaurante, lanchonete ou delivery', fb: 'Food vive de margem apertada. Quem controla <b>desperdício e pedido</b> com IA ganha de 3 a 8 pontos de margem.' },
-      { v: 'servico', t: 'Serviços: clínica, escritório, agência', fb: 'Em serviço, quem responde o cliente <b>em 5 minutos</b> leva o contrato. A IA faz isso até de madrugada.' },
+      { v: 'food', t: 'Restaurante, lanchonete ou delivery', fb: 'Food vive de margem apertada. Quem controla <b>desperdício e pedido</b> com IA protege a margem.' },
+      { v: 'servico', t: 'Serviços: clínica, escritório, agência', fb: 'Em serviço, quem responde o cliente <b>primeiro</b> leva o contrato. A IA faz isso até de madrugada.' },
       { v: 'oficina', t: 'Oficina ou autopeças', fb: 'Oficina perde dinheiro em <b>orçamento que não volta</b> e peça parada. A IA corre atrás de cada um.' },
       { v: 'industria', t: 'Indústria ou distribuidora', fb: 'Indústria e distribuidora têm o maior ganho: <b>compras e previsão de demanda</b> com IA mudam o caixa.' },
       { v: 'outro', t: 'Outro', fb: 'Todo ramo tem processo repetitivo. É ali que a IA entra primeiro, <b>em qualquer negócio</b>.' }] },
@@ -96,10 +95,10 @@
     perda: { q: 'Quanto você acha que perde por mês com isso?', sub: 'Chute honesto. Quase todo mundo erra para menos.', ops: [
       { v: 'ate2k', t: 'Até R$ 2 mil', m: 1500 }, { v: 'ate10k', t: 'R$ 2 a 10 mil', m: 6000 }, { v: 'ate50k', t: 'R$ 10 a 50 mil', m: 25000 },
       { v: '50kmais', t: 'Mais de R$ 50 mil', m: 60000 },
-      { v: 'naosei', t: 'Não faço ideia', fb: 'Normal: <b>9 em cada 10</b> donos não sabem. Eu calculo para você no resultado.' }] },
+      { v: 'naosei', t: 'Não faço ideia', fb: 'Normal: <b>quase nenhum dono sabe</b>. Eu calculo para você no resultado.' }] },
     objetivo: { q: 'O que você quer com IA?', ops: [
       { v: 'empresa', t: 'Melhorar a empresa onde trabalho', fb: 'Esse é o perfil mais raro: o funcionário que <b>vira dono do problema</b>. É assim que se vira sócio.', selo: 'Futuro sócio' },
-      { v: 'cargo', t: 'Subir de cargo e de salário', fb: 'Você tem perfil de quem sobe. Quem domina IA vira insubstituível, e <b>só 1 em cada 10</b> já domina.', selo: 'Perfil de quem sobe', chip: '1 EM CADA 10' },
+      { v: 'cargo', t: 'Subir de cargo e de salário', fb: 'Você tem perfil de quem sobe. Quem domina IA vira <b>insubstituível</b>.', selo: 'Perfil de quem sobe', chip: 'EM ASCENSÃO' },
       { v: 'fora', t: 'Ganhar dinheiro por fora', fb: 'Boa. Renda extra com IA é o caminho mais rápido hoje: <b>dá para começar à noite</b>, sem largar o emprego.', selo: 'Empreendedor de IA' }] },
     area: { q: 'Em que área você trabalha?', ops: [
       { v: 'vendas', t: 'Vendas' }, { v: 'financeiro', t: 'Financeiro' }, { v: 'operacao', t: 'Operação ou logística' },
@@ -107,7 +106,7 @@
       { v: 'atendimento', t: 'Atendimento' }, { v: 'outra', t: 'Outra' }],
       fb: 'Essa é uma das áreas que <b>mais mudam com IA</b> até 2027. Quem chega primeiro vira a referência.' },
     dev: { q: 'Você já fez algum sistema com IA que quer pôr no ar?', ops: [
-      { v: 'sim', t: 'Sim, já fiz e quero pôr no ar', fb: '<b>9 em cada 10</b> sistemas feitos com IA nunca chegam em produção. Você já passou da parte mais difícil.', selo: 'Construtor', chip: 'PARTE DIFÍCIL FEITA' },
+      { v: 'sim', t: 'Sim, já fiz e quero pôr no ar', fb: 'A maior parte dos projetos de IA <b>para no teste</b> e nunca vai para o ar. Você já passou da parte mais difícil.', selo: 'Construtor', chip: 'PARTE DIFÍCIL FEITA' },
       { v: 'nao', t: 'Ainda não', fb: 'Tranquilo. O caminho é o mesmo: <b>resolver um problema real</b> da empresa primeiro.' }] },
     trava: { q: 'O que trava hoje?', ops: [
       { v: 'deploy', t: 'Servidor e deploy' }, { v: 'banco', t: 'Banco de dados e login' }, { v: 'pagamento', t: 'Pagamento' },
@@ -118,12 +117,12 @@
     doresB: { chave: 'dores', q: 'Onde a empresa mais perde?', sub: 'Marque quantas quiser.', multi: true, ops: ops(DORES) },
     hoje: { q: 'Hoje você é:', ops: [
       { v: 'clt', t: 'CLT', fb: 'Muita gente que vende IA hoje começou CLT. <b>O salário banca o começo</b>, sem risco.' },
-      { v: 'autonomo', t: 'Autônomo ou freela', fb: 'Autônomo que usa IA <b>atende 3 vezes mais cliente</b> no mesmo tempo.' },
+      { v: 'autonomo', t: 'Autônomo ou freela', fb: 'Autônomo que usa IA <b>atende mais cliente</b> no mesmo tempo.' },
       { v: 'dev', t: 'Dev ou agência', fb: 'Dev com IA hoje <b>entrega em dias o que levava meses</b>. Você está no lugar certo.', selo: 'Construtor' },
       { v: 'negocio', t: 'Tenho um negócio', fb: 'Ótimo. Quem já tem negócio <b>vende IA para a própria base</b> de clientes primeiro.' }] },
     quer: { q: 'O que você quer?', ops: [
       { v: 'aprender', t: 'Aprender a fazer', fb: 'Aprender do jeito certo economiza <b>meses de tentativa e erro</b>.' },
-      { v: 'producao', t: 'Já fiz um sistema com IA e quero pôr no ar', fb: '<b>9 em cada 10</b> sistemas feitos com IA nunca chegam em produção. Você já passou da parte mais difícil.', selo: 'Construtor', chip: 'PARTE DIFÍCIL FEITA' },
+      { v: 'producao', t: 'Já fiz um sistema com IA e quero pôr no ar', fb: 'A maior parte dos projetos de IA <b>para no teste</b> e nunca vai para o ar. Você já passou da parte mais difícil.', selo: 'Construtor', chip: 'PARTE DIFÍCIL FEITA' },
       { v: 'softwarehouse', t: 'Ter minha software house', fb: 'Você pensa como empresário. Quem vende software com IA hoje <b>cobra recorrência, não hora</b>.', selo: 'Dono de software house' },
       { v: 'produto', t: 'Ter um produto pronto para vender já', fb: 'Produto pronto é o atalho: você <b>pula a parte de construir</b> e vai direto para a venda.', selo: 'Empreendedor de IA' }] },
     usa_ia: { q: 'Já programa ou usa IA no dia a dia?', ops: [
@@ -131,7 +130,7 @@
       { v: 'pouco', t: 'Um pouco', fb: 'Já tem a base. Agora é <b>transformar isso em dinheiro</b>.' },
       { v: 'bastante', t: 'Bastante', fb: 'Então você está mais perto do que imagina. <b>Falta o método de venda</b>.', selo: 'Construtor' }] },
     prazo: { q: 'Em quanto tempo quer o primeiro cliente?', ops: [
-      { v: '30d', t: 'Em 30 dias', fb: 'Dá. Quem segue o método fecha o <b>primeiro cliente em 30 dias</b>, em média.', chip: 'MODO ACELERADO' },
+      { v: '30d', t: 'Em 30 dias', fb: 'Dá. Com foco, <b>30 dias</b> é prazo possível para o primeiro cliente.', chip: 'MODO ACELERADO' },
       { v: '90d', t: 'Em 90 dias', fb: 'Prazo realista. Em 90 dias dá para ter <b>cliente e recorrência</b>.' },
       { v: 'sempressa', t: 'Sem pressa', fb: 'Sem pressa também funciona, desde que <b>comece agora</b>.' }] },
     investeBC: { chave: 'investe', q: 'Quanto dá para investir em você agora?', sub: 'Para eu te mostrar o caminho certo, sem empurrar nada.', ops: ops(INVESTE_BC) }
@@ -217,6 +216,7 @@
 
   function voltar() {
     var h = hist.pop(); if (!h) return
+    if (ultImp) { delete impVistos[ultImp]; ultImp = '' }
     var antes = h.id === 'perfil' ? R.quem : R[P[h.id].chave]
     R = h.R; ROT = h.ROT; selo = h.selo
     pergunta(h.id, antes)
@@ -224,12 +224,12 @@
 
   function fbDe(p, vals) {
     if (p.chave === 'dores') {
-      if (vals.indexOf('caixa') >= 0) return { fb: 'Não saber quanto vai faturar é o mais comum: <b>8 em cada 10</b> donos estão assim. E é aí que a IA paga a conta mais rápido.', chip: 'ACHEI ONDE MEXER' }
+      if (vals.indexOf('caixa') >= 0) return { fb: 'Não saber quanto vai faturar é o mais comum. E é <b>aí que a IA paga a conta</b> mais rápido.', chip: 'ACHEI ONDE MEXER' }
       if (vals.length >= 3) return { fb: 'Várias frentes vazando ao mesmo tempo. A boa notícia: <b>uma IA bem feita fecha várias</b> de uma vez.', chip: 'ACHEI ONDE MEXER' }
-      return { fb: 'Isso é mais comum do que parece: <b>8 em cada 10</b> empresas perdem dinheiro exatamente aí.' }
+      return { fb: 'Isso é mais comum do que parece: <b>muita empresa perde dinheiro</b> exatamente aí.' }
     }
     var o = p.ops.filter(function (x) { return x.v === vals[0] })[0] || {}
-    if (p.chave === 'perda' && o.m) return { fb: 'Isso dá <b>' + brl(o.m * 12) + ' por ano</b>. Guarda esse número, ele vai aparecer no seu resultado.' }
+    if (p.chave === 'perda' && o.m) return { fb: 'Anotado. Agora olha o <b>tamanho disso</b> em um ano.' }
     return { fb: o.fb || p.fb || 'Anotado. <b>Isso muda o caminho</b> que eu vou te mostrar.', selo: o.selo, chip: o.chip }
   }
 
@@ -248,49 +248,177 @@
     rt('RaioXPasso', { passo: c.feitas, pergunta: p.chave, resposta: String(R[p.chave] || '').slice(0, 60), ramo: R.perfil })
     post('/api/raiox/progresso', { sessao: sessao, passo: c.feitas, perfil: R.perfil, respostas: R, origem: origem }, 6000).catch(function () {})
     var f = fbDe(p, vals)
-    feedback(textoIA || f.fb, f, !textoIA && c.feitas >= 3)
+    feedback(textoIA || f.fb, f, !textoIA && c.feitas >= 3, vals)
   }
 
-  function feedback(base, f, usaIA) {
-    var fb = $('#fb')
-    fb.className = 'fb'
-    fb.innerHTML = '<div class="av p"></div><div class="bal dig aparece"><i></i><i></i><i></i></div>'
-    var t0 = Date.now()
-    var pIA = usaIA ? post('/api/raiox/fala', { base: base.replace(/<[^>]+>/g, ''), contexto: ctx() }, 2600).then(function (j) { return j.texto }).catch(function () { return '' }) : Promise.resolve('')
-    Promise.all([pIA, espera(700 + Math.random() * 500)]).then(function (r) {
-      var txt = r[0] && r[0].length > 20 ? esc(r[0]) : base
-      fb.innerHTML = '<div class="av p"></div><div class="bal aparece">' + txt + (f.chip ? '<br><span class="chip">' + esc(f.chip) + '</span>' : '') + '</div>'
+  // ------------------------------------------------------------------ telas de impacto (§18.16): dado real, com fonte
+  var FONTES = {
+    sebrae: { n: 'Sebrae, Transformação Digital nos Pequenos Negócios', d: '17/08/2026', u: 'https://agenciasebrae.com.br/dados/pequenos-negocios-do-brasil-usam-mais-ia-que-os-norte-americanos-aponta-sebrae/' },
+    fgv: { n: 'Sebrae e FGV IBRE, Uso de IA nos negócios', d: '27/11/2025', u: 'https://blogdoibre.fgv.br/posts/uso-de-ia-nos-negocios-no-brasil-0' },
+    ibge: { n: 'IBGE, PINTEC Semestral', d: '24/09/2025', u: 'https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-noticias/noticias/44551-de-2022-a-2024-percentual-de-empresas-industriais-utilizando-inteligencia-artificial-subiu-de-16-9-para-41-9' },
+    ibgeDemo: { n: 'IBGE, Demografia das Empresas', d: '17/10/2019', u: 'https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/25739-seis-em-cada-dez-empresas-abertas-em-2012-encerraram-atividades-em-cinco-anos' },
+    hbr: { n: 'Harvard Business Review, The Short Life of Online Sales Leads', d: 'março de 2011', u: 'https://hbr.org/2011/03/the-short-life-of-online-sales-leads' },
+    mck: { n: 'McKinsey, The State of AI in 2026', d: 'agosto de 2026', u: 'https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai' },
+    pwc: { n: 'PwC, Global AI Jobs Barometer', d: 'junho de 2025', u: 'https://www.pwc.com/gx/en/news-room/press-releases/2025/ai-linked-to-a-fourfold-increase-in-productivity-growth.html' },
+    ms: { n: 'Microsoft e LinkedIn, Work Trend Index', d: '08/05/2024', u: 'https://blogs.microsoft.com/blog/2024/05/08/microsoft-and-linkedin-release-the-2024-work-trend-index-on-the-state-of-ai-at-work/' }
+  }
+  var IMP = {
+    br_eua: { k: 'PARABÉNS', h: 'Você está no grupo que mexe com IA antes do concorrente.', f: 'sebrae',
+      vis: { t: 'barras', tit: 'Pequenos negócios que usaram IA nas últimas 2 semanas', itens: [['Brasil', 52, 1], ['Estados Unidos', 21]] },
+      p: ['O Sebrae ouviu milhares de donos de pequenos negócios: <b>52% usaram IA</b> nas duas semanas antes da pesquisa. Nos Estados Unidos, só <b>21%</b>.',
+        'E <b>6 em cada 10 donos</b> dizem que vão adotar ou ampliar IA no próximo semestre. Quem organiza isso primeiro fica com o cliente de quem demorar.'] },
+    demanda: { k: 'O MERCADO ESTÁ COMPRANDO', h: '6 em cada 10 donos de pequenos negócios vão investir em IA nos próximos meses.', f: 'sebrae',
+      vis: { t: 'medidor', v: 60, rot: 'pretendem adotar ou ampliar IA no próximo semestre' },
+      p: ['Isso é cliente. Padaria, clínica, oficina, loja, escritório: <b>todo mundo quer</b>, e quase ninguém sabe fazer funcionar.',
+        'Quem sabe entregar IA que resolve problema de verdade <b>não precisa caçar cliente</b>: o cliente já está procurando.'] },
+    hbr: { k: 'NOTÍCIA', h: 'Quem responde em até 1 hora tem quase 7 vezes mais chance de fechar.', f: 'hbr',
+      vis: { t: 'manchete', veic: 'Harvard Business Review', tit: 'The Short Life of Online Sales Leads', res: 'Estudo com 1,25 milhão de contatos de clientes em 42 empresas.' },
+      p: ['Comparado com quem responde uma hora depois. Contra quem demora um dia, a diferença passa de <b>60 vezes</b>.',
+        'No WhatsApp é igual: cliente que espera vai no concorrente. A IA responde em segundos, até de madrugada, e <b>te passa só o que é venda</b>.'] },
+    hbr60: { k: 'DADO REAL', h: 'Responder no mesmo dia vale 60 vezes mais do que responder amanhã.', f: 'hbr',
+      vis: { t: 'contador', v: '60×', rot: 'mais chance de fechar respondendo em até 1 hora do que depois de 24 horas' },
+      p: ['A Harvard Business Review analisou <b>1,25 milhão de contatos</b> de clientes. O cliente esfria muito mais rápido do que parece.',
+        'Orçamento mandado na sexta e cobrado na terça já é <b>cliente perdido</b>. A IA cobra no mesmo dia, sozinha, e só te chama quando o cliente responde.'] },
+    ind: { k: 'NOTÍCIA', h: 'O uso de IA mais que dobrou na indústria em dois anos.', f: 'ibge',
+      vis: { t: 'manchete', veic: 'Agência IBGE Notícias', tit: 'De 2022 a 2024, percentual de empresas industriais utilizando inteligência artificial subiu de 16,9% para 41,9%', barras: [['2022', 16.9], ['2024', 41.9, 1]] },
+      p: ['Foi a tecnologia que mais cresceu na pesquisa do IBGE. E onde ela mais entra é na <b>administração e na venda</b>, não só na fábrica.',
+        'Na indústria e na distribuidora, o ganho grande está em <b>compras, previsão de demanda e pedido</b>. É por ali que eu começo.'] },
+    mck: { k: 'DADO REAL', h: 'Quase toda empresa já usa IA. Menos da metade conseguiu fazer ela render na empresa inteira.', f: 'mck',
+      vis: { t: 'medidor', v: 44, rot: 'das empresas levaram a IA para a operação inteira' },
+      p: ['A McKinsey ouviu empresas do mundo todo: quase <b>9 em cada 10</b> já usam IA em alguma área. Mas a maioria ainda está no teste, num canto da empresa.',
+        'O que falta não é ferramenta. É <b>alguém que leve a IA para a operação</b> e faça ela dar resultado. Quem faz isso vira a peça que a empresa não larga.'] },
+    ms: { k: 'DADO REAL', h: '3 em cada 4 profissionais já usam IA no trabalho. Só 39% aprenderam com a empresa.', f: 'ms',
+      vis: { t: 'barras', tit: 'Profissionais em 31 países', itens: [['Usam IA no trabalho', 75], ['Levam a própria ferramenta', 78], ['Foram treinados pela empresa', 39, 1]] },
+      p: ['Ou seja: <b>quase todo mundo está improvisando</b>. Usa a IA escondido, do jeito que dá.',
+        'Quem aprende do jeito certo e mostra resultado <b>vira a referência do time</b>. E referência é quem sobe.'] },
+    pwc: { k: 'DADO REAL', h: 'Quem sabe usar IA ganha 56% a mais no mesmo cargo.', f: 'pwc',
+      vis: { t: 'contador', v: '+56%', rot: 'de salário para quem tem habilidade com IA, no mesmo cargo' },
+      p: ['A PwC analisou quase <b>1 bilhão de vagas</b> em seis continentes. Em todos os setores, a empresa paga mais para quem sabe usar IA.',
+        'Um ano antes, a diferença era de 25%. <b>Está subindo rápido</b>. Quem aprende agora pega a fase boa.'] },
+    fecha: { k: 'NOTÍCIA', h: '6 em cada 10 empresas fecham antes de completar 5 anos.', f: 'ibgeDemo',
+      vis: { t: 'manchete', veic: 'Agência IBGE Notícias', tit: 'Seis em cada dez empresas abertas em 2012 encerraram atividades em cinco anos' },
+      p: ['A empresa que fica é a que <b>enxerga o próprio dinheiro</b>: sabe o que vende, o que sobra e onde vaza.',
+        'É exatamente o que você acabou de marcar. A IA mostra o vazamento <b>antes de virar prejuízo</b>, todo dia, sem você abrir planilha.'] },
+    dev: { k: 'PARABÉNS', h: 'Você já está do lado de quem constrói, e esse lado é o que mais ganha.', f: 'pwc',
+      vis: { t: 'contador', v: '+56%', rot: 'de salário para quem tem habilidade com IA, no mesmo cargo' },
+      p: ['A PwC analisou quase <b>1 bilhão de vagas</b>: em todos os setores o mercado paga mais para quem sabe usar IA. Para quem programa, isso vale em dobro.',
+        'Quem junta código com IA <b>entrega em dias o que levava meses</b>. Agora é transformar isso em cliente e em recorrência.'] },
+    producao: { k: 'PARABÉNS', h: 'Você passou da parte em que a maioria desiste.', f: 'mck',
+      vis: { t: 'medidor', v: 44, rot: 'das empresas conseguiram tirar a IA do teste e levar para a operação' },
+      p: ['Pela McKinsey, a maior parte das empresas ainda está <b>no teste</b>. Quem tem algo construído já está na frente.',
+        'Agora é a parte de servidor, banco, login, pagamento e segurança. <b>Tem método para isso</b>, e eu faço todo dia.'] },
+    lucas: { k: 'QUEM VAI OLHAR SEU CASO', h: 'Eu mesmo. E eu já vi esse filme muitas vezes.',
+      vis: { t: 'foto', src: '/lucas/img/lucas.webp', leg: 'Lucas Rangel, fundador da Rangel Tech' },
+      p: ['São <b>20 anos em tecnologia, 12 só com dados e IA</b>, em empresas como Bradesco, Cielo e Drogasil.',
+        'Hoje eu e minha equipe colocamos IA rodando dentro de empresas. <b>61 mentorados em 25 estados</b> já passaram por esse olhar.'] },
+    cit_carla: { k: 'DEPOIMENTO', h: '"Hoje ele responde e agenda sozinho."',
+      vis: { t: 'citacao', txt: 'Minha recepção vivia afogada no WhatsApp: paciente perguntando horário, preço, convênio, e a gente respondendo na mão até de noite. Com o Lucas, montamos o atendimento automático da clínica. Hoje ele responde e agenda sozinho, e quando precisa ajustar, eu mesma ajusto.', nome: 'Carla M.', q: 'clínica · Goiânia, GO' },
+      p: ['Agenda, confirmação, dúvida de preço e convênio: a IA resolve no WhatsApp <b>até de madrugada</b>, e só chama a equipe quando precisa.'] },
+    cit_rafael: { k: 'DEPOIMENTO', h: '"Saí sabendo exatamente onde investir e onde não gastar um real."',
+      vis: { t: 'citacao', txt: 'Eu tinha uma pilha de ideias de IA e nenhuma saía do papel. O Lucas abriu o mapa inteiro: imagem, previsão de demanda, visão computacional, e me mostrou qual resolve cada problema do meu negócio.', nome: 'Rafael T.', q: 'Curitiba, PR' },
+      p: ['O erro mais caro com IA é <b>começar pelo lugar errado</b>. O Raio-X existe para isso: achar onde a IA paga a conta primeiro.'] },
+    cit_juliana: { k: 'DEPOIMENTO', h: '"Foi a primeira vez que eu terminei uma automação e coloquei para rodar."',
+      vis: { t: 'citacao', txt: 'Eu já estava quase desistindo porque a IA não fazia o que eu pedia. No acompanhamento, cada vez que travava eu mandava o print e o Lucas me destravava no mesmo dia.', nome: 'Juliana P.', q: 'Recife, PE' },
+      p: ['Quem trava sozinho desiste. Quem tem alguém do lado <b>termina e coloca no ar</b>. Essa é a diferença inteira.'] }
+  }
+  function porte(fx) {
+    var i = { ate20k: 2, ate50k: 1, ate200k: 1, ate1m: 0, '1mmais': 0 }[fx]
+    if (i == null) return null
+    var itens = [['Médias e grandes', 63], ['Micro e pequenas', 46], ['MEI', 42]]
+    itens[i] = itens[i].concat([1])
+    return { k: 'DADO REAL', h: itens[i][1] + '% das empresas do seu porte já usam IA generativa no negócio.', f: 'fgv',
+      vis: { t: 'barras', tit: 'Empresas que usam IA generativa, por porte', itens: itens },
+      p: ['Pesquisa do Sebrae com a FGV, com milhares de empresas: <b>quanto maior a empresa, mais ela usa</b>. O porte é o que mais pesa.',
+        'Mas usar não é o mesmo que ganhar dinheiro. A diferença está em usar <b>no lugar certo</b>: onde o dinheiro escapa hoje.'] }
+  }
+  function perdaImp(m) {
+    var ano = m * 12, meses = Math.max(1, Math.round(ano / 3000))
+    return { k: 'SEU NÚMERO', h: 'Isso dá ' + brl(ano) + ' por ano saindo do seu caixa.',
+      vis: { t: 'contador', v: brl(ano), num: ano, rot: 'por ano, se nada mudar' },
+      p: ['Guarda esse número. Ele vai aparecer no seu resultado, <b>com o plano para recuperar</b>.',
+        'Para comparar: esse dinheiro paga <b>' + meses + ' meses de um funcionário</b> de R$ 3.000. Só que hoje ele está indo embora sem trabalhar.'] }
+  }
+  // ordem de preferência por resposta; pega o primeiro que ainda não apareceu neste Raio-X
+  function opcoesImp(p, vals) {
+    var v = vals[0], k = p.chave, has = function (x) { return vals.indexOf(x) >= 0 }
+    if (k === 'perfil') return { dono: ['br_eua'], gestor: ['mck'], func: ['ms'], ganhar: ['demanda'] }[v]
+    if (k === 'ramo') return { comercio: ['br_eua', 'hbr'], food: ['hbr', 'br_eua'], servico: ['cit_carla', 'hbr'], oficina: ['hbr60', 'hbr'], industria: ['ind', 'mck'], outro: ['br_eua', 'cit_rafael'] }[v]
+    if (k === 'fatura' || k === 'fatura_empresa') return [porte(v) || 'mck', 'lucas']
+    if (k === 'investe') return ['lucas', 'mck', 'cit_rafael']
+    if (k === 'dores') return has('atendimento') ? ['cit_carla', 'hbr', 'hbr60', 'fecha'] : has('vendas') ? ['hbr', 'hbr60', 'fecha'] : ['fecha', 'mck', 'cit_rafael']
+    if (k === 'perda') { var o = p.ops.filter(function (x) { return x.v === v })[0]; return o && o.m ? [perdaImp(o.m)] : ['fecha', 'mck'] }
+    if (k === 'objetivo') return { empresa: ['mck', 'ms'], cargo: ['pwc'], fora: ['demanda'] }[v]
+    if (k === 'area') return v === 'ti' ? ['mck', 'pwc'] : v === 'vendas' || v === 'atendimento' ? ['hbr', 'pwc'] : ['pwc', 'ms', 'cit_rafael']
+    if (k === 'dev') return v === 'sim' ? ['producao', 'mck'] : ['cit_rafael', 'pwc']
+    if (k === 'trava') return ['cit_juliana', 'lucas']
+    if (k === 'hoje') return { clt: ['pwc', 'ms'], autonomo: ['demanda', 'br_eua'], dev: ['dev', 'pwc'], negocio: ['br_eua', 'demanda'] }[v]
+    if (k === 'quer') return { aprender: ['ms', 'pwc'], producao: ['producao', 'mck'], softwarehouse: ['demanda', 'br_eua', 'mck', 'pwc'], produto: ['demanda', 'br_eua', 'mck', 'pwc'] }[v]
+    if (k === 'usa_ia') return ['cit_juliana', 'dev', 'cit_rafael']
+    if (k === 'prazo') return ['lucas', 'cit_juliana', 'cit_rafael']
+    return []
+  }
+  var impVistos = {}
+  function escolheImp(p, vals) {
+    var l = opcoesImp(p, vals) || []
+    for (var i = 0; i < l.length; i++) {
+      var x = l[i], id = typeof x === 'string' ? x : x.h
+      if (!impVistos[id]) { impVistos[id] = 1; ultImp = id; return typeof x === 'string' ? IMP[x] : x }
+    }
+    return null
+  }
+  function visHtml(v) {
+    if (!v) return ''
+    if (v.t === 'barras') return '<div class="vis barras"><p class="vis-t">' + esc(v.tit) + '</p>' + v.itens.map(function (it, i) {
+      return '<div class="bar' + (it[2] ? ' eu' : '') + '"><span>' + esc(it[0]) + '</span><div class="trilho"><i style="width:' + it[1] + '%;animation-delay:' + (150 + i * 180) + 'ms"></i></div><b>' + String(it[1]).replace('.', ',') + '%</b></div>' }).join('') + '</div>'
+    if (v.t === 'medidor') { var c = 2 * Math.PI * 52, off = c * (1 - v.v / 100)
+      return '<div class="vis medidor"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="m-fundo"/><circle cx="60" cy="60" r="52" class="m-arco" style="stroke-dasharray:' + c.toFixed(1) + ';--c:' + c.toFixed(1) + ';stroke-dashoffset:' + off.toFixed(1) + '"/></svg><div class="m-num"><b data-conta="' + v.v + '">' + v.v + '%</b></div><p>' + esc(v.rot) + '</p></div>' }
+    if (v.t === 'contador') return '<div class="vis contador"><b' + (v.num ? ' data-brl="' + v.num + '"' : '') + '>' + esc(v.v) + '</b><p>' + esc(v.rot) + '</p></div>'
+    if (v.t === 'manchete') return '<div class="vis manchete"><div class="mc-topo"><span>' + esc(v.veic) + '</span></div><h3>' + esc(v.tit) + '</h3>' + (v.res ? '<p>' + esc(v.res) + '</p>' : '') +
+      (v.barras ? '<div class="mc-barras">' + v.barras.map(function (b) { return '<div class="' + (b[2] ? 'eu' : '') + '"><i style="height:' + (b[1] * 2) + '%"></i><b>' + String(b[1]).replace('.', ',') + '%</b><span>' + b[0] + '</span></div>' }).join('') + '</div>' : '') + '</div>'
+    if (v.t === 'citacao') return '<figure class="vis citacao"><span class="aspas">“</span><blockquote>' + esc(v.txt) + '</blockquote><figcaption><b>' + esc(v.nome) + '</b> · ' + esc(v.q) + '</figcaption></figure>'
+    if (v.t === 'foto') return '<figure class="vis foto' + (v.print ? ' print' : '') + '"><img src="' + v.src + '" alt="' + esc(v.leg) + '" loading="eager"><figcaption>' + esc(v.leg) + '</figcaption></figure>'
+    return ''
+  }
+  function contaSobe(el) {
+    if (!el) return
+    var alvo = +el.getAttribute('data-brl') || +el.getAttribute('data-conta'), brlMode = el.hasAttribute('data-brl'), t0 = Date.now()
+    var fmt = function (x) { return brlMode ? brl(x) : Math.round(x) + '%' }
+    var passo = function () { var k = Math.min(1, (Date.now() - t0) / 1100); el.textContent = fmt(alvo * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(passo) }
+    el.textContent = fmt(0); requestAnimationFrame(passo); setTimeout(function () { el.textContent = fmt(alvo) }, 1500)
+  }
+
+  var ultImp = ''
+  function feedback(base, f, usaIA, vals) {
+    var p = atual, imp = escolheImp(p, vals || [])
+    var c = contagem(), ultimo = !proxima()
+    if (!imp) imp = { k: 'ANOTADO', h: base.replace(/<[^>]+>/g, ''), p: [] }
+    var fonte = imp.f ? FONTES[imp.f] : null
+    setTimeout(function () {
+      mostra('<div class="meta"><span>' + c.feitas + ' de ' + c.total + ' respondidas</span>' + seloHtml() + '</div>' +
+        '<div class="imp"><div class="fb" id="fb"><div class="av p"></div><div class="bal">' + base + '</div></div>' +
+        '<span class="imp-k">' + esc(imp.k) + '</span><h2 class="imp-h">' + esc(imp.h) + '</h2>' + visHtml(imp.vis) +
+        (imp.p || []).map(function (t) { return '<p class="imp-p">' + t + '</p>' }).join('') +
+        (fonte ? '<p class="imp-f">Fonte: ' + esc(fonte.n) + ', ' + esc(fonte.d) + '. <a href="' + fonte.u + '" target="_blank" rel="noopener">Ver a fonte</a></p>' : '') +
+        '</div>' +
+        '<div class="seg-fixo"><button class="btn ouro" type="button" id="seg">' + (ultimo ? 'Ver meu resultado' : 'Continuar') + '</button><a href="#" id="voltar" class="voltar">voltar</a></div>')
       sobeSelo(f.selo)
-      var b = document.createElement('button')
-      b.type = 'button'; b.className = 'btn ouro seguir aparece'; b.textContent = proxima() ? 'Continuar' : 'Ver meu resultado'
-      b.onclick = avancar
-      fb.insertAdjacentElement('afterend', b)
-      b.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
-      void t0
-    })
+      contaSobe(document.querySelector('[data-conta],[data-brl]'))
+      rt('RaioXImpacto', { pergunta: p.chave, tipo: imp.vis ? imp.vis.t : 'texto' })
+      $('#seg').onclick = avancar
+      $('#voltar').onclick = function (e) { e.preventDefault(); voltar() }
+      if (usaIA) {
+        var bal = $('#fb .bal'), antes = bal.innerHTML
+        post('/api/raiox/fala', { base: base.replace(/<[^>]+>/g, ''), contexto: ctx() }, 2600).then(function (j) {
+          if (j.texto && j.texto.length > 20 && bal.isConnected && bal.innerHTML === antes) { bal.innerHTML = esc(j.texto); bal.classList.remove('aparece'); void bal.offsetWidth; bal.classList.add('aparece') }
+        }).catch(function () {})
+      }
+    }, 380)
   }
 
   function avancar() {
-    var c = contagem()
-    if (!provaVista && c.feitas >= 3 && proxima()) { provaVista = true; return prova() }
     var id = proxima()
     if (id) return pergunta(id)
     analisando()
-  }
-
-  // tela de prova (Cariani): print de cliente já publicado ou número grande
-  function prova() {
-    var img = { comercio: '04_mercadinho_rogerio', food: '05_lanchonete_aline', servico: '01_clinica_carla', oficina: '06_autocenter_sergio', industria: '02_distribuidora_marcelo', outro: '03_contabilidade_patricia' }[R.ramo]
-    var html
-    if (R.perfil === 'A') html = '<div class="grande">+R$ 2,1 mi</div><h2>analisados em empresas como a sua</h2><p>Gente que estava no mesmo ponto que você, respondendo essas mesmas perguntas.</p>' +
-      '<img src="/funil/provas/' + (img || '01_clinica_carla') + '.webp" alt="Mensagem de cliente no WhatsApp" width="1040" height="1100"><p class="quem">mensagem real de cliente, publicada com autorização</p>'
-    else if (R.perfil === 'B' && R.objetivo !== 'fora') html = '<div class="grande">1 em 10</div><h2>domina IA dentro da empresa</h2><p>Você está virando esse 1. E é ele que o chefe chama quando o assunto é importante.</p>' +
-      '<img src="/funil/provas/08_agentes_fabio.webp" alt="Mensagem de cliente no WhatsApp" width="1040" height="996"><p class="quem">mensagem real de aluno, publicada com autorização</p>'
-    else html = '<div class="grande">30 dias</div><h2>até o primeiro cliente</h2><p>É a média de quem segue o método do começo ao fim, sem pular etapa.</p>' +
-      '<img src="/funil/provas/09_claude_code_renata.webp" alt="Mensagem de aluna no WhatsApp" width="1040" height="960"><p class="quem">mensagem real de aluna, publicada com autorização</p>'
-    mostra('<div class="meta"><span>Você está indo bem</span>' + seloHtml() + '</div><div class="prova">' + html + '</div><button class="btn ouro" type="button" id="seg">Continuar meu Raio-X</button>')
-    rt('RaioXProva', { ramo: R.perfil })
-    $('#seg').onclick = function () { pergunta(proxima()) }
   }
 
   // texto livre → IA encaixa numa opção ou responde a dúvida
@@ -553,14 +681,12 @@
       '<a class="btn zap" href="https://wa.me/' + ZAP + '?text=' + encodeURIComponent('Oi Lucas! Marquei meu Raio-X para ' + j.quando + '.') + '" target="_blank" rel="noopener">Falar comigo no WhatsApp</a></div>')
   }
 
-  // ------------------------------------------------------------------ gaveta "quem é o Lucas" (§18.15)
-  var gav = $('#gaveta'), fundo = $('#fundo-g')
-  function abreGaveta() { fundo.hidden = false; gav.hidden = false; void gav.offsetWidth; fundo.classList.add('on'); gav.classList.add('on'); rt('RaioXGaveta', { passo: contagem().feitas }); gav.focus() }
-  function fechaGaveta() { fundo.classList.remove('on'); gav.classList.remove('on'); setTimeout(function () { fundo.hidden = true; gav.hidden = true }, 320) }
-  document.addEventListener('click', function (e) { if (e.target.closest('[data-gaveta]')) { e.preventDefault(); abreGaveta() } })
-  fundo.onclick = fechaGaveta
-  $('#fecha-g').onclick = fechaGaveta
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !gav.hidden) fechaGaveta() })
+  // ------------------------------------------------------------------ "quem é o Lucas" em stories (§18.17, motor em stories.js)
+  document.addEventListener('click', function (e) {
+    var g = e.target.closest('[data-gaveta]')
+    if (!g || !window.rxStories) return
+    e.preventDefault(); window.rxStories.abre(0); rt('RaioXGaveta', { passo: contagem().feitas })
+  })
 
   // ------------------------------------------------------------------ rede neural discreta ao fundo (do protótipo)
   function rede(cv) {

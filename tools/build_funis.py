@@ -7,6 +7,7 @@ Provas marcadas PROVA_A_VALIDAR = texto montado para o Lucas confirmar com o cli
 from pathlib import Path
 
 from icones import ic
+import stories
 
 RAIZ = Path(__file__).resolve().parent.parent / "public"
 ZAP = "https://wa.me/5562999671998"
@@ -124,10 +125,7 @@ def pagina_lucas() -> None:
 # =============================================================== /diagnostico/
 # Chat Raio-X de IA (spec 111 §18). A lógica fica em public/diagnostico/raiox.js; aqui só a casca.
 def pagina_diagnostico() -> None:
-    imgs = ["01_clinica_carla.webp", "02_distribuidora_marcelo.webp", "05_lanchonete_aline.webp", "06_autocenter_sergio.webp",
-            "08_agentes_fabio.webp", "09_claude_code_renata.webp", "04_mercadinho_rogerio.webp", "03_contabilidade_patricia.webp", "07_prompts_daniela.webp"]
-    prints = "".join(f'<img src="/funil/provas/{a}" alt="Mensagem de cliente no WhatsApp" loading="lazy">' for a in imgs)
-    logos = "".join(f'<img src="/lucas/logos/{a}" alt="{n}" loading="lazy">' for a, n in LOGOS)
+    st_dados = stories.gera(CNPJ)
     titulo = "Raio-X de IA grátis: quanto sua empresa perde no escuro · Lucas Rangel"
     desc = "Responda 7 perguntas em 2 minutos e veja quanto dinheiro sua empresa perde sem IA, com o que eu faria no seu lugar. De R$ 997 por R$ 0 até o fim do mês."
     html = f"""<!DOCTYPE html>
@@ -150,7 +148,8 @@ def pagina_diagnostico() -> None:
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/lucas/img/hero.webp">
-<link rel="stylesheet" href="/diagnostico/raiox.css?v=3">
+<link rel="stylesheet" href="/diagnostico/raiox.css?v=5">
+<link rel="stylesheet" href="/diagnostico/stories.css?v=4">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Service","name":"Raio-X de IA","provider":{{"@type":"Organization","name":"Rangel Tech","url":"https://rangeltech.net"}},"areaServed":"BR","description":"{desc}","offers":{{"@type":"Offer","price":"0","priceCurrency":"BRL"}}}}</script>
 </head>
 <body>
@@ -160,19 +159,11 @@ def pagina_diagnostico() -> None:
 <main class="rx-tela" id="tela" aria-live="polite"><noscript><p class="carregando">Ative o JavaScript para fazer o Raio-X, ou fale comigo no <a href="https://wa.me/5562999671998">WhatsApp</a>.</p></noscript></main>
 <footer class="rx-rod">{CNPJ} · Goiânia, GO<br><a href="/privacidade/">Privacidade e termos</a></footer>
 </div>
-<div class="fundo-g" id="fundo-g" hidden></div>
-<aside class="gaveta" id="gaveta" hidden tabindex="-1" role="dialog" aria-modal="true" aria-label="Quem é o Lucas Rangel">
-<div class="puxador"></div>
-<div class="g-topo"><span class="av"></span><div><h2>Lucas Rangel</h2><p>Coloco IA rodando dentro de empresas</p></div></div>
-<p class="g-tx"><b>12 anos trabalhando só com dados e IA</b>, em empresas como Bradesco, Cielo e Drogasil. Criei o Gesthor, sistema com IA que roda em loja de verdade, e hoje a minha equipe na Rangel Tech coloca IA na operação de empresas de todo tamanho. Pai de 3, de Goiânia.</p>
-<div class="nums"><div><b>12</b><span>anos com IA</span></div><div><b>+50</b><span>empresas</span></div><div><b>111</b><span>problemas resolvidos</span></div></div>
-<div class="logos">{logos}</div>
-<div class="prints">{prints}</div>
-<p class="cnpj">{CNPJ} · ativo · Goiânia, GO</p>
-<button class="btn ouro" type="button" id="fecha-g">Voltar pro meu Raio-X</button>
-</aside>
+<div class="st" id="st" hidden role="dialog" aria-modal="true" aria-label="Quem é o Lucas Rangel"></div>
+<script type="application/json" id="st-dados">{st_dados}</script>
 <script src="/assets/rastro.js?v=1" defer></script>
-<script src="/diagnostico/raiox.js?v=4" defer></script>
+<script src="/diagnostico/stories.js?v=3" defer></script>
+<script src="/diagnostico/raiox.js?v=7" defer></script>
 </body>
 </html>
 """
