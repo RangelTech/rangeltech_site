@@ -80,3 +80,6 @@ if (quiz) {
   })
   mostra(0)
 }
+
+// Download de isca gratuita conta como Lead
+document.querySelectorAll('[data-lead]').forEach(a => a.addEventListener('click', () => evento('Lead', { content_name: document.title })))

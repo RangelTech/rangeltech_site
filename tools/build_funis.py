@@ -88,6 +88,7 @@ def pagina_lucas() -> None:
 {lk('/lucas/diagnostico/', '🔥', 'Diagnóstico grátis: quanto sua empresa perde no manual', '2 minutos · resultado na hora · sem custo', 'top pulso')}
 {lk('/lucas/implantacao/', '⚙️', 'IA rodando na sua empresa em 90 dias', 'Raio-X + implantação feita por mim e minha equipe')}
 {lk('https://ai.rangeltech.net/', '🧠', 'Mentoria: monte sua IA comigo', 'Pelo WhatsApp ou cara a cara · garantia de 7 dias')}
+{lk('/lucas/7-processos/', '📄', 'PDF grátis: 7 processos que a IA assume amanhã', 'com prompt para testar hoje')}
 <p class="tit-lista">Comece hoje, gastando pouco</p>
 {lk('/ofertas/prompts/', '⚡', '100 prompts que fazem o trabalho da sua equipe', 'R$ 27 · acesso na hora')}
 {lk('/ofertas/agentes-prontos/', '🤖', 'Agentes de IA prontos para copiar e usar', 'a partir de R$ 47')}
@@ -322,6 +323,30 @@ def pagina_lt(slug: str, k: str) -> None:
     grava(f"/ofertas/{slug}/", doc(f"{c['titulo']} · Lucas Rangel", re_tags(c['lead']), corpo, cor=c['cor'][0], cor2=c['cor'][1], og=f"/ofertas/img/{c['img']}-0.webp", canonical=f"/ofertas/{slug}/"))
 
 
+def pagina_processos() -> None:
+    pdf = "/lucas/7-processos/7-processos-ia-lucas-rangel.pdf"
+    imgs = "".join(f'<img src="/ofertas/img/lt-processos-{i}.webp" alt="" width="744" height="1052">' for i in range(3))
+    itens = ["Responder WhatsApp", "Digitar pedido no sistema", "Follow-up de orçamento", "Lançar nota, boleto e extrato",
+             "Cobrar quem atrasou", "Montar o relatório do mês", "Responder “quanto vendeu hoje?”"]
+    corpo = f"""<header class="topo"><div class="w"><a class="marca" href="/lucas/"><img src="/lucas/img/lucas-rosto.webp" alt="">Lucas <i>Rangel</i></a><a class="btn btn-ac btn-p" href="/lucas/diagnostico/">Diagnóstico grátis</a></div></header>
+<section class="heroi"><div class="w g">
+<div><span class="selo">Material gratuito</span><h1 class="grande">7 processos que a IA <em>assume</em> na sua empresa amanhã.</h1>
+<p class="lead">Quanto cada um custa hoje, como a IA faz, um prompt para você testar ainda hoje e como fica quando roda sozinho.</p>
+<div class="acoes"><a class="btn btn-ac btn-g" href="{pdf}" download data-lead>Baixar o PDF grátis ↓</a></div><p class="mini">10 páginas · sem cadastro · direto no seu celular</p></div>
+<div class="pilha rev">{imgs}</div></div></section>
+<section class="bloco"><div class="w"><h2 class="rev">O que tem <em>dentro</em></h2>
+<div class="grade">{''.join(f'<div class="card rev"><div class="emo">{i+1}</div><h3>{t}</h3></div>' for i, t in enumerate(itens))}
+<div class="card rev"><div class="emo">R$</div><h3>Tabela de custo</h3><p>Quanto cada processo tira do seu caixa por mês. Na empresa típica: <b>43 horas por semana</b>.</p></div></div></div></section>
+<section class="bloco alt"><div class="w"><h2 class="rev centro">Testou e funcionou? <em>Próximo passo:</em></h2>
+<div class="vitrine" style="margin-top:28px">
+<a class="prod rev" href="/lucas/diagnostico/"><div class="tx"><b>Diagnóstico grátis</b><span>2 minutos para saber quanto a sua empresa perde no manual e por onde começar.</span><em>grátis · resultado na hora</em></div></a>
+<a class="prod rev" href="/ofertas/prompts/"><div class="tx"><b>100 prompts da equipe</b><span>Atendimento, vendas, financeiro, RH e mais, prontos para copiar.</span><em>R$ 27</em></div></a>
+<a class="prod rev" href="/lucas/implantacao/"><div class="tx"><b>IA rodando em 90 dias</b><span>Eu e a minha equipe colocamos os 7 processos rodando sozinhos.</span><em>a partir do Raio-X</em></div></a>
+</div></div></section>
+{RODAPE}<div class="fixo"><a class="btn btn-ac btn-g" href="{pdf}" download data-lead>Baixar o PDF grátis ↓</a></div>"""
+    grava("/lucas/7-processos/", doc("7 processos que a IA assume na sua empresa · PDF grátis", "Quanto cada processo custa hoje, como a IA faz e um prompt para testar ainda hoje. PDF gratuito do Lucas Rangel.", corpo, og="/ofertas/img/lt-processos-0.webp", canonical="/lucas/7-processos/"))
+
+
 def re_tags(s: str) -> str:
     import re
     return re.sub(r"<[^>]+>", "", s)
@@ -389,6 +414,7 @@ if __name__ == "__main__":
     pagina_lt("claude-code", "claude")
     pagina_agentes()
     pagina_vitrine()
+    pagina_processos()
     pagina_lucas()
     pagina_diagnostico()
     pagina_implantacao()
