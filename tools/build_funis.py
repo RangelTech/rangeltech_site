@@ -126,8 +126,8 @@ def pagina_lucas() -> None:
 # Chat Raio-X de IA (spec 111 §18). A lógica fica em public/diagnostico/raiox.js; aqui só a casca.
 def pagina_diagnostico() -> None:
     st_dados = stories.gera(CNPJ)
-    titulo = "Raio-X de IA grátis: quanto sua empresa perde no escuro · Lucas Rangel"
-    desc = "Responda 7 perguntas em 2 minutos e veja quanto dinheiro sua empresa perde sem IA, com o que eu faria no seu lugar. De R$ 997 por R$ 0 até o fim do mês."
+    titulo = "Descubra quanto dinheiro você está perdendo · Raio-X grátis do Lucas Rangel"
+    desc = "7 perguntas, 2 minutos: veja em reais quanto você perde e deixa de ganhar sem IA. Empresa, CLT ou dev. De R$ 997 por R$ 0 até o fim do mês."
     html = f"""<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -148,8 +148,8 @@ def pagina_diagnostico() -> None:
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/lucas/img/hero.webp">
-<link rel="stylesheet" href="/diagnostico/raiox.css?v=5">
-<link rel="stylesheet" href="/diagnostico/stories.css?v=6">
+<link rel="stylesheet" href="/diagnostico/raiox.css?v=6">
+<link rel="stylesheet" href="/diagnostico/stories.css?v=7">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Service","name":"Raio-X de IA","provider":{{"@type":"Organization","name":"Rangel Tech","url":"https://rangeltech.net"}},"areaServed":"BR","description":"{desc}","offers":{{"@type":"Offer","price":"0","priceCurrency":"BRL"}}}}</script>
 </head>
 <body>
@@ -162,8 +162,8 @@ def pagina_diagnostico() -> None:
 <div class="st" id="st" hidden role="dialog" aria-modal="true" aria-label="Quem é o Lucas Rangel"></div>
 <script type="application/json" id="st-dados">{st_dados}</script>
 <script src="/assets/rastro.js?v=1" defer></script>
-<script src="/diagnostico/stories.js?v=4" defer></script>
-<script src="/diagnostico/raiox.js?v=9" defer></script>
+<script src="/diagnostico/stories.js?v=5" defer></script>
+<script src="/diagnostico/raiox.js?v=10" defer></script>
 </body>
 </html>
 """

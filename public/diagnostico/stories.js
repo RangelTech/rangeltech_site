@@ -21,6 +21,9 @@
   function card(c) {
     var k = c.k ? '<span class="sc-k">' + esc(c.k) + '</span>' : '', h = c.h ? '<h3>' + esc(c.h) + '</h3>' : '', p = c.p ? '<p>' + esc(c.p) + '</p>' : ''
     switch (c.t) {
+      case 'story': return story(c)
+      case 'caixinha': return '<div class="sc-grad g' + (c.g || 2) + '"></div><div class="sc-st meio"><div class="sc-cx"><div class="sc-cx-t">' + esc(c.titulo || 'Feedback de quem já fez comigo') + '</div>' +
+        '<p>' + esc(c.txt) + '</p><b>' + esc(c.nome) + '</b><small>' + esc(c.q) + '</small></div></div>'
       case 'capa': return '<div class="sc-bg" style="background-image:url(' + c.img + ')"></div><div class="sc-txt">' + k + h + p + '</div>'
       case 'numeros': return '<div class="sc-num">' + k + h + '<div class="sc-grade">' + c.itens.map(function (n, i) {
         return '<div style="animation-delay:' + (120 + i * 140) + 'ms"><b>' + esc(n[0]) + '</b><span>' + esc(n[1]) + '</span></div>' }).join('') + '</div></div>'
@@ -35,6 +38,26 @@
         '<div class="sc-leg"><span><i class="m"></i>mentorados</span><span><i class="e"></i>empresas</span></div></div>'
     }
     return ''
+  }
+
+  var PIN = '<svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.6"/></svg>'
+  // Story no formato do Instagram: foto ou print de fundo, texto em "adesivo" por cima
+  function story(c) {
+    var n = 0, d = function () { return ' style="animation-delay:' + (140 + (n++) * 110) + 'ms"' }
+    var fundo = c.fundo ? '<div class="sc-bg" style="background-image:url(' + c.fundo + ');background-position:' + (c.pos || 'center 25%') + '"></div><div class="sc-sombra"></div>'
+      : c.print ? '<div class="sc-bg borrado" style="background-image:url(' + c.print + ')"></div>'
+      : '<div class="sc-grad g' + (c.g || 1) + '"></div>'
+    var meio = ''
+    if (c.print && c.foco) meio = '<div class="sc-shot sc-corte" style="--r:' + (c.rot || 0) + 'deg"><img src="' + c.print + '" alt="' + esc(c.alt || '') + '" style="object-position:' + c.foco + '"></div>'
+    else if (c.print) meio = '<img class="sc-shot' + (c.alto ? ' alto' : '') + '" src="' + c.print + '" alt="' + esc(c.alt || '') + '" style="--r:' + (c.rot || 0) + 'deg">'
+    else if (c.logos) meio = '<div class="sc-adesivos">' + c.logos.map(function (l, i) {
+      return '<span class="' + (l.esc ? 'esc' : '') + '" style="--r:' + ((i * 37) % 7 - 3) + 'deg;animation-delay:' + (200 + i * 55) + 'ms"><img src="' + l.src + '" alt="' + esc(l.n) + '"></span>' }).join('') + '</div>'
+    else if (c.mapa) meio = '<img class="sc-mp" src="' + c.mapa + '" alt="Mapa do Brasil com mentorados e empresas atendidas"><div class="sc-leg"><span><i class="m"></i>mentorados</span><span><i class="e"></i>empresas</span></div>'
+    var tx = '<div class="sc-tx">' + (c.tx || []).map(function (l) {
+      return '<span class="x-' + l[0] + '"' + d() + '><span>' + esc(l[1]) + '</span></span>' }).join('') +
+      (c.local ? '<span class="sc-local"' + d() + '>' + PIN + esc(c.local) + '</span>' : '') + '</div>'
+    var o = c.onde || 'baixo'
+    return fundo + '<div class="sc-st ' + o + (c.fundo ? ' foto' : '') + '">' + (o === 'topo' ? tx + '<div class="sc-meio">' + meio + '</div>' : '<div class="sc-meio">' + meio + '</div>' + tx) + '</div>'
   }
 
   function viz(i, lado) {

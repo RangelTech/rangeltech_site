@@ -4,6 +4,7 @@ Prova (mapa, números, depoimentos, logos) vem da API da área do aluno no build
 """
 import json
 import math
+import re
 import urllib.request
 from pathlib import Path
 
@@ -77,45 +78,36 @@ def dados(p: dict, cnpj: str) -> dict:
     n = p["numeros"]
     logos = [{"src": "/lucas/logos/" + logo_arquivo(l["arquivo"]), "n": l["nome"], "esc": logo_branco(logo_arquivo(l["arquivo"]))} for l in p["logos"]]
     meio = (len(logos) + 1) // 2
-    deps = [{"t": "citacao", "txt": d["texto"], "nome": d["nome"], "q": d["cargo"], "ms": 9000} for d in p.get("depoimentos", [])]
     prints = [("01_clinica_carla", "Carla, clínica · Goiânia, GO"), ("02_distribuidora_marcelo", "Marcelo, distribuidora · Anápolis, GO"),
               ("03_contabilidade_patricia", "Patrícia, contabilidade · Aparecida de Goiânia, GO"), ("04_mercadinho_rogerio", "Rogério, mercadinho · Trindade, GO"),
               ("05_lanchonete_aline", "Aline, lanchonete · Goiânia, GO"), ("06_autocenter_sergio", "Sérgio, auto center · Goiânia, GO")]
     alunos = [("08_agentes_fabio", "Fábio, assistência técnica · Uberlândia, MG"), ("09_claude_code_renata", "Renata, estúdio de pilates · Brasília, DF"),
               ("07_prompts_daniela", "Daniela, loja de roupas · Goiânia, GO")]
     pr = lambda a, q: {"t": "print", "img": f"/funil/provas/{a}.webp", "leg": q, "ms": 7000}
+    caixa = lambda d: {"t": "caixinha", "txt": d["texto"], "nome": d["nome"], "q": d["cargo"], "ms": 9000}
+    tela = lambda img, h, m, rot=0, foco="left center", alt="": {"t": "story", "print": img, "rot": rot, "foco": foco, "alt": alt or h, "tx": [["h", h], ["m", m]], "ms": 6500}
     return {"topicos": [
-        {"id": "exp", "nome": "Experiência", "capa": "/lucas/img/lucas-rosto.webp", "cards": [
-            {"t": "capa", "img": "/lucas/img/lucas.webp", "k": "LUCAS RANGEL", "h": "20 anos em tecnologia. 12 deles só com dados e IA.",
-             "p": "Engenharia de dados, plataformas de IA e sistemas de gestão para empresas de todo porte."},
-            {"t": "numeros", "k": "EM NÚMEROS", "h": "O que dá para medir", "itens": [["20", "anos em tecnologia"], ["12", "anos só com IA"],
-                                                                                    [str(n["empresas"]), "empresas atendidas"], [str(n["mentorados"]), f"mentorados em {n['estados']} estados"]]},
-            {"t": "capa", "img": "/lucas/img/hero.webp", "k": "FUNDADOR DA RANGEL TECH", "h": "Pai de 3, de Goiânia. Aqui você fala direto comigo.",
-             "p": f"Empresa ativa · CNPJ {cnpj}"}]},
+        {"id": "eu", "nome": "Sobre mim", "capa": "/lucas/img/lucas-rosto.webp", "cards": [
+            {"t": "story", "fundo": "/img/lucas.webp", "pos": "center 30%", "local": "Goiânia, GO", "ms": 7000,
+             "tx": [["t", "Lucas Rangel"], ["h", "Especialista em IA"], ["h", "Especialista em dados"], ["a", "Fundador da Rangel Tech"]]},
+            {"t": "story", "fundo": "/lucas/img/lucas.webp", "onde": "topo", "ms": 6500,
+             "tx": [["h", "20 anos em tecnologia."], ["a", "12 deles só com dados e IA."]]},
+            {"t": "story", "fundo": "/lucas/img/hero.webp", "pos": "center 20%", "ms": 7000,
+             "tx": [["t", "Pai de 3."], ["h", "Aqui quem te responde sou eu."], ["m", "Rangel Tech · CNPJ " + re.search(r"\d{2}\.\d{3}\.\d{3}/\d{4}-\d{2}", cnpj)[0]]]}]},
         {"id": "emp", "nome": "Empresas", "capa": "/lucas/logos/bradesco.png", "capaClara": True, "cards": [
-            {"t": "logos", "k": "ONDE EU TRABALHEI E ATENDI", "h": "Banco, varejo, saúde, educação e indústria.", "logos": logos[:meio]},
-            {"t": "logos", "k": "E TAMBÉM", "h": "De multinacional a empresa de bairro.", "logos": logos[meio:]}]},
-        {"id": "proj", "nome": "Projetos", "capa": "/img/gesthor-tela.webp", "cards": [
-            {"t": "tela", "img": "/img/gesthor-tela.webp", "k": "PROJETO · VAREJO", "h": "Gesthor: o sistema com IA que eu criei",
-             "p": "Caixa, estoque, Pix, delivery e nota fiscal nos 27 estados, num sistema só.", "ms": 6500},
-            {"t": "texto", "k": "PROJETO · EDUCAÇÃO", "h": "Os dados da educação do Brasil num lugar só",
-             "p": "Data lake com Censo Escolar, SAEB, IDEB e FUNDEB, para redes de ensino decidirem com número, e não com achismo.", "ic": "escola"},
-            {"t": "texto", "k": "PROJETO · CRÉDITO", "h": "Motor de risco de crédito",
-             "p": "Data lake, painéis e modelo de risco para uma empresa que empresta dinheiro para CNPJ.", "ic": "credito"},
-            {"t": "tela", "img": "/img/produtos/agentes/casos.webp", "k": "PROJETOS · AGENTES DE IA", "h": "Agentes que trabalham dentro da empresa",
-             "p": "Atendimento que fecha pedido, financeiro no automático, triagem de documento e relatório pronto toda manhã.", "ms": 6500}]},
-        {"id": "sis", "nome": "Sistemas", "capa": "/img/produtos/caixai-celular.webp", "cards": [
-            {"t": "tela", "img": "/img/gesthor-socio.webp", "k": "GESTHOR · O SÓCIO", "h": "Uma IA que trabalha dentro da empresa",
-             "p": "Você manda foto, áudio ou planilha. Ela cadastra, confere e cobra o cliente pelo WhatsApp.", "ms": 6500},
-            {"t": "tela", "img": "/img/produtos/caixai.webp", "k": "GESTHOR · CAIXA", "h": "Frente de caixa rápida, com Pix e nota", "p": "Atalho de teclado em tudo. Feito para fila andando.", "ms": 6000},
-            {"t": "celular", "img": "/img/produtos/caixai-celular.webp", "k": "GESTHOR · CELULAR", "h": "Funciona até sem internet",
-             "p": "Garçom, técnico e vendedor usam no celular. Quando a internet volta, ele sincroniza sozinho.", "ms": 6500}]},
-        {"id": "dep", "nome": "Feedback dos clientes", "capa": "/funil/provas/01_clinica_carla.webp", "cards": [pr(a, q) for a, q in prints] + deps},
+            {"t": "story", "g": 1, "onde": "topo", "logos": logos[:meio], "ms": 6500, "tx": [["h", "Empresas por onde eu passei"]]},
+            {"t": "story", "g": 1, "onde": "topo", "logos": logos[meio:], "ms": 6500, "tx": [["h", "De banco a empresa de bairro"]]}]},
+        {"id": "proj", "nome": "Projetos e sistemas", "capa": "/img/gesthor-tela.webp", "cards": [
+            tela("/img/gesthor-tela.webp", "Gesthor, o sistema que eu criei", "Caixa, estoque, Pix e nota fiscal com IA", -2),
+            tela("/img/gesthor-socio.webp", "O Sócio: IA dentro da empresa", "Cadastra, confere e cobra pelo WhatsApp", 2, ""),
+            tela("/diagnostico/st/risco.webp", "Motor de risco de crédito", "Quanto aprovar sem tomar calote", -1),
+            tela("/diagnostico/st/publicos.webp", "Data lake de dados públicos", "Educação, censo e governo num lugar só", 1, "8% center"),
+            tela("/diagnostico/st/cameras2.webp", "Câmeras com IA", "Conta pessoas e veículos ao vivo", -2),
+            tela("/diagnostico/st/robos.webp", "Robô que usa o navegador", "312 notas baixadas sem ninguém clicar", 2)]},
+        {"id": "dep", "nome": "Feedback dos clientes", "capa": "/funil/provas/01_clinica_carla.webp", "cards": [pr(a, q) for a, q in prints] + [caixa(d) for d in p.get("depoimentos", [])]},
         {"id": "ment", "nome": "Mentorados", "capa": "/diagnostico/mapa.svg", "cards": [
-            {"t": "mapa", "img": "/diagnostico/mapa.svg", "k": "MENTORADOS PELO BRASIL", "h": f"{n['mentorados']} mentorados em {n['estados']} estados",
-             "p": f"Cada ponto dourado é uma pessoa que montou IA comigo. Os verdes são as {n['empresas']} empresas atendidas.", "ms": 7500},
-            {"t": "numeros", "k": "MENTORIA", "h": "Do Amapá ao Rio Grande do Sul", "itens": [[str(n["mentorados"]), "mentorados"], [str(n["estados"]), "estados"],
-                                                                                          [str(n["empresas"]), "empresas atendidas"], ["7 dias", "de garantia na mentoria"]]}]
+            {"t": "story", "g": 3, "onde": "topo", "mapa": "/diagnostico/mapa.svg", "ms": 7500,
+             "tx": [["h", f"{n['mentorados']} mentorados em {n['estados']} estados"], ["m", f"e {n['empresas']} empresas atendidas"]]}]
             + [pr(a, q) for a, q in alunos]},
     ]}
 

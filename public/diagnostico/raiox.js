@@ -166,13 +166,17 @@
   }
 
   function abertura() {
-    mostra('<div class="faixa"><span>Grátis só até ' + dataFim() + '</span><b class="cont">--</b></div>' +
-      '<div class="ab-hero" role="img" aria-label="Lucas Rangel"></div>' +
-      '<div class="ab-tx"><span class="selo"><i></i>Raio-X de IA da sua empresa</span>' +
-      '<h1>Descubra quanto dinheiro você <em>perde no escuro</em>.</h1>' +
-      '<div class="de"><s>R$ 997</s> &nbsp;<b>R$ 0 até o fim do mês</b> · 2 minutos</div>' +
-      '<div class="fala"><button class="av p" type="button" data-gaveta aria-label="Quem é o Lucas"></button><p><b>Essa conversa é com a minha IA.</b> Eu treinei ela para falar igual eu. Imagina o que eu faço na sua empresa.</p></div></div>' +
-      '<div class="ab-acao"><button class="btn ouro" id="comecar" type="button">Começar meu Raio-X</button><p class="mini">7 perguntas · sem cadastro no começo</p></div>')
+    var LG = ['bradesco.png', 'cielo.png', 'drogasil.svg', 'totvs.svg', 'sem-parar.svg']
+    mostra('<div class="ab-hero" role="img" aria-label="Lucas Rangel"><span class="ab-ataque"><i></i>Enquanto você lê isso, seu concorrente já usa IA</span></div>' +
+      '<div class="ab-tx"><h1>Descubra quanto dinheiro você está <em>perdendo</em>.</h1>' +
+      '<p class="ab-sub">Cliente indo pro concorrente. Hora jogada no lixo. Salário parado. <b>Em 2 minutos eu te mostro, em reais, quanto isso já te custou.</b></p></div>' +
+      '<div class="oferta"><span class="of-k">Raio-X + call de diagnóstico comigo</span>' +
+      '<div class="of-preco"><s>R$ 997</s><b>R$ 0</b></div>' +
+      '<div class="of-fim">Só até ' + dataFim() + '. Depois volta pra R$ 997. <span>Acaba em <b class="cont">--</b></span></div></div>' +
+      '<div class="ab-acao"><button class="btn ouro grande" id="comecar" type="button">Quero saber quanto eu perco &#8594;</button><p class="mini">7 perguntas · sem cadastro · resultado na hora</p></div>' +
+      '<div class="ab-aut"><p>12 anos com dados e IA. Já passou por:</p><div class="ab-lg">' + LG.map(function (f) { return '<span><img src="/lucas/logos/' + f + '" alt=""></span>' }).join('') + '</div>' +
+      '<p><b>61 mentorados</b> em 25 estados.</p></div>' +
+      '<div class="fala"><button class="av p" type="button" data-gaveta aria-label="Quem é o Lucas"></button><p><b>Essa conversa é com a minha IA.</b> Treinei ela pra falar igual eu. Se ela te convence em 2 minutos, imagina o que faz na sua empresa.</p></div>')
     tic()
     $('#comecar').onclick = function () { rt('StartQuiz', { origem: origem.utm_source || origem.ref || 'direto' }, { servidor: true }); pergunta('perfil') }
   }
