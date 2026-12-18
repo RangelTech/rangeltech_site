@@ -68,7 +68,8 @@ def prova_zap(prova: tuple[str, int, int] | None, nome: str) -> str:
 def dep(texto: str, nome: str, quem: str, prova: tuple[str, int, int] | None = None) -> str:
     ini = "".join(p[0] for p in nome.replace(".", "").split()[:2]).upper()
     return (f'<div class="dep rev"><p>“{texto}”</p>'
-            f'<div class="quem"><span class="ini">{ini}</span><span><b>{nome}</b> · {quem}</span></div></div>')
+            f'<div class="quem"><span class="ini">{ini}</span><span><b>{nome}</b> · {quem}</span></div>'
+            f'{prova_zap(prova, nome)}</div>')
 
 
 # Provas (as 3 primeiras já estão no ai.rangeltech.net; prints em /funil/provas/)
@@ -167,7 +168,7 @@ def pagina_diagnostico() -> None:
 def pagina_implantacao() -> None:
     cta = '<a class="btn btn-ac" href="/lucas/diagnostico/">Fazer meu diagnóstico grátis →</a>'
     casos = "".join(
-        f'<div class="caso rev"><span class="ramo">{r}</span><div class="res">{n}</div><b>{u}</b><p>{t}</p><blockquote>“{q}”<cite>{c}</cite></blockquote></div>'
+        f'<div class="caso rev"><span class="ramo">{r}</span><div class="res">{n}</div><b>{u}</b><p>{t}</p><blockquote>“{q}”<cite>{c}</cite></blockquote>{prova_zap(p, c)}</div>'
         for r, n, u, t, q, c, p in CASOS
     )
     assume = [("message-circle", "Atendimento no WhatsApp", "Responde, agenda, faz orçamento e passa para um humano só quando precisa. 24 horas."),
