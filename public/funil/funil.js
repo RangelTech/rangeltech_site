@@ -43,11 +43,11 @@ if (quiz) {
   const barra = quiz.querySelector('.barra i')
   const resp = {}
   let i = 0
-  const mostra = (n) => {
+  const mostra = (n, rolar = true) => {
     i = n
     passos.forEach((p, k) => p.classList.toggle('ativo', k === n))
     barra.style.width = `${Math.round((n / (passos.length - 1)) * 100)}%`
-    quiz.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    if (rolar && quiz.getBoundingClientRect().top < 72) quiz.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
   quiz.querySelectorAll('.op').forEach((b) => b.addEventListener('click', () => {
     const p = b.closest('.passo')
@@ -78,7 +78,7 @@ if (quiz) {
     evento('CompleteRegistration')
     mostra(passos.length - 1)
   })
-  mostra(0)
+  mostra(0, false)
 }
 
 // Download de isca gratuita conta como Lead
