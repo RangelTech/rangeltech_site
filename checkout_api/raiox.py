@@ -130,7 +130,7 @@ def fala(ia: IA, base: str, ctx: dict) -> str:
     base = _curto(base, 400)
     t = ia.pedir(
         "Reescreva a fala abaixo para esta pessoa, mantendo o mesmo sentido, o mesmo número (se houver) e o mesmo tamanho "
-        f"(no máximo 2 frases). Use o ramo e a cidade se ajudarem. Responda só com a fala.\nContexto: {contexto_txt(ctx)}\nFala: {base}",
+        f"(no máximo 2 frases). Use o ramo se ajudar; cidade só se estiver no contexto (nunca invente cidade). Responda só com a fala.\nContexto: {contexto_txt(ctx)}\nFala: {base}",
         max_tokens=160, rapido=True)
     t = _limpa(t, 300)
     return t if len(t) > 20 else base
@@ -159,8 +159,10 @@ def livre(ia: IA, pergunta: str, opcoes: list[str], texto: str, ctx: dict) -> di
 def resultado(ia: IA, ctx: dict, oferta: str) -> list[str]:
     t = ia.pedir(
         "Escreva o que você faria no lugar desta pessoa, em exatamente 3 passos curtos (uma frase cada, máximo 18 palavras), "
-        "concretos para o caso dela, sem preço, terminando no caminho indicado. Responda APENAS um JSON: "
-        f'{{"passos": ["...", "...", "..."]}}.\nContexto: {contexto_txt(ctx)}\nCaminho indicado: {_curto(oferta, 120)}',
+        "concretos para o caso dela, sem preço. Os passos levam ao caminho indicado e o 3º passo é esse caminho. Nunca indique "
+        "outra pessoa, freelancer, empresa ou ferramenta de fora: quem resolve é você e a sua equipe. Só fale de call ou Raio-X "
+        "se o caminho indicado for uma call. Nunca invente cidade. Responda APENAS um JSON: "
+        f'{{"passos": ["...", "...", "..."]}}.\nContexto: {contexto_txt(ctx)}\nCaminho indicado: {_curto(oferta, 200)}',
         max_tokens=320)
     passos = [_limpa(p, 160) for p in (_json_de(t).get("passos") or []) if isinstance(p, str)]
     return [p for p in passos if len(p) > 10][:3]

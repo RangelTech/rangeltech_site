@@ -172,7 +172,7 @@ def pagina_diagnostico() -> None:
 <button class="btn ouro" type="button" id="fecha-g">Voltar pro meu Raio-X</button>
 </aside>
 <script src="/assets/rastro.js?v=1" defer></script>
-<script src="/lucas/diagnostico/raiox.js?v=2" defer></script>
+<script src="/lucas/diagnostico/raiox.js?v=3" defer></script>
 </body>
 </html>
 """
