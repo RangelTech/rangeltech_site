@@ -178,9 +178,36 @@
     else { var m = $('.meta'); if (m && m.lastElementChild) m.lastElementChild.outerHTML = seloHtml(); $('#selo') && $('#selo').classList.add('sobe') }
   }
 
+  // §22 régua no site: quem viu o resultado e saiu sem marcar call ganha uma faixa de volta (8 dias) e entra no público RaioXSemCall
+  var volta = {
+    K: 'rx_volta',
+    guarda: function () {
+      try { localStorage.setItem(this.K, JSON.stringify({ t: Date.now(), R: R, ROT: ROT, lead: lead, k: oferta.k, numero: numero, selo: selo, passos: passosIA })) } catch (e) {}
+      clearTimeout(this.tm)
+      this.tm = setTimeout(function () { if (!document.querySelector('.ok-grande')) rt('RaioXSemCall', { oferta: oferta && oferta.k, valor: numero && numero.v }, { servidor: true }) }, 90000)
+    },
+    marcou: function () { clearTimeout(this.tm); try { localStorage.removeItem(this.K); localStorage.setItem('rx_marcou', String(Date.now())) } catch (e) {} },
+    le: function () {
+      try { var d = JSON.parse(localStorage.getItem(this.K) || 'null'); if (d && Date.now() - d.t < 8 * 864e5 && OFERTAS[d.k]) return d } catch (e) {}
+      return null
+    },
+    faixa: function () {
+      var d = this.le(); if (!d) return ''
+      var n = ((d.lead && d.lead.nome) || '').split(' ')[0]
+      return '<div class="rx-volta" id="rx-volta"><b>' + (n ? esc(n) + ', o' : 'O') + ' seu horário grátis ainda está livre.</b><span>A call de diagnóstico volta para R$ 997 em ' + dataFim() + '.</span>' +
+        '<button class="btn ouro" type="button" id="rx-volta-b">Ver meu resultado e marcar</button></div>'
+    },
+    restaura: function () {
+      var d = this.le(); if (!d) return
+      R = d.R || {}; ROT = d.ROT || {}; lead = d.lead || lead; numero = d.numero; selo = d.selo || selo
+      oferta = OFERTAS[d.k]; oferta.k = d.k; passosIA = d.passos || passosPadrao(d.k)
+      rt('RaioXVoltou', { oferta: d.k, dias: Math.round((Date.now() - d.t) / 864e5) }, { servidor: true })
+      resultado()
+    }
+  }
   function abertura() {
     var LG = ['bradesco.png', 'cielo.png', 'drogasil.svg', 'totvs.svg', 'sem-parar.svg']
-    mostra('<div class="ab-hero" role="img" aria-label="Lucas Rangel"><span class="ab-ataque"><i></i>Enquanto você lê isso, seu concorrente já usa IA</span></div>' +
+    mostra(volta.faixa() + '<div class="ab-hero" role="img" aria-label="Lucas Rangel"><span class="ab-ataque"><i></i>Enquanto você lê isso, seu concorrente já usa IA</span></div>' +
       '<div class="ab-tx"><h1>Descubra quanto dinheiro você está <em>perdendo</em>.</h1>' +
       '<p class="ab-sub">Cliente indo pro concorrente. Hora jogada no lixo. Salário parado. <b>Em 2 minutos eu te mostro, em reais, quanto isso já te custou.</b></p></div>' +
       '<div class="oferta"><span class="of-k">Raio-X + call de diagnóstico comigo</span>' +
@@ -191,6 +218,7 @@
       '<p><b>61 mentorados</b> em 25 estados.</p></div>' +
       '<div class="fala"><button class="av p" type="button" data-gaveta aria-label="Quem é o Lucas"></button><p><b>Essa conversa é com a minha IA.</b> Treinei ela pra falar igual eu. Se ela te convence em 2 minutos, imagina o que faz na sua empresa.</p></div>')
     tic()
+    var vb = $('#rx-volta-b'); if (vb) vb.onclick = function () { volta.restaura() }
     $('#comecar').onclick = function () { rt('StartQuiz', { origem: origem.utm_source || origem.ref || 'direto' }, { servidor: true }); pergunta('perfil') }
   }
 
@@ -325,10 +353,6 @@
       vis: { t: 'medidor', v: 44, rot: 'das empresas conseguiram tirar a IA do teste e levar para a operação' },
       p: ['Pela McKinsey, a maior parte das empresas ainda está <b>no teste</b>. Quem tem algo construído já está na frente.',
         'Agora é a parte de servidor, banco, login, pagamento e segurança. <b>Tem método para isso</b>, e eu faço todo dia.'] },
-    lucas: { k: 'QUEM VAI OLHAR SEU CASO', h: 'Eu mesmo. E eu já vi esse filme muitas vezes.',
-      vis: { t: 'foto', src: '/lucas/img/lucas.webp', leg: 'Lucas Rangel, fundador da Rangel Tech' },
-      p: ['São <b>20 anos em tecnologia, 12 só com dados e IA</b>, em empresas como Bradesco, Cielo e Drogasil.',
-        'Hoje eu e minha equipe colocamos IA rodando dentro de empresas. <b>61 mentorados em 25 estados</b> já passaram por esse olhar.'] },
     p_mercado: { k: 'FEEDBACK DE CLIENTE', h: '"O caixa fechava errado e eu só descobria no fim do mês."', vis: print('04_mercadinho_rogerio'),
       p: ['Estoque, caixa e WhatsApp: são os três lugares em que o comércio mais perde e onde a IA <b>vira dinheiro em semanas</b>.'] },
     p_food: { k: 'FEEDBACK DE CLIENTE', h: '"Caiu a internet num sábado lotado e o caixa continuou vendendo."', vis: print('05_lanchonete_aline'),
@@ -356,6 +380,19 @@
     cit_juliana: { k: 'DEPOIMENTO', h: '"Foi a primeira vez que eu terminei uma automação e coloquei para rodar."',
       vis: { t: 'citacao', txt: 'Eu já estava quase desistindo porque a IA não fazia o que eu pedia. No acompanhamento, cada vez que travava eu mandava o print e o Lucas me destravava no mesmo dia.', nome: 'Juliana P.', q: 'Recife, PE' },
       p: ['Quem trava sozinho desiste. Quem tem alguém do lado <b>termina e coloca no ar</b>. Essa é a diferença inteira.'] }
+  }
+  // §22: prova real (números e logos vêm da API da área do aluno no build, dentro de #st-dados)
+  var PROVA = (function () {
+    try { var d = JSON.parse(document.getElementById('st-dados').textContent).prova; if (d && d.num) return d } catch (e) {}
+    return { num: { mentorados: 61, estados: 25, empresas: 21 }, logos: [] }
+  })()
+  function provaImp() {
+    var n = PROVA.num, dono = R.perfil === 'A'
+    return { k: 'QUEM JÁ FEZ COMIGO', h: dono ? n.empresas + ' empresas já colocaram IA para trabalhar comigo. A sua pode ser a próxima.' : n.mentorados + ' pessoas em ' + n.estados + ' estados já colocaram IA para rodar comigo.',
+      vis: { t: 'prova', nums: [[n.mentorados, 'mentorados'], [n.empresas, 'empresas atendidas'], [n.estados, 'estados']], logos: PROVA.logos || [] },
+      p: [dono ? 'O que eu levei para dentro de <b>Bradesco, Cielo e Drogasil</b> agora cabe em empresa do seu tamanho: <b>cliente respondido na hora, orçamento cobrado, estoque que não vaza</b>.'
+          : 'O que eu fiz dentro de <b>Bradesco, Cielo e Drogasil</b> eu ensino com o seu caso real: <b>salário maior, cliente próprio, sistema rodando</b>.',
+        dono ? 'Você não precisa entender de IA. Precisa saber <b>quanto volta para o caixa</b>. É isso que eu te mostro no resultado.' : 'Você não precisa saber programar. Precisa de <b>um caminho testado</b> e alguém que destrave quando travar.'] }
   }
   function porte(fx) {
     var i = { ate20k: 2, ate50k: 1, ate200k: 1, ate1m: 0, '1mmais': 0 }[fx]
@@ -401,7 +438,7 @@
     var l = opcoesImp(p, vals) || []
     ultImp = ''
     for (var i = 0; i < l.length; i++) {
-      var x = l[i], id = typeof x === 'string' ? x : x.h
+      var x = l[i] === 'lucas' ? provaImp() : l[i], id = l[i] === 'lucas' ? 'lucas' : typeof x === 'string' ? x : x.h
       if (!impVistos[id]) { impVistos[id] = 1; ultImp = id; return typeof x === 'string' ? IMP[x] : x }
     }
     return null
@@ -415,6 +452,8 @@
     if (v.t === 'contador') return '<div class="vis contador"><b' + (v.num ? ' data-brl="' + v.num + '"' : '') + '>' + esc(v.v) + '</b><p>' + esc(v.rot) + '</p></div>'
     if (v.t === 'manchete') return '<div class="vis manchete"><div class="mc-topo"><span>' + esc(v.veic) + '</span></div><h3>' + esc(v.tit) + '</h3>' + (v.res ? '<p>' + esc(v.res) + '</p>' : '') +
       (v.barras ? '<div class="mc-barras">' + v.barras.map(function (b) { return '<div class="' + (b[2] ? 'eu' : '') + '"><i style="height:' + (b[1] * 2) + '%"></i><b>' + String(b[1]).replace('.', ',') + '%</b><span>' + b[0] + '</span></div>' }).join('') + '</div>' : '') + '</div>'
+    if (v.t === 'prova') return '<div class="vis prova"><div class="pv-nums">' + v.nums.map(function (n) { return '<div><b>' + n[0] + '</b><span>' + esc(n[1]) + '</span></div>' }).join('') + '</div>' +
+      (v.logos.length ? '<p class="pv-t">Já coloquei IA na operação de</p><div class="pv-logos">' + v.logos.map(function (l) { return '<span' + (l.esc ? ' class="esc"' : '') + '><img src="' + l.src + '" alt="' + esc(l.n) + '" loading="eager"></span>' }).join('') + '</div>' : '') + '</div>'
     if (v.t === 'citacao') return '<figure class="vis citacao"><span class="aspas">“</span><blockquote>' + esc(v.txt) + '</blockquote><figcaption><b>' + esc(v.nome) + '</b> · ' + esc(v.q) + '</figcaption></figure>'
     if (v.t === 'foto') return '<figure class="vis foto' + (v.print ? ' print' : '') + '"><img src="' + v.src + '" alt="' + (v.print ? 'Feedback de cliente no WhatsApp' : esc(v.leg)) + '" loading="eager">' + (v.leg ? '<figcaption>' + esc(v.leg) + '</figcaption>' : '') + '</figure>'
     return ''
@@ -437,31 +476,51 @@
     return '<a class="imp-pdf" id="imp-pdf" data-f="' + f + '" href="/lucas/estudos/' + ESTUDOS[f] + '.pdf" target="_blank" rel="noopener">' +
       '<span class="imp-pdf-ic">GUIA</span><span><b>Grátis: ' + GUIAS[f] + '</b><small>Guia prático: o dado explicado, 5 dicas para aplicar hoje e o caminho certo para a sua empresa</small></span></a>'
   }
-  // §20: toda tela de impacto mostra como eu resolvo e quem já resolveu comigo (curto)
-  var GES = ['Isso é o <b>Gesthor</b>: caixa, estoque, Pix e nota fiscal com IA avisando onde o dinheiro escapa.', '']
-  var REC = ['A <b>Recepcionista com IA</b> responde em segundos no seu WhatsApp, 24 horas, e só te chama quando é venda.', 'Carla, clínica em Goiânia: "hoje ele responde e agenda sozinho".']
-  var MEN = ['Na <b>mentoria</b> eu te ensino a montar IA com o seu caso real, e reviso o que você construir.', 'Fábio, assistência técnica em Uberlândia, montou os próprios agentes.']
-  var IMPL = ['Eu <b>implanto a IA dentro da sua empresa</b> com a minha equipe: atendimento, vendas e financeiro, medindo o ganho toda semana.', 'Patrícia, contabilidade em Aparecida: fechamento de 8 dias para 3.']
+  // §20/§22: toda tela de impacto fecha com O QUE EU ENTREGO (3 entregas + resultado + quem já fez). Menos eu, mais o que volta para o cliente.
+  // o: promessa · b: entregas · r: resultado em dinheiro/tempo · q: case real (prints/depoimentos autorizados)
+  var IMPL = { o: 'Eu coloco IA rodando dentro da sua empresa, com a minha equipe.', b: ['Atendente de IA no WhatsApp: responde em segundos e te passa só o que é venda', 'Agente que cobra orçamento, lembra cliente e recupera venda parada', 'Painel do dinheiro: onde escapa, quanto volta, toda semana'], r: 'Você só aprova. Eu meço o ganho em reais toda semana.', q: 'Patrícia, contabilidade em Aparecida: fechamento de 8 dias para 3.' }
+  var REC = { o: 'Eu tenho um sistema que atende o seu WhatsApp por você.', b: ['Responde em segundos, 24 horas, até domingo de madrugada', 'Tira dúvida de preço, agenda e confirma sozinho', 'Te chama só quando é venda ou quando precisa de você'], r: 'O cliente que esperava e ia embora agora fecha com você.', q: 'Carla, clínica em Goiânia: "hoje ele responde e agenda sozinho".' }
+  var GES = { o: 'Eu tenho um sistema que faz isso: o Gesthor.', b: ['Caixa, estoque, Pix e nota fiscal num lugar só, até sem internet', 'IA avisa onde o dinheiro está escapando antes de virar prejuízo', 'Sócio de IA que lança pedido e cobra cliente pelo WhatsApp'], r: 'Você enxerga o seu dinheiro todo dia, sem abrir planilha.', q: 'Rogério, mercadinho em Trindade: caixa e estoque no celular.' }
+  var MEN = { o: 'Na minha mentoria você monta isso com o seu caso real.', b: ['Do zero ao primeiro sistema de IA rodando, comigo do lado', 'Agentes, automações e Claude Code no seu problema, não em exemplo de curso', 'Eu reviso o que você construir e te destravo no mesmo dia'], r: 'Você sai com algo rodando e sabendo cobrar por isso.', q: 'Fábio, assistência técnica em Uberlândia, montou os próprios agentes.' }
+  var SH = { o: 'Eu te entrego o sistema pronto, com a sua marca, para vender.', b: ['Software com código-fonte, pronto para revender para empresas', 'Passo a passo para fechar a primeira empresa e cobrar mensalidade', 'Eu do lado na primeira entrega, para você não queimar o cliente'], r: 'Você vende como dono do sistema, não como freelancer por hora.', q: 'Sérgio, auto center em Goiânia, usa um desses todo dia.' }
+  var DEV = { o: 'Eu ponho o seu sistema no ar do jeito certo.', b: ['Servidor, banco, login e pagamento funcionando de verdade', 'Segurança revisada antes de entrar cliente', 'Plano para transformar o sistema em venda recorrente'], r: 'Projeto parado no teste vira produto que cobra todo mês.', q: 'Renata, estúdio de pilates em Brasília: sistema no ar em um fim de semana.' }
   var SOL = {
-    br_eua: ['Eu coloco esse <b>ecossistema de IA</b> na sua empresa: prospecção, atendimento e financeiro trabalhando juntos.', 'Rogério, mercadinho em Trindade: caixa e estoque no celular.'],
-    demanda: ['Eu te entrego o <b>sistema pronto com a sua marca</b> e o passo a passo para vender para a primeira empresa.', 'Sérgio, auto center em Goiânia, usa um desses todo dia.'],
-    hbr: REC, cit_carla: [REC[0], ''], p_servico: [REC[0], ''],
-    hbr60: ['Eu coloco um <b>agente que cobra cada orçamento</b> no mesmo dia, sozinho, e te avisa quando o cliente responde.', 'Marcelo, distribuidora em Anápolis: o vendedor parou de digitar e voltou a vender.'],
-    ind: ['Eu monto <b>previsão de demanda e compras com IA</b> em cima dos dados que você já tem.', 'Marcelo, distribuidora em Anápolis.'],
-    mck: IMPL, cit_rafael: [IMPL[0], ''], p_outro: [IMPL[0], ''],
-    fecha: ['O <b>Gesthor</b> mostra onde o dinheiro escapa antes de virar prejuízo: caixa, estoque e nota num lugar só.', 'Aline, lanchonete em Goiânia: o caixa vendeu até com a internet caída.'],
-    p_mercado: GES, p_food: GES, p_oficina: GES, p_distribuidora: ['O Sócio do <b>Gesthor</b> lança pedido, confere estoque e cobra pelo WhatsApp.', ''],
-    ms: MEN, pwc: ['Quem domina IA vira referência. Na <b>mentoria</b> eu te levo do zero ao primeiro sistema rodando.', 'Renata, estúdio de pilates em Brasília: sistema no ar em um fim de semana.'],
-    p_renata: [MEN[0], ''], cit_juliana: [MEN[0], ''],
-    p_agentes: ['Os <b>agentes</b> atendem, cadastram e respondem pelo seu time, ligados no seu WhatsApp e nos seus sistemas.', ''],
-    p_daniela: ['Os <b>prompts prontos</b> fazem o financeiro, o marketing e o atendimento em minutos, até na versão grátis do ChatGPT.', ''],
-    dev: ['Eu te ajudo a <b>pôr o seu sistema no ar</b>: servidor, login, pagamento e segurança.', 'Renata, estúdio de pilates em Brasília: sistema no ar em um fim de semana.'],
-    lucas: ['Na <b>call de 30 minutos</b> eu olho o seu caso e digo por onde a IA começa a pagar a conta.', '']
+    br_eua: { o: 'Eu coloco um ecossistema de IA na sua empresa.', b: ['Prospecção: a IA acha e aborda cliente novo', 'Atendimento: responde e vende no WhatsApp sozinha', 'Financeiro: mostra onde o dinheiro escapa'], r: 'Três frentes trabalhando juntas enquanto você cuida do negócio.', q: 'Rogério, mercadinho em Trindade: caixa e estoque no celular.' },
+    demanda: SH,
+    hbr: REC, cit_carla: REC, p_servico: REC,
+    hbr60: { o: 'Eu coloco um agente que corre atrás de cada orçamento.', b: ['Cobra no mesmo dia, sozinho, no WhatsApp do cliente', 'Lembra de novo em 2 e 5 dias, sem parecer chato', 'Te avisa na hora em que o cliente responde'], r: 'Orçamento esquecido na gaveta vira venda fechada.', q: 'Marcelo, distribuidora em Anápolis: o vendedor parou de digitar e voltou a vender.' },
+    ind: { o: 'Eu monto previsão de demanda e compras com IA nos dados que você já tem.', b: ['Quanto comprar de cada item, antes de faltar', 'Pedido de cliente lido por áudio e foto, lançado sozinho', 'Alerta de estoque parado e de margem caindo'], r: 'Menos dinheiro parado em estoque, menos venda perdida por falta.', q: 'Marcelo, distribuidora em Anápolis.' },
+    mck: IMPL, cit_rafael: IMPL, p_outro: IMPL, lucas: IMPL,
+    fecha: GES, p_mercado: GES, p_food: GES, p_oficina: GES,
+    p_distribuidora: { o: 'O Sócio do Gesthor trabalha no seu pedido.', b: ['Lê o pedido que chega por áudio e foto', 'Confere estoque e lança no sistema', 'Cobra o cliente pelo WhatsApp e só pede a sua aprovação'], r: 'O vendedor volta a vender em vez de digitar.', q: 'Marcelo, distribuidora em Anápolis.' },
+    ms: MEN, pwc: MEN, p_renata: MEN, cit_juliana: MEN,
+    p_agentes: { o: 'Eu te entrego os agentes prontos para ligar.', b: ['Atendem, cadastram e respondem pelo seu time', 'Ligados no seu WhatsApp e nos seus sistemas', 'Passo a passo para instalar numa tarde'], r: 'Trabalho repetitivo sai da sua mesa no mesmo dia.', q: 'Fábio, assistência técnica em Uberlândia.' },
+    p_daniela: { o: 'Eu te entrego os prompts prontos que fazem o trabalho.', b: ['Financeiro, marketing e atendimento em minutos', 'Funciona até na versão grátis do ChatGPT', 'É copiar, colar e ter o resultado'], r: 'O que levava uma tarde sai em meia hora.', q: 'Daniela, loja de roupas em Goiânia: fechou o mês em meia hora.' },
+    dev: DEV, producao: DEV
   }
-  SOL.producao = SOL.dev
   function solHtml(id) {
-    var x = SOL[id] || (R.perfil === 'A' ? IMPL : R.perfil === 'B' && R.objetivo !== 'fora' ? IMPL : MEN)
-    return '<div class="imp-sol"><span>COMO EU RESOLVO</span><p>' + x[0] + '</p>' + (x[1] ? '<small>Quem já fez comigo: ' + esc(x[1]) + '</small>' : '') + '</div>'
+    var x = SOL[id] || (R.perfil === 'A' ? IMPL : R.perfil === 'B' && R.objetivo !== 'fora' ? IMPL : (R.quer === 'softwarehouse' || R.quer === 'produto') ? SH : MEN)
+    var n = PROVA.num
+    return '<div class="imp-sol"><span class="sol-k">O QUE EU ENTREGO PARA VOCÊ</span><h3>' + esc(x.o) + '</h3><ul>' +
+      x.b.map(function (t) { return '<li>' + esc(t) + '</li>' }).join('') + '</ul>' +
+      '<p class="sol-r"><b>Resultado:</b> ' + esc(x.r) + '</p>' +
+      (x.q ? '<small>Quem já fez comigo: ' + esc(x.q) + '</small>' : '') +
+      '<div class="sol-n"><b>' + n.empresas + '</b> empresas · <b>' + n.mentorados + '</b> mentorados · <b>' + n.estados + '</b> estados</div></div>'
+  }
+  // faixa "analisando o seu perfil": o que a pessoa já respondeu, para a tela parecer (e ser) sobre ela
+  function perfilHtml() {
+    var t = []
+    var quem = { dono: 'Dono ou sócio', gestor: 'Diretor ou gestor', func: 'Trabalha numa empresa', ganhar: 'Quer renda com IA' }[R.quem]
+    if (quem) t.push(quem)
+    if (ROT.ramo) t.push(ROT.ramo)
+    if (ROT.hoje) t.push(ROT.hoje)
+    if (ROT.area) t.push('Área: ' + ROT.area)
+    var fx = ROT.fatura || ROT.fatura_empresa
+    if (fx && fx !== 'Não sei') t.push('Fatura ' + fx.replace(/^Até/, 'até') + '/mês')
+    if (Array.isArray(R.dores) && R.dores.length) t.push(R.dores.length + (R.dores.length > 1 ? ' vazamentos marcados' : ' vazamento marcado'))
+    if (ROT.quer) t.push(ROT.quer)
+    if (t.length < 2) return ''
+    return '<div class="imp-perfil"><span>ANALISANDO O SEU PERFIL</span><div>' + t.map(function (x) { return '<i>' + esc(x) + '</i>' }).join('') + '</div></div>'
   }
   function feedback(base, f, usaIA, vals) {
     var p = atual, imp = escolheImp(p, vals || [])
@@ -471,7 +530,7 @@
     setTimeout(function () {
       mostra('<div class="meta"><span>' + c.feitas + ' de ' + c.total + ' respondidas</span>' + seloHtml() + '</div>' +
         '<div class="imp"><div class="fb" id="fb"><div class="av p"></div><div class="bal">' + base + '</div></div>' +
-        '<span class="imp-k">' + esc(imp.k) + '</span><h2 class="imp-h">' + esc(imp.h) + '</h2>' + visHtml(imp.vis) +
+        perfilHtml() + '<span class="imp-k">' + esc(imp.k) + '</span><h2 class="imp-h">' + esc(imp.h) + '</h2>' + visHtml(imp.vis) +
         (imp.p || []).map(function (t) { return '<p class="imp-p">' + t + '</p>' }).join('') +
         (fonte ? '<p class="imp-f">Fonte: ' + esc(fonte.n) + ', ' + esc(fonte.d) + '. <a href="' + fonte.u + '" target="_blank" rel="noopener">Ver a fonte</a></p>' : '') +
         solHtml(ultImp) + estudoHtml(imp.f) +
@@ -751,6 +810,7 @@
   function resultado() {
     var o = oferta, pdf = pdfDe(), bs = o.slug ? (BUMPS[o.slug] || []) : []
     rt('RaioXResultado', { oferta: o.k, ramo: R.perfil, valor: numero.v })
+    if (o.call) volta.guarda()
     var corpoOferta
     if (o.call) {
       corpoOferta = '<div class="preco"><s>R$ 997</s><strong>R$ 0</strong><span>call de 30 min · só até ' + dataFim() + '</span></div>' +
@@ -847,6 +907,7 @@
   }
   function marcado(j) {
     var pdf = pdfDe()
+    volta.marcou()
     mostra('<div class="centro" style="margin-top:20px"><div class="ok-grande"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6"><path d="M5 12l5 5 9-10"/></svg></div>' +
       '<h2 class="q" style="margin:0 0 8px">Marcado, ' + esc(lead.nome.split(' ')[0]) + '.</h2><p class="de" style="font-size:17px"><b style="color:var(--tx)">' + esc(j.quando) + '</b> (horário de Brasília)</p></div>' +
       '<div class="card" style="margin-top:20px"><h3>O que acontece agora</h3><div class="lista"><div>O convite com o link da chamada chegou no seu e-mail ' + esc(lead.email) + '</div><div>Eu já recebi as suas respostas e chego na call sabendo onde mexer</div><div>Se precisar mudar, me chama no WhatsApp</div></div></div>' +
@@ -869,8 +930,8 @@
     function tam() { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx2.setTransform(dpr, 0, 0, dpr, 0, 0) }
     tam(); addEventListener('resize', tam)
     var a = 1, rnd = function () { return (a = (a * 16807) % 2147483647) / 2147483647 }
-    // cérebro: dois hemisférios (elipsoides) com um sulco no meio; mais nós e mais brilho
-    var n = innerWidth < 700 ? 110 : 200, forca = 1.35
+    // cérebro: dois hemisférios (elipsoides) com um sulco no meio. Tom frio e discreto (19/12: o dourado forte atrapalhava a leitura)
+    var n = innerWidth < 700 ? 90 : 170, forca = innerWidth < 700 ? 0.5 : 0.6
     var pts = []; for (var i = 0; i < n; i++) { var u = rnd() * 6.283, v = Math.acos(2 * rnd() - 1), sx = Math.sin(v) * Math.cos(u), lado = sx < 0 ? -1 : 1; pts.push({ x: sx * 1.18 + lado * 0.07, y: Math.cos(v) * 0.78 - Math.abs(sx) * 0.06, z: Math.sin(v) * Math.sin(u) * 0.95, p: rnd() * 6.28 }) }
     var links = []; pts.forEach(function (p, i) { pts.forEach(function (q2, j) { if (j > i && Math.hypot(p.x - q2.x, p.y - q2.y, p.z - q2.z) < 0.36) links.push([i, j]) }) })
     var pulsos = []
@@ -878,16 +939,16 @@
       if (document.hidden) return requestAnimationFrame(quadro)
       ctx2.clearRect(0, 0, W, H); var ang = t / 26000, ca = Math.cos(ang), sa = Math.sin(ang)
       var Rr = W < 700 ? W * 0.6 : Math.min(H * 0.82, W * 0.5), cx = W * 0.5, cy = W < 700 ? H * 0.62 : H * 0.5
-      var halo = ctx2.createRadialGradient(cx, cy, 0, cx, cy, Rr * 1.1); halo.addColorStop(0, 'rgba(224,168,74,.10)'); halo.addColorStop(1, 'rgba(224,168,74,0)'); ctx2.fillStyle = halo; ctx2.fillRect(0, 0, W, H)
+      var halo = ctx2.createRadialGradient(cx, cy, 0, cx, cy, Rr * 1.1); halo.addColorStop(0, 'rgba(150,170,210,.05)'); halo.addColorStop(1, 'rgba(150,170,210,0)'); ctx2.fillStyle = halo; ctx2.fillRect(0, 0, W, H)
       var PP = pts.map(function (p) { var x = p.x * ca - p.z * sa, z = p.x * sa + p.z * ca, s = 1.6 / (2.6 + z); return { x: cx + x * Rr * s, y: cy + p.y * Rr * s, z: z, s: s } })
       ctx2.lineWidth = W < 700 ? 1 : 1.2
-      links.forEach(function (l) { var al = (0.08 + 0.12 * (2 - PP[l[0]].z - PP[l[1]].z) / 4) * forca; ctx2.strokeStyle = 'rgba(224,168,74,' + al + ')'; ctx2.beginPath(); ctx2.moveTo(PP[l[0]].x, PP[l[0]].y); ctx2.lineTo(PP[l[1]].x, PP[l[1]].y); ctx2.stroke() })
-      pts.forEach(function (p, i) { var q2 = PP[i], br = 0.35 + 0.3 * Math.sin(t / 900 + p.p); ctx2.fillStyle = 'rgba(242,210,122,' + Math.min(1, (br + 0.2) * forca) + ')'; ctx2.beginPath(); ctx2.arc(q2.x, q2.y, 2 * q2.s + 0.6, 0, 6.3); ctx2.fill() })
-      if (Math.random() < 0.09 * forca && links.length) pulsos.push({ l: links[Math.random() * links.length | 0], t: 0 })
+      links.forEach(function (l) { var al = (0.08 + 0.12 * (2 - PP[l[0]].z - PP[l[1]].z) / 4) * forca; ctx2.strokeStyle = 'rgba(170,185,215,' + al + ')'; ctx2.beginPath(); ctx2.moveTo(PP[l[0]].x, PP[l[0]].y); ctx2.lineTo(PP[l[1]].x, PP[l[1]].y); ctx2.stroke() })
+      pts.forEach(function (p, i) { var q2 = PP[i], br = 0.35 + 0.3 * Math.sin(t / 900 + p.p); ctx2.fillStyle = 'rgba(215,225,245,' + Math.min(1, (br + 0.2) * forca) + ')'; ctx2.beginPath(); ctx2.arc(q2.x, q2.y, 2 * q2.s + 0.6, 0, 6.3); ctx2.fill() })
+      if (Math.random() < 0.05 && links.length) pulsos.push({ l: links[Math.random() * links.length | 0], t: 0 })
       for (var k = pulsos.length - 1; k >= 0; k--) {
         var pu = pulsos[k]; pu.t += 0.018; if (pu.t > 1) { pulsos.splice(k, 1); continue }
         var A = PP[pu.l[0]], B = PP[pu.l[1]], x = A.x + (B.x - A.x) * pu.t, y = A.y + (B.y - A.y) * pu.t
-        var g = ctx2.createRadialGradient(x, y, 0, x, y, 10); g.addColorStop(0, 'rgba(255,224,150,1)'); g.addColorStop(1, 'rgba(242,210,122,0)'); ctx2.fillStyle = g; ctx2.beginPath(); ctx2.arc(x, y, 10, 0, 6.3); ctx2.fill()
+        var g = ctx2.createRadialGradient(x, y, 0, x, y, 6); g.addColorStop(0, 'rgba(240,205,140,.55)'); g.addColorStop(1, 'rgba(240,205,140,0)'); ctx2.fillStyle = g; ctx2.beginPath(); ctx2.arc(x, y, 6, 0, 6.3); ctx2.fill()
       }
       requestAnimationFrame(quadro)
     }

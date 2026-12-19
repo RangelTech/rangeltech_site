@@ -31,7 +31,24 @@ LUCAS_LD = {"@context": "https://schema.org", "@type": "ProfilePage", "mainEntit
     "sameAs": ["https://www.instagram.com/lucasranngels/", "https://lucas.rangeltech.net"]}}
 
 
+def desc_curta(d: str, n: int = 160) -> str:
+    """Descrição de busca até ~160 caracteres, cortando em frase ou palavra inteira."""
+    d = " ".join(d.split())
+    if len(d) <= n:
+        return d
+    corte = d[:n]
+    p = max(corte.rfind(". "), corte.rfind("! "), corte.rfind("? "))
+    return corte[:p + 1] if p >= 90 else corte[:corte.rfind(" ")].rstrip(",;:") + "…"
+
+
 def doc(titulo: str, desc: str, corpo: str, *, cor: str = "#18181b", cor2: str = "#3f3f46", og: str = "", pixel: str = "", canonical: str = "", classe: str = "", ld: dict | None = None) -> str:
+    desc = desc_curta(desc)
+    og = og or "/lucas/img/og-raiox.jpg"
+    if not ld:  # §22: toda página com dado estruturado (o Google e as IAs de busca leem)
+        ld = {"@context": "https://schema.org", "@type": "WebPage", "name": titulo, "description": desc, "url": "https://rangeltech.net" + (canonical or "/"),
+              "inLanguage": "pt-BR", "image": "https://rangeltech.net" + og,
+              "author": {"@type": "Person", "name": "Lucas Rangel", "url": "https://rangeltech.net/lucas/"},
+              "publisher": {"@type": "Organization", "name": "Rangel Tech", "url": "https://rangeltech.net", "logo": "https://rangeltech.net/img/simbolo.svg"}}
     og_img = f'<meta property="og:image" content="https://rangeltech.net{og}">' if og else ""
     pix = f' data-pixel="{pixel}"' if pixel else ""
     cls = f' class="{classe}"' if classe else ""
@@ -147,7 +164,7 @@ def bumps_json() -> str:
 def pagina_diagnostico() -> None:
     st_dados = stories.gera(CNPJ)
     rx_bumps = bumps_json()
-    titulo = "Descubra quanto dinheiro você está perdendo · Raio-X grátis do Lucas Rangel"
+    titulo = "Quanto dinheiro você perde sem IA? Raio-X grátis · Lucas Rangel"
     desc = "7 perguntas, 2 minutos: veja em reais quanto você perde e deixa de ganhar sem IA. Empresa, CLT ou dev. De R$ 997 por R$ 0 até domingo."
     html = f"""<!DOCTYPE html>
 <html lang="pt-BR">
@@ -169,7 +186,7 @@ def pagina_diagnostico() -> None:
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/lucas/img/hero.webp">
-<link rel="stylesheet" href="/diagnostico/raiox.css?v=12">
+<link rel="stylesheet" href="/diagnostico/raiox.css?v=13">
 <link rel="stylesheet" href="/diagnostico/stories.css?v=10">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Service","name":"Raio-X de IA","provider":{{"@type":"Organization","name":"Rangel Tech","url":"https://rangeltech.net"}},"areaServed":"BR","description":"{desc}","offers":{{"@type":"Offer","price":"0","priceCurrency":"BRL"}},"url":"https://rangeltech.net/diagnostico/","brand":{{"@type":"Person","name":"Lucas Rangel","url":"https://rangeltech.net/lucas/"}}}}</script>
 </head>
@@ -185,7 +202,7 @@ def pagina_diagnostico() -> None:
 <script type="application/json" id="rx-bumps">{rx_bumps}</script>
 <script src="/assets/rastro.js?v=1" defer></script>
 <script src="/diagnostico/stories.js?v=8" defer></script>
-<script src="/diagnostico/raiox.js?v=15" defer></script>
+<script src="/diagnostico/raiox.js?v=16" defer></script>
 <script src="/assets/saida.js?v=5" defer></script>
 </body>
 </html>
@@ -416,7 +433,13 @@ def pagina_lt(slug: str, k: str) -> None:
 <details><summary>E se eu quiser a IA rodando sozinha na minha empresa?</summary><p>Aí é implantação: eu e a minha equipe colocamos a IA no seu WhatsApp, ERP e planilhas. Comece pelo <a href="/diagnostico/">diagnóstico gratuito</a>.</p></details></div></div></section>
 <section class="final"><div class="w"><h2>Comece hoje por <em>R$ {c['por']}.</em></h2><p class="lead" style="margin:0 auto 28px">Acesso na hora. Garantia de 7 dias.</p>{btn}</div></section>
 {RODAPE}<div class="fixo">{btn}</div>"""
-    grava(f"/ofertas/{slug}/", doc(f"{c['titulo']} · Lucas Rangel", re_tags(c['lead']), corpo, cor=c['cor'][0], cor2=c['cor'][1], og=f"/ofertas/img/{c['img']}-0.webp", canonical=f"/ofertas/{slug}/"))
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "Product", "name": c["titulo"], "description": desc_curta(re_tags(c["lead"])), "image": f"https://rangeltech.net/ofertas/img/{c['img']}-0.webp",
+         "brand": {"@type": "Brand", "name": "Rangel Tech"}, "url": f"https://rangeltech.net/ofertas/{slug}/",
+         "offers": {"@type": "Offer", "price": str(c["por"]).replace(".", "").replace(",", "."), "priceCurrency": "BRL", "availability": "https://schema.org/InStock",
+                    "url": "https://rangeltech.net" + pay(c["chk"]).split("?")[0], "seller": {"@type": "Organization", "name": "Rangel Tech"}}},
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": re_tags(q), "acceptedAnswer": {"@type": "Answer", "text": re_tags(r)}} for q, r in c["faq"]]}]}
+    grava(f"/ofertas/{slug}/", doc(f"{c['titulo']} · Lucas Rangel", re_tags(c['lead']), corpo, cor=c['cor'][0], cor2=c['cor'][1], og=f"/ofertas/img/{c['img']}-0.webp", canonical=f"/ofertas/{slug}/", ld=ld))
 
 
 def pagina_processos() -> None:

@@ -149,4 +149,9 @@ def dados(p: dict, cnpj: str) -> dict:
 def gera(cnpj: str) -> str:
     p = prova()
     (PUB / "diagnostico" / "mapa.svg").write_text(mapa_svg(p), encoding="utf-8")
-    return json.dumps(dados(p, cnpj), ensure_ascii=False).replace("</", "<\\/")
+    d = dados(p, cnpj)
+    # §22: tela de prova do Raio-X (raiox.js lê #st-dados.prova): números reais + logos grandes primeiro
+    grandes = ["Bradesco", "Cielo", "Drogasil", "TOTVS", "Sem Parar", "Cogna", "Cinemark", "Drogaria São Paulo"]
+    lg = {l["nome"]: {"src": "/lucas/logos/" + logo_arquivo(l["arquivo"]), "n": l["nome"], "esc": logo_branco(logo_arquivo(l["arquivo"]))} for l in p["logos"]}
+    d["prova"] = {"num": {k: p["numeros"][k] for k in ("mentorados", "empresas", "estados")}, "logos": [lg[n] for n in grandes if n in lg]}
+    return json.dumps(d, ensure_ascii=False).replace("</", "<\\/")

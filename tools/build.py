@@ -2,6 +2,7 @@
 
 Uso: python tools/build.py   (rodar antes de commitar; o resultado em public/ é o que vai para a imagem)
 """
+import re
 import json
 from pathlib import Path
 
@@ -178,7 +179,7 @@ def pagina(rota: str, titulo: str, descricao: str, corpo: str, arquivo: str | No
 <meta property="og:description" content="{descricao}">
 <meta property="og:url" content="{canon}">
 <meta property="og:image" content="https://rangeltech.net/img/simbolo.png">
-<link rel="stylesheet" href="/assets/estilo.css?v=8">{cabeca}
+<link rel="stylesheet" href="/assets/estilo.css?v=9">{cabeca}
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://rangeltech.net/#empresa","name":"Rangel Tech","legalName":"RANGEL TECHNOLOGIA E INFORMACAO LTDA","taxID":"65.505.647/0001-10","url":"https://rangeltech.net","logo":"https://rangeltech.net/img/simbolo.png","image":"https://rangeltech.net/img/simbolo.png","description":"Software house, consultoria e suporte em tecnologia: plataformas de gestão e atendimento com IA, desenvolvimento sob medida, dados e sustentação.","email":"{EMAIL}","telephone":"+55 62 99967-1998","address":{{"@type":"PostalAddress","streetAddress":"Rua Jezuíno Francisco dos Santos, Qd. 05, Lt. 35, Setor Morada do Lago","addressLocality":"Trindade","addressRegion":"GO","postalCode":"75393-348","addressCountry":"BR"}},"areaServed":{{"@type":"Country","name":"Brasil"}},"openingHoursSpecification":[{{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"18:00"}}],"priceRange":"$$","founder":{{"@type":"Person","name":"Lucas Rangel","url":"https://lucas.rangeltech.net"}}}}</script>
 </head>
 <body>
@@ -1027,21 +1028,26 @@ def _checkouts() -> dict:
     cks["gesthor-essencial-teste"]["pos"] = "kit-agentes"
     cks["gesthor-essencial"]["pos"] = "kit-agentes"
     _combos(cks)
+    for slug, c in cks.items():
+        main = LEGADO_COMBO.get(slug) or slug.split("--")[0]
+        c["pos"] = list(POS_CADEIA.get(main, []))
+        if main in UPGRADE and slug == main:
+            c["upgrade"] = UPGRADE[main]
     return cks
 
 
 # Bumps múltiplos (spec 111 §19.5). A Cakto cobra 1 oferta por pagamento: cada combinação marcada é uma oferta do produto principal
 # com preço = soma (criada por tools/cria_combos.py e gravada em tools/dados/combos.json). Sem preço novo: cada bump usa o preço publicado.
 BUMPS = {
-    "prompts": {"nome": "100 prompts que fazem o trabalho da sua equipe", "valor": 27.0, "preco": "R$ 27", "de": "R$ 97", "item": "prompts",
+    "prompts": {"gancho": "Tem pouco tempo? Leve os 100 prompts prontos", "nome": "100 prompts que fazem o trabalho da sua equipe", "valor": 27.0, "preco": "R$ 27", "de": "R$ 97", "item": "prompts",
                 "texto": "Atendimento, vendas, marketing, financeiro e mais 6 áreas, prontos para copiar e colar."},
-    "agentes3": {"nome": "Kit 3 agentes de IA prontos", "valor": 47.0, "preco": "R$ 47", "de": "", "item": "agentes3",
+    "agentes3": {"gancho": "Quer a IA trabalhando já hoje? Leve 3 agentes prontos", "nome": "Kit 3 agentes de IA prontos", "valor": 47.0, "preco": "R$ 47", "de": "", "item": "agentes3",
                  "texto": "Atendente de WhatsApp, vendedor de follow-up e criador de conteúdo, prontos para colar no Claude ou no ChatGPT."},
-    "claude": {"nome": "Guia Claude Code: do zero ao sistema no ar", "valor": 97.0, "preco": "R$ 97", "de": "R$ 297", "item": "claude",
+    "claude": {"gancho": "Quer construir o seu próprio sistema? Leve o guia Claude Code", "nome": "Guia Claude Code: do zero ao sistema no ar", "valor": 97.0, "preco": "R$ 97", "de": "R$ 297", "item": "claude",
                "texto": "O passo a passo que eu uso para construir sistema com IA, do primeiro comando ao sistema publicado."},
-    "agentes9": {"nome": "Pack 9 agentes de IA prontos", "valor": 197.0, "preco": "R$ 197", "de": "R$ 397", "item": "agentes9",
+    "agentes9": {"gancho": "Quer a IA fazendo o trabalho de 9 funções? Leve o Pack 9 agentes", "nome": "Pack 9 agentes de IA prontos", "valor": 197.0, "preco": "R$ 197", "de": "R$ 397", "item": "agentes9",
                  "texto": "Atendimento, vendas, conteúdo, financeiro, contratos, recrutador e mais 3, prontos para colar no Claude ou no ChatGPT."},
-    "acompanhamento": {"nome": "Acompanhamento comigo no WhatsApp por 60 dias", "valor": 197.0, "preco": "R$ 197", "de": "", "item": "",
+    "acompanhamento": {"gancho": "Tem medo de travar sozinho? Eu te acompanho por 60 dias", "nome": "Acompanhamento comigo no WhatsApp por 60 dias", "valor": 197.0, "preco": "R$ 197", "de": "", "item": "",
                        "texto": "Grupo privado comigo e com a minha equipe para tirar dúvida e destravar o que você levou."},
 }
 BUMPS_DE = {"prompts": ["agentes3", "claude", "acompanhamento"], "kit-agentes": ["prompts", "claude", "acompanhamento"],
@@ -1050,6 +1056,40 @@ BUMPS_DE = {"prompts": ["agentes3", "claude", "acompanhamento"], "kit-agentes": 
             "software-house": ["agentes9", "claude", "prompts"], "caixai": ["agentes9", "acompanhamento", "claude"],
             "caixai-sem-ia": ["agentes9", "acompanhamento", "claude"]}
 COMBOS_ARQ = Path(__file__).resolve().parent / "dados" / "combos.json"
+
+
+def leve3(main: str) -> float:
+    """§22: marcando os 3 bumps, 30% de desconto nos extras (arredonda para baixo terminando em 7). Oferta própria na Cakto: <main>--tudo."""
+    soma = sum(BUMPS[k]["valor"] for k in BUMPS_DE[main])
+    principal = CHECKOUTS_BASE_VALOR[main]
+    total = int((principal + soma * 0.7) / 10) * 10 - 3  # total termina em 7
+    return round(total - principal, 2)
+
+
+# §22: funil depois da compra. 1º = upsell (1 clique); "Não, obrigado" mostra o 2º (downsell, mais barato); depois o convite high ticket.
+# Só produtos e preços que já existem. Passo que a pessoa já levou (bump) é pulado no navegador.
+POS_CADEIA = {
+    "prompts": ["claude-code", "kit-agentes"], "kit-agentes": ["pack-agentes", "prompts"], "pack-agentes": ["acompanhamento", "claude-code"],
+    "claude-code": ["pack-agentes", "kit-agentes"], "acompanhamento": ["mentoria-whatsapp", "pack-agentes"],
+    "mentoria-whatsapp": ["software-house", "pack-agentes"], "software-house": ["acompanhamento"],
+    "caixai": ["acompanhamento", "pack-agentes"], "caixai-sem-ia": ["acompanhamento", "pack-agentes"],
+    "gesthor-essencial": ["kit-agentes", "prompts"], "gesthor-essencial-teste": ["kit-agentes", "prompts"],
+}
+POS_TXT = {
+    "claude-code": ("Espera: quer construir o seu próprio sistema com IA?", "O guia Claude Code te leva do primeiro comando ao sistema no ar, com o seu domínio. Sem preencher nada de novo."),
+    "kit-agentes": ("Então leva só os 3 agentes essenciais", "Atendente de WhatsApp, vendedor de follow-up e criador de conteúdo, prontos para colar no Claude ou no ChatGPT."),
+    "pack-agentes": ("Quer a IA fazendo o trabalho de 9 funções?", "Atendimento, vendas, conteúdo, financeiro, contratos, recrutador e mais 3 agentes prontos. Acesso na hora, no seu e-mail."),
+    "prompts": ("Então leva os 100 prompts prontos", "Atendimento, vendas, marketing, financeiro e mais 6 áreas. Funciona até na versão grátis do ChatGPT."),
+    "acompanhamento": ("Não trave sozinho: 60 dias comigo no WhatsApp", "Grupo privado com o Lucas e a equipe para destravar tudo o que você levou. Resposta em até 1 dia útil."),
+    "mentoria-whatsapp": ("Quer que eu te leve até o primeiro sistema de IA rodando?", "Mentoria comigo: você monta IA com o seu caso real, eu reviso tudo e te destravo. Quem faz comigo termina e coloca no ar."),
+    "software-house": ("Quer vender IA como dono, não como freela?", "Software house pronta: sistemas com IA com a sua marca, o Gesthor para revender e mentoria para fechar os primeiros clientes."),
+}
+# §22: quem escolhe o pacote menor vê o maior antes de pagar (troca de página, mesmo checkout)
+UPGRADE = {"kit-agentes": ("pack-agentes", "Por mais R$ 150 você leva os 9 agentes, não só 3: financeiro, contratos, recrutador e mais."),
+           "acompanhamento": ("mentoria-whatsapp", "Em vez de só tirar dúvida, a mentoria te leva até o sistema rodando, comigo revisando. 12x de R$ 99,70."),
+           "caixai-sem-ia": ("caixai", "A versão com IA tem o Sócio, que lança pedido, cobra cliente e avisa onde o dinheiro escapa."),
+           "prompts": ("pack-agentes", "Prompt você copia e cola. Agente faz o trabalho sozinho: 9 agentes prontos por R$ 197.")}
+LEGADO_COMBO = {"claude-code-prompts": "claude-code", "mentoria-whatsapp-agentes": "mentoria-whatsapp", "caixai-agentes": "caixai", "caixai-sem-ia-agentes": "caixai-sem-ia"}
 
 
 def subconjuntos(ks: list) -> list:
@@ -1061,7 +1101,11 @@ def combo_slug(main: str, sub: list) -> str:
     return main + "--" + "-".join(sub)
 
 
+CHECKOUTS_BASE_VALOR: dict = {}
+
+
 def _combos(cks: dict) -> None:
+    CHECKOUTS_BASE_VALOR.update({m: cks[m]["valor"] for m in BUMPS_DE})
     ofertas = json.loads(COMBOS_ARQ.read_text(encoding="utf-8")) if COMBOS_ARQ.exists() else {}
     for main, ks in BUMPS_DE.items():
         c = cks[main]
@@ -1076,6 +1120,15 @@ def _combos(cks: dict) -> None:
                          "nome": c["nome"] + " + " + " + ".join(BUMPS[k]["nome"] for k in sub),
                          "itens": list(c.get("itens", [])) + extras, "extras": extras, "oculto": True, "bumps": [], "combos": {}}
             c["combos"]["-".join(sub)] = slug
+        tudo = main + "--tudo"
+        if tudo in ofertas:
+            extras = [BUMPS[k]["item"] for k in ks if BUMPS[k]["item"]]
+            cheio = round(c["valor"] + sum(BUMPS[k]["valor"] for k in ks), 2)
+            cks[tudo] = {**c, "oferta": ofertas[tudo], "valor": round(c["valor"] + leve3(main), 2),
+                         "nome": c["nome"] + " + " + " + ".join(BUMPS[k]["nome"] for k in ks) + " (leve os 3)",
+                         "itens": list(c.get("itens", [])) + extras, "extras": extras, "oculto": True, "bumps": [], "combos": {}}
+            c["combos"]["tudo"] = tudo
+            c["leve3"] = {"valor": leve3(main), "cheio": round(sum(BUMPS[k]["valor"] for k in ks), 2), "total": cks[tudo]["valor"], "total_cheio": cheio}
 
 
 BUMP_AGENTES9 = {"nome": "Pack 9 agentes de IA prontos", "preco": "R$ 197", "de": "R$ 397",
@@ -1138,9 +1191,19 @@ CHECKOUTS = _checkouts()
 CHECKOUTS_LUCAS = CHECKOUTS
 # a API do checkout (checkout_api/) cobra pelo mesmo arquivo: preço da página = preço cobrado
 (Path(__file__).resolve().parent.parent / "checkout_api" / "ofertas.json").write_text(json.dumps(
-    {k: {**{c: v[c] for c in ("nome", "oferta", "valor", "metodos", "max_parcelas")}, "itens": v.get("itens", []), "extras": v.get("extras", []), "pos": v.get("pos", ""),
+    {k: {**{c: v[c] for c in ("nome", "oferta", "valor", "metodos", "max_parcelas")}, "itens": v.get("itens", []), "extras": v.get("extras", []), "pos": (v.get("pos") or [""])[0], "pos_cadeia": v.get("pos", []),
          "bump": (v.get("bump") or {}).get("slug", "")} for k, v in CHECKOUTS.items()},
     ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+
+
+def _desc_curta(d: str, n: int = 158) -> str:
+    """Descrição de busca até ~160 caracteres, cortando em frase ou palavra inteira (antes cortava no meio da palavra)."""
+    d = " ".join(re.sub(r"<[^>]+>", "", d).split())
+    if len(d) <= n:
+        return d
+    corte = d[:n]
+    p = max(corte.rfind(". "), corte.rfind("! "), corte.rfind("? "))
+    return corte[:p + 1] if p >= 90 else corte[:corte.rfind(" ")].rstrip(",;:") + "…"
 
 
 def ck(slug: str) -> str:
@@ -1152,9 +1215,16 @@ def _bump_html(c: dict) -> str:
         def um(b: dict) -> str:
             de = f'<s>{b["de"]}</s> ' if b["de"] else ""
             return (f'<label class="ck-bump" for="ck-b-{b["k"]}"><input id="ck-b-{b["k"]}" type="checkbox" data-k="{b["k"]}"><span class="ck-bump-tx">'
-                    f'<b>Sugiro acrescentar: {b["nome"]}</b><small>{b["texto"]}</small><em>{de}+ {b["preco"]} nesta compra</em></span></label>')
+                    f'<b>{b.get("gancho") or b["nome"]}</b><small>{b["nome"]}: {b["texto"]}</small><em>{de}+ {b["preco"]} nesta compra</em></span></label>')
         itens = "".join(um(b) for b in c["bumps"])
-        return f'<div class="ck-bumps"><p class="ck-bumps-tit">Para acelerar o seu resultado, eu sugiro:</p>{itens}</div>'
+        l3 = c.get("leve3")
+        leve = ""
+        if l3 and "tudo" in c["combos"]:
+            eco = brl_txt(l3["cheio"] - l3["valor"])
+            leve = (f'<label class="ck-bump ck-leve3" for="ck-leve3"><input id="ck-leve3" type="checkbox"><span class="ck-bump-tx">'
+                    f'<b>Leve os 3 e economize {eco}</b><small>Tudo o que está abaixo junto, com 30% de desconto nos extras.</small>'
+                    f'<em><s>{brl_txt(l3["cheio"])}</s> + {brl_txt(l3["valor"])} nesta compra</em></span></label>')
+        return f'<div class="ck-bumps"><p class="ck-bumps-tit">Para acelerar o seu resultado, eu sugiro:</p>{leve}{itens}</div>'
     b = c.get("bump")
     if not b:
         return ""
@@ -1163,16 +1233,39 @@ def _bump_html(c: dict) -> str:
             f'<em><s>{b["de"]}</s> só {b["preco"]} a mais, nesta compra</em></span></label>')
 
 
+def brl_txt(v: float) -> str:
+    i, d = divmod(round(v * 100), 100)
+    return "R$ " + f"{i:,}".replace(",", ".") + (f",{d:02d}" if d else "")
+
+
 def _pos_html(c: dict) -> str:
-    pos = c.get("pos")
-    if not pos:
+    """§22: cadeia depois da compra (upsell → downsell) + convite high ticket no fim. checkout.js mostra um passo por vez."""
+    passos = []
+    for i, slug in enumerate(c.get("pos") or []):
+        p = CHECKOUTS_LUCAS.get(slug) or {}
+        h, t = POS_TXT.get(slug, (p.get("nome", ""), p.get("nota", "")))
+        k = next((bk for bk, bv in BUMPS.items() if bv["item"] and bv["item"] in p.get("itens", [])), "")
+        passos.append(f'<div class="ck-pos-passo" data-slug="{slug}" data-k="{k}" data-valor="{p.get("valor", 0)}" data-max="{p.get("max_parcelas", 1)}" hidden>'
+                      f'<span class="ck-tipo">{"Oferta só desta tela" if i == 0 else "Última oferta desta tela"}</span><h3>{h}</h3><p>{t}</p>'
+                      f'<p class="ck-pos-preco"><b>{p.get("preco", "")}</b> · {p.get("nome", "")}</p>'
+                      f'<button class="botao botao-primario ck-botao ck-pos-sim" type="button">Quero por {p.get("preco", "")} com 1 clique</button>'
+                      f'<button class="ck-pos-nao" type="button">Não, obrigado</button></div>')
+    convite = ('<div class="ck-pos-fim" id="ck-pos-fim" hidden><span class="ck-tipo">Um convite</span>'
+               '<h3>Quer IA rodando na sua empresa, feita comigo?</h3>'
+               '<p>Faça o Raio-X: em 2 minutos você vê quanto está deixando na mesa e marca uma call de diagnóstico comigo, sem custo até domingo.</p>'
+               '<a class="botao botao-primario ck-botao" href="/diagnostico/?utm_source=checkout&amp;utm_medium=pos">Fazer o Raio-X grátis</a>'
+               + ('' if c.get("oferta") in ("qddg2xq", "i3gmej4") else '<a class="ck-pos-nao" href="/checkout/mentoria-whatsapp/?utm_source=checkout&amp;utm_medium=pos">Prefiro aprender a fazer: ver a mentoria</a>') + '</div>')
+    return (f'<div class="ck-pos" id="ck-pos">{"".join(passos)}<p class="ck-msg" id="ck-pos-msg" hidden></p>'
+            f'<div class="ck-pos-pix" id="ck-pos-pix" hidden><div class="ck-qr" id="ck-pos-qr"></div><div class="ck-copia"><input id="ck-pos-copia" readonly aria-label="Pix copia e cola"></div></div>{convite}</div>')
+
+
+def _upgrade_html(c: dict) -> str:
+    u = c.get("upgrade")
+    if not u:
         return ""
-    p = CHECKOUTS_LUCAS.get(pos) or {}
-    return (f'<div class="ck-pos" id="ck-pos" data-slug="{pos}"><span class="ck-tipo">Oferta só desta tela</span>'
-            f'<h3>{p.get("nome", "")}</h3><p>{p.get("nota", "")}</p>'
-            f'<button class="botao botao-primario ck-botao" type="button" id="ck-pos-botao">Quero por {p.get("preco", "")} com 1 clique</button>'
-            f'<button class="ck-pos-nao" type="button" id="ck-pos-nao">Não, obrigado</button><p class="ck-msg" id="ck-pos-msg" hidden></p>'
-            f'<div class="ck-pos-pix" id="ck-pos-pix" hidden><div class="ck-qr" id="ck-pos-qr"></div><div class="ck-copia"><input id="ck-pos-copia" readonly aria-label="Pix copia e cola"></div></div></div>')
+    alvo = CHECKOUTS_LUCAS.get(u[0]) or {}
+    return (f'<div class="ck-upgrade" id="ck-upgrade"><span class="ck-tipo">Antes de pagar</span><b>Quer o pacote completo? {alvo.get("nome", "")} por {alvo.get("preco", "")}</b>'
+            f'<small>{u[1]}</small><a class="botao botao-contorno" href="/checkout/{u[0]}/" data-upgrade="{u[0]}">Trocar para o completo</a></div>')
 
 
 def checkout(slug: str, c: dict) -> str:
@@ -1184,7 +1277,7 @@ def checkout(slug: str, c: dict) -> str:
         for k, (m, i, t) in enumerate([x for x in (("pix", "brilho", "Pix"), ("credit_card", "escudo", "Cartão")) if x[0] in c["metodos"]])
     )
     return f"""
-<section class="ck{' ck-escuro' if escuro else ''}" style="--ck:{cor}" data-produto="{slug}"{f' data-bump="{c["bump"]["slug"]}"' if c.get("bump") and not c.get("combos") else ""}{" data-combos='" + json.dumps(c["combos"]) + "'" if c.get("combos") else ""}{f' data-pos="{c["pos"]}"' if c.get("pos") else ""}>
+<section class="ck{' ck-escuro' if escuro else ''}" style="--ck:{cor}" data-produto="{slug}"{f' data-bump="{c["bump"]["slug"]}"' if c.get("bump") and not c.get("combos") else ""}{" data-combos='" + json.dumps(c["combos"]) + "'" if c.get("combos") else ""}{f' data-pos="{c["pos"][0]}"' if c.get("pos") else ""}>
   <div class="caixa ck-grade">
     <aside class="ck-resumo">
       <a class="voltar" href="{c['voltar']}">{ic("seta", "icone icone-p icone-volta")}Voltar ao {c['nome']}</a>
@@ -1225,6 +1318,7 @@ def checkout(slug: str, c: dict) -> str:
             </div>
             <div id="ck-parc-campo" hidden><label for="ck-parc">Parcelas</label><select id="ck-parc"></select></div>
           </div>
+          {_upgrade_html(c)}
           {_bump_html(c)}
           <div class="ck-total"><span>Total</span><strong id="ck-total">{c['preco']}</strong></div>
           <p class="ck-taxa" id="ck-taxa" hidden></p>
@@ -1267,16 +1361,21 @@ if __name__ == "__main__":
     pagina("/servicos/", "Desenvolvimento de software, dados e IA | Rangel Tech", "Software sob medida, data lake, BI, agentes de IA, integrações, sustentação e infraestrutura para empresas. Rangel Tech, Goiânia, atendimento em todo o Brasil.", servicos)
     pagina("/produtos/", "Produtos | Sistemas com IA embarcada | Rangel Tech", "Assine o Gesthor para usar na sua loja ou compre o código-fonte do Caixaí, Cortaí, Atende AI e Shape AI com instalação para revender com a sua marca.", produtos)
     for _slug, _p in PRODUTOS.items():
-        pagina(f"/produtos/{_slug}/", f"{_p['nome']}: {_p['categoria']} | Código-fonte | Rangel Tech", _p["lead"][:155], landing(_slug, _p))
+        _t = f"{_p['nome']}: {_p['categoria']} | Código-fonte | Rangel Tech"
+        if len(_t) > 65:
+            _t = f"{_p['nome']}: {_p['categoria']} | Rangel Tech"
+        if len(_t) > 65:
+            _t = f"{_p['nome']} | Código-fonte | Rangel Tech"
+        pagina(f"/produtos/{_slug}/", _t, _desc_curta(_p["lead"]), landing(_slug, _p))
     for _slug, _c in CHECKOUTS.items():
         if _c.get("oculto"):
             continue
         pagina(f"/checkout/{_slug}/", f"Comprar {_c['nome']} | Rangel Tech", f"Finalize a compra do {_c['nome']}.", checkout(_slug, _c),
-               cabeca='\n<meta name="robots" content="noindex">', scripts='\n<script src="https://cakto-sdk.pages.dev/cakto-sdk.min.js" defer></script>\n<script src="/assets/rastro.js?v=1" defer></script>\n<script src="/assets/checkout.js?v=4" defer></script>\n<script src="/assets/saida.js?v=5" defer></script>')
+               cabeca='\n<meta name="robots" content="noindex">', scripts='\n<script src="https://cakto-sdk.pages.dev/cakto-sdk.min.js" defer></script>\n<script src="/assets/rastro.js?v=1" defer></script>\n<script src="/assets/checkout.js?v=5" defer></script>\n<script src="/assets/saida.js?v=5" defer></script>')
     pagina("/segmentos/", "Sistemas com IA por segmento | Rangel Tech", "Sistemas e IA para varejo, restaurante e delivery, serviços, distribuição, educação e saúde: caixa, nota fiscal, atendimento e relatórios no mesmo lugar.", segmentos)
     pagina("/empresa/", "A empresa | Rangel Tech, software e IA em Goiânia", "Missão, valores, liderança e dados institucionais da Rangel Tech, empresa de software, dados e inteligência artificial fundada por Lucas Rangel em Goiânia, GO.", empresa)
     pagina("/contato/", "Contato | Rangel Tech", "Fale com a Rangel Tech pelo WhatsApp ou e-mail: sistemas com IA, implantação de IA na empresa, software sob medida e dados. Resposta no mesmo dia útil.", contato)
-    pagina("/privacidade/", "Privacidade e LGPD | Rangel Tech", "Política de privacidade da Rangel Tech.", privacidade)
+    pagina("/privacidade/", "Privacidade e LGPD | Rangel Tech", "Política de privacidade e LGPD da Rangel Tech: quais dados coletamos no site, no Raio-X e no checkout, para que usamos e como pedir a exclusão.", privacidade)
     (RAIZ / "sobre").mkdir(exist_ok=True)
     (RAIZ / "sobre" / "index.html").write_text('<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Rangel Tech</title><link rel="canonical" href="https://rangeltech.net/empresa/"><meta http-equiv="refresh" content="0; url=/empresa/"></head><body><a href="/empresa/">A empresa</a></body></html>', encoding="utf-8")
     pagina("/404", "Página não encontrada | Rangel Tech", "Página não encontrada.", erro404, arquivo="404.html")

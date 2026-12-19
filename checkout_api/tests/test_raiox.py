@@ -270,3 +270,65 @@ def test_texto_livre_revisado_nao_inventa_preco():
                            '{"opcao": null, "duvida": true, "texto": "O preco certo aparece no seu resultado, em 2 minutos."}'])
     r = raiox.livre(ia, "Quanto fatura?", ["Ate 20 mil"], "quanto custa?", {})
     assert r["duvida"] and "R$" not in r["texto"]
+
+
+# ------------------------------------------------------------------ §22 régua de quem não marcou call
+class BancoFalso:
+    def __init__(self):
+        self.marcas = []
+
+    def regua_marca(self, lead_id, etapas):
+        self.marcas.append((lead_id, list(etapas)))
+
+
+def _utc(ano, mes, dia, hora_brt):
+    return datetime(ano, mes, dia, hora_brt, 0, tzinfo=raiox.BRT)
+
+
+def test_etapa_regua_24h_72h_e_domingo():
+    qua = _utc(2026, 12, 16, 11)  # quarta
+    assert raiox.etapa_regua(qua, [], qua + timedelta(hours=10)) == ("", [])
+    assert raiox.etapa_regua(qua, [], qua + timedelta(hours=24))[0] == "24h"
+    assert raiox.etapa_regua(qua, ["24h"], qua + timedelta(hours=30)) == ("", [])
+    assert raiox.etapa_regua(qua, ["24h"], qua + timedelta(hours=73))[0] == "72h"
+    dom = _utc(2026, 12, 20, 12)
+    e, marca = raiox.etapa_regua(qua, ["24h", "72h"], dom)
+    assert e == "domingo" and "domingo-20261220" in marca
+    assert raiox.etapa_regua(qua, marca, dom + timedelta(hours=2)) == ("", [])
+    # domingo engole os anteriores de quem fez no sábado
+    sab = _utc(2026, 12, 19, 9)
+    e, marca = raiox.etapa_regua(sab, [], dom)
+    assert e == "domingo" and "24h" in marca and "72h" in marca
+
+
+def test_regua_rodada_manda_resumo_com_wa_me_e_email_ao_lead():
+    c = raiox.Correio("", 465, "", "", "comercial@rangeltech.net")
+    b = BancoFalso()
+    qua = _utc(2026, 12, 16, 11)
+    leads = [{"id": 1, "nome": "joão silva", "whatsapp": "(62) 99999-1111", "email": "j@x.com", "oferta": "implantacao", "nota": 70, "criado": qua, "feitas": []},
+             {"id": 2, "nome": "Ana", "whatsapp": "123", "email": "", "oferta": "x", "nota": 10, "criado": qua, "feitas": []},
+             {"id": 3, "nome": "Bia", "whatsapp": "62988887777", "email": "", "oferta": "x", "nota": 40, "criado": qua, "feitas": ["24h"]},
+             {"id": 4, "nome": "Teste A1", "whatsapp": "62988887766", "email": "t@x.com", "oferta": "x", "nota": 77, "criado": qua, "feitas": []}]
+    n = raiox.regua_rodada(b, c, agora=qua + timedelta(hours=24), leads=leads)
+    assert n == 1 and b.marcas == [(1, ["24h"])]
+    assunto = [m["Subject"] for m in c.enviados]
+    assert "Vi o seu Raio-X de IA" in assunto and any(a.startswith("[Régua Raio-X] 1") for a in assunto)
+    resumo = [m for m in c.enviados if m["Subject"].startswith("[Régua")][0].get_body(("html",)).get_content()
+    assert "https://wa.me/5562999991111?text=Oi%20Jo%C3%A3o" in resumo
+    lead = [m for m in c.enviados if m["To"] == "j@x.com"][0]
+    assert lead["Reply-To"] == "comercial@rangeltech.net" and "utm_source=regua" in lead.get_body(("html",)).get_content()
+
+
+def test_regua_nao_roda_de_madrugada():
+    c = raiox.Correio("", 465, "", "", "x@y")
+    qua = _utc(2026, 12, 16, 11)
+    leads = [{"id": 1, "nome": "A B", "whatsapp": "62999991111", "email": "", "oferta": "", "nota": 1, "criado": qua, "feitas": []}]
+    assert raiox.regua_rodada(BancoFalso(), c, agora=_utc(2026, 12, 17, 23), leads=leads) == 0 and not c.enviados
+
+
+def test_ofertas_leve3_e_cadeia_pos():
+    o = json.loads((Path(__file__).resolve().parent.parent / "ofertas.json").read_text(encoding="utf-8"))
+    assert o["kit-agentes--tudo"]["valor"] == 267.0 and o["kit-agentes--tudo"]["extras"] == ["prompts", "claude"]
+    assert o["kit-agentes"]["pos_cadeia"] == ["pack-agentes", "prompts"] and o["acompanhamento"]["pos_cadeia"][0] == "mentoria-whatsapp"
+    for k, v in o.items():
+        assert all(p in o for p in v["pos_cadeia"]), k

@@ -151,7 +151,7 @@ def gesthor() -> list[str]:
             [("O Gesthor serve para lanchonete?", "Serve: comanda, garçom no celular, pedido na cozinha e caixa que continua vendendo sem internet, como contou a Aline, de Goiânia.")]),
            ("auto-center", "sergio", "Gesthor para oficina e auto center: avaliação de quem usa", "oficina e auto center", "Nota do fornecedor vira estoque com uma foto.",
             [("O Gesthor serve para oficina?", "Serve: ordem de serviço, estoque de peças e a IA (o Sócio) que lança a nota do fornecedor a partir de uma foto, como faz o Sérgio, de Goiânia.")])]
-    urls = [pagina(H_GESTHOR, "/avaliacoes/gesthor", "/", "Gesthor: avaliações de quem usa o sistema (mercado, lanchonete, oficina)",
+    urls = [pagina(H_GESTHOR, "/avaliacoes/gesthor", "/", "Gesthor: avaliações de quem usa (mercado, lanchonete, oficina)",
                    "Avaliações reais do Gesthor, sistema de gestão com IA da Rangel Tech: caixa, estoque, nota fiscal nos 27 estados e funciona sem internet. Com print das conversas.",
                    "Avaliações · Gesthor", "Gesthor é bom? Veja o que dizem os donos de loja.",
                    "Mercadinho, lanchonete e auto center contam como é usar o Gesthor no dia a dia: caixa, estoque, nota fiscal e a IA que trabalha junto.",

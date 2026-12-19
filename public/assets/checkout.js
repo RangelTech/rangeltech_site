@@ -108,13 +108,26 @@
   var combos = {}
   try { combos = JSON.parse(raiz.getAttribute('data-combos') || '{}') } catch (e) {}
   var caixas = [].slice.call(document.querySelectorAll('.ck-bumps input[data-k]'))
-  function trocaCombo(k, marcou) {
+  var leve3 = $('ck-leve3')
+  function alvoCombo() {
     var ks = caixas.filter(function (c) { return c.checked }).map(function (c) { return c.getAttribute('data-k') })
-    produto = ks.length ? (combos[ks.join('-')] || base) : base
-    carregar(produto).then(function (j) { if (produto === (ks.length ? (combos[ks.join('-')] || base) : base)) aplicar(j) }).catch(function () { msg('Não consegui carregar o pagamento. Recarregue a página.') })
+    if (!ks.length) return base
+    if (ks.length === caixas.length && combos.tudo) return combos.tudo  // §22: os 3 marcados = preço com desconto
+    return combos[ks.join('-')] || base
+  }
+  function trocaCombo(k, marcou) {
+    if (leve3) leve3.checked = caixas.length > 0 && caixas.every(function (c) { return c.checked })
+    produto = alvoCombo()
+    carregar(produto).then(function (j) { if (produto === alvoCombo()) aplicar(j) }).catch(function () { msg('Não consegui carregar o pagamento. Recarregue a página.') })
     if (k) rastro(marcou ? 'bump_marcado' : 'bump_desmarcado', { bump: k })
   }
   caixas.forEach(function (c) { c.addEventListener('change', function () { trocaCombo(c.getAttribute('data-k'), c.checked) }) })
+  if (leve3) leve3.addEventListener('change', function () {
+    caixas.forEach(function (c) { c.checked = leve3.checked }); trocaCombo('leve3', leve3.checked)
+  })
+  // §22: troca para o pacote maior levando a origem (utm) junto
+  var up = document.querySelector('[data-upgrade]')
+  if (up) up.addEventListener('click', function () { rastro('upgrade_clicou', { de: base, para: up.getAttribute('data-upgrade') }); if (location.search) up.href = up.getAttribute('href') + location.search })
   var pedidos = (q.get('extras') || '').split(',').filter(Boolean)
   if (q.get('bump') === '1' && caixas[0]) pedidos.push(caixas[0].getAttribute('data-k'))
   if (pedidos.length) { caixas.forEach(function (c) { if (pedidos.indexOf(c.getAttribute('data-k')) >= 0) c.checked = true }); trocaCombo() }
@@ -135,6 +148,7 @@
     clearTimeout(tempo)
     $('ck-ok-email').textContent = $('ck-email').value.trim()
     mostrar('ck-v-ok'); raiz.scrollIntoView({ behavior: 'smooth' })
+    if (window.rtPosInicia && !aprovado.feito) { aprovado.feito = 1; window.rtPosInicia() }
     try { sdk && sdk.cleanupAntifraud && sdk.cleanupAntifraud() } catch (e) {}
   }
   function acompanhar(id, inicio) {
@@ -191,43 +205,72 @@
     }).then(function () { b.disabled = false; if (b.textContent === 'Processando…') atualizarTotal() })
   })
 
-  // oferta logo depois da compra (1 clique): usa os mesmos dados; cartão é tokenizado de novo com o que está no formulário
+  // §22: cadeia depois da compra: upsell (1 clique) → "Não, obrigado" → downsell → convite high ticket. Usa os mesmos dados;
+  // cartão é tokenizado de novo com o que está no formulário; Pix gera um QR novo.
   var pos = $('ck-pos')
   if (pos) {
-    $('ck-pos-nao').addEventListener('click', function () { pos.hidden = true; rastro('pos_recusou', { oferta: posSlug }) })
-    $('ck-pos-botao').addEventListener('click', function () {
-      var b = $('ck-pos-botao'), pm = $('ck-pos-msg'), t0 = b.textContent
-      var erro = function (t) { pm.textContent = t; pm.hidden = false; b.disabled = false; b.textContent = t0 }
-      if (!ultimoCliente) return erro('Recarregue a página e tente de novo.')
-      b.disabled = true; b.textContent = 'Processando…'; pm.hidden = true
-      rastro('pos_aceitou', { oferta: posSlug })
-      var corpo = { metodo: metodo, cliente: ultimoCliente, fingerprint: fp, parcelas: 1 }
-      var antes = Promise.resolve()
-      if (metodo === 'credit_card' && sdk) {
-        var val = $('ck-cval').value.split('/')
-        antes = sdk.createToken({ holderName: $('ck-cnome').value.trim() || ultimoCliente.nome, cardNumber: dig($('ck-cnum').value), cvv: dig($('ck-ccvv').value),
-          expMonth: (val[0] || '').padStart(2, '0'), expYear: val[1] || '' })
-          .then(function (tk) { corpo.card_token = tk.cardToken || tk.token || ''; return sdk.completeAntifraudProfile() })
-          .then(function () { corpo.antifraude = sdk.getAntifraudReference() })
-      } else corpo.metodo = 'pix'
-      antes.then(function () {
-        return fetch('/api/checkout/' + posSlug + '/pagar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) })
-      }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j } }) }).then(function (r) {
-        var j = r.j
-        if (!r.ok) return erro(typeof j.detail === 'string' ? j.detail : 'Não deu certo. Tente de novo.')
-        var feito = function () { pos.innerHTML = '<h3>Pronto, está incluído!</h3><p>A confirmação chega no seu e-mail e a equipe chama você no WhatsApp.</p>'; rastro('Purchase', { oferta: posSlug }) }
-        if (j.status === 'paid' || j.status === 'authorized') return feito()
-        if (j.pix) {
-          $('ck-pos-qr').innerHTML = j.pix.qr_svg; $('ck-pos-copia').value = j.pix.copia_e_cola; $('ck-pos-pix').hidden = false
-          b.hidden = true
-          var olha = function () {
-            fetch('/api/checkout/status/' + j.id).then(function (x) { return x.json() }).then(function (s) { s.pago ? feito() : setTimeout(olha, 4000) })
-              .catch(function () { setTimeout(olha, 6000) })
+    var levou = caixas.filter(function (c) { return c.checked }).map(function (c) { return c.getAttribute('data-k') })
+    var passos = [].slice.call(pos.querySelectorAll('.ck-pos-passo'))
+    var atualP = -1
+    var fim = function () { passos.forEach(function (p) { p.hidden = true }); $('ck-pos-pix').hidden = true; $('ck-pos-fim').hidden = false; rastro('pos_convite', { de: base }) }
+    var proximo = function () {
+      if (atualP >= 0) passos[atualP].hidden = true
+      levou = caixas.filter(function (c) { return c.checked }).map(function (c) { return c.getAttribute('data-k') })
+      for (var i = atualP + 1; i < passos.length; i++) {
+        var k = passos[i].getAttribute('data-k')
+        if (k && levou.indexOf(k) >= 0) continue  // já levou no bump
+        atualP = i; passos[i].hidden = false; rastro('pos_viu', { oferta: passos[i].getAttribute('data-slug'), passo: i + 1 })
+        var v = +passos[i].getAttribute('data-valor'), mx = +passos[i].getAttribute('data-max'), bt = passos[i].querySelector('.ck-pos-sim')
+        if (metodo === 'credit_card' && v >= 500 && mx > 1) carregar(passos[i].getAttribute('data-slug')).then(function (j) {
+          var op = (j.parcelas || []).filter(function (p) { return p.n === mx })[0]
+          if (op && bt.textContent.indexOf('Processando') < 0) { bt.textContent = 'Quero em ' + mx + 'x de ' + brl(op.valor_parcela || op.parcela || (op.total / mx)) + ' com 1 clique'; bt.setAttribute('data-parc', mx) }
+        }).catch(function () {})
+        return
+      }
+      atualP = passos.length; fim()
+    }
+    window.rtPosInicia = proximo
+    passos.forEach(function (p) {
+      p.querySelector('.ck-pos-nao').addEventListener('click', function () { rastro('pos_recusou', { oferta: p.getAttribute('data-slug') }); proximo() })
+      p.querySelector('.ck-pos-sim').addEventListener('click', function () {
+        var slug = p.getAttribute('data-slug'), b = p.querySelector('.ck-pos-sim'), pm = $('ck-pos-msg'), t0 = b.textContent
+        var erro = function (t) { pm.textContent = t; pm.hidden = false; b.disabled = false; b.textContent = t0 }
+        if (!ultimoCliente) return erro('Recarregue a página e tente de novo.')
+        b.disabled = true; b.textContent = 'Processando…'; pm.hidden = true
+        rastro('pos_aceitou', { oferta: slug })
+        var corpo = { metodo: metodo, cliente: ultimoCliente, fingerprint: fp, parcelas: +(b.getAttribute('data-parc') || 1) }
+        var antes = Promise.resolve()
+        if (metodo === 'credit_card' && sdk) {
+          var val = $('ck-cval').value.split('/')
+          antes = sdk.createToken({ holderName: $('ck-cnome').value.trim() || ultimoCliente.nome, cardNumber: dig($('ck-cnum').value), cvv: dig($('ck-ccvv').value),
+            expMonth: (val[0] || '').padStart(2, '0'), expYear: val[1] || '' })
+            .then(function (tk) { corpo.card_token = tk.cardToken || tk.token || ''; return sdk.completeAntifraudProfile() })
+            .then(function () { corpo.antifraude = sdk.getAntifraudReference() })
+        } else corpo.metodo = 'pix'
+        antes.then(function () {
+          return fetch('/api/checkout/' + slug + '/pagar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) })
+        }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j } }) }).then(function (r) {
+          var j = r.j
+          if (!r.ok) return erro(typeof j.detail === 'string' ? j.detail : 'Não deu certo. Tente de novo.')
+          var feito = function () {
+            p.innerHTML = '<h3>Pronto, está incluído!</h3><p>A confirmação chega no seu e-mail e a equipe chama você no WhatsApp.</p>'
+            rastro('Purchase', { oferta: slug })
+            $('ck-pos-pix').hidden = true
+            setTimeout(function () { p.hidden = true; atualP = passos.length; fim() }, 2200)  // aceitou: pula o downsell, vai pro convite
           }
-          return olha()
-        }
-        erro('O banco não aprovou. Tente pelo Pix.')
-      }).catch(function () { erro('Não deu certo. Tente de novo.') })
+          if (j.status === 'paid' || j.status === 'authorized') return feito()
+          if (j.pix) {
+            $('ck-pos-qr').innerHTML = j.pix.qr_svg; $('ck-pos-copia').value = j.pix.copia_e_cola; $('ck-pos-pix').hidden = false
+            b.hidden = true
+            var olha = function () {
+              fetch('/api/checkout/status/' + j.id).then(function (x) { return x.json() }).then(function (s) { s.pago ? feito() : setTimeout(olha, 4000) })
+                .catch(function () { setTimeout(olha, 6000) })
+            }
+            return olha()
+          }
+          erro('O banco não aprovou. Tente pelo Pix.')
+        }).catch(function () { erro('Não deu certo. Tente de novo.') })
+      })
     })
   }
 })()

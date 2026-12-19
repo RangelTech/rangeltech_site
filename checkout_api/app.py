@@ -47,6 +47,8 @@ def criar_app(client_id: str | None = None, client_secret: str | None = None, tr
     entregas = _env_json("ENTREGAS") if entregas is None else entregas
     agenda = agenda or raiox.Agenda(os.environ.get("AGENDA_URL", ""), os.environ.get("AGENDA_SEGREDO", ""))
     banco = banco or raiox.Banco(os.environ.get("DATABASE_URL", ""))
+    if banco.ligado and os.environ.get("REGUA_LIGADA", "1") == "1":
+        raiox.regua_loop(banco, correio)  # §22: quem fez o Raio-X e não marcou call
     segredo_webhook = os.environ.get("CAKTO_WEBHOOK_SECRET", "") if segredo_webhook is None else segredo_webhook
     por_oferta = {v["oferta"]: k for k, v in OFERTAS.items()}
     webhooks_vistos: set[str] = set()

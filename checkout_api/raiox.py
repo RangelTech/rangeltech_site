@@ -37,7 +37,7 @@ FATOS = (
     "conversa grátis de 30 minutos com o Lucas, que neste mês sai de R$ 997 por R$ 0. Este chat leva 2 minutos e no fim "
     "mostra o caminho certo para a pessoa, com preço quando for produto. Os prints de clientes estão no botão Quem é o Lucas."
 )
-EVENTOS = {"ViewContent", "Lead", "Schedule", "InitiateCheckout", "Contact", "StartQuiz", "RaioXPasso", "RaioXResultado"}
+EVENTOS = {"ViewContent", "Lead", "Schedule", "InitiateCheckout", "Contact", "StartQuiz", "RaioXPasso", "RaioXResultado", "RaioXSemCall", "RaioXVoltou"}
 FAIXAS = {"ate100": 5, "ate1k": 15, "ate6k": 30, "ate15k": 45, "15kmais": 60}
 FATURA = {"ate20k": 4, "ate50k": 8, "ate200k": 14, "ate1m": 18, "1mmais": 20}
 
@@ -483,6 +483,8 @@ create table if not exists raiox_agendamento (
 create table if not exists venda (
   pedido text primary key, criado timestamptz not null default now(), slug text, oferta text, valor numeric, email text, telefone text);
 create index if not exists raiox_sessao_criado on raiox_sessao (criado);
+create table if not exists raiox_regua (
+  lead_id bigint not null, etapa text not null, enviado timestamptz not null default now(), primary key (lead_id, etapa));
 """
 
 
@@ -531,3 +533,115 @@ class Banco:
     def venda(self, pedido: str, slug: str, oferta: str, valor: float, email: str, telefone: str) -> None:
         self._exec("insert into venda (pedido, slug, oferta, valor, email, telefone) values (%s,%s,%s,%s,%s,%s) on conflict do nothing",
                    (pedido, slug, oferta, valor, email, telefone))
+
+    # §22 régua: leads dos últimos 8 dias que não marcaram call (um por WhatsApp, o mais recente)
+    def sem_call(self) -> list[dict]:
+        linhas = self._exec("""select distinct on (regexp_replace(l.whatsapp, '\\D', '', 'g')) l.id, l.nome, l.whatsapp, l.email, l.oferta, l.nota, l.criado,
+              coalesce((select array_agg(etapa) from raiox_regua r where r.lead_id = l.id), '{}')
+            from raiox_lead l
+            where l.criado > now() - interval '8 days'
+              and not exists (select 1 from raiox_agendamento a where a.sessao = l.sessao
+                              or regexp_replace(coalesce(a.whatsapp, ''), '\\D', '', 'g') = regexp_replace(l.whatsapp, '\\D', '', 'g'))
+            order by regexp_replace(l.whatsapp, '\\D', '', 'g'), l.criado desc""", buscar=True) or []
+        return [{"id": r[0], "nome": r[1], "whatsapp": r[2], "email": r[3], "oferta": r[4], "nota": r[5], "criado": r[6], "feitas": list(r[7] or [])} for r in linhas]
+
+    def regua_marca(self, lead_id: int, etapas: list[str]) -> None:
+        for e in etapas:
+            self._exec("insert into raiox_regua (lead_id, etapa) values (%s,%s) on conflict do nothing", (lead_id, e))
+
+
+# ------------------------------------------------------------------ §22 régua de quem fez o Raio-X e não marcou call
+# Não manda WhatsApp sozinho (o número comercial não tem API ligada ao site): o Lucas recebe um resumo com links wa.me de 1 clique,
+# com a mensagem pronta; o lead recebe um e-mail curto. Toques: 24 h, 72 h e domingo antes do preço voltar (R$ 997 → R$ 0 até domingo).
+VOLTA = "https://rangeltech.net/diagnostico/?utm_source=regua&utm_medium=email&utm_campaign=sem_call"
+
+
+def etapa_regua(criado: datetime, feitas: list[str], agora: datetime) -> tuple[str, list[str]]:
+    """Qual toque cabe agora e o que marcar como feito. Domingo engole os anteriores; nunca 2 toques na mesma rodada."""
+    a = agora.astimezone(BRT)
+    h = (agora - criado).total_seconds() / 3600
+    dom = "domingo-" + a.strftime("%Y%m%d")
+    if a.weekday() == 6 and 10 <= a.hour < 21 and h >= 6 and dom not in feitas:
+        return "domingo", [dom, "24h", "72h"]
+    if h >= 72 and "72h" not in feitas and h < 8 * 24:
+        return "72h", ["72h", "24h"]
+    if 20 <= h < 72 and "24h" not in feitas:
+        return "24h", ["24h"]
+    return "", []
+
+
+def msg_regua(etapa: str, nome: str, oferta: str) -> str:
+    pn = (nome or "").strip().split(" ")[0].title() or "tudo bem"
+    if etapa == "24h":
+        return (f"Oi {pn}, aqui é o Lucas Rangel. Vi o seu Raio-X de IA de ontem e já enxerguei por onde a IA começa a pagar a conta aí. "
+                "Separei um horário de 30 minutos para te mostrar. Quer que eu reserve para você?")
+    if etapa == "72h":
+        return (f"Oi {pn}, Lucas aqui. O seu Raio-X mostrou onde o dinheiro está escapando. A call de diagnóstico, que custa R$ 997, "
+                "está de graça só até domingo à meia-noite. Te mando dois horários?")
+    return (f"Oi {pn}, último aviso: hoje à meia-noite a call de diagnóstico volta a custar R$ 997. "
+            "Ainda dá tempo de garantir de graça. Quer um horário amanhã cedo?")
+
+
+def email_lead_regua(etapa: str, nome: str) -> tuple[str, str]:
+    pn = html.escape((nome or "").strip().split(" ")[0].title())
+    if etapa == "domingo":
+        assunto, txt = "Hoje à meia-noite o preço volta", "Hoje à meia-noite a call de diagnóstico volta a custar <b>R$ 997</b>. Até lá, é de graça."
+    elif etapa == "72h":
+        assunto, txt = "O seu Raio-X ainda está esperando", "O seu Raio-X mostrou onde o dinheiro escapa. A call de diagnóstico comigo, de <b>R$ 997</b>, está <b>de graça até domingo</b>."
+    else:
+        assunto, txt = "Vi o seu Raio-X de IA", "Olhei o seu Raio-X e já sei por onde a IA começa a pagar a conta aí. Em 30 minutos eu te mostro o caminho, sem custo."
+    corpo = ("<div style='font-family:Arial,sans-serif;font-size:16px;color:#111;line-height:1.5;max-width:520px'>"
+             f"<p>Oi {pn},</p><p>{txt}</p>"
+             f"<p><a href='{VOLTA}&utm_content={etapa}' style='display:inline-block;background:#E0A84A;color:#111;padding:12px 18px;border-radius:10px;"
+             "text-decoration:none;font-weight:bold'>Escolher meu horário</a></p>"
+             "<p>Lucas Rangel<br><span style='color:#666'>Rangel Tech · rangeltech.net</span></p>"
+             "<p style='color:#999;font-size:12px'>Você recebeu porque fez o Raio-X de IA em rangeltech.net. Não quer mais? Responda \"sair\".</p></div>")
+    return assunto, corpo
+
+
+def regua_rodada(banco: "Banco", correio: "Correio", agora: datetime | None = None, leads: list[dict] | None = None) -> int:
+    """Uma passada: escolhe o toque de cada lead, manda e-mail ao lead e um resumo ao comercial. Devolve quantos toques saíram."""
+    agora = agora or datetime.now(timezone.utc)
+    a = agora.astimezone(BRT)
+    if not (9 <= a.hour < 21):
+        return 0
+    leads = banco.sem_call() if leads is None else leads
+    itens = []
+    for l in leads:
+        etapa, marca = etapa_regua(l["criado"], l.get("feitas") or [], agora)
+        if not etapa:
+            continue
+        tel = re.sub(r"\D", "", l.get("whatsapp") or "")
+        if len(tel) not in (10, 11) or re.search(r"\b(teste|qa)\b", l.get("nome") or "", re.I) or tel.endswith("0000"):
+            continue  # lead de QA não vira toque
+        from urllib.parse import quote
+        texto = msg_regua(etapa, l.get("nome") or "", l.get("oferta") or "")
+        itens.append((l, etapa, f"https://wa.me/55{tel}?text={quote(texto)}", texto))
+        if l.get("email"):
+            assunto, corpo = email_lead_regua(etapa, l.get("nome") or "")
+            correio.enviar(assunto, corpo, para=l["email"], responder="comercial@rangeltech.net")
+        banco.regua_marca(l["id"], marca)
+    if itens:
+        nomes = {"24h": "24 horas", "72h": "72 horas", "domingo": "domingo (último dia de graça)"}
+        linhas = "".join(
+            f"<tr><td style='padding:8px 12px 8px 0'><b>{html.escape(_curto(l.get('nome'), 60))}</b><br><span style='color:#666'>nota {l.get('nota') or 0} · {html.escape(_curto(l.get('oferta'), 60))}</span></td>"
+            f"<td style='padding:8px 12px 8px 0'>{nomes[e]}</td><td style='padding:8px 0'><a href='{html.escape(u)}'>mandar no WhatsApp</a></td></tr>"
+            for l, e, u, _ in sorted(itens, key=lambda x: -(x[0].get("nota") or 0)))
+        correio.enviar(f"[Régua Raio-X] {len(itens)} sem call para chamar agora",
+                       "<div style='font-family:Arial,sans-serif;font-size:15px;color:#111'><h2 style='margin:0 0 8px'>Fizeram o Raio-X e não marcaram call</h2>"
+                       "<p>Toque no link: abre o WhatsApp comercial com a mensagem pronta. Maior nota primeiro.</p>"
+                       f"<table style='border-collapse:collapse'>{linhas}</table></div>")
+    return len(itens)
+
+
+def regua_loop(banco: "Banco", correio: "Correio", intervalo: int = 1800) -> None:
+    """Roda em linha de fundo dentro da API. Com mais de uma réplica, a tabela raiox_regua evita toque duplicado na mesma etapa."""
+    def gira():
+        time.sleep(60)
+        while True:
+            try:
+                regua_rodada(banco, correio)
+            except Exception as e:  # noqa: BLE001
+                log.error("régua: %s", type(e).__name__)
+            time.sleep(intervalo)
+    threading.Thread(target=gira, daemon=True, name="regua").start()

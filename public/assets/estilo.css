@@ -515,3 +515,14 @@ main:has(.barra-compra) { padding-bottom: 76px; }
 .ck-bumps { display: grid; gap: 10px; margin: 16px 0 4px; }
 .ck-bumps .ck-bump { margin: 0 !important; }
 .ck-bumps-tit { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ck); }
+/* §22: leve os 3, troca para o pacote maior, cadeia depois da compra */
+.ck-leve3 { border-style: solid !important; border-width: 2px !important; background: color-mix(in srgb, var(--ck) 14%, transparent) !important; }
+.ck-leve3 .ck-bump-tx b { font-size: 16px; }
+.ck-upgrade { display: grid; gap: 6px; margin: 16px 0 4px; padding: 14px 16px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--ck) 45%, transparent); background: color-mix(in srgb, var(--ck) 6%, transparent); }
+.ck-upgrade b { color: var(--ck-texto); font-size: 15px; }
+.ck-upgrade small { color: var(--ck-suave); font-size: 13px; line-height: 1.45; }
+.ck-upgrade .botao { justify-self: start; margin-top: 4px; }
+.ck-pos-preco { color: var(--ck-texto) !important; }
+.ck-pos-preco b { color: var(--ck); font-size: 18px; }
+.ck-pos-fim .botao { display: block; text-align: center; }
+.ck-pos-fim a.ck-pos-nao { display: block; text-align: center; }

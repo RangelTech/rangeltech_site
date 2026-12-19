@@ -11,6 +11,10 @@
   "itens": [],
   "extras": [],
   "pos": "acompanhamento",
+  "pos_cadeia": [
+   "acompanhamento",
+   "pack-agentes"
+  ],
   "bump": "caixai-agentes"
  },
  "caixai-sem-ia": {
@@ -25,6 +29,10 @@
   "itens": [],
   "extras": [],
   "pos": "acompanhamento",
+  "pos_cadeia": [
+   "acompanhamento",
+   "pack-agentes"
+  ],
   "bump": "caixai-sem-ia-agentes"
  },
  "cortai": {
@@ -39,6 +47,7 @@
   "itens": [],
   "extras": [],
   "pos": "",
+  "pos_cadeia": [],
   "bump": ""
  },
  "atende": {
@@ -53,6 +62,7 @@
   "itens": [],
   "extras": [],
   "pos": "",
+  "pos_cadeia": [],
   "bump": ""
  },
  "shape": {
@@ -67,6 +77,7 @@
   "itens": [],
   "extras": [],
   "pos": "",
+  "pos_cadeia": [],
   "bump": ""
  },
  "agentes": {
@@ -81,6 +92,7 @@
   "itens": [],
   "extras": [],
   "pos": "",
+  "pos_cadeia": [],
   "bump": ""
  },
  "gesthor-essencial": {
@@ -95,6 +107,10 @@
   "itens": [],
   "extras": [],
   "pos": "kit-agentes",
+  "pos_cadeia": [
+   "kit-agentes",
+   "prompts"
+  ],
   "bump": ""
  },
  "gesthor-essencial-teste": {
@@ -108,6 +124,10 @@
   "itens": [],
   "extras": [],
   "pos": "kit-agentes",
+  "pos_cadeia": [
+   "kit-agentes",
+   "prompts"
+  ],
   "bump": ""
  },
  "claude-code": {
@@ -124,6 +144,10 @@
   ],
   "extras": [],
   "pos": "pack-agentes",
+  "pos_cadeia": [
+   "pack-agentes",
+   "kit-agentes"
+  ],
   "bump": "claude-code-prompts"
  },
  "mentoria-whatsapp": {
@@ -137,7 +161,11 @@
   "max_parcelas": 12,
   "itens": [],
   "extras": [],
-  "pos": "",
+  "pos": "software-house",
+  "pos_cadeia": [
+   "software-house",
+   "pack-agentes"
+  ],
   "bump": "mentoria-whatsapp-agentes"
  },
  "acompanhamento": {
@@ -151,7 +179,11 @@
   "max_parcelas": 12,
   "itens": [],
   "extras": [],
-  "pos": "",
+  "pos": "mentoria-whatsapp",
+  "pos_cadeia": [
+   "mentoria-whatsapp",
+   "pack-agentes"
+  ],
   "bump": ""
  },
  "software-house": {
@@ -166,6 +198,9 @@
   "itens": [],
   "extras": [],
   "pos": "acompanhamento",
+  "pos_cadeia": [
+   "acompanhamento"
+  ],
   "bump": ""
  },
  "kit-agentes": {
@@ -181,7 +216,11 @@
    "agentes3"
   ],
   "extras": [],
-  "pos": "",
+  "pos": "pack-agentes",
+  "pos_cadeia": [
+   "pack-agentes",
+   "prompts"
+  ],
   "bump": ""
  },
  "pack-agentes": {
@@ -197,7 +236,11 @@
    "agentes9"
   ],
   "extras": [],
-  "pos": "",
+  "pos": "acompanhamento",
+  "pos_cadeia": [
+   "acompanhamento",
+   "claude-code"
+  ],
   "bump": ""
  },
  "prompts": {
@@ -213,7 +256,11 @@
    "prompts"
   ],
   "extras": [],
-  "pos": "",
+  "pos": "claude-code",
+  "pos_cadeia": [
+   "claude-code",
+   "kit-agentes"
+  ],
   "bump": ""
  },
  "claude-code-prompts": {
@@ -233,6 +280,10 @@
    "prompts"
   ],
   "pos": "pack-agentes",
+  "pos_cadeia": [
+   "pack-agentes",
+   "kit-agentes"
+  ],
   "bump": "claude-code-prompts"
  },
  "mentoria-whatsapp-agentes": {
@@ -250,7 +301,11 @@
   "extras": [
    "agentes9"
   ],
-  "pos": "",
+  "pos": "software-house",
+  "pos_cadeia": [
+   "software-house",
+   "pack-agentes"
+  ],
   "bump": "mentoria-whatsapp-agentes"
  },
  "caixai-agentes": {
@@ -269,6 +324,10 @@
    "agentes9"
   ],
   "pos": "acompanhamento",
+  "pos_cadeia": [
+   "acompanhamento",
+   "pack-agentes"
+  ],
   "bump": "caixai-agentes"
  },
  "caixai-sem-ia-agentes": {
@@ -287,6 +346,10 @@
    "agentes9"
   ],
   "pos": "acompanhamento",
+  "pos_cadeia": [
+   "acompanhamento",
+   "pack-agentes"
+  ],
   "bump": "caixai-sem-ia-agentes"
  },
  "prompts--agentes3": {
@@ -305,7 +368,11 @@
   "extras": [
    "agentes3"
   ],
-  "pos": "",
+  "pos": "claude-code",
+  "pos_cadeia": [
+   "claude-code",
+   "kit-agentes"
+  ],
   "bump": ""
  },
  "prompts--claude": {
@@ -324,7 +391,11 @@
   "extras": [
    "claude"
   ],
-  "pos": "",
+  "pos": "claude-code",
+  "pos_cadeia": [
+   "claude-code",
+   "kit-agentes"
+  ],
   "bump": ""
  },
  "prompts--acompanhamento": {
@@ -340,7 +411,11 @@
    "prompts"
   ],
   "extras": [],
-  "pos": "",
+  "pos": "claude-code",
+  "pos_cadeia": [
+   "claude-code",
+   "kit-agentes"
+  ],
   "bump": ""
  },
  "prompts--agentes3-claude": {
@@ -361,7 +436,11 @@
    "agentes3",
    "claude"
   ],
-  "pos": "",
+  "pos": "claude-code",
+  "pos_cadeia": [
+   "claude-code",
+   "kit-agentes"
+  ],
   "bump": ""
  },
  "prompts--agentes3-acompanhamento": {
@@ -380,7 +459,11 @@
   "extras": [
    "agentes3"
   ],
-  "pos": "",
+  "pos": "claude-code",
+  "pos_cadeia": [
+   "claude-code",
+   "kit-agentes"
+  ],
   "bump": ""
  },
  "prompts--claude-acompanhamento": {
@@ -399,7 +482,11 @@
   "extras": [
    "claude"
   ],
-  "pos": "",
+  "pos": "claude-code",
+  "pos_cadeia": [
+   "claude-code",
+   "kit-agentes"
+  ],
   "bump": ""
  },
  "prompts--agentes3-claude-acompanhamento": {
@@ -420,7 +507,36 @@
    "agentes3",
    "claude"
   ],
-  "pos": "",
+  "pos": "claude-code",
+  "pos_cadeia": [
+   "claude-code",
+   "kit-agentes"
+  ],
+  "bump": ""
+ },
+ "prompts--tudo": {
+  "nome": "100 prompts que fazem o trabalho da sua equipe + Kit 3 agentes de IA prontos + Guia Claude Code: do zero ao sistema no ar + Acompanhamento comigo no WhatsApp por 60 dias (leve os 3)",
+  "oferta": "3je5dj8",
+  "valor": 257.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 3,
+  "itens": [
+   "prompts",
+   "agentes3",
+   "claude"
+  ],
+  "extras": [
+   "agentes3",
+   "claude"
+  ],
+  "pos": "claude-code",
+  "pos_cadeia": [
+   "claude-code",
+   "kit-agentes"
+  ],
   "bump": ""
  },
  "kit-agentes--prompts": {
@@ -439,7 +555,11 @@
   "extras": [
    "prompts"
   ],
-  "pos": "",
+  "pos": "pack-agentes",
+  "pos_cadeia": [
+   "pack-agentes",
+   "prompts"
+  ],
   "bump": ""
  },
  "kit-agentes--claude": {
@@ -458,7 +578,11 @@
   "extras": [
    "claude"
   ],
-  "pos": "",
+  "pos": "pack-agentes",
+  "pos_cadeia": [
+   "pack-agentes",
+   "prompts"
+  ],
   "bump": ""
  },
  "kit-agentes--acompanhamento": {
@@ -474,7 +598,11 @@
    "agentes3"
   ],
   "extras": [],
-  "pos": "",
+  "pos": "pack-agentes",
+  "pos_cadeia": [
+   "pack-agentes",
+   "prompts"
+  ],
   "bump": ""
  },
  "kit-agentes--prompts-claude": {
@@ -495,7 +623,11 @@
    "prompts",
    "claude"
   ],
-  "pos": "",
+  "pos": "pack-agentes",
+  "pos_cadeia": [
+   "pack-agentes",
+   "prompts"
+  ],
   "bump": ""
  },
  "kit-agentes--prompts-acompanhamento": {
@@ -514,7 +646,11 @@
   "extras": [
    "prompts"
   ],
-  "pos": "",
+  "pos": "pack-agentes",
+  "pos_cadeia": [
+   "pack-agentes",
+   "prompts"
+  ],
   "bump": ""
  },
  "kit-agentes--claude-acompanhamento": {
@@ -533,7 +669,11 @@
   "extras": [
    "claude"
   ],
-  "pos": "",
+  "pos": "pack-agentes",
+  "pos_cadeia": [
+   "pack-agentes",
+   "prompts"
+  ],
   "bump": ""
  },
  "kit-agentes--prompts-claude-acompanhamento": {
@@ -554,7 +694,36 @@
    "prompts",
    "claude"
   ],
-  "pos": "",
+  "pos": "pack-agentes",
+  "pos_cadeia": [
+   "pack-agentes",
+   "prompts"
+  ],
+  "bump": ""
+ },
+ "kit-agentes--tudo": {
+  "nome": "Kit 3 agentes de IA prontos + 100 prompts que fazem o trabalho da sua equipe + Guia Claude Code: do zero ao sistema no ar + Acompanhamento comigo no WhatsApp por 60 dias (leve os 3)",
+  "oferta": "qu92w5p",
+  "valor": 267.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 3,
+  "itens": [
+   "agentes3",
+   "prompts",
+   "claude"
+  ],
+  "extras": [
+   "prompts",
+   "claude"
+  ],
+  "pos": "pack-agentes",
+  "pos_cadeia": [
+   "pack-agentes",
+   "prompts"
+  ],
   "bump": ""
  },
  "pack-agentes--prompts": {
@@ -573,7 +742,11 @@
   "extras": [
    "prompts"
   ],
-  "pos": "",
+  "pos": "acompanhamento",
+  "pos_cadeia": [
+   "acompanhamento",
+   "claude-code"
+  ],
   "bump": ""
  },
  "pack-agentes--claude": {
@@ -592,7 +765,11 @@
   "extras": [
    "claude"
   ],
-  "pos": "",
+  "pos": "acompanhamento",
+  "pos_cadeia": [
+   "acompanhamento",
+   "claude-code"
+  ],
   "bump": ""
  },
  "pack-agentes--acompanhamento": {
@@ -608,7 +785,11 @@
    "agentes9"
   ],
   "extras": [],
-  "pos": "",
+  "pos": "acompanhamento",
+  "pos_cadeia": [
+   "acompanhamento",
+   "claude-code"
+  ],
   "bump": ""
  },
  "pack-agentes--prompts-claude": {
@@ -629,7 +810,11 @@
    "prompts",
    "claude"
   ],
-  "pos": "",
+  "pos": "acompanhamento",
+  "pos_cadeia": [
+   "acompanhamento",
+   "claude-code"
+  ],
   "bump": ""
  },
  "pack-agentes--prompts-acompanhamento": {
@@ -648,7 +833,11 @@
   "extras": [
    "prompts"
   ],
-  "pos": "",
+  "pos": "acompanhamento",
+  "pos_cadeia": [
+   "acompanhamento",
+   "claude-code"
+  ],
   "bump": ""
  },
  "pack-agentes--claude-acompanhamento": {
@@ -667,7 +856,11 @@
   "extras": [
    "claude"
   ],
-  "pos": "",
+  "pos": "acompanhamento",
+  "pos_cadeia": [
+   "acompanhamento",
+   "claude-code"
+  ],
   "bump": ""
  },
  "pack-agentes--prompts-claude-acompanhamento": {
@@ -688,7 +881,36 @@
    "prompts",
    "claude"
   ],
-  "pos": "",
+  "pos": "acompanhamento",
+  "pos_cadeia": [
+   "acompanhamento",
+   "claude-code"
+  ],
+  "bump": ""
+ },
+ "pack-agentes--tudo": {
+  "nome": "Pack 9 agentes de IA prontos + 100 prompts que fazem o trabalho da sua equipe + Guia Claude Code: do zero ao sistema no ar + Acompanhamento comigo no WhatsApp por 60 dias (leve os 3)",
+  "oferta": "a9cfz45",
+  "valor": 417.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "agentes9",
+   "prompts",
+   "claude"
+  ],
+  "extras": [
+   "prompts",
+   "claude"
+  ],
+  "pos": "acompanhamento",
+  "pos_cadeia": [
+   "acompanhamento",
+   "claude-code"
+  ],
   "bump": ""
  },
  "claude-code--prompts": {
@@ -708,6 +930,10 @@
    "prompts"
   ],
   "pos": "pack-agentes",
+  "pos_cadeia": [
+   "pack-agentes",
+   "kit-agentes"
+  ],
   "bump": "claude-code-prompts"
  },
  "claude-code--agentes9": {
@@ -727,6 +953,10 @@
    "agentes9"
   ],
   "pos": "pack-agentes",
+  "pos_cadeia": [
+   "pack-agentes",
+   "kit-agentes"
+  ],
   "bump": "claude-code-prompts"
  },
  "claude-code--acompanhamento": {
@@ -743,6 +973,10 @@
   ],
   "extras": [],
   "pos": "pack-agentes",
+  "pos_cadeia": [
+   "pack-agentes",
+   "kit-agentes"
+  ],
   "bump": "claude-code-prompts"
  },
  "claude-code--prompts-agentes9": {
@@ -764,6 +998,10 @@
    "agentes9"
   ],
   "pos": "pack-agentes",
+  "pos_cadeia": [
+   "pack-agentes",
+   "kit-agentes"
+  ],
   "bump": "claude-code-prompts"
  },
  "claude-code--prompts-acompanhamento": {
@@ -783,6 +1021,10 @@
    "prompts"
   ],
   "pos": "pack-agentes",
+  "pos_cadeia": [
+   "pack-agentes",
+   "kit-agentes"
+  ],
   "bump": "claude-code-prompts"
  },
  "claude-code--agentes9-acompanhamento": {
@@ -802,6 +1044,10 @@
    "agentes9"
   ],
   "pos": "pack-agentes",
+  "pos_cadeia": [
+   "pack-agentes",
+   "kit-agentes"
+  ],
   "bump": "claude-code-prompts"
  },
  "claude-code--prompts-agentes9-acompanhamento": {
@@ -823,6 +1069,35 @@
    "agentes9"
   ],
   "pos": "pack-agentes",
+  "pos_cadeia": [
+   "pack-agentes",
+   "kit-agentes"
+  ],
+  "bump": "claude-code-prompts"
+ },
+ "claude-code--tudo": {
+  "nome": "Claude Code: do zero ao sistema no ar + 100 prompts que fazem o trabalho da sua equipe + Pack 9 agentes de IA prontos + Acompanhamento comigo no WhatsApp por 60 dias (leve os 3)",
+  "oferta": "336yogf",
+  "valor": 387.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "claude",
+   "prompts",
+   "agentes9"
+  ],
+  "extras": [
+   "prompts",
+   "agentes9"
+  ],
+  "pos": "pack-agentes",
+  "pos_cadeia": [
+   "pack-agentes",
+   "kit-agentes"
+  ],
   "bump": "claude-code-prompts"
  },
  "mentoria-whatsapp--agentes9": {
@@ -840,7 +1115,11 @@
   "extras": [
    "agentes9"
   ],
-  "pos": "",
+  "pos": "software-house",
+  "pos_cadeia": [
+   "software-house",
+   "pack-agentes"
+  ],
   "bump": "mentoria-whatsapp-agentes"
  },
  "mentoria-whatsapp--claude": {
@@ -858,7 +1137,11 @@
   "extras": [
    "claude"
   ],
-  "pos": "",
+  "pos": "software-house",
+  "pos_cadeia": [
+   "software-house",
+   "pack-agentes"
+  ],
   "bump": "mentoria-whatsapp-agentes"
  },
  "mentoria-whatsapp--prompts": {
@@ -876,7 +1159,11 @@
   "extras": [
    "prompts"
   ],
-  "pos": "",
+  "pos": "software-house",
+  "pos_cadeia": [
+   "software-house",
+   "pack-agentes"
+  ],
   "bump": "mentoria-whatsapp-agentes"
  },
  "mentoria-whatsapp--agentes9-claude": {
@@ -896,7 +1183,11 @@
    "agentes9",
    "claude"
   ],
-  "pos": "",
+  "pos": "software-house",
+  "pos_cadeia": [
+   "software-house",
+   "pack-agentes"
+  ],
   "bump": "mentoria-whatsapp-agentes"
  },
  "mentoria-whatsapp--agentes9-prompts": {
@@ -916,7 +1207,11 @@
    "agentes9",
    "prompts"
   ],
-  "pos": "",
+  "pos": "software-house",
+  "pos_cadeia": [
+   "software-house",
+   "pack-agentes"
+  ],
   "bump": "mentoria-whatsapp-agentes"
  },
  "mentoria-whatsapp--claude-prompts": {
@@ -936,7 +1231,11 @@
    "claude",
    "prompts"
   ],
-  "pos": "",
+  "pos": "software-house",
+  "pos_cadeia": [
+   "software-house",
+   "pack-agentes"
+  ],
   "bump": "mentoria-whatsapp-agentes"
  },
  "mentoria-whatsapp--agentes9-claude-prompts": {
@@ -958,7 +1257,37 @@
    "claude",
    "prompts"
   ],
-  "pos": "",
+  "pos": "software-house",
+  "pos_cadeia": [
+   "software-house",
+   "pack-agentes"
+  ],
+  "bump": "mentoria-whatsapp-agentes"
+ },
+ "mentoria-whatsapp--tudo": {
+  "nome": "Mentoria no WhatsApp com o Lucas Rangel + Pack 9 agentes de IA prontos + Guia Claude Code: do zero ao sistema no ar + 100 prompts que fazem o trabalho da sua equipe (leve os 3)",
+  "oferta": "x9ty32f",
+  "valor": 1217.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "agentes9",
+   "claude",
+   "prompts"
+  ],
+  "extras": [
+   "agentes9",
+   "claude",
+   "prompts"
+  ],
+  "pos": "software-house",
+  "pos_cadeia": [
+   "software-house",
+   "pack-agentes"
+  ],
   "bump": "mentoria-whatsapp-agentes"
  },
  "acompanhamento--prompts": {
@@ -976,7 +1305,11 @@
   "extras": [
    "prompts"
   ],
-  "pos": "",
+  "pos": "mentoria-whatsapp",
+  "pos_cadeia": [
+   "mentoria-whatsapp",
+   "pack-agentes"
+  ],
   "bump": ""
  },
  "acompanhamento--agentes3": {
@@ -994,7 +1327,11 @@
   "extras": [
    "agentes3"
   ],
-  "pos": "",
+  "pos": "mentoria-whatsapp",
+  "pos_cadeia": [
+   "mentoria-whatsapp",
+   "pack-agentes"
+  ],
   "bump": ""
  },
  "acompanhamento--claude": {
@@ -1012,7 +1349,11 @@
   "extras": [
    "claude"
   ],
-  "pos": "",
+  "pos": "mentoria-whatsapp",
+  "pos_cadeia": [
+   "mentoria-whatsapp",
+   "pack-agentes"
+  ],
   "bump": ""
  },
  "acompanhamento--prompts-agentes3": {
@@ -1032,7 +1373,11 @@
    "prompts",
    "agentes3"
   ],
-  "pos": "",
+  "pos": "mentoria-whatsapp",
+  "pos_cadeia": [
+   "mentoria-whatsapp",
+   "pack-agentes"
+  ],
   "bump": ""
  },
  "acompanhamento--prompts-claude": {
@@ -1052,7 +1397,11 @@
    "prompts",
    "claude"
   ],
-  "pos": "",
+  "pos": "mentoria-whatsapp",
+  "pos_cadeia": [
+   "mentoria-whatsapp",
+   "pack-agentes"
+  ],
   "bump": ""
  },
  "acompanhamento--agentes3-claude": {
@@ -1072,7 +1421,11 @@
    "agentes3",
    "claude"
   ],
-  "pos": "",
+  "pos": "mentoria-whatsapp",
+  "pos_cadeia": [
+   "mentoria-whatsapp",
+   "pack-agentes"
+  ],
   "bump": ""
  },
  "acompanhamento--prompts-agentes3-claude": {
@@ -1094,7 +1447,37 @@
    "agentes3",
    "claude"
   ],
-  "pos": "",
+  "pos": "mentoria-whatsapp",
+  "pos_cadeia": [
+   "mentoria-whatsapp",
+   "pack-agentes"
+  ],
+  "bump": ""
+ },
+ "acompanhamento--tudo": {
+  "nome": "Acompanhamento no WhatsApp, 60 dias + 100 prompts que fazem o trabalho da sua equipe + Kit 3 agentes de IA prontos + Guia Claude Code: do zero ao sistema no ar (leve os 3)",
+  "oferta": "8q8c73i",
+  "valor": 307.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "prompts",
+   "agentes3",
+   "claude"
+  ],
+  "extras": [
+   "prompts",
+   "agentes3",
+   "claude"
+  ],
+  "pos": "mentoria-whatsapp",
+  "pos_cadeia": [
+   "mentoria-whatsapp",
+   "pack-agentes"
+  ],
   "bump": ""
  },
  "software-house--agentes9": {
@@ -1113,6 +1496,9 @@
    "agentes9"
   ],
   "pos": "acompanhamento",
+  "pos_cadeia": [
+   "acompanhamento"
+  ],
   "bump": ""
  },
  "software-house--claude": {
@@ -1131,6 +1517,9 @@
    "claude"
   ],
   "pos": "acompanhamento",
+  "pos_cadeia": [
+   "acompanhamento"
+  ],
   "bump": ""
  },
  "software-house--prompts": {
@@ -1149,6 +1538,9 @@
    "prompts"
   ],
   "pos": "acompanhamento",
+  "pos_cadeia": [
+   "acompanhamento"
+  ],
   "bump": ""
  },
  "software-house--agentes9-claude": {
@@ -1169,6 +1561,9 @@
    "claude"
   ],
   "pos": "acompanhamento",
+  "pos_cadeia": [
+   "acompanhamento"
+  ],
   "bump": ""
  },
  "software-house--agentes9-prompts": {
@@ -1189,6 +1584,9 @@
    "prompts"
   ],
   "pos": "acompanhamento",
+  "pos_cadeia": [
+   "acompanhamento"
+  ],
   "bump": ""
  },
  "software-house--claude-prompts": {
@@ -1209,6 +1607,9 @@
    "prompts"
   ],
   "pos": "acompanhamento",
+  "pos_cadeia": [
+   "acompanhamento"
+  ],
   "bump": ""
  },
  "software-house--agentes9-claude-prompts": {
@@ -1231,6 +1632,34 @@
    "prompts"
   ],
   "pos": "acompanhamento",
+  "pos_cadeia": [
+   "acompanhamento"
+  ],
+  "bump": ""
+ },
+ "software-house--tudo": {
+  "nome": "Software house pronta + Pack 9 agentes de IA prontos + Guia Claude Code: do zero ao sistema no ar + 100 prompts que fazem o trabalho da sua equipe (leve os 3)",
+  "oferta": "aj7djww",
+  "valor": 10117.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "agentes9",
+   "claude",
+   "prompts"
+  ],
+  "extras": [
+   "agentes9",
+   "claude",
+   "prompts"
+  ],
+  "pos": "acompanhamento",
+  "pos_cadeia": [
+   "acompanhamento"
+  ],
   "bump": ""
  },
  "caixai--agentes9": {
@@ -1249,6 +1678,10 @@
    "agentes9"
   ],
   "pos": "acompanhamento",
+  "pos_cadeia": [
+   "acompanhamento",
+   "pack-agentes"
+  ],
   "bump": "caixai-agentes"
  },
  "caixai--acompanhamento": {
@@ -1263,6 +1696,10 @@
   "itens": [],
   "extras": [],
   "pos": "acompanhamento",
+  "pos_cadeia": [
+   "acompanhamento",
+   "pack-agentes"
+  ],
   "bump": "caixai-agentes"
  },
  "caixai--claude": {
@@ -1281,6 +1718,10 @@
    "claude"
   ],
   "pos": "acompanhamento",
+  "pos_cadeia": [
+   "acompanhamento",
+   "pack-agentes"
+  ],
   "bump": "caixai-agentes"
  },
  "caixai--agentes9-acompanhamento": {
@@ -1299,6 +1740,10 @@
    "agentes9"
   ],
   "pos": "acompanhamento",
+  "pos_cadeia": [
+   "acompanhamento",
+   "pack-agentes"
+  ],
   "bump": "caixai-agentes"
  },
  "caixai--agentes9-claude": {
@@ -1319,6 +1764,10 @@
    "claude"
   ],
   "pos": "acompanhamento",
+  "pos_cadeia": [
+   "acompanhamento",
+   "pack-agentes"
+  ],
   "bump": "caixai-agentes"
  },
  "caixai--acompanhamento-claude": {
@@ -1337,6 +1786,10 @@
    "claude"
   ],
   "pos": "acompanhamento",
+  "pos_cadeia": [
+   "acompanhamento",
+   "pack-agentes"
+  ],
   "bump": "caixai-agentes"
  },
  "caixai--agentes9-acompanhamento-claude": {
@@ -1357,6 +1810,34 @@
    "claude"
   ],
   "pos": "acompanhamento",
+  "pos_cadeia": [
+   "acompanhamento",
+   "pack-agentes"
+  ],
+  "bump": "caixai-agentes"
+ },
+ "caixai--tudo": {
+  "nome": "Caixaí + Pack 9 agentes de IA prontos + Acompanhamento comigo no WhatsApp por 60 dias + Guia Claude Code: do zero ao sistema no ar (leve os 3)",
+  "oferta": "3cpjx99",
+  "valor": 6327.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "agentes9",
+   "claude"
+  ],
+  "extras": [
+   "agentes9",
+   "claude"
+  ],
+  "pos": "acompanhamento",
+  "pos_cadeia": [
+   "acompanhamento",
+   "pack-agentes"
+  ],
   "bump": "caixai-agentes"
  },
  "caixai-sem-ia--agentes9": {
@@ -1375,6 +1856,10 @@
    "agentes9"
   ],
   "pos": "acompanhamento",
+  "pos_cadeia": [
+   "acompanhamento",
+   "pack-agentes"
+  ],
   "bump": "caixai-sem-ia-agentes"
  },
  "caixai-sem-ia--acompanhamento": {
@@ -1389,6 +1874,10 @@
   "itens": [],
   "extras": [],
   "pos": "acompanhamento",
+  "pos_cadeia": [
+   "acompanhamento",
+   "pack-agentes"
+  ],
   "bump": "caixai-sem-ia-agentes"
  },
  "caixai-sem-ia--claude": {
@@ -1407,6 +1896,10 @@
    "claude"
   ],
   "pos": "acompanhamento",
+  "pos_cadeia": [
+   "acompanhamento",
+   "pack-agentes"
+  ],
   "bump": "caixai-sem-ia-agentes"
  },
  "caixai-sem-ia--agentes9-acompanhamento": {
@@ -1425,6 +1918,10 @@
    "agentes9"
   ],
   "pos": "acompanhamento",
+  "pos_cadeia": [
+   "acompanhamento",
+   "pack-agentes"
+  ],
   "bump": "caixai-sem-ia-agentes"
  },
  "caixai-sem-ia--agentes9-claude": {
@@ -1445,6 +1942,10 @@
    "claude"
   ],
   "pos": "acompanhamento",
+  "pos_cadeia": [
+   "acompanhamento",
+   "pack-agentes"
+  ],
   "bump": "caixai-sem-ia-agentes"
  },
  "caixai-sem-ia--acompanhamento-claude": {
@@ -1463,6 +1964,10 @@
    "claude"
   ],
   "pos": "acompanhamento",
+  "pos_cadeia": [
+   "acompanhamento",
+   "pack-agentes"
+  ],
   "bump": "caixai-sem-ia-agentes"
  },
  "caixai-sem-ia--agentes9-acompanhamento-claude": {
@@ -1483,6 +1988,34 @@
    "claude"
   ],
   "pos": "acompanhamento",
+  "pos_cadeia": [
+   "acompanhamento",
+   "pack-agentes"
+  ],
+  "bump": "caixai-sem-ia-agentes"
+ },
+ "caixai-sem-ia--tudo": {
+  "nome": "Caixaí sem IA + Pack 9 agentes de IA prontos + Acompanhamento comigo no WhatsApp por 60 dias + Guia Claude Code: do zero ao sistema no ar (leve os 3)",
+  "oferta": "38gtbs3",
+  "valor": 2827.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "agentes9",
+   "claude"
+  ],
+  "extras": [
+   "agentes9",
+   "claude"
+  ],
+  "pos": "acompanhamento",
+  "pos_cadeia": [
+   "acompanhamento",
+   "pack-agentes"
+  ],
   "bump": "caixai-sem-ia-agentes"
  }
 }
