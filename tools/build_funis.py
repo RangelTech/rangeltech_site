@@ -36,6 +36,7 @@ def doc(titulo: str, desc: str, corpo: str, *, cor: str = "#18181b", cor2: str =
 <link rel="stylesheet" href="/funil/funil.css"><style>:root{{--ac:{cor};--ac-2:{cor2}}}</style></head>
 <body{pix}{cls}>
 {corpo}
+<script src="/assets/rastro.js?v=1" defer></script>
 <script src="/funil/funil.js" defer></script>
 </body></html>
 """
@@ -303,8 +304,11 @@ def pagina_gesthor() -> None:
 CAKTO = {"prompts": "7hs2rmx", "agentes3": "qbbutpw", "agentes9": "34dshbp", "claude": "38qa97p"}  # ofertas padrão (spec 109 §7)
 
 
+CHECKOUT = {"prompts": "prompts", "agentes3": "kit-agentes", "agentes9": "pack-agentes", "claude": "claude-code"}  # checkout próprio (§18.12)
+
+
 def pay(k: str) -> str:
-    return f"https://pay.cakto.com.br/{CAKTO[k]}"
+    return f"/checkout/{CHECKOUT[k]}/"
 
 
 LT = {
