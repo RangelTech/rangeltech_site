@@ -1177,8 +1177,8 @@ erro404 = cabeca_pagina(
 if __name__ == "__main__":
     D = "Rangel Tech: software house, consultoria e suporte. Plataformas de gestão e atendimento com IA (Gesthor e LUAR), desenvolvimento sob medida, dados e sustentação."
     pagina("/", "Rangel Tech | Software, dados e inteligência artificial", D, home)
-    pagina("/solucoes/", "Soluções | Rangel Tech", "Gesthor, gestão empresarial com IA, e LUAR, atendimento multicanal com agentes de IA.", solucoes)
-    pagina("/servicos/", "Serviços | Rangel Tech", "Desenvolvimento de software, dados e IA, integrações, sustentação e infraestrutura.", servicos)
+    pagina("/solucoes/", "Soluções com IA: Gesthor e LUAR | Rangel Tech", "Gesthor, sistema de gestão e PDV com IA para loja e restaurante, e LUAR, atendimento no WhatsApp e redes com agentes de IA. Rangel Tech, Goiânia.", solucoes)
+    pagina("/servicos/", "Desenvolvimento de software, dados e IA | Rangel Tech", "Software sob medida, data lake, BI, agentes de IA, integrações, sustentação e infraestrutura para empresas. Rangel Tech, Goiânia, atendimento em todo o Brasil.", servicos)
     pagina("/produtos/", "Produtos | Sistemas com IA embarcada | Rangel Tech", "Assine o Gesthor para usar na sua loja ou compre o código-fonte do Caixaí, Cortaí, Atende AI e Shape AI com instalação para revender com a sua marca.", produtos)
     for _slug, _p in PRODUTOS.items():
         pagina(f"/produtos/{_slug}/", f"{_p['nome']}: {_p['categoria']} | Código-fonte | Rangel Tech", _p["lead"][:155], landing(_slug, _p))
@@ -1187,16 +1187,19 @@ if __name__ == "__main__":
             continue
         pagina(f"/checkout/{_slug}/", f"Comprar {_c['nome']} | Rangel Tech", f"Finalize a compra do {_c['nome']}.", checkout(_slug, _c),
                cabeca='\n<meta name="robots" content="noindex">', scripts='\n<script src="https://cakto-sdk.pages.dev/cakto-sdk.min.js" defer></script>\n<script src="/assets/rastro.js?v=1" defer></script>\n<script src="/assets/checkout.js?v=3" defer></script>')
-    pagina("/segmentos/", "Segmentos | Rangel Tech", "Soluções para varejo, alimentação, serviços, distribuição, educação e saúde.", segmentos)
-    pagina("/empresa/", "A empresa | Rangel Tech", "Missão, valores, liderança e dados institucionais da Rangel Tech.", empresa)
-    pagina("/contato/", "Contato | Rangel Tech", "Fale com um especialista da Rangel Tech.", contato)
+    pagina("/segmentos/", "Sistemas com IA por segmento | Rangel Tech", "Sistemas e IA para varejo, restaurante e delivery, serviços, distribuição, educação e saúde: caixa, nota fiscal, atendimento e relatórios no mesmo lugar.", segmentos)
+    pagina("/empresa/", "A empresa | Rangel Tech, software e IA em Goiânia", "Missão, valores, liderança e dados institucionais da Rangel Tech, empresa de software, dados e inteligência artificial fundada por Lucas Rangel em Goiânia, GO.", empresa)
+    pagina("/contato/", "Contato | Rangel Tech", "Fale com a Rangel Tech pelo WhatsApp ou e-mail: sistemas com IA, implantação de IA na empresa, software sob medida e dados. Resposta no mesmo dia útil.", contato)
     pagina("/privacidade/", "Privacidade e LGPD | Rangel Tech", "Política de privacidade da Rangel Tech.", privacidade)
     (RAIZ / "sobre").mkdir(exist_ok=True)
     (RAIZ / "sobre" / "index.html").write_text('<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Rangel Tech</title><link rel="canonical" href="https://rangeltech.net/empresa/"><meta http-equiv="refresh" content="0; url=/empresa/"></head><body><a href="/empresa/">A empresa</a></body></html>', encoding="utf-8")
     pagina("/404", "Página não encontrada | Rangel Tech", "Página não encontrada.", erro404, arquivo="404.html")
-    ROTAS = ["/", "/solucoes/", "/produtos/"] + [f"/produtos/{k}/" for k in PRODUTOS] + [ "/servicos/", "/segmentos/", "/empresa/", "/contato/", "/privacidade/"]
+    ROTAS = ["/", "/diagnostico/", "/solucoes/", "/produtos/"] + [f"/produtos/{k}/" for k in PRODUTOS] + [ "/servicos/", "/segmentos/", "/empresa/", "/contato/", "/privacidade/"]
+    # funis (build_funis.py) que valem busca; checkout e personas de anúncio ficam fora
+    ROTAS += ["/lucas/", "/lucas/implantacao/", "/lucas/7-processos/", "/gesthor/", "/ofertas/", "/ofertas/prompts/", "/ofertas/agentes-prontos/", "/ofertas/claude-code/",
+              "/ofertas/foto-pro/", "/ofertas/video-zap/", "/ofertas/nota-zap/", "/ofertas/recepcionista/"]
     hoje = __import__("datetime").date.today().isoformat()
-    itens = "".join(f"<url><loc>https://rangeltech.net{r}</loc><lastmod>{hoje}</lastmod><priority>{'1.0' if r == '/' else '0.8'}</priority></url>" for r in ROTAS)
+    itens = "".join(f"<url><loc>https://rangeltech.net{r}</loc><lastmod>{hoje}</lastmod><priority>{'1.0' if r in ('/', '/diagnostico/') else '0.8'}</priority></url>" for r in ROTAS)
     (RAIZ / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + itens + '</urlset>\n', encoding="utf-8", newline="\n")
     (RAIZ / "robots.txt").write_text("User-agent: *\nAllow: /\n\nSitemap: https://rangeltech.net/sitemap.xml\n", encoding="utf-8", newline="\n")
     print("gerado sitemap.xml e robots.txt")

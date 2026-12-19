@@ -7,6 +7,7 @@ Provas marcadas PROVA_A_VALIDAR = texto montado para o Lucas confirmar com o cli
 from pathlib import Path
 
 from icones import ic
+import json
 import stories
 
 RAIZ = Path(__file__).resolve().parent.parent / "public"
@@ -21,16 +22,26 @@ def logos_html() -> str:
     return '<div class="logos">' + "".join(f'<img src="/lucas/logos/{a}" alt="{n}" loading="lazy" height="22">' for a, n in LOGOS) + "</div>"
 
 
-def doc(titulo: str, desc: str, corpo: str, *, cor: str = "#18181b", cor2: str = "#3f3f46", og: str = "", pixel: str = "", canonical: str = "", classe: str = "") -> str:
+RT_ORG = {"@type": "Organization", "name": "Rangel Tech", "url": "https://rangeltech.net", "logo": "https://rangeltech.net/img/simbolo.svg"}
+LUCAS_LD = {"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": {
+    "@type": "Person", "name": "Lucas Rangel", "url": "https://rangeltech.net/lucas/", "image": "https://rangeltech.net/lucas/img/lucas.webp",
+    "jobTitle": "Especialista em IA e dados, fundador da Rangel Tech", "worksFor": RT_ORG,
+    "address": {"@type": "PostalAddress", "addressLocality": "Goiânia", "addressRegion": "GO", "addressCountry": "BR"},
+    "knowsAbout": ["Inteligência artificial", "Agentes de IA", "Dados", "Automação de processos"],
+    "sameAs": ["https://www.instagram.com/lucasranngels/", "https://lucas.rangeltech.net"]}}
+
+
+def doc(titulo: str, desc: str, corpo: str, *, cor: str = "#18181b", cor2: str = "#3f3f46", og: str = "", pixel: str = "", canonical: str = "", classe: str = "", ld: dict | None = None) -> str:
     og_img = f'<meta property="og:image" content="https://rangeltech.net{og}">' if og else ""
     pix = f' data-pixel="{pixel}"' if pixel else ""
     cls = f' class="{classe}"' if classe else ""
+    ld_tag = f'\n<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>' if ld else ""
     return f"""<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{titulo}</title><meta name="description" content="{desc}">
 <meta property="og:title" content="{titulo}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website">{og_img}
 <link rel="canonical" href="https://rangeltech.net{canonical}"><meta name="theme-color" content="#ffffff">
-<link rel="icon" href="/img/simbolo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/simbolo.svg" type="image/svg+xml">{ld_tag}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/funil/funil.css"><style>:root{{--ac:{cor};--ac-2:{cor2}}}</style></head>
@@ -120,7 +131,7 @@ def pagina_lucas() -> None:
 <div class="mini-dep">{''.join(dep(*d) for d in DEP_MENTORIA[:2])}</div>
 </main>
 <p class="rod">Rangel Tech · {CNPJ}<br><a href="/privacidade/">Privacidade</a> · © <span data-ano></span></p>"""
-    grava("/lucas/", doc("Lucas Rangel · IA rodando dentro da sua empresa", "Diagnóstico grátis, implantação de IA em 90 dias, mentoria e produtos de IA do Lucas Rangel.", corpo, og="/lucas/img/lucas.webp", canonical="/lucas/", classe="pg-links"))
+    grava("/lucas/", doc("Lucas Rangel · IA rodando dentro da sua empresa", "Diagnóstico grátis, implantação de IA em 90 dias, mentoria e produtos de IA do Lucas Rangel.", corpo, og="/lucas/img/lucas.webp", canonical="/lucas/", classe="pg-links", ld=LUCAS_LD))
 
 
 # =============================================================== /diagnostico/
@@ -149,15 +160,15 @@ def pagina_diagnostico() -> None:
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/lucas/img/hero.webp">
-<link rel="stylesheet" href="/diagnostico/raiox.css?v=7">
+<link rel="stylesheet" href="/diagnostico/raiox.css?v=8">
 <link rel="stylesheet" href="/diagnostico/stories.css?v=8">
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"Service","name":"Raio-X de IA","provider":{{"@type":"Organization","name":"Rangel Tech","url":"https://rangeltech.net"}},"areaServed":"BR","description":"{desc}","offers":{{"@type":"Offer","price":"0","priceCurrency":"BRL"}}}}</script>
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"Service","name":"Raio-X de IA","provider":{{"@type":"Organization","name":"Rangel Tech","url":"https://rangeltech.net"}},"areaServed":"BR","description":"{desc}","offers":{{"@type":"Offer","price":"0","priceCurrency":"BRL"}},"url":"https://rangeltech.net/diagnostico/","brand":{{"@type":"Person","name":"Lucas Rangel","url":"https://rangeltech.net/lucas/"}}}}</script>
 </head>
 <body>
 <canvas id="rede" aria-hidden="true"></canvas>
 <div class="rx-app">
 <header class="rx-topo"><button class="rx-quem" type="button" data-gaveta><span class="av"></span><span><b>Lucas Rangel</b><small>online agora</small></span></button><button class="rx-chip" type="button" data-gaveta>Quem é o Lucas?</button></header>
-<main class="rx-tela" id="tela" aria-live="polite"><noscript><p class="carregando">Ative o JavaScript para fazer o Raio-X, ou fale comigo no <a href="https://wa.me/5562999671998">WhatsApp</a>.</p></noscript></main>
+<main class="rx-tela" id="tela" aria-live="polite"><section class="rx-estatico"><h1>Descubra quanto dinheiro você está perdendo sem IA</h1><p>Raio-X grátis do Lucas Rangel: 7 perguntas, 2 minutos, e você vê em reais quanto perde com cliente indo pro concorrente, hora jogada no lixo e salário parado. Serve pra dono de empresa, CLT e dev. De R$ 997 por R$ 0 até o fim do mês, com call de diagnóstico comigo.</p></section><noscript><p class="carregando">Ative o JavaScript para fazer o Raio-X, ou fale comigo no <a href="https://wa.me/5562999671998">WhatsApp</a>.</p></noscript></main>
 <footer class="rx-rod">{CNPJ} · Goiânia, GO<br><a href="/privacidade/">Privacidade e termos</a></footer>
 </div>
 <div class="st" id="st" hidden role="dialog" aria-modal="true" aria-label="Quem é o Lucas Rangel"></div>
@@ -264,7 +275,9 @@ def pagina_implantacao() -> None:
 <section class="final"><div class="w"><span class="escassez">4 implantações por mês</span><h2>Toda empresa vai ter IA.<br><em>Antes ou depois do seu concorrente?</em></h2><p class="lead" style="margin:0 auto 32px">Comece pelo diagnóstico grátis. 2 minutos para ver o número, 30 minutos comigo para ver o caminho.</p>{cta}</div></section>
 {RODAPE}
 <div class="fixo"><a class="btn btn-ac" href="/diagnostico/">Diagnóstico grátis →</a></div>"""
-    grava("/lucas/implantacao/", doc("Implantação de IA na sua empresa em 90 dias · Lucas Rangel", "Raio-X de IA e implantação acompanhada: atendimento, pedidos, documentos, cobrança e relatórios rodando com IA em 90 dias.", corpo, og="/lucas/img/lucas.webp", canonical="/lucas/implantacao/", classe="pg-impl"))
+    grava("/lucas/implantacao/", doc("Implantação de IA na sua empresa em 90 dias · Lucas Rangel", "Raio-X de IA e implantação acompanhada: atendimento, pedidos, documentos, cobrança e relatórios rodando com IA em 90 dias.", corpo, og="/lucas/img/lucas.webp", canonical="/lucas/implantacao/", classe="pg-impl",
+        ld={"@context": "https://schema.org", "@type": "Service", "name": "Implantação de IA na empresa em 90 dias", "serviceType": "Consultoria e implantação de inteligência artificial",
+            "provider": RT_ORG, "areaServed": "BR", "url": "https://rangeltech.net/lucas/implantacao/"}))
 
 
 # =============================================================== /gesthor/ (link da bio do @gesthor)
@@ -297,7 +310,9 @@ def pagina_gesthor() -> None:
 <div class="mini-dep">{''.join(dep(*d) for d in deps)}</div>
 </main>
 <p class="rod">Gesthor é um produto da Rangel Tech · {CNPJ}<br><a href="/privacidade/">Privacidade</a> · © <span data-ano></span></p>"""
-    grava("/gesthor/", doc("Gesthor · sistema com IA para loja e restaurante", "Caixa, nota fiscal nos 27 estados, Pix, delivery e um Sócio de IA. Teste 3 dias grátis.", corpo, cor="#15803d", cor2="#16a34a", og="/img/gesthor-tela.webp", canonical="/gesthor/", classe="pg-links"))
+    grava("/gesthor/", doc("Gesthor · sistema com IA para loja e restaurante", "Caixa, nota fiscal nos 27 estados, Pix, delivery e um Sócio de IA. Teste 3 dias grátis.", corpo, cor="#15803d", cor2="#16a34a", og="/img/gesthor-tela.webp", canonical="/gesthor/", classe="pg-links",
+        ld={"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Gesthor", "applicationCategory": "BusinessApplication", "operatingSystem": "Web, Windows, Android",
+            "url": "https://gesthor.rangeltech.net/", "publisher": RT_ORG, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL", "description": "Teste grátis de 3 dias"}}))
 
 
 # =============================================================== low tickets do Lucas (/ofertas/...)
