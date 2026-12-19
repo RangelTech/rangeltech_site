@@ -45,10 +45,15 @@
   function story(c) {
     var n = 0, d = function () { return ' style="animation-delay:' + (140 + (n++) * 110) + 'ms"' }
     var fundo = c.fundo ? '<div class="sc-bg" style="background-image:url(' + c.fundo + ');background-position:' + (c.pos || 'center 25%') + '"></div><div class="sc-sombra"></div>'
-      : c.print ? '<div class="sc-bg borrado" style="background-image:url(' + c.print + ')"></div>'
+      : (c.print || c.video) ? '<div class="sc-bg borrado" style="background-image:url(' + (c.poster || c.print) + ')"></div>'
       : '<div class="sc-grad g' + (c.g || 1) + '"></div>'
     var meio = ''
-    if (c.print && c.foco) meio = '<div class="sc-shot sc-corte" style="--r:' + (c.rot || 0) + 'deg"><img src="' + c.print + '" alt="' + esc(c.alt || '') + '" style="object-position:' + c.foco + '"></div>'
+    if (c.video) meio = '<video class="sc-shot sc-vid" src="' + c.video + '" poster="' + c.poster + '" muted playsinline autoplay loop preload="auto" aria-label="' + esc(c.alt || '') + '" style="--r:' + (c.rot || 0) + 'deg"></video>'
+    else if (c.lugares) meio = '<div class="sc-lug n' + c.lugares.length + '">' + c.lugares.map(function (l, i) {
+      return '<figure style="--r:' + ((i * 41) % 5 - 2) + 'deg;animation-delay:' + (180 + i * 120) + 'ms"><img class="f" src="' + l.foto + '" alt="' + esc(l.alt || l.n) + '" loading="lazy">' +
+        '<span class="lg' + (l.esc ? ' esc' : '') + '"><img src="' + l.logo + '" alt="' + esc(l.n) + '"></span><figcaption>' + esc(l.n) + '</figcaption></figure>' }).join('') + '</div>' +
+      (c.cred ? '<small class="sc-cred">' + esc(c.cred) + '</small>' : '')
+    else if (c.print && c.foco) meio = '<div class="sc-shot sc-corte" style="--r:' + (c.rot || 0) + 'deg"><img src="' + c.print + '" alt="' + esc(c.alt || '') + '" style="object-position:' + c.foco + '"></div>'
     else if (c.print) meio = '<img class="sc-shot' + (c.alto ? ' alto' : '') + '" src="' + c.print + '" alt="' + esc(c.alt || '') + '" style="--r:' + (c.rot || 0) + 'deg">'
     else if (c.logos) meio = '<div class="sc-adesivos">' + c.logos.map(function (l, i) {
       return '<span class="' + (l.esc ? 'esc' : '') + '" style="--r:' + ((i * 37) % 7 - 3) + 'deg;animation-delay:' + (200 + i * 55) + 'ms"><img src="' + l.src + '" alt="' + esc(l.n) + '"></span>' }).join('') + '</div>'
@@ -108,8 +113,9 @@
     if (g >= dur(c)) return proximo()
     raf = requestAnimationFrame(tick); timer = setTimeout(tick, 200)
   }
-  function pausa() { if (pausado) return; gasto += performance.now() - t0; pausado = true; cancelAnimationFrame(raf); clearTimeout(timer); marcaPausa() }
-  function retoma() { if (!pausado) return; t0 = performance.now(); pausado = false; marcaPausa(); tick() }
+  function vid(play) { var v = el.querySelector('.sc-vid'); if (v) { try { play ? v.play().catch(function () {}) : v.pause() } catch (e) {} } }
+  function pausa() { if (pausado) return; gasto += performance.now() - t0; pausado = true; cancelAnimationFrame(raf); clearTimeout(timer); marcaPausa(); vid(false) }
+  function retoma() { if (!pausado) return; t0 = performance.now(); pausado = false; marcaPausa(); vid(true); tick() }
   function marcaPausa() { var b = el.querySelector('.st-pausa'); if (b) { b.innerHTML = pausado ? IC.play : IC.pausa; b.setAttribute('aria-label', pausado ? 'Continuar' : 'Pausar') } }
 
   function proximo() { if (ci < T[ti].cards.length - 1) { ci++; mostraCard() } else proxTopico() }

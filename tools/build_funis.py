@@ -136,8 +136,17 @@ def pagina_lucas() -> None:
 
 # =============================================================== /diagnostico/
 # Chat Raio-X de IA (spec 111 §18). A lógica fica em public/diagnostico/raiox.js; aqui só a casca.
+def bumps_json() -> str:
+    """Bumps de cada produto e os combos que existem na Cakto (mesma fonte do checkout, tools/build.py)."""
+    import build as corp
+    d = {m: [{"k": b["k"], "nome": b["nome"], "preco": b["preco"], "de": b["de"], "texto": b["texto"]} for b in corp.CHECKOUTS[m].get("bumps", [])]
+         for m in corp.BUMPS_DE if corp.CHECKOUTS[m].get("combos")}
+    return json.dumps(d, ensure_ascii=False).replace("</", "<\\/")
+
+
 def pagina_diagnostico() -> None:
     st_dados = stories.gera(CNPJ)
+    rx_bumps = bumps_json()
     titulo = "Descubra quanto dinheiro você está perdendo · Raio-X grátis do Lucas Rangel"
     desc = "7 perguntas, 2 minutos: veja em reais quanto você perde e deixa de ganhar sem IA. Empresa, CLT ou dev. De R$ 997 por R$ 0 até o fim do mês."
     html = f"""<!DOCTYPE html>
@@ -160,8 +169,8 @@ def pagina_diagnostico() -> None:
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/lucas/img/hero.webp">
-<link rel="stylesheet" href="/diagnostico/raiox.css?v=8">
-<link rel="stylesheet" href="/diagnostico/stories.css?v=8">
+<link rel="stylesheet" href="/diagnostico/raiox.css?v=9">
+<link rel="stylesheet" href="/diagnostico/stories.css?v=9">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Service","name":"Raio-X de IA","provider":{{"@type":"Organization","name":"Rangel Tech","url":"https://rangeltech.net"}},"areaServed":"BR","description":"{desc}","offers":{{"@type":"Offer","price":"0","priceCurrency":"BRL"}},"url":"https://rangeltech.net/diagnostico/","brand":{{"@type":"Person","name":"Lucas Rangel","url":"https://rangeltech.net/lucas/"}}}}</script>
 </head>
 <body>
@@ -173,9 +182,11 @@ def pagina_diagnostico() -> None:
 </div>
 <div class="st" id="st" hidden role="dialog" aria-modal="true" aria-label="Quem é o Lucas Rangel"></div>
 <script type="application/json" id="st-dados">{st_dados}</script>
+<script type="application/json" id="rx-bumps">{rx_bumps}</script>
 <script src="/assets/rastro.js?v=1" defer></script>
-<script src="/diagnostico/stories.js?v=6" defer></script>
-<script src="/diagnostico/raiox.js?v=10" defer></script>
+<script src="/diagnostico/stories.js?v=7" defer></script>
+<script src="/diagnostico/raiox.js?v=11" defer></script>
+<script src="/assets/saida.js?v=2" defer></script>
 </body>
 </html>
 """

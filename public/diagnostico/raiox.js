@@ -561,10 +561,64 @@
   }
 
   function numeroHtml() {
+    var n = lead.nome ? esc(lead.nome.split(' ')[0]) + ', ' : ''
     return numero.tipo === 'perda'
-      ? '<p class="ola">' + (lead.nome ? esc(lead.nome.split(' ')[0]) + ', s' : 'S') + 'ua empresa deixa de ganhar</p><div class="num perda" id="num">R$ 0</div><p class="num-sub">por ano, pelo que você me contou</p>'
-      : '<p class="ola">' + (lead.nome ? esc(lead.nome.split(' ')[0]) + ', v' : 'V') + 'ocê pode faturar</p><div class="num ganho" id="num">R$ 0</div><p class="num-sub">por mês com IA, pelo que você me contou</p>'
+      ? '<p class="ola">' + n + (n ? 'v' : 'V') + 'ocê está deixando de ganhar</p><div class="num perda" id="num">R$ 0</div><p class="num-sub">por ano, pelo que você me contou. Todo mês sem IA, <b>' + brl(numero.v / 12) + '</b> vão embora da sua empresa.</p>'
+      : '<p class="ola">' + n + (n ? 'v' : 'V') + 'ocê está deixando na mesa</p><div class="num perda" id="num">R$ 0</div><p class="num-sub">por mês, pelo que você me contou. Esse dinheiro já está sendo faturado por quem começou antes de você.</p>'
   }
+
+  // §19.4: a perda detalhada (por mês, semana, dia, "hoje até agora" e de onde vem)
+  var PESO_DOR = { atendimento: 0.25, vendas: 0.25, compras: 0.15, caixa: 0.12, manual: 0.15, dados: 0.08 }
+  function porMes() { return numero.tipo === 'perda' ? numero.v / 12 : numero.v }
+  function vazamentos() {
+    var m = porMes()
+    if (numero.tipo === 'perda' && (R.dores || []).length) {
+      var ds = R.dores, tot = ds.reduce(function (a, d) { return a + (PESO_DOR[d] || 0.1) }, 0)
+      return ds.map(function (d) { var r = DORES.filter(function (x) { return x[0] === d })[0]; return [r ? r[1] : d, m * (PESO_DOR[d] || 0.1) / tot] })
+        .sort(function (x, y) { return y[1] - x[1] })
+    }
+    if (numero.tipo === 'perda') return [['Cliente que esperou e foi no concorrente', m * 0.4], ['Hora da equipe em tarefa repetida', m * 0.35], ['Decisão no chute, sem número', m * 0.25]]
+    return [['Cliente que quer IA e ninguém atende', m * 0.45], ['Projeto que você não sabe cobrar', m * 0.35], ['Mês aprendendo sozinho, sem faturar', m * 0.2]]
+  }
+  function perdaHtml() {
+    var m = porMes(), dia = m / 30, vz = vazamentos(), maior = vz[0][1]
+    return '<div class="card perda-viva"><h3>Enquanto você lê isso</h3>' +
+      '<div class="pv-tiles"><div><span>por mês</span><b>' + brl(m) + '</b></div><div><span>por semana</span><b>' + brl(m * 12 / 52) + '</b></div><div><span>por dia</span><b>' + brl(dia) + '</b></div></div>' +
+      '<p class="pv-hoje">Só hoje, até agora, já foram <b id="pv-hoje">R$ 0,00</b></p></div>' +
+      '<div class="card"><h3>De onde vem esse número</h3><div class="vaza">' + vz.map(function (v) {
+        return '<div><p><span>' + esc(v[0]) + '</span><b>' + brl(v[1]) + '/mês</b></p><i style="--w:' + Math.max(8, Math.round(v[1] / maior * 100)) + '%"></i></div>' }).join('') + '</div>' +
+      '<p class="vaza-fim">Se nada mudar: <b>' + brl(m * 12) + '</b> em 1 ano e <b>' + brl(m * 36) + '</b> em 3 anos.</p></div>'
+  }
+  function tickHoje() {
+    var el = $('#pv-hoje'); if (!el) return
+    var dia = porMes() / 30
+    function f() { if (!document.body.contains(el)) return; var d = new Date(), s = d.getHours() * 3600 + d.getMinutes() * 60 + d.getSeconds() + d.getMilliseconds() / 1000
+      el.textContent = 'R$ ' + (dia * s / 86400).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); setTimeout(f, 250) }
+    f()
+  }
+
+  // §19.4: prova do que está sendo vendido e o que vem dentro
+  var PROVAS = {
+    gesthor: ['04_mercadinho_rogerio', '05_lanchonete_aline', '06_autocenter_sergio'], recepcionista: ['01_clinica_carla', '03_contabilidade_patricia'],
+    claude: ['09_claude_code_renata', '08_agentes_fabio'], mentoria: ['08_agentes_fabio', '07_prompts_daniela', '09_claude_code_renata'],
+    caixai: ['06_autocenter_sergio', '04_mercadinho_rogerio', '05_lanchonete_aline'], softwarehouse: ['06_autocenter_sergio', '02_distribuidora_marcelo'],
+    projeto: ['01_clinica_carla', '02_distribuidora_marcelo', '03_contabilidade_patricia'], agentes: ['02_distribuidora_marcelo', '01_clinica_carla', '03_contabilidade_patricia'],
+    individual: ['08_agentes_fabio', '09_claude_code_renata'], projetoBC: ['09_claude_code_renata', '06_autocenter_sergio']
+  }
+  var INCLUI = {
+    projeto: ['Raio-X ao vivo da sua operação, com os seus números', 'O mapa do que a IA assume primeiro e quanto volta', 'Prazo e investimento na mesa, sem enrolação'],
+    agentes: ['Raio-X ao vivo de onde o dinheiro escapa', 'Quais agentes resolvem primeiro, ligados ao seu WhatsApp e sistemas', 'Prazo e retorno esperado de cada um'],
+    individual: ['Conversa comigo antes, para ver se faz sentido', 'Raio-X da sua situação na própria call', 'Plano de semana a semana'],
+    projetoBC: ['Escopo do sistema que você quer construir', 'Prazo e como ele começa a dar dinheiro', 'Projeto feito por mim e pela minha equipe'],
+    gesthor: ['Caixa, estoque, Pix e nota fiscal nos 27 estados', 'O Sócio de IA avisando onde o dinheiro escapa', 'Funciona até sem internet', '3 dias grátis para testar'],
+    recepcionista: ['Responde e agenda no seu WhatsApp 24 horas', 'Fala do jeito da sua empresa', 'Te chama só quando vale dinheiro'],
+    claude: ['Instalação em 5 minutos', 'A fórmula do pedido que a IA acerta de primeira', 'Construir e publicar um sistema de verdade', 'Os 10 erros que todo iniciante comete'],
+    mentoria: ['Grupo comigo e com a equipe para montar a sua IA', 'Aulas gravadas na plataforma', 'Revisão do que você construir', 'Resposta em até 1 dia útil'],
+    caixai: ['Código-fonte do sistema com IA, com a sua marca', 'Instalação no seu servidor', 'O passo a passo para vender para a primeira loja'],
+    softwarehouse: ['Código dos sistemas com a sua marca', 'Mentoria comigo para montar a oferta', 'Os primeiros contatos para abordar', 'Instalação no seu servidor']
+  }
+  var BUMPS = {}
+  try { BUMPS = JSON.parse(($('#rx-bumps') || {}).textContent || '{}') } catch (e) {}
 
   function captura() {
     var nomeTit = R.perfil === 'C' || R.objetivo === 'fora' ? 'Seu Raio-X está pronto' : 'Seu Raio-X está pronto'
@@ -603,14 +657,15 @@
     linhas.push('Caminho: ' + oferta.h)
     return 'https://wa.me/' + ZAP + '?text=' + encodeURIComponent(linhas.join('\n'))
   }
-  function linkCheckout(slug, bump) {
+  function linkCheckout(slug, extras) {
     var p = new URLSearchParams({ w: lead.whatsapp, nome: lead.nome, utm_source: 'raiox', utm_content: R.perfil + '-' + oferta.k })
-    if (bump) p.set('bump', '1')
+    if (extras && extras.length) p.set('extras', extras.join(','))
     return '/checkout/' + slug + '/?' + p.toString()
   }
+  function marcados() { return [].slice.call(document.querySelectorAll('.bumps input:checked')).map(function (c) { return c.getAttribute('data-k') }) }
 
   function resultado() {
-    var o = oferta, pdf = pdfDe()
+    var o = oferta, pdf = pdfDe(), bs = o.slug ? (BUMPS[o.slug] || []) : []
     rt('RaioXResultado', { oferta: o.k, ramo: R.perfil, valor: numero.v })
     var corpoOferta
     if (o.call) {
@@ -619,30 +674,42 @@
         '<a class="btn zap" href="' + zapLink() + '" target="_blank" rel="noopener" id="zap">Prefiro falar no WhatsApp</a></div>'
     } else {
       corpoOferta = '<div class="preco">' + (o.de ? '<s>' + o.de + '</s>' : '') + '<strong>' + o.preco + '</strong><span>' + o.unid + '</span></div>' +
-        (o.bump ? '<label class="bump"><input type="checkbox" id="bump"><span><b>' + esc(o.bump.t) + '</b>Entrega na hora, junto com o principal. <em>' + o.bump.v + '</em></span></label>' : '') +
+        (bs.length ? '<div class="bumps"><p class="bumps-tit">Sugestão minha para acelerar o resultado</p>' + bs.map(function (b) {
+          return '<label class="bump"><input type="checkbox" data-k="' + b.k + '"><span><b>Sugiro acrescentar: ' + esc(b.nome) + '</b>' + esc(b.texto) + ' <em>' + (b.de ? '<s>' + b.de + '</s> ' : '') + '+ ' + b.preco + '</em></span></label>' }).join('') + '</div>' : '') +
         (o.pos ? '<p class="num-sub" style="margin-top:8px">' + esc(o.pos) + '</p>' : '') +
         '<div class="acoes" style="margin-top:12px"><a class="btn ouro" id="comprar" href="' + (o.slug ? linkCheckout(o.slug) : o.link) + '">' + o.cta + '</a>' +
-        (o.alt ? '<a class="btn sec" href="' + linkCheckout(o.alt.slug) + '">' + esc(o.alt.t) + '</a>' : '') +
+        (o.alt ? '<a class="btn sec" id="comprar-alt" href="' + linkCheckout(o.alt.slug) + '">' + esc(o.alt.t) + '</a>' : '') +
         '<a class="btn zap" href="' + zapLink() + '" target="_blank" rel="noopener" id="zap">Prefiro falar no WhatsApp</a></div>' +
         '<div class="garantia" style="margin-top:10px"><span>Pagamento seguro</span><span>Garantia de 7 dias</span>' + (o.slug ? '<span>Pix ou cartão</span>' : '') + '</div>'
     }
+    var provas = (PROVAS[o.k] || []).map(function (a) { return '<img src="/funil/provas/' + a + '.webp" alt="Feedback de cliente no WhatsApp" loading="lazy">' }).join('')
+    var inclui = INCLUI[o.k] ? '<ul class="inclui">' + INCLUI[o.k].map(function (t) { return '<li>' + esc(t) + '</li>' }).join('') + '</ul>' : ''
     mostra('<div class="faixa"><span>' + (o.call ? 'Raio-X grátis só até ' + dataFim() : 'Condição do Raio-X vale até ' + dataFim()) + '</span><b class="cont">--</b></div>' +
-      '<div class="res"><div>' + seloHtml() + numeroHtml() + '</div>' +
+      '<div class="res"><div>' + seloHtml() + numeroHtml() + '</div>' + perdaHtml() +
       '<div class="card"><h3>O que eu faria no seu lugar</h3><div class="lista"><div>' + passosIA.map(esc).join('</div><div>') + '</div></div></div>' +
-      '<div class="card oferta"><div class="of-tipo">' + esc(o.tipo) + '</div><h2>' + esc(o.h) + '</h2><p>' + esc(o.p) + '</p>' + corpoOferta + '</div>' +
+      '<p class="vira">Dá para parar de perder isso. É assim que eu faço:</p>' +
+      '<div class="card oferta"><div class="of-tipo">' + esc(o.tipo) + '</div><h2>' + esc(o.h) + '</h2><p>' + esc(o.p) + '</p>' + inclui +
+      (provas ? '<div class="provas-of"><span>Quem já fez comigo</span><div>' + provas + '</div></div>' : '') + corpoOferta + '</div>' +
       '<a class="pdf" href="' + pdf.url + '" target="_blank" rel="noopener" id="pdf"><span class="cap"></span><span><b>Presente: ' + esc(pdf.t) + '</b>PDF de 5 páginas, liberado para você</span></a>' +
       (o.call ? '<p class="apoio">Quer ler antes da call? <a href="/lucas/implantacao/" target="_blank" rel="noopener">Veja como eu trabalho</a></p>' : '') +
       '</div>')
-    tic()
+    tic(); tickHoje()
     var alvo = numero.v, el = $('#num'), ini = performance.now()
     ;(function f(t) { var k = Math.min(1, (t - ini) / 1600), e = 1 - Math.pow(1 - k, 3); el.textContent = brl(alvo * e); if (k < 1) requestAnimationFrame(f) })(ini)
     setTimeout(function () { el.textContent = brl(alvo) }, 1700) // aba em segundo plano não roda requestAnimationFrame
     $('#pdf').onclick = function () { rt('RaioXPdf', { ramo: R.perfil }) }
     $('#zap').onclick = function () { rt('Contact', { oferta: o.k }, { servidor: true }) }
     if (o.call) $('#agendar').onclick = agenda
-    var bump = $('#bump'), comprar = $('#comprar')
-    if (bump) bump.onchange = function () { comprar.href = linkCheckout(o.slug, bump.checked); rt(bump.checked ? 'bump_marcado' : 'bump_desmarcado', { oferta: o.k }) }
-    if (comprar) comprar.onclick = function () { rt('RaioXOferta', { oferta: o.k, bump: bump && bump.checked ? 1 : 0 }) }
+    var comprar = $('#comprar'), alt = $('#comprar-alt')
+    ;[].slice.call(document.querySelectorAll('.bumps input')).forEach(function (c) {
+      c.onchange = function () {
+        var ks = marcados()
+        if (comprar && o.slug) comprar.href = linkCheckout(o.slug, ks)
+        if (alt) alt.href = linkCheckout(o.alt.slug, ks)
+        rt(c.checked ? 'bump_marcado' : 'bump_desmarcado', { oferta: o.k, bump: c.getAttribute('data-k') })
+      }
+    })
+    if (comprar) comprar.onclick = function () { rt('RaioXOferta', { oferta: o.k, bumps: marcados().join(',') }) }
   }
 
   // ------------------------------------------------------------------ agenda dentro do chat (API, sem sair do site)
@@ -718,14 +785,14 @@
     function tam() { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx2.setTransform(dpr, 0, 0, dpr, 0, 0) }
     tam(); addEventListener('resize', tam)
     var a = 1, rnd = function () { return (a = (a * 16807) % 2147483647) / 2147483647 }
-    var n = innerWidth < 700 ? 60 : 90, forca = 0.5
+    var n = innerWidth < 700 ? 64 : 110, forca = 0.8
     var pts = []; for (var i = 0; i < n; i++) { var u = rnd() * 6.283, v = Math.acos(2 * rnd() - 1); pts.push({ x: Math.sin(v) * Math.cos(u), y: Math.cos(v) * 0.8, z: Math.sin(v) * Math.sin(u), p: rnd() * 6.28 }) }
     var links = []; pts.forEach(function (p, i) { pts.forEach(function (q2, j) { if (j > i && Math.hypot(p.x - q2.x, p.y - q2.y, p.z - q2.z) < 0.42) links.push([i, j]) }) })
     var pulsos = []
     function quadro(t) {
       if (document.hidden) return requestAnimationFrame(quadro)
       ctx2.clearRect(0, 0, W, H); var ang = t / 26000, ca = Math.cos(ang), sa = Math.sin(ang)
-      var Rr = Math.min(W, H) * (W < 700 ? 0.75 : 0.6), cx = W * (W < 700 ? 0.6 : 0.8), cy = H * 0.4
+      var Rr = W < 700 ? Math.min(W, H) * 0.78 : Math.min(H * 0.62, W * 0.42), cx = W * 0.5, cy = H * 0.48
       var PP = pts.map(function (p) { var x = p.x * ca - p.z * sa, z = p.x * sa + p.z * ca, s = 1.6 / (2.6 + z); return { x: cx + x * Rr * s, y: cy + p.y * Rr * s, z: z, s: s } })
       ctx2.lineWidth = 1
       links.forEach(function (l) { var al = (0.05 + 0.06 * (2 - PP[l[0]].z - PP[l[1]].z) / 4) * forca; ctx2.strokeStyle = 'rgba(224,168,74,' + al + ')'; ctx2.beginPath(); ctx2.moveTo(PP[l[0]].x, PP[l[0]].y); ctx2.lineTo(PP[l[1]].x, PP[l[1]].y); ctx2.stroke() })

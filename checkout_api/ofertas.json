@@ -288,5 +288,1201 @@
   ],
   "pos": "acompanhamento",
   "bump": "caixai-sem-ia-agentes"
+ },
+ "prompts--agentes3": {
+  "nome": "100 prompts que fazem o trabalho da sua equipe + Kit 3 agentes de IA prontos",
+  "oferta": "ejxrtxd",
+  "valor": 74.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 3,
+  "itens": [
+   "prompts",
+   "agentes3"
+  ],
+  "extras": [
+   "agentes3"
+  ],
+  "pos": "",
+  "bump": ""
+ },
+ "prompts--claude": {
+  "nome": "100 prompts que fazem o trabalho da sua equipe + Guia Claude Code: do zero ao sistema no ar",
+  "oferta": "mzr7nr8",
+  "valor": 124.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 3,
+  "itens": [
+   "prompts",
+   "claude"
+  ],
+  "extras": [
+   "claude"
+  ],
+  "pos": "",
+  "bump": ""
+ },
+ "prompts--acompanhamento": {
+  "nome": "100 prompts que fazem o trabalho da sua equipe + Acompanhamento comigo no WhatsApp por 60 dias",
+  "oferta": "hargc3t",
+  "valor": 224.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 3,
+  "itens": [
+   "prompts"
+  ],
+  "extras": [],
+  "pos": "",
+  "bump": ""
+ },
+ "prompts--agentes3-claude": {
+  "nome": "100 prompts que fazem o trabalho da sua equipe + Kit 3 agentes de IA prontos + Guia Claude Code: do zero ao sistema no ar",
+  "oferta": "383k8ci",
+  "valor": 171.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 3,
+  "itens": [
+   "prompts",
+   "agentes3",
+   "claude"
+  ],
+  "extras": [
+   "agentes3",
+   "claude"
+  ],
+  "pos": "",
+  "bump": ""
+ },
+ "prompts--agentes3-acompanhamento": {
+  "nome": "100 prompts que fazem o trabalho da sua equipe + Kit 3 agentes de IA prontos + Acompanhamento comigo no WhatsApp por 60 dias",
+  "oferta": "3cm9pnq",
+  "valor": 271.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 3,
+  "itens": [
+   "prompts",
+   "agentes3"
+  ],
+  "extras": [
+   "agentes3"
+  ],
+  "pos": "",
+  "bump": ""
+ },
+ "prompts--claude-acompanhamento": {
+  "nome": "100 prompts que fazem o trabalho da sua equipe + Guia Claude Code: do zero ao sistema no ar + Acompanhamento comigo no WhatsApp por 60 dias",
+  "oferta": "354fn68",
+  "valor": 321.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 3,
+  "itens": [
+   "prompts",
+   "claude"
+  ],
+  "extras": [
+   "claude"
+  ],
+  "pos": "",
+  "bump": ""
+ },
+ "prompts--agentes3-claude-acompanhamento": {
+  "nome": "100 prompts que fazem o trabalho da sua equipe + Kit 3 agentes de IA prontos + Guia Claude Code: do zero ao sistema no ar + Acompanhamento comigo no WhatsApp por 60 dias",
+  "oferta": "pdcwuzb",
+  "valor": 368.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 3,
+  "itens": [
+   "prompts",
+   "agentes3",
+   "claude"
+  ],
+  "extras": [
+   "agentes3",
+   "claude"
+  ],
+  "pos": "",
+  "bump": ""
+ },
+ "kit-agentes--prompts": {
+  "nome": "Kit 3 agentes de IA prontos + 100 prompts que fazem o trabalho da sua equipe",
+  "oferta": "3dah38x",
+  "valor": 74.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 3,
+  "itens": [
+   "agentes3",
+   "prompts"
+  ],
+  "extras": [
+   "prompts"
+  ],
+  "pos": "",
+  "bump": ""
+ },
+ "kit-agentes--claude": {
+  "nome": "Kit 3 agentes de IA prontos + Guia Claude Code: do zero ao sistema no ar",
+  "oferta": "wfcg399",
+  "valor": 144.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 3,
+  "itens": [
+   "agentes3",
+   "claude"
+  ],
+  "extras": [
+   "claude"
+  ],
+  "pos": "",
+  "bump": ""
+ },
+ "kit-agentes--acompanhamento": {
+  "nome": "Kit 3 agentes de IA prontos + Acompanhamento comigo no WhatsApp por 60 dias",
+  "oferta": "vijij3i",
+  "valor": 244.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 3,
+  "itens": [
+   "agentes3"
+  ],
+  "extras": [],
+  "pos": "",
+  "bump": ""
+ },
+ "kit-agentes--prompts-claude": {
+  "nome": "Kit 3 agentes de IA prontos + 100 prompts que fazem o trabalho da sua equipe + Guia Claude Code: do zero ao sistema no ar",
+  "oferta": "8xvrsvg",
+  "valor": 171.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 3,
+  "itens": [
+   "agentes3",
+   "prompts",
+   "claude"
+  ],
+  "extras": [
+   "prompts",
+   "claude"
+  ],
+  "pos": "",
+  "bump": ""
+ },
+ "kit-agentes--prompts-acompanhamento": {
+  "nome": "Kit 3 agentes de IA prontos + 100 prompts que fazem o trabalho da sua equipe + Acompanhamento comigo no WhatsApp por 60 dias",
+  "oferta": "38xvv38",
+  "valor": 271.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 3,
+  "itens": [
+   "agentes3",
+   "prompts"
+  ],
+  "extras": [
+   "prompts"
+  ],
+  "pos": "",
+  "bump": ""
+ },
+ "kit-agentes--claude-acompanhamento": {
+  "nome": "Kit 3 agentes de IA prontos + Guia Claude Code: do zero ao sistema no ar + Acompanhamento comigo no WhatsApp por 60 dias",
+  "oferta": "5pibjx9",
+  "valor": 341.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 3,
+  "itens": [
+   "agentes3",
+   "claude"
+  ],
+  "extras": [
+   "claude"
+  ],
+  "pos": "",
+  "bump": ""
+ },
+ "kit-agentes--prompts-claude-acompanhamento": {
+  "nome": "Kit 3 agentes de IA prontos + 100 prompts que fazem o trabalho da sua equipe + Guia Claude Code: do zero ao sistema no ar + Acompanhamento comigo no WhatsApp por 60 dias",
+  "oferta": "uq7s9yy",
+  "valor": 368.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 3,
+  "itens": [
+   "agentes3",
+   "prompts",
+   "claude"
+  ],
+  "extras": [
+   "prompts",
+   "claude"
+  ],
+  "pos": "",
+  "bump": ""
+ },
+ "pack-agentes--prompts": {
+  "nome": "Pack 9 agentes de IA prontos + 100 prompts que fazem o trabalho da sua equipe",
+  "oferta": "3ayd3qp",
+  "valor": 224.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "agentes9",
+   "prompts"
+  ],
+  "extras": [
+   "prompts"
+  ],
+  "pos": "",
+  "bump": ""
+ },
+ "pack-agentes--claude": {
+  "nome": "Pack 9 agentes de IA prontos + Guia Claude Code: do zero ao sistema no ar",
+  "oferta": "3kjj74o",
+  "valor": 294.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "agentes9",
+   "claude"
+  ],
+  "extras": [
+   "claude"
+  ],
+  "pos": "",
+  "bump": ""
+ },
+ "pack-agentes--acompanhamento": {
+  "nome": "Pack 9 agentes de IA prontos + Acompanhamento comigo no WhatsApp por 60 dias",
+  "oferta": "37t3b6g",
+  "valor": 394.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "agentes9"
+  ],
+  "extras": [],
+  "pos": "",
+  "bump": ""
+ },
+ "pack-agentes--prompts-claude": {
+  "nome": "Pack 9 agentes de IA prontos + 100 prompts que fazem o trabalho da sua equipe + Guia Claude Code: do zero ao sistema no ar",
+  "oferta": "ovn8e2e",
+  "valor": 321.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "agentes9",
+   "prompts",
+   "claude"
+  ],
+  "extras": [
+   "prompts",
+   "claude"
+  ],
+  "pos": "",
+  "bump": ""
+ },
+ "pack-agentes--prompts-acompanhamento": {
+  "nome": "Pack 9 agentes de IA prontos + 100 prompts que fazem o trabalho da sua equipe + Acompanhamento comigo no WhatsApp por 60 dias",
+  "oferta": "a8yc2c8",
+  "valor": 421.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "agentes9",
+   "prompts"
+  ],
+  "extras": [
+   "prompts"
+  ],
+  "pos": "",
+  "bump": ""
+ },
+ "pack-agentes--claude-acompanhamento": {
+  "nome": "Pack 9 agentes de IA prontos + Guia Claude Code: do zero ao sistema no ar + Acompanhamento comigo no WhatsApp por 60 dias",
+  "oferta": "e87upir",
+  "valor": 491.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "agentes9",
+   "claude"
+  ],
+  "extras": [
+   "claude"
+  ],
+  "pos": "",
+  "bump": ""
+ },
+ "pack-agentes--prompts-claude-acompanhamento": {
+  "nome": "Pack 9 agentes de IA prontos + 100 prompts que fazem o trabalho da sua equipe + Guia Claude Code: do zero ao sistema no ar + Acompanhamento comigo no WhatsApp por 60 dias",
+  "oferta": "3axst65",
+  "valor": 518.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "agentes9",
+   "prompts",
+   "claude"
+  ],
+  "extras": [
+   "prompts",
+   "claude"
+  ],
+  "pos": "",
+  "bump": ""
+ },
+ "claude-code--prompts": {
+  "nome": "Claude Code: do zero ao sistema no ar + 100 prompts que fazem o trabalho da sua equipe",
+  "oferta": "3fp3mje",
+  "valor": 124.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "claude",
+   "prompts"
+  ],
+  "extras": [
+   "prompts"
+  ],
+  "pos": "pack-agentes",
+  "bump": "claude-code-prompts"
+ },
+ "claude-code--agentes9": {
+  "nome": "Claude Code: do zero ao sistema no ar + Pack 9 agentes de IA prontos",
+  "oferta": "4dtd2zt",
+  "valor": 294.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "claude",
+   "agentes9"
+  ],
+  "extras": [
+   "agentes9"
+  ],
+  "pos": "pack-agentes",
+  "bump": "claude-code-prompts"
+ },
+ "claude-code--acompanhamento": {
+  "nome": "Claude Code: do zero ao sistema no ar + Acompanhamento comigo no WhatsApp por 60 dias",
+  "oferta": "y8nzz6d",
+  "valor": 294.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "claude"
+  ],
+  "extras": [],
+  "pos": "pack-agentes",
+  "bump": "claude-code-prompts"
+ },
+ "claude-code--prompts-agentes9": {
+  "nome": "Claude Code: do zero ao sistema no ar + 100 prompts que fazem o trabalho da sua equipe + Pack 9 agentes de IA prontos",
+  "oferta": "3eyonng",
+  "valor": 321.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "claude",
+   "prompts",
+   "agentes9"
+  ],
+  "extras": [
+   "prompts",
+   "agentes9"
+  ],
+  "pos": "pack-agentes",
+  "bump": "claude-code-prompts"
+ },
+ "claude-code--prompts-acompanhamento": {
+  "nome": "Claude Code: do zero ao sistema no ar + 100 prompts que fazem o trabalho da sua equipe + Acompanhamento comigo no WhatsApp por 60 dias",
+  "oferta": "35x2xzy",
+  "valor": 321.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "claude",
+   "prompts"
+  ],
+  "extras": [
+   "prompts"
+  ],
+  "pos": "pack-agentes",
+  "bump": "claude-code-prompts"
+ },
+ "claude-code--agentes9-acompanhamento": {
+  "nome": "Claude Code: do zero ao sistema no ar + Pack 9 agentes de IA prontos + Acompanhamento comigo no WhatsApp por 60 dias",
+  "oferta": "5khcrma",
+  "valor": 491.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "claude",
+   "agentes9"
+  ],
+  "extras": [
+   "agentes9"
+  ],
+  "pos": "pack-agentes",
+  "bump": "claude-code-prompts"
+ },
+ "claude-code--prompts-agentes9-acompanhamento": {
+  "nome": "Claude Code: do zero ao sistema no ar + 100 prompts que fazem o trabalho da sua equipe + Pack 9 agentes de IA prontos + Acompanhamento comigo no WhatsApp por 60 dias",
+  "oferta": "dxqgp67",
+  "valor": 518.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "claude",
+   "prompts",
+   "agentes9"
+  ],
+  "extras": [
+   "prompts",
+   "agentes9"
+  ],
+  "pos": "pack-agentes",
+  "bump": "claude-code-prompts"
+ },
+ "mentoria-whatsapp--agentes9": {
+  "nome": "Mentoria no WhatsApp com o Lucas Rangel + Pack 9 agentes de IA prontos",
+  "oferta": "i3gmej4",
+  "valor": 1194.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "agentes9"
+  ],
+  "extras": [
+   "agentes9"
+  ],
+  "pos": "",
+  "bump": "mentoria-whatsapp-agentes"
+ },
+ "mentoria-whatsapp--claude": {
+  "nome": "Mentoria no WhatsApp com o Lucas Rangel + Guia Claude Code: do zero ao sistema no ar",
+  "oferta": "33xjckz",
+  "valor": 1094.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "claude"
+  ],
+  "extras": [
+   "claude"
+  ],
+  "pos": "",
+  "bump": "mentoria-whatsapp-agentes"
+ },
+ "mentoria-whatsapp--prompts": {
+  "nome": "Mentoria no WhatsApp com o Lucas Rangel + 100 prompts que fazem o trabalho da sua equipe",
+  "oferta": "e97ttgg",
+  "valor": 1024.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "prompts"
+  ],
+  "extras": [
+   "prompts"
+  ],
+  "pos": "",
+  "bump": "mentoria-whatsapp-agentes"
+ },
+ "mentoria-whatsapp--agentes9-claude": {
+  "nome": "Mentoria no WhatsApp com o Lucas Rangel + Pack 9 agentes de IA prontos + Guia Claude Code: do zero ao sistema no ar",
+  "oferta": "3e5p3gq",
+  "valor": 1291.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "agentes9",
+   "claude"
+  ],
+  "extras": [
+   "agentes9",
+   "claude"
+  ],
+  "pos": "",
+  "bump": "mentoria-whatsapp-agentes"
+ },
+ "mentoria-whatsapp--agentes9-prompts": {
+  "nome": "Mentoria no WhatsApp com o Lucas Rangel + Pack 9 agentes de IA prontos + 100 prompts que fazem o trabalho da sua equipe",
+  "oferta": "9osjuhz",
+  "valor": 1221.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "agentes9",
+   "prompts"
+  ],
+  "extras": [
+   "agentes9",
+   "prompts"
+  ],
+  "pos": "",
+  "bump": "mentoria-whatsapp-agentes"
+ },
+ "mentoria-whatsapp--claude-prompts": {
+  "nome": "Mentoria no WhatsApp com o Lucas Rangel + Guia Claude Code: do zero ao sistema no ar + 100 prompts que fazem o trabalho da sua equipe",
+  "oferta": "vctcox2",
+  "valor": 1121.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "claude",
+   "prompts"
+  ],
+  "extras": [
+   "claude",
+   "prompts"
+  ],
+  "pos": "",
+  "bump": "mentoria-whatsapp-agentes"
+ },
+ "mentoria-whatsapp--agentes9-claude-prompts": {
+  "nome": "Mentoria no WhatsApp com o Lucas Rangel + Pack 9 agentes de IA prontos + Guia Claude Code: do zero ao sistema no ar + 100 prompts que fazem o trabalho da sua equipe",
+  "oferta": "4uefa57",
+  "valor": 1318.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "agentes9",
+   "claude",
+   "prompts"
+  ],
+  "extras": [
+   "agentes9",
+   "claude",
+   "prompts"
+  ],
+  "pos": "",
+  "bump": "mentoria-whatsapp-agentes"
+ },
+ "acompanhamento--prompts": {
+  "nome": "Acompanhamento no WhatsApp, 60 dias + 100 prompts que fazem o trabalho da sua equipe",
+  "oferta": "79aoph3",
+  "valor": 224.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "prompts"
+  ],
+  "extras": [
+   "prompts"
+  ],
+  "pos": "",
+  "bump": ""
+ },
+ "acompanhamento--agentes3": {
+  "nome": "Acompanhamento no WhatsApp, 60 dias + Kit 3 agentes de IA prontos",
+  "oferta": "unki3qm",
+  "valor": 244.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "agentes3"
+  ],
+  "extras": [
+   "agentes3"
+  ],
+  "pos": "",
+  "bump": ""
+ },
+ "acompanhamento--claude": {
+  "nome": "Acompanhamento no WhatsApp, 60 dias + Guia Claude Code: do zero ao sistema no ar",
+  "oferta": "rd766gj",
+  "valor": 294.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "claude"
+  ],
+  "extras": [
+   "claude"
+  ],
+  "pos": "",
+  "bump": ""
+ },
+ "acompanhamento--prompts-agentes3": {
+  "nome": "Acompanhamento no WhatsApp, 60 dias + 100 prompts que fazem o trabalho da sua equipe + Kit 3 agentes de IA prontos",
+  "oferta": "efhhtqf",
+  "valor": 271.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "prompts",
+   "agentes3"
+  ],
+  "extras": [
+   "prompts",
+   "agentes3"
+  ],
+  "pos": "",
+  "bump": ""
+ },
+ "acompanhamento--prompts-claude": {
+  "nome": "Acompanhamento no WhatsApp, 60 dias + 100 prompts que fazem o trabalho da sua equipe + Guia Claude Code: do zero ao sistema no ar",
+  "oferta": "b3kq4d5",
+  "valor": 321.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "prompts",
+   "claude"
+  ],
+  "extras": [
+   "prompts",
+   "claude"
+  ],
+  "pos": "",
+  "bump": ""
+ },
+ "acompanhamento--agentes3-claude": {
+  "nome": "Acompanhamento no WhatsApp, 60 dias + Kit 3 agentes de IA prontos + Guia Claude Code: do zero ao sistema no ar",
+  "oferta": "7ctou4h",
+  "valor": 341.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "agentes3",
+   "claude"
+  ],
+  "extras": [
+   "agentes3",
+   "claude"
+  ],
+  "pos": "",
+  "bump": ""
+ },
+ "acompanhamento--prompts-agentes3-claude": {
+  "nome": "Acompanhamento no WhatsApp, 60 dias + 100 prompts que fazem o trabalho da sua equipe + Kit 3 agentes de IA prontos + Guia Claude Code: do zero ao sistema no ar",
+  "oferta": "sjwkesx",
+  "valor": 368.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "prompts",
+   "agentes3",
+   "claude"
+  ],
+  "extras": [
+   "prompts",
+   "agentes3",
+   "claude"
+  ],
+  "pos": "",
+  "bump": ""
+ },
+ "software-house--agentes9": {
+  "nome": "Software house pronta + Pack 9 agentes de IA prontos",
+  "oferta": "yb6dvc5",
+  "valor": 10097.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "agentes9"
+  ],
+  "extras": [
+   "agentes9"
+  ],
+  "pos": "acompanhamento",
+  "bump": ""
+ },
+ "software-house--claude": {
+  "nome": "Software house pronta + Guia Claude Code: do zero ao sistema no ar",
+  "oferta": "93uxan7",
+  "valor": 9997.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "claude"
+  ],
+  "extras": [
+   "claude"
+  ],
+  "pos": "acompanhamento",
+  "bump": ""
+ },
+ "software-house--prompts": {
+  "nome": "Software house pronta + 100 prompts que fazem o trabalho da sua equipe",
+  "oferta": "oy2h6q6",
+  "valor": 9927.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "prompts"
+  ],
+  "extras": [
+   "prompts"
+  ],
+  "pos": "acompanhamento",
+  "bump": ""
+ },
+ "software-house--agentes9-claude": {
+  "nome": "Software house pronta + Pack 9 agentes de IA prontos + Guia Claude Code: do zero ao sistema no ar",
+  "oferta": "pssuwj5",
+  "valor": 10194.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "agentes9",
+   "claude"
+  ],
+  "extras": [
+   "agentes9",
+   "claude"
+  ],
+  "pos": "acompanhamento",
+  "bump": ""
+ },
+ "software-house--agentes9-prompts": {
+  "nome": "Software house pronta + Pack 9 agentes de IA prontos + 100 prompts que fazem o trabalho da sua equipe",
+  "oferta": "ymshp4b",
+  "valor": 10124.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "agentes9",
+   "prompts"
+  ],
+  "extras": [
+   "agentes9",
+   "prompts"
+  ],
+  "pos": "acompanhamento",
+  "bump": ""
+ },
+ "software-house--claude-prompts": {
+  "nome": "Software house pronta + Guia Claude Code: do zero ao sistema no ar + 100 prompts que fazem o trabalho da sua equipe",
+  "oferta": "wg5ar7e",
+  "valor": 10024.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "claude",
+   "prompts"
+  ],
+  "extras": [
+   "claude",
+   "prompts"
+  ],
+  "pos": "acompanhamento",
+  "bump": ""
+ },
+ "software-house--agentes9-claude-prompts": {
+  "nome": "Software house pronta + Pack 9 agentes de IA prontos + Guia Claude Code: do zero ao sistema no ar + 100 prompts que fazem o trabalho da sua equipe",
+  "oferta": "7bskske",
+  "valor": 10221.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "agentes9",
+   "claude",
+   "prompts"
+  ],
+  "extras": [
+   "agentes9",
+   "claude",
+   "prompts"
+  ],
+  "pos": "acompanhamento",
+  "bump": ""
+ },
+ "caixai--agentes9": {
+  "nome": "Caixaí + Pack 9 agentes de IA prontos",
+  "oferta": "33g8we2",
+  "valor": 6187.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "agentes9"
+  ],
+  "extras": [
+   "agentes9"
+  ],
+  "pos": "acompanhamento",
+  "bump": "caixai-agentes"
+ },
+ "caixai--acompanhamento": {
+  "nome": "Caixaí + Acompanhamento comigo no WhatsApp por 60 dias",
+  "oferta": "9t3zz52",
+  "valor": 6187.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [],
+  "extras": [],
+  "pos": "acompanhamento",
+  "bump": "caixai-agentes"
+ },
+ "caixai--claude": {
+  "nome": "Caixaí + Guia Claude Code: do zero ao sistema no ar",
+  "oferta": "6fjga5d",
+  "valor": 6087.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "claude"
+  ],
+  "extras": [
+   "claude"
+  ],
+  "pos": "acompanhamento",
+  "bump": "caixai-agentes"
+ },
+ "caixai--agentes9-acompanhamento": {
+  "nome": "Caixaí + Pack 9 agentes de IA prontos + Acompanhamento comigo no WhatsApp por 60 dias",
+  "oferta": "bx6nhgn",
+  "valor": 6384.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "agentes9"
+  ],
+  "extras": [
+   "agentes9"
+  ],
+  "pos": "acompanhamento",
+  "bump": "caixai-agentes"
+ },
+ "caixai--agentes9-claude": {
+  "nome": "Caixaí + Pack 9 agentes de IA prontos + Guia Claude Code: do zero ao sistema no ar",
+  "oferta": "zc5ug6g",
+  "valor": 6284.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "agentes9",
+   "claude"
+  ],
+  "extras": [
+   "agentes9",
+   "claude"
+  ],
+  "pos": "acompanhamento",
+  "bump": "caixai-agentes"
+ },
+ "caixai--acompanhamento-claude": {
+  "nome": "Caixaí + Acompanhamento comigo no WhatsApp por 60 dias + Guia Claude Code: do zero ao sistema no ar",
+  "oferta": "k73x4dc",
+  "valor": 6284.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "claude"
+  ],
+  "extras": [
+   "claude"
+  ],
+  "pos": "acompanhamento",
+  "bump": "caixai-agentes"
+ },
+ "caixai--agentes9-acompanhamento-claude": {
+  "nome": "Caixaí + Pack 9 agentes de IA prontos + Acompanhamento comigo no WhatsApp por 60 dias + Guia Claude Code: do zero ao sistema no ar",
+  "oferta": "a6y22hp",
+  "valor": 6481.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "agentes9",
+   "claude"
+  ],
+  "extras": [
+   "agentes9",
+   "claude"
+  ],
+  "pos": "acompanhamento",
+  "bump": "caixai-agentes"
+ },
+ "caixai-sem-ia--agentes9": {
+  "nome": "Caixaí sem IA + Pack 9 agentes de IA prontos",
+  "oferta": "384qrad",
+  "valor": 2687.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "agentes9"
+  ],
+  "extras": [
+   "agentes9"
+  ],
+  "pos": "acompanhamento",
+  "bump": "caixai-sem-ia-agentes"
+ },
+ "caixai-sem-ia--acompanhamento": {
+  "nome": "Caixaí sem IA + Acompanhamento comigo no WhatsApp por 60 dias",
+  "oferta": "38oh89z",
+  "valor": 2687.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [],
+  "extras": [],
+  "pos": "acompanhamento",
+  "bump": "caixai-sem-ia-agentes"
+ },
+ "caixai-sem-ia--claude": {
+  "nome": "Caixaí sem IA + Guia Claude Code: do zero ao sistema no ar",
+  "oferta": "39dyimb",
+  "valor": 2587.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "claude"
+  ],
+  "extras": [
+   "claude"
+  ],
+  "pos": "acompanhamento",
+  "bump": "caixai-sem-ia-agentes"
+ },
+ "caixai-sem-ia--agentes9-acompanhamento": {
+  "nome": "Caixaí sem IA + Pack 9 agentes de IA prontos + Acompanhamento comigo no WhatsApp por 60 dias",
+  "oferta": "3e6onet",
+  "valor": 2884.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "agentes9"
+  ],
+  "extras": [
+   "agentes9"
+  ],
+  "pos": "acompanhamento",
+  "bump": "caixai-sem-ia-agentes"
+ },
+ "caixai-sem-ia--agentes9-claude": {
+  "nome": "Caixaí sem IA + Pack 9 agentes de IA prontos + Guia Claude Code: do zero ao sistema no ar",
+  "oferta": "xecubne",
+  "valor": 2784.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "agentes9",
+   "claude"
+  ],
+  "extras": [
+   "agentes9",
+   "claude"
+  ],
+  "pos": "acompanhamento",
+  "bump": "caixai-sem-ia-agentes"
+ },
+ "caixai-sem-ia--acompanhamento-claude": {
+  "nome": "Caixaí sem IA + Acompanhamento comigo no WhatsApp por 60 dias + Guia Claude Code: do zero ao sistema no ar",
+  "oferta": "33wtmxe",
+  "valor": 2784.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "claude"
+  ],
+  "extras": [
+   "claude"
+  ],
+  "pos": "acompanhamento",
+  "bump": "caixai-sem-ia-agentes"
+ },
+ "caixai-sem-ia--agentes9-acompanhamento-claude": {
+  "nome": "Caixaí sem IA + Pack 9 agentes de IA prontos + Acompanhamento comigo no WhatsApp por 60 dias + Guia Claude Code: do zero ao sistema no ar",
+  "oferta": "9qnd69c",
+  "valor": 2981.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "agentes9",
+   "claude"
+  ],
+  "extras": [
+   "agentes9",
+   "claude"
+  ],
+  "pos": "acompanhamento",
+  "bump": "caixai-sem-ia-agentes"
  }
 }

@@ -77,7 +77,6 @@ def logo_branco(nome: str) -> bool:
 def dados(p: dict, cnpj: str) -> dict:
     n = p["numeros"]
     logos = [{"src": "/lucas/logos/" + logo_arquivo(l["arquivo"]), "n": l["nome"], "esc": logo_branco(logo_arquivo(l["arquivo"]))} for l in p["logos"]]
-    meio = (len(logos) + 1) // 2
     prints = [("01_clinica_carla", "Carla, clínica · Goiânia, GO"), ("02_distribuidora_marcelo", "Marcelo, distribuidora · Anápolis, GO"),
               ("03_contabilidade_patricia", "Patrícia, contabilidade · Aparecida de Goiânia, GO"), ("04_mercadinho_rogerio", "Rogério, mercadinho · Trindade, GO"),
               ("05_lanchonete_aline", "Aline, lanchonete · Goiânia, GO"), ("06_autocenter_sergio", "Sérgio, auto center · Goiânia, GO")]
@@ -85,24 +84,39 @@ def dados(p: dict, cnpj: str) -> dict:
               ("07_prompts_daniela", "Daniela, loja de roupas · Goiânia, GO")]
     pr = lambda a, q: {"t": "print", "img": f"/funil/provas/{a}.webp", "leg": q, "ms": 7000}
     caixa = lambda d: {"t": "caixinha", "txt": d["texto"], "nome": d["nome"], "q": d["cargo"], "ms": 9000}
+    lug = lambda f, lg, n, alt: {"foto": f"/diagnostico/st/emp-{f}.webp", "logo": "/lucas/logos/" + lg, "n": n, "alt": alt, "esc": logo_branco(lg)}
     tela = lambda img, h, m, rot=0, foco="left center", alt="": {"t": "story", "print": img, "rot": rot, "foco": foco, "alt": alt or h, "tx": [["h", h], ["m", m]], "ms": 6500}
     return {"topicos": [
-        {"id": "eu", "nome": "Sobre mim", "capa": "/diagnostico/st/familia-capa.webp", "cards": [
+        {"id": "eu", "nome": "Sobre mim", "capa": "/diagnostico/st/eu-capa.webp", "cards": [
             {"t": "story", "fundo": "/img/lucas.webp", "pos": "center 30%", "local": "Goiânia, GO", "ms": 7000,
              "tx": [["t", "Lucas Rangel"], ["h", "Especialista em IA"], ["h", "Especialista em dados"], ["a", "Fundador da Rangel Tech"]]},
-            {"t": "story", "fundo": "/lucas/img/lucas.webp", "onde": "topo", "ms": 6500,
-             "tx": [["h", "20 anos em tecnologia."], ["a", "12 deles só com dados e IA."]]},
-            {"t": "story", "print": "/diagnostico/st/familia.webp", "rot": -2, "alt": "Família do Lucas", "ms": 6500,
-             "tx": [["t", "Pai de 3."], ["h", "Agora somos 5"]]},
-            {"t": "story", "print": "/diagnostico/st/casamento.webp", "rot": 2, "alt": "Casamento do Lucas", "ms": 6500,
+            {"t": "story", "video": "/diagnostico/st/eu-biblia.mp4", "poster": "/diagnostico/st/eu-biblia-poster.webp", "rot": -1, "alt": "Lucas lendo a Bíblia", "ms": 6000,
+             "tx": [["a", "Servo de Deus"], ["m", "“A sabedoria dá vida ao seu possuidor.” Eclesiastes 7:12"]]},
+            {"t": "story", "fundo": "/diagnostico/st/eu-casamento.webp", "pos": "center 35%", "ms": 6000,
              "tx": [["h", "Casado com o amor da minha vida"]]},
-            {"t": "story", "print": "/diagnostico/st/fe.webp", "rot": -1, "alt": "Lucas Rangel", "ms": 7500,
-             "tx": [["a", "Sou de Deus"], ["m", "“A sabedoria dá vida ao seu possuidor.” Eclesiastes 7:12"]]},
-            {"t": "story", "fundo": "/lucas/img/hero.webp", "pos": "center 20%", "ms": 7000,
+            {"t": "story", "print": "/diagnostico/st/eu-parque.webp", "rot": -2, "alt": "Lucas com a esposa e os 3 filhos no parque", "ms": 6500,
+             "tx": [["t", "Pai de 3."], ["h", "Minha maior obra."]]},
+            {"t": "story", "video": "/diagnostico/st/eu-filho.mp4", "poster": "/diagnostico/st/eu-filho-poster.webp", "rot": 2, "alt": "Filho do Lucas no notebook", "ms": 5500,
+             "tx": [["h", "E já tem estagiário em casa"]]},
+            {"t": "story", "fundo": "/diagnostico/st/eu-formatura.webp", "pos": "center 30%", "onde": "baixo", "ms": 7500,
+             "tx": [["a", "Formação"], ["h", "Engenharia Mecatrônica"], ["h", "Análise e Desenvolvimento de Sistemas"], ["m", "Especialista em Engenharia de Dados e em Machine Learning e IA"]]},
+            {"t": "story", "video": "/diagnostico/st/eu-tcc.mp4", "poster": "/diagnostico/st/eu-tcc-poster.webp", "rot": -1, "alt": "Lucas apresentando o TCC de engenharia", "ms": 5500,
+             "tx": [["h", "Apresentando o TCC de engenharia"]]},
+            {"t": "story", "fundo": "/diagnostico/st/eu-pao.webp", "pos": "center 40%", "ms": 7000,
              "tx": [["h", "Aqui quem te responde sou eu."], ["m", "Rangel Tech · CNPJ " + re.search(r"\d{2}\.\d{3}\.\d{3}/\d{4}-\d{2}", cnpj)[0]]]}]},
         {"id": "emp", "nome": "Empresas", "capa": "/lucas/logos/bradesco.png", "capaClara": True, "cards": [
-            {"t": "story", "g": 1, "onde": "topo", "logos": logos[:meio], "ms": 6500, "tx": [["h", "Empresas por onde eu passei"]]},
-            {"t": "story", "g": 1, "onde": "topo", "logos": logos[meio:], "ms": 6500, "tx": [["h", "De banco a empresa de bairro"]]}]},
+            {"t": "story", "g": 1, "onde": "topo", "ms": 7000, "tx": [["h", "Empresas por onde eu passei"], ["m", "Bancos e pagamentos"]],
+             "lugares": [lug("bradesco", "bradesco.png", "Bradesco", "Agência Bradesco"), lug("cielo", "cielo.png", "Cielo", "São Paulo, SP"),
+                         lug("semparar", "sem-parar.svg", "Sem Parar", "Praça de pedágio")],
+             "cred": "Fotos: Shopclone (CC BY-SA 4.0), Thomas Hobbs (CC BY-SA 2.0), Peter Louiz (domínio público) · Wikimedia Commons"},
+            {"t": "story", "g": 1, "onde": "topo", "ms": 6500, "tx": [["h", "Varejo e entretenimento"]],
+             "lugares": [lug("drogasil", "drogasil.svg", "Drogasil", "Loja Drogasil"), lug("cinemark", "cinemark.svg", "Cinemark", "Sala Cinemark Prime")],
+             "cred": "Fotos: RaiaDrogasil, Amancio do Compromisso (CC BY-SA 4.0) · Wikimedia Commons"},
+            {"t": "story", "g": 1, "onde": "topo", "ms": 6500, "tx": [["h", "Tecnologia e educação"]],
+             "lugares": [lug("totvs", "totvs.svg", "TOTVS", "Avenida Paulista, São Paulo"), lug("senai", "senai.png", "SENAI", "Unidade SENAI")],
+             "cred": "Fotos: Mike Peel, LeonaardoG (CC BY-SA 4.0) · Wikimedia Commons"},
+            {"t": "story", "g": 1, "onde": "topo", "logos": [l for l in logos if l["n"] not in ("Bradesco", "Cielo", "Sem Parar", "Drogasil", "Cinemark", "TOTVS", "SENAI IST")], "ms": 6500,
+             "tx": [["h", "E mais estas"], ["m", "De banco a empresa de bairro"]]}]},
         {"id": "proj", "nome": "Projetos e sistemas", "capa": "/img/gesthor-tela.webp", "cards": [
             tela("/img/gesthor-tela.webp", "Gesthor, o sistema que eu criei", "Caixa, estoque, Pix e nota fiscal com IA", -2),
             tela("/img/gesthor-socio.webp", "O Sócio: IA dentro da empresa", "Cadastra, confere e cobra pelo WhatsApp", 2, ""),

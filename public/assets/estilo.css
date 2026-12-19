@@ -511,3 +511,7 @@ main:has(.barra-compra) { padding-bottom: 76px; }
 .ck-pos p { color: var(--ck-suave); font-size: 14px; margin: 0 0 14px; }
 .ck-pos-nao { background: none; border: 0; color: var(--ck-suave); font: inherit; font-size: 14px; margin-top: 10px; width: 100%; cursor: pointer; text-decoration: underline; }
 .ck-pos-pix { margin-top: 14px; }
+/* bumps múltiplos (spec 111 §19.5) */
+.ck-bumps { display: grid; gap: 10px; margin: 16px 0 4px; }
+.ck-bumps .ck-bump { margin: 0 !important; }
+.ck-bumps-tit { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ck); }

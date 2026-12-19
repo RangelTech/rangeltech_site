@@ -134,3 +134,15 @@ html.st-aberto,html.st-aberto body{overflow:hidden}
 @keyframes shotEntra{from{opacity:0;transform:translateY(18px) scale(.96) rotate(var(--r))}}
 .sc-corte{width:100%;aspect-ratio:1/1.08;max-height:100%;overflow:hidden;background:#fff}
 .sc-corte img{width:100%;height:100%;object-fit:cover;display:block}
+/* §19: vídeo no story e destaque Empresas com foto do lugar + logo */
+.sc-vid{max-height:58vh;object-fit:cover;background:#111}
+.sc-lug{display:grid;gap:10px;width:100%;padding:0 4px}
+.sc-lug.n2{grid-template-columns:1fr}.sc-lug.n3,.sc-lug.n4{grid-template-columns:1fr 1fr}.sc-lug.n3 figure:first-child{grid-column:1/-1}
+.sc-lug figure{position:relative;margin:0;border-radius:14px;overflow:hidden;transform:rotate(var(--r));box-shadow:0 10px 30px rgba(0,0,0,.45);animation:pop .5s both;aspect-ratio:4/3;background:#222}
+.sc-lug.n2 figure{aspect-ratio:16/9}
+.sc-lug .f{width:100%;height:100%;object-fit:cover;display:block}
+.sc-lug .lg{position:absolute;left:8px;top:8px;background:#fff;border-radius:9px;padding:5px 8px;display:flex;align-items:center;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.sc-lug .lg.esc{background:#141418}
+.sc-lug .lg img{height:20px;width:auto;max-width:96px;display:block}
+.sc-lug figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 7px;font:600 12px/1.2 Geist,system-ui;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.sc-cred{display:block;margin-top:8px;font:400 9px/1.3 Geist,system-ui;color:rgba(255,255,255,.55);text-align:center;padding:0 8px}

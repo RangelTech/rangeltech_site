@@ -104,6 +104,21 @@
   // vindo do chat Raio-X com a caixinha marcada: já abre com o bump
   if (caixaBump && q.get('bump') === '1' && !caixaBump.checked) { caixaBump.checked = true; caixaBump.dispatchEvent(new Event('change')) }
 
+  // bumps múltiplos: cada combinação marcada é um combo com oferta própria (spec 111 §19.5)
+  var combos = {}
+  try { combos = JSON.parse(raiz.getAttribute('data-combos') || '{}') } catch (e) {}
+  var caixas = [].slice.call(document.querySelectorAll('.ck-bumps input[data-k]'))
+  function trocaCombo(k, marcou) {
+    var ks = caixas.filter(function (c) { return c.checked }).map(function (c) { return c.getAttribute('data-k') })
+    produto = ks.length ? (combos[ks.join('-')] || base) : base
+    carregar(produto).then(function (j) { if (produto === (ks.length ? (combos[ks.join('-')] || base) : base)) aplicar(j) }).catch(function () { msg('Não consegui carregar o pagamento. Recarregue a página.') })
+    if (k) rastro(marcou ? 'bump_marcado' : 'bump_desmarcado', { bump: k })
+  }
+  caixas.forEach(function (c) { c.addEventListener('change', function () { trocaCombo(c.getAttribute('data-k'), c.checked) }) })
+  var pedidos = (q.get('extras') || '').split(',').filter(Boolean)
+  if (q.get('bump') === '1' && caixas[0]) pedidos.push(caixas[0].getAttribute('data-k'))
+  if (pedidos.length) { caixas.forEach(function (c) { if (pedidos.indexOf(c.getAttribute('data-k')) >= 0) c.checked = true }); trocaCombo() }
+
   function entregas(id) {
     fetch('/api/checkout/status/' + id + '?p=' + encodeURIComponent(cobrado)).then(function (r) { return r.json() }).then(function (s) {
       var e = s.entregas || [], box = $('ck-entregas')

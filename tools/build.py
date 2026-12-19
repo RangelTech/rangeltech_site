@@ -148,7 +148,7 @@ def pagina(rota: str, titulo: str, descricao: str, corpo: str, arquivo: str | No
 <meta property="og:description" content="{descricao}">
 <meta property="og:url" content="{canon}">
 <meta property="og:image" content="https://rangeltech.net/img/simbolo.png">
-<link rel="stylesheet" href="/assets/estilo.css?v=7">{cabeca}
+<link rel="stylesheet" href="/assets/estilo.css?v=8">{cabeca}
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://rangeltech.net/#empresa","name":"Rangel Tech","legalName":"RANGEL TECHNOLOGIA E INFORMACAO LTDA","taxID":"65.505.647/0001-10","url":"https://rangeltech.net","logo":"https://rangeltech.net/img/simbolo.png","image":"https://rangeltech.net/img/simbolo.png","description":"Software house, consultoria e suporte em tecnologia: plataformas de gestão e atendimento com IA, desenvolvimento sob medida, dados e sustentação.","email":"{EMAIL}","telephone":"+55 62 99967-1998","address":{{"@type":"PostalAddress","streetAddress":"Rua Jezuíno Francisco dos Santos, Qd. 05, Lt. 35, Setor Morada do Lago","addressLocality":"Trindade","addressRegion":"GO","postalCode":"75393-348","addressCountry":"BR"}},"areaServed":{{"@type":"Country","name":"Brasil"}},"openingHoursSpecification":[{{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"18:00"}}],"priceRange":"$$","founder":{{"@type":"Person","name":"Lucas Rangel","url":"https://lucas.rangeltech.net"}}}}</script>
 </head>
 <body>
@@ -996,7 +996,56 @@ def _checkouts() -> dict:
         cks[combo] = {**cks[slug], "oferta": oferta, "valor": valor, "itens": ["agentes9"], "extras": ["agentes9"], "oculto": True}
     cks["gesthor-essencial-teste"]["pos"] = "kit-agentes"
     cks["gesthor-essencial"]["pos"] = "kit-agentes"
+    _combos(cks)
     return cks
+
+
+# Bumps múltiplos (spec 111 §19.5). A Cakto cobra 1 oferta por pagamento: cada combinação marcada é uma oferta do produto principal
+# com preço = soma (criada por tools/cria_combos.py e gravada em tools/dados/combos.json). Sem preço novo: cada bump usa o preço publicado.
+BUMPS = {
+    "prompts": {"nome": "100 prompts que fazem o trabalho da sua equipe", "valor": 27.0, "preco": "R$ 27", "de": "R$ 97", "item": "prompts",
+                "texto": "Atendimento, vendas, marketing, financeiro e mais 6 áreas, prontos para copiar e colar."},
+    "agentes3": {"nome": "Kit 3 agentes de IA prontos", "valor": 47.0, "preco": "R$ 47", "de": "", "item": "agentes3",
+                 "texto": "Atendente de WhatsApp, vendedor de follow-up e criador de conteúdo, prontos para colar no Claude ou no ChatGPT."},
+    "claude": {"nome": "Guia Claude Code: do zero ao sistema no ar", "valor": 97.0, "preco": "R$ 97", "de": "R$ 297", "item": "claude",
+               "texto": "O passo a passo que eu uso para construir sistema com IA, do primeiro comando ao sistema publicado."},
+    "agentes9": {"nome": "Pack 9 agentes de IA prontos", "valor": 197.0, "preco": "R$ 197", "de": "R$ 397", "item": "agentes9",
+                 "texto": "Atendimento, vendas, conteúdo, financeiro, contratos, recrutador e mais 3, prontos para colar no Claude ou no ChatGPT."},
+    "acompanhamento": {"nome": "Acompanhamento comigo no WhatsApp por 60 dias", "valor": 197.0, "preco": "R$ 197", "de": "", "item": "",
+                       "texto": "Grupo privado comigo e com a minha equipe para tirar dúvida e destravar o que você levou."},
+}
+BUMPS_DE = {"prompts": ["agentes3", "claude", "acompanhamento"], "kit-agentes": ["prompts", "claude", "acompanhamento"],
+            "pack-agentes": ["prompts", "claude", "acompanhamento"], "claude-code": ["prompts", "agentes9", "acompanhamento"],
+            "mentoria-whatsapp": ["agentes9", "claude", "prompts"], "acompanhamento": ["prompts", "agentes3", "claude"],
+            "software-house": ["agentes9", "claude", "prompts"], "caixai": ["agentes9", "acompanhamento", "claude"],
+            "caixai-sem-ia": ["agentes9", "acompanhamento", "claude"]}
+COMBOS_ARQ = Path(__file__).resolve().parent / "dados" / "combos.json"
+
+
+def subconjuntos(ks: list) -> list:
+    from itertools import combinations
+    return [list(c) for n in range(1, len(ks) + 1) for c in combinations(ks, n)]
+
+
+def combo_slug(main: str, sub: list) -> str:
+    return main + "--" + "-".join(sub)
+
+
+def _combos(cks: dict) -> None:
+    ofertas = json.loads(COMBOS_ARQ.read_text(encoding="utf-8")) if COMBOS_ARQ.exists() else {}
+    for main, ks in BUMPS_DE.items():
+        c = cks[main]
+        c["bumps"] = [{"k": k, **BUMPS[k]} for k in ks]
+        c["combos"] = {}
+        for sub in subconjuntos(ks):
+            slug = combo_slug(main, sub)
+            if slug not in ofertas:
+                continue
+            extras = [BUMPS[k]["item"] for k in sub if BUMPS[k]["item"]]
+            cks[slug] = {**c, "oferta": ofertas[slug], "valor": round(c["valor"] + sum(BUMPS[k]["valor"] for k in sub), 2),
+                         "nome": c["nome"] + " + " + " + ".join(BUMPS[k]["nome"] for k in sub),
+                         "itens": list(c.get("itens", [])) + extras, "extras": extras, "oculto": True, "bumps": [], "combos": {}}
+            c["combos"]["-".join(sub)] = slug
 
 
 BUMP_AGENTES9 = {"nome": "Pack 9 agentes de IA prontos", "preco": "R$ 197", "de": "R$ 397",
@@ -1069,6 +1118,13 @@ def ck(slug: str) -> str:
 
 
 def _bump_html(c: dict) -> str:
+    if c.get("bumps") and c.get("combos"):
+        def um(b: dict) -> str:
+            de = f'<s>{b["de"]}</s> ' if b["de"] else ""
+            return (f'<label class="ck-bump" for="ck-b-{b["k"]}"><input id="ck-b-{b["k"]}" type="checkbox" data-k="{b["k"]}"><span class="ck-bump-tx">'
+                    f'<b>Sugiro acrescentar: {b["nome"]}</b><small>{b["texto"]}</small><em>{de}+ {b["preco"]} nesta compra</em></span></label>')
+        itens = "".join(um(b) for b in c["bumps"])
+        return f'<div class="ck-bumps"><p class="ck-bumps-tit">Para acelerar o seu resultado, eu sugiro:</p>{itens}</div>'
     b = c.get("bump")
     if not b:
         return ""
@@ -1098,7 +1154,7 @@ def checkout(slug: str, c: dict) -> str:
         for k, (m, i, t) in enumerate([x for x in (("pix", "brilho", "Pix"), ("credit_card", "escudo", "Cartão")) if x[0] in c["metodos"]])
     )
     return f"""
-<section class="ck{' ck-escuro' if escuro else ''}" style="--ck:{cor}" data-produto="{slug}"{f' data-bump="{c["bump"]["slug"]}"' if c.get("bump") else ""}{f' data-pos="{c["pos"]}"' if c.get("pos") else ""}>
+<section class="ck{' ck-escuro' if escuro else ''}" style="--ck:{cor}" data-produto="{slug}"{f' data-bump="{c["bump"]["slug"]}"' if c.get("bump") and not c.get("combos") else ""}{" data-combos='" + json.dumps(c["combos"]) + "'" if c.get("combos") else ""}{f' data-pos="{c["pos"]}"' if c.get("pos") else ""}>
   <div class="caixa ck-grade">
     <aside class="ck-resumo">
       <a class="voltar" href="{c['voltar']}">{ic("seta", "icone icone-p icone-volta")}Voltar ao {c['nome']}</a>
@@ -1186,7 +1242,7 @@ if __name__ == "__main__":
         if _c.get("oculto"):
             continue
         pagina(f"/checkout/{_slug}/", f"Comprar {_c['nome']} | Rangel Tech", f"Finalize a compra do {_c['nome']}.", checkout(_slug, _c),
-               cabeca='\n<meta name="robots" content="noindex">', scripts='\n<script src="https://cakto-sdk.pages.dev/cakto-sdk.min.js" defer></script>\n<script src="/assets/rastro.js?v=1" defer></script>\n<script src="/assets/checkout.js?v=3" defer></script>')
+               cabeca='\n<meta name="robots" content="noindex">', scripts='\n<script src="https://cakto-sdk.pages.dev/cakto-sdk.min.js" defer></script>\n<script src="/assets/rastro.js?v=1" defer></script>\n<script src="/assets/checkout.js?v=4" defer></script>\n<script src="/assets/saida.js?v=2" defer></script>')
     pagina("/segmentos/", "Sistemas com IA por segmento | Rangel Tech", "Sistemas e IA para varejo, restaurante e delivery, serviços, distribuição, educação e saúde: caixa, nota fiscal, atendimento e relatórios no mesmo lugar.", segmentos)
     pagina("/empresa/", "A empresa | Rangel Tech, software e IA em Goiânia", "Missão, valores, liderança e dados institucionais da Rangel Tech, empresa de software, dados e inteligência artificial fundada por Lucas Rangel em Goiânia, GO.", empresa)
     pagina("/contato/", "Contato | Rangel Tech", "Fale com a Rangel Tech pelo WhatsApp ou e-mail: sistemas com IA, implantação de IA na empresa, software sob medida e dados. Resposta no mesmo dia útil.", contato)
