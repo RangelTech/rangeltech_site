@@ -411,6 +411,13 @@
   }
 
   var ultImp = ''
+  var ESTUDOS = { sebrae: 'estudo-sebrae-ia-pequenos-negocios', hbr: 'estudo-harvard-tempo-de-resposta', ibge: 'estudo-ibge-ia-na-industria',
+    ibgeDemo: 'estudo-ibge-empresas-que-fecham', mck: 'estudo-mckinsey-ia-que-trava', ms: 'estudo-microsoft-linkedin-ia-no-trabalho', pwc: 'estudo-pwc-salario-de-quem-sabe-ia' }
+  function estudoHtml(f) {
+    if (!ESTUDOS[f]) return ''
+    return '<a class="imp-pdf" id="imp-pdf" data-f="' + f + '" href="/lucas/estudos/' + ESTUDOS[f] + '.pdf" target="_blank" rel="noopener">' +
+      '<span class="imp-pdf-ic">PDF</span><span><b>Baixe o estudo comentado</b><small>5 páginas: o que o número mostra, dicas e o próximo passo</small></span></a>'
+  }
   function feedback(base, f, usaIA, vals) {
     var p = atual, imp = escolheImp(p, vals || [])
     var c = contagem(), ultimo = !proxima()
@@ -422,12 +429,14 @@
         '<span class="imp-k">' + esc(imp.k) + '</span><h2 class="imp-h">' + esc(imp.h) + '</h2>' + visHtml(imp.vis) +
         (imp.p || []).map(function (t) { return '<p class="imp-p">' + t + '</p>' }).join('') +
         (fonte ? '<p class="imp-f">Fonte: ' + esc(fonte.n) + ', ' + esc(fonte.d) + '. <a href="' + fonte.u + '" target="_blank" rel="noopener">Ver a fonte</a></p>' : '') +
+        estudoHtml(imp.f) +
         '</div>' +
         '<div class="seg-fixo"><button class="btn ouro" type="button" id="seg">' + (ultimo ? 'Ver meu resultado' : 'Continuar') + '</button><a href="#" id="voltar" class="voltar">voltar</a></div>')
       sobeSelo(f.selo)
       contaSobe(document.querySelector('[data-conta],[data-brl]'))
       rt('RaioXImpacto', { pergunta: p.chave, tipo: imp.vis ? imp.vis.t : 'texto' })
       $('#seg').onclick = avancar
+      var pdf = $('#imp-pdf'); if (pdf) pdf.onclick = function () { rt('EstudoPdf', { estudo: pdf.getAttribute('data-f'), pergunta: p.chave }) }
       $('#voltar').onclick = function (e) { e.preventDefault(); voltar() }
       if (usaIA) {
         var bal = $('#fb .bal'), antes = bal.innerHTML

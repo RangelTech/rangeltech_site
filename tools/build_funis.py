@@ -169,7 +169,7 @@ def pagina_diagnostico() -> None:
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/lucas/img/hero.webp">
-<link rel="stylesheet" href="/diagnostico/raiox.css?v=9">
+<link rel="stylesheet" href="/diagnostico/raiox.css?v=10">
 <link rel="stylesheet" href="/diagnostico/stories.css?v=9">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Service","name":"Raio-X de IA","provider":{{"@type":"Organization","name":"Rangel Tech","url":"https://rangeltech.net"}},"areaServed":"BR","description":"{desc}","offers":{{"@type":"Offer","price":"0","priceCurrency":"BRL"}},"url":"https://rangeltech.net/diagnostico/","brand":{{"@type":"Person","name":"Lucas Rangel","url":"https://rangeltech.net/lucas/"}}}}</script>
 </head>
@@ -185,7 +185,7 @@ def pagina_diagnostico() -> None:
 <script type="application/json" id="rx-bumps">{rx_bumps}</script>
 <script src="/assets/rastro.js?v=1" defer></script>
 <script src="/diagnostico/stories.js?v=7" defer></script>
-<script src="/diagnostico/raiox.js?v=11" defer></script>
+<script src="/diagnostico/raiox.js?v=12" defer></script>
 <script src="/assets/saida.js?v=2" defer></script>
 </body>
 </html>
@@ -504,6 +504,59 @@ def pagina_vitrine() -> None:
 {RODAPE}"""
     grava("/ofertas/", doc("Produtos de IA · Lucas Rangel · Rangel Tech", "Prompts, agentes de IA prontos, guia de Claude Code e ferramentas de IA para usar hoje.", corpo, canonical="/ofertas/"))
 
+# =============================================================== /consultoria-ia-goiania/ (SEO local e para buscas em IA)
+CIDADES = ["Goiânia", "Trindade", "Aparecida de Goiânia", "Senador Canedo", "Goianira", "Anápolis"]
+FAQ_LOCAL = [
+    ("Quem faz consultoria de inteligência artificial em Goiânia?", "A Rangel Tech, do Lucas Rangel, especialista em IA e dados com 12 anos de experiência e passagem por Bradesco, Cielo e Drogasil. A empresa fica em Trindade, na Grande Goiânia, e implanta IA dentro de empresas de 5 a 200 pessoas."),
+    ("Vocês atendem em Trindade e na Grande Goiânia?", "Sim. Goiânia, Trindade, Aparecida de Goiânia, Senador Canedo, Goianira e Anápolis com visita presencial quando o projeto pede. O resto do Brasil é atendido on-line."),
+    ("O que a consultoria de IA entrega?", "Primeiro o Raio-X: eu meço quanto cada processo custa e mostro os 3 que a IA assume primeiro. Depois minha equipe implanta em até 90 dias: atendimento no WhatsApp, pedidos, documentos, cobrança e relatórios rodando com IA."),
+    ("Quanto custa?", "O Raio-X de IA sai de R$ 997 por R$ 0 até o fim do mês. A implantação acompanhada parte de R$ 12.000 em até 12x, com o valor final definido no Raio-X."),
+    ("Preciso trocar meu sistema?", "Não. A IA trabalha em cima do que a empresa já usa: WhatsApp, ERP, planilha e e-mail."),
+    ("Você também ensina IA?", "Sim, separado da consultoria: tenho mentoria individual no WhatsApp para quem quer aprender a construir com IA. Os detalhes ficam em rangeltech.net/lucas."),
+]
+
+
+def pagina_local() -> None:
+    cta = '<a class="btn btn-ac" href="/diagnostico/">Fazer meu Raio-X grátis →</a>'
+    frentes = [("Atendimento", "A IA responde, agenda e vende no WhatsApp 24 horas e só chama uma pessoa na negociação."),
+               ("Pedidos e documentos", "Lê nota, boleto, pedido por áudio e foto e lança no sistema sem digitação."),
+               ("Cobrança", "Cobra no tom certo, negocia parcelamento e dá baixa sozinha."),
+               ("Gestão", "O número da empresa chega no seu WhatsApp às 8h, e você pergunta o que quiser em português.")]
+    cards = "".join(f'<div class="card bom rev"><h3>{t}</h3><p>{d}</p></div>' for t, d in frentes)
+    cid = " · ".join(CIDADES)
+    corpo = f"""<header class="topo"><div class="w"><a class="marca" href="/lucas/"><img src="/lucas/img/lucas-rosto.webp" alt=""><span>Lucas Rangel</span></a>
+<a class="btn btn-ac btn-p" href="/diagnostico/">Raio-X grátis</a></div></header>
+<section class="h2-heroi"><div class="w">
+<span class="mono">Consultoria de IA · Goiânia e Trindade (GO)</span>
+<h1 class="mega">Consultoria de inteligência artificial em Goiânia e Trindade.</h1>
+<div class="h2-g"><p class="lead">Eu sou o Lucas Rangel, da Rangel Tech. Entro na sua empresa, acho onde o dinheiro está vazando e deixo a IA rodando dentro da operação em até 90 dias. Atendo presencialmente na Grande Goiânia e on-line no Brasil todo.</p>
+<div><div class="acoes">{cta}<a class="btn btn-sec" data-zap data-msg="Oi Lucas! Vi a consultoria de IA em Goiânia e quero conversar." href="#">Falar no WhatsApp</a></div><p class="mini">Raio-X de 30 min · de R$ 997 por R$ 0 até o fim do mês</p></div></div>
+</div></section>
+<section class="faixa-logos"><div class="w"><p>IA que eu já coloquei na operação de</p>{logos_html()}</div></section>
+<section class="bloco"><div class="w"><span class="mono">O que a consultoria entrega</span><h2>IA trabalhando, não mais uma ferramenta parada.</h2>
+<p class="sub">Começo pelo Raio-X: meço quanto cada processo custa e escolho os que pagam a implantação primeiro.</p><div class="dor">{cards}</div></div></section>
+<section class="bloco alt"><div class="w"><div class="split">
+<div><span class="mono">Onde eu atendo</span><h2>Grande Goiânia presencial. Brasil inteiro on-line.</h2><p class="sub">{cid}</p>
+<p class="sub">Rangel Tech · CNPJ 65.505.647/0001-10 · Trindade/GO · WhatsApp (62) 99967-1998</p>{cta}</div>
+<div class="numeros"><div class="rev"><b>12 anos</b><span>com dados e IA</span></div><div class="rev"><b>+50</b><span>empresas atendidas</span></div><div class="rev"><b>90 dias</b><span>para a IA rodar</span></div><div class="rev"><b>27 UFs</b><span>nota fiscal com o Gesthor</span></div></div></div></div></section>
+<section class="bloco"><div class="w"><div class="split"><div><span class="mono">Perguntas</span><h2>O que perguntam antes de contratar.</h2></div>
+<div class="faq">{''.join(f'<details><summary>{q}</summary><p>{r}</p></details>' for q, r in FAQ_LOCAL)}</div></div></div></section>
+<section class="final"><div class="w"><h2>Sua empresa em Goiânia já pode ter IA.<br><em>Antes ou depois do concorrente?</em></h2><p class="lead" style="margin:0 auto 32px">2 minutos no Raio-X para ver quanto você perde. 30 minutos comigo para ver o caminho.</p>{cta}</div></section>
+{RODAPE}
+<div class="fixo"><a class="btn btn-ac" href="/diagnostico/">Raio-X grátis →</a></div>"""
+    negocio = {"@type": "ProfessionalService", "@id": "https://rangeltech.net/#rangeltech", "name": "Rangel Tech · Consultoria de IA com Lucas Rangel",
+               "url": "https://rangeltech.net/consultoria-ia-goiania/", "image": "https://rangeltech.net/lucas/img/lucas.webp", "logo": "https://rangeltech.net/img/simbolo.svg",
+               "telephone": "+55-62-99967-1998", "priceRange": "R$ 0 a R$ 18.000", "founder": {"@type": "Person", "name": "Lucas Rangel", "url": "https://rangeltech.net/lucas/"},
+               "address": {"@type": "PostalAddress", "streetAddress": "Rua Jezuíno Francisco dos Santos, Qd. 05, Lt. 35, Setor Morada do Lago", "addressLocality": "Trindade",
+                           "addressRegion": "GO", "postalCode": "75393-348", "addressCountry": "BR"},
+               "areaServed": [{"@type": "City", "name": c} for c in CIDADES] + [{"@type": "State", "name": "Goiás"}, {"@type": "Country", "name": "Brasil"}],
+               "knowsAbout": ["Consultoria de inteligência artificial", "Implantação de IA em empresas", "Agentes de IA no WhatsApp", "Automação de processos", "Engenharia de dados", "Machine learning"],
+               "openingHours": "Mo-Fr 08:00-18:00", "sameAs": ["https://www.instagram.com/lucasranngels/", "https://lucas.rangeltech.net"]}
+    faq = {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in FAQ_LOCAL]}
+    grava("/consultoria-ia-goiania/", doc("Consultoria de IA em Goiânia e Trindade · Lucas Rangel · Rangel Tech",
+        "Consultoria e implantação de inteligência artificial em Goiânia, Trindade e Aparecida: IA no WhatsApp, pedidos, cobrança e gestão em até 90 dias. Raio-X grátis.",
+        corpo, og="/lucas/img/lucas.webp", canonical="/consultoria-ia-goiania/", classe="pg-impl", ld={"@context": "https://schema.org", "@graph": [negocio, faq]}))
+
 
 if __name__ == "__main__":
     pagina_lt("prompts", "prompts")
@@ -515,3 +568,4 @@ if __name__ == "__main__":
     pagina_diagnostico()
     pagina_implantacao()
     pagina_gesthor()
+    pagina_local()
