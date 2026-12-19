@@ -1082,7 +1082,7 @@ POS_TXT = {
     "prompts": ("Então leva os 100 prompts prontos", "Atendimento, vendas, marketing, financeiro e mais 6 áreas. Funciona até na versão grátis do ChatGPT."),
     "acompanhamento": ("Não trave sozinho: 60 dias comigo no WhatsApp", "Grupo privado com o Lucas e a equipe para destravar tudo o que você levou. Resposta em até 1 dia útil."),
     "mentoria-whatsapp": ("Quer que eu te leve até o primeiro sistema de IA rodando?", "Mentoria comigo: você monta IA com o seu caso real, eu reviso tudo e te destravo. Quem faz comigo termina e coloca no ar."),
-    "software-house": ("Quer vender IA como dono, não como freela?", "Software house pronta: sistemas com IA com a sua marca, o Gesthor para revender e mentoria para fechar os primeiros clientes."),
+    "software-house": ("Quer vender IA como dono, não como freela?", "Software house pronta: sistemas com IA com a sua marca, o Caixaí (ERP com IA) para revender e mentoria para fechar os primeiros clientes."),
 }
 # §22: quem escolhe o pacote menor vê o maior antes de pagar (troca de página, mesmo checkout)
 UPGRADE = {"kit-agentes": ("pack-agentes", "Por mais R$ 150 você leva os 9 agentes, não só 3: financeiro, contratos, recrutador e mais."),
@@ -1164,7 +1164,7 @@ def _checkouts_lucas() -> dict:  # noqa: C901
         "software-house": {**lt, "nome": "Software house pronta", "oferta": "rbd355n", "valor": 9900.0, "preco": "R$ 9.900", "max_parcelas": 12,
                            "tipo": "Código + marca + mentoria", "img": "/img/produtos/caixai/pdv.webp", "voltar": "/lucas/", "itens": [],
                            "nota": "Pix ou até 12x no cartão. Instalação no seu servidor inclusa.",
-                           "recebe": ["Código-fonte de sistemas com IA instalados com a sua marca", "Gesthor (ERP com IA) pronto para revender",
+                           "recebe": ["Código-fonte de sistemas com IA instalados com a sua marca", "Caixaí (ERP com IA) pronto para revender com a sua marca",
                                       "Mentoria para montar a oferta e vender", "Os primeiros contatos para você abordar", "Instalação no seu servidor e domínio"],
                            "pos": "acompanhamento",
                            "depois": "Assim que o pagamento for aprovado, a nossa equipe chama no WhatsApp em até 1 dia útil para pegar os acessos e começar."},
@@ -1371,7 +1371,7 @@ if __name__ == "__main__":
         if _c.get("oculto"):
             continue
         pagina(f"/checkout/{_slug}/", f"Comprar {_c['nome']} | Rangel Tech", f"Finalize a compra do {_c['nome']}.", checkout(_slug, _c),
-               cabeca='\n<meta name="robots" content="noindex">', scripts='\n<script src="https://cakto-sdk.pages.dev/cakto-sdk.min.js" defer></script>\n<script src="/assets/rastro.js?v=1" defer></script>\n<script src="/assets/checkout.js?v=5" defer></script>\n<script src="/assets/saida.js?v=5" defer></script>')
+               cabeca='\n<meta name="robots" content="noindex">', scripts='\n<script src="https://cakto-sdk.pages.dev/cakto-sdk.min.js" defer></script>\n<script src="/assets/rastro.js?v=1" defer></script>\n<script src="/assets/checkout.js?v=5" defer></script>\n<script src="/assets/saida.js?v=6" defer></script>')
     pagina("/segmentos/", "Sistemas com IA por segmento | Rangel Tech", "Sistemas e IA para varejo, restaurante e delivery, serviços, distribuição, educação e saúde: caixa, nota fiscal, atendimento e relatórios no mesmo lugar.", segmentos)
     pagina("/empresa/", "A empresa | Rangel Tech, software e IA em Goiânia", "Missão, valores, liderança e dados institucionais da Rangel Tech, empresa de software, dados e inteligência artificial fundada por Lucas Rangel em Goiânia, GO.", empresa)
     pagina("/contato/", "Contato | Rangel Tech", "Fale com a Rangel Tech pelo WhatsApp ou e-mail: sistemas com IA, implantação de IA na empresa, software sob medida e dados. Resposta no mesmo dia útil.", contato)

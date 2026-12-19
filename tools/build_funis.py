@@ -203,7 +203,7 @@ def pagina_diagnostico() -> None:
 <script src="/assets/rastro.js?v=1" defer></script>
 <script src="/diagnostico/stories.js?v=8" defer></script>
 <script src="/diagnostico/raiox.js?v=16" defer></script>
-<script src="/assets/saida.js?v=5" defer></script>
+<script src="/assets/saida.js?v=6" defer></script>
 </body>
 </html>
 """
@@ -513,8 +513,8 @@ def pagina_vitrine() -> None:
     lucas = [card("/ofertas/prompts/", "/ofertas/img/lt-prompts-0.webp", "100 prompts que fazem o trabalho da sua equipe", "Atendimento, vendas, financeiro, RH e mais, prontos para copiar.", "R$ 27"),
              card("/ofertas/agentes-prontos/", "/ofertas/img/lt-agentes-0.webp", "Agentes de IA prontos", "9 funcionários de IA para colar no Claude ou no ChatGPT.", "a partir de R$ 47"),
              card("/ofertas/claude-code/", "/ofertas/img/lt-claude-0.webp", "Claude Code: do zero ao sistema no ar", "Construa e publique o seu sistema conversando com a IA.", "R$ 97")]
-    ferr = [card("/ofertas/foto-pro/", "/ofertas/img/foto-grade.webp", "Foto Pro", "Fotos profissionais com IA a partir de uma selfie, pelo WhatsApp.", "a partir de R$ 19,90"),
-            card("/ofertas/video-zap/", "/ofertas/img/video-celular.webp", "Vídeo no Zap", "Peça o vídeo por mensagem e receba pronto no WhatsApp.", "a partir de R$ 14,90"),
+    ferr = [card("/ofertas/foto-pro/", "/ofertas/img/foto-grade.webp", "Foto Pro", "Fotos profissionais com IA a partir de uma selfie, pelo WhatsApp.", "a partir de R$ 24,90"),
+            card("/ofertas/video-zap/", "/ofertas/img/video-celular.webp", "Vídeo no Zap", "Peça o vídeo por mensagem e receba pronto no WhatsApp.", "a partir de R$ 37,90"),
             card("/ofertas/nota-zap/", "/ofertas/img/nota-autonomo.webp", "Nota no Zap", "Nota fiscal emitida por mensagem, para MEI e autônomo.", "R$ 39,90/mês"),
             card("/ofertas/recepcionista/", "/ofertas/img/recep-clinica.webp", "Recepcionista de IA", "Atende, agenda e responde no seu WhatsApp, 24 horas.", "a partir de R$ 29,90/mês"),
             card("https://gesthor.rangeltech.net/", "/img/gesthor-tela.webp", "Gesthor", "Caixa, nota fiscal, Pix, delivery e um Sócio de IA para a sua loja.", "R$ 129,90/mês · 3 dias grátis"),

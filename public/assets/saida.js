@@ -7,7 +7,7 @@
   window.rtSaida = true
   var GUIA = { url: '/lucas/7-processos/7-processos-ia-lucas-rangel.pdf', t: 'Guia dos 7 processos que a IA assume na sua empresa amanhã', sub: '10 páginas com quanto cada processo custa hoje e o pedido pronto para testar' }
   var noCheckout = !!document.querySelector('.ck')
-  var inicio = Date.now(), aberto = false, fechouEm = 0, liberado = false, armado = false, vezes = 0
+  var aberto = false, bloqueadoAte = 0, liberado = false, armado = false, vezes = 0
   var celular = matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0 || innerWidth < 820
 
   function rastro(n, d) { try { window.rt && rt(n, d || {}) } catch (e) {} }
@@ -44,7 +44,8 @@
 
   function abre(origem) {
     if (aberto || liberado) return false
-    if (Date.now() - inicio < 3000 || Date.now() - fechouEm < 600) return false
+    // sem espera nenhuma: abre na 1ª tentativa e em todas as seguintes. Só espera depois de "prefiro continuar perdendo"
+    if (Date.now() < bloqueadoAte) return false
     // quem já está no meio do pagamento (Pix gerado ou aprovado) não vê o pop-up
     var pix = document.getElementById('ck-v-pix'), ok = document.getElementById('ck-v-ok')
     if ((pix && !pix.hidden) || (ok && !ok.hidden)) return false
@@ -58,10 +59,10 @@
       (r.guia ? '<a class="sd-guia" href="' + GUIA.url + '" target="_blank" rel="noopener"><span class="sd-cap">GUIA</span><span><b>Baixar meu guia grátis</b><small>' + GUIA.sub + '</small></span></a>' : '') +
       '<button class="sd-sair" type="button">' + r.sair + '</button></div></div>')
     document.body.appendChild(m)
-    setTimeout(function () { m.classList.add('on') }, 20)
+    m.classList.add('on')
     function fecha() {
-      aberto = false; fechouEm = Date.now()
-      m.classList.remove('on'); setTimeout(function () { m.remove() }, 250)
+      aberto = false
+      m.remove()
       arma(true) // volta a vigiar o "voltar" do celular: a próxima tentativa abre de novo
     }
     m.querySelector('.sd-x').onclick = function () { rastro('SaidaFechou', { origem: origem, vez: vezes }); fecha() }
@@ -72,10 +73,11 @@
     var g = m.querySelector('.sd-guia'); if (g) g.onclick = function () { rastro('SaidaGuia', { origem: origem }) }
     m.querySelector('.sd-sair').onclick = function () {
       rastro('SaidaSaiu', { origem: origem, vez: vezes })
+      bloqueadoAte = Date.now() + 2000  // a única espera: escolheu sair
       // no computador (mouse no topo) a pessoa continua na página: só fecha, e a próxima tentativa abre de novo
       if (origem !== 'voltar') { fecha(); return }
       liberado = true; aberto = false
-      m.classList.remove('on'); setTimeout(function () { m.remove() }, 250)
+      m.remove()
       var foi = false, marca = function () { foi = true }
       addEventListener('beforeunload', marca, { once: true }); addEventListener('pagehide', marca, { once: true })
       history.back()
@@ -108,11 +110,12 @@
   // o Chrome pula entrada de histórico criada sem a pessoa ter tocado na página: arma no toque ou clique
   ;['pointerdown', 'touchstart', 'keydown'].forEach(function (ev) { addEventListener(ev, function () { arma(false) }, { passive: true, capture: true }) })
 
-  addEventListener('pageshow', function (e) { if (e.persisted) { liberado = false; aberto = false; armado = false; inicio = Date.now() - 2000 } })
+  addEventListener('pageshow', function (e) { if (e.persisted) { liberado = false; aberto = false; armado = false; bloqueadoAte = 0; arma(true) } })
+  arma(false)  // já arma ao carregar (alguns navegadores só respeitam depois do 1º toque, que arma de novo)
 
-  var css = '.sd-fundo{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:18px;background:rgba(0,0,0,.72);backdrop-filter:blur(5px);opacity:0;transition:opacity .25s}' +
+  var css = '.sd-fundo{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:18px;background:rgba(0,0,0,.72);backdrop-filter:blur(5px);opacity:0;transition:opacity .12s}' +
     '.sd-fundo.on{opacity:1}.sd-caixa{position:relative;width:min(440px,100%);background:#141418;color:#f4f4f5;border:1px solid rgba(224,168,74,.5);border-radius:20px;padding:26px 22px 16px;' +
-    'box-shadow:0 30px 80px rgba(0,0,0,.6);transform:translateY(14px) scale(.97);transition:transform .3s cubic-bezier(.2,.8,.2,1);font-family:Geist,system-ui,sans-serif}' +
+    'box-shadow:0 30px 80px rgba(0,0,0,.6);transform:translateY(8px) scale(.98);transition:transform .16s cubic-bezier(.2,.8,.2,1);font-family:Geist,system-ui,sans-serif}' +
     '.sd-fundo.on .sd-caixa{transform:none}.sd-x{position:absolute;right:10px;top:8px;width:36px;height:36px;border:0;background:none;color:#a1a1aa;font-size:26px;cursor:pointer}' +
     '.sd-pre{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.12em;color:#E0A84A;background:rgba(224,168,74,.12);border-radius:99px;padding:5px 10px}' +
     '.sd-barra{height:8px;border-radius:9px;background:rgba(255,255,255,.08);margin:12px 0 0;overflow:hidden}.sd-barra i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#E0A84A,#F2D27A)}' +
