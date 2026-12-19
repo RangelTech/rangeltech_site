@@ -76,6 +76,8 @@ def pagina(host: str, pasta: str, rota: str, titulo: str, desc: str, selo: str, 
 <section class="final"><div class="w"><p class="sub" style="margin:0 auto 24px">Veja também: {outras}</p>{cta}</div></section>
 {bf.RODAPE}"""
     html = bf.doc(titulo, desc, corpo, og="/lucas/img/lucas.webp", canonical=pasta + rota, classe="pg-impl", ld=schema(host, rota, alvo, deps, faq))
+    # verificação do Bing Webmaster (meta pública da conta, vale para os dois subdomínios)
+    html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="msvalidate.01" content="824CA6B37183FCDC070E2561C2B9C929">', 1)
     html = html.replace(f'href="https://rangeltech.net{pasta}{rota}"', f'href="{host}{rota}"')
     bf.grava(pasta + rota, html)
     return host + rota
