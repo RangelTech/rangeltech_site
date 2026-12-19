@@ -44,7 +44,7 @@
 
   function abre(origem) {
     if (aberto || liberado) return false
-    if (Date.now() - inicio < 5000 || Date.now() - fechouEm < 2500) return false
+    if (Date.now() - inicio < 3000 || Date.now() - fechouEm < 600) return false
     // quem já está no meio do pagamento (Pix gerado ou aprovado) não vê o pop-up
     var pix = document.getElementById('ck-v-pix'), ok = document.getElementById('ck-v-ok')
     if ((pix && !pix.hidden) || (ok && !ok.hidden)) return false
@@ -72,14 +72,17 @@
     var g = m.querySelector('.sd-guia'); if (g) g.onclick = function () { rastro('SaidaGuia', { origem: origem }) }
     m.querySelector('.sd-sair').onclick = function () {
       rastro('SaidaSaiu', { origem: origem, vez: vezes })
+      // no computador (mouse no topo) a pessoa continua na página: só fecha, e a próxima tentativa abre de novo
+      if (origem !== 'voltar') { fecha(); return }
       liberado = true; aberto = false
       m.classList.remove('on'); setTimeout(function () { m.remove() }, 250)
-      if (origem === 'voltar') {
-        var foi = false; addEventListener('pagehide', function () { foi = true }, { once: true })
-        history.back()
-        // alguns navegadores ignoram o back depois do pop-up: garante a saída
-        setTimeout(function () { if (!foi) { if (document.referrer) location.href = document.referrer; else history.go(-2) } }, 700)
-      }
+      var foi = false, marca = function () { foi = true }
+      addEventListener('beforeunload', marca, { once: true }); addEventListener('pagehide', marca, { once: true })
+      history.back()
+      // alguns navegadores ignoram o back depois do pop-up: garante a saída
+      setTimeout(function () { if (!foi) { if (document.referrer) location.href = document.referrer; else history.go(-2) } }, 700)
+      // se mesmo assim ela continuou aqui, a vigia volta: o pop-up é eterno
+      setTimeout(function () { if (!foi && liberado) { liberado = false; arma(true) } }, 2500)
     }
     m.addEventListener('click', function (e) { if (e.target === m) fecha() })
     rastro('SaidaPopup', { origem: origem, pagina: location.pathname, vez: vezes })
@@ -88,11 +91,11 @@
 
   // computador: mouse saindo pelo topo (toda vez)
   document.addEventListener('mouseout', function (e) {
-    if (!e.relatedTarget && e.clientY <= 0) abre('mouse')
+    if (!e.relatedTarget && e.clientY < 8) abre('mouse')
   })
-  // celular: cada "voltar" abre o pop-up; ao fechar, a vigia é armada de novo
+  // celular e computador: cada "voltar" abre o pop-up; ao fechar, a vigia é armada de novo
   function arma(forca) {
-    if (!celular || liberado || (armado && !forca)) return
+    if (liberado || (armado && !forca)) return
     if (history.state && history.state.rtSaida) { armado = true; return }
     try { history.pushState({ rtSaida: 1 }, '', location.href) } catch (e) { return }
     armado = true
@@ -104,6 +107,8 @@
   })
   // o Chrome pula entrada de histórico criada sem a pessoa ter tocado na página: arma no toque ou clique
   ;['pointerdown', 'touchstart', 'keydown'].forEach(function (ev) { addEventListener(ev, function () { arma(false) }, { passive: true, capture: true }) })
+
+  addEventListener('pageshow', function (e) { if (e.persisted) { liberado = false; aberto = false; armado = false; inicio = Date.now() - 2000 } })
 
   var css = '.sd-fundo{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:18px;background:rgba(0,0,0,.72);backdrop-filter:blur(5px);opacity:0;transition:opacity .25s}' +
     '.sd-fundo.on{opacity:1}.sd-caixa{position:relative;width:min(440px,100%);background:#141418;color:#f4f4f5;border:1px solid rgba(224,168,74,.5);border-radius:20px;padding:26px 22px 16px;' +

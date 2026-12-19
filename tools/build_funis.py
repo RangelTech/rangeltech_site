@@ -186,7 +186,7 @@ def pagina_diagnostico() -> None:
 <script src="/assets/rastro.js?v=1" defer></script>
 <script src="/diagnostico/stories.js?v=8" defer></script>
 <script src="/diagnostico/raiox.js?v=15" defer></script>
-<script src="/assets/saida.js?v=4" defer></script>
+<script src="/assets/saida.js?v=5" defer></script>
 </body>
 </html>
 """
