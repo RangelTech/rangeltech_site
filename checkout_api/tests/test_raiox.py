@@ -197,7 +197,7 @@ def test_webhook_entrega_o_bump_por_email(rx):
     assert c.post("/api/checkout/webhook", json={**corpo, "secret": "errado"}).status_code == 403
     assert c.post("/api/checkout/webhook", json=corpo).json() == {"ok": True}
     para = [(m["To"], m["Subject"]) for m in correio.enviados]
-    assert ("ana@ex.com", "Seu acesso: Claude Code: do zero ao sistema no ar") in para
+    assert any(t == "ana@ex.com" and s.startswith("Seu acesso: Claude Code: do zero ao sistema no ar") and "100 prompts" in s for t, s in para)
     corpo_bump = next(m for m in correio.enviados if m["To"] == "ana@ex.com").get_body(("html",)).get_content()
     assert "https://e/prompts/" in corpo_bump and "https://e/claude/" not in corpo_bump  # o principal a Cakto já entrega
     assert any("[Venda]" in s for _, s in para)
