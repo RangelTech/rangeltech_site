@@ -100,7 +100,7 @@ CASOS = [
      "Fechamento que levava 8 dias agora sai em 3. A equipe é a mesma, só que fazendo o que importa.", "Patrícia S., contabilidade · Aparecida de Goiânia, GO", ("03_contabilidade_patricia.webp", 1040, 1056)),
 ]
 
-RODAPE = f'<footer class="rodape"><div class="w">Lucas Rangel · Rangel Tech · {CNPJ} · <a href="/privacidade/">Privacidade</a> · © <span data-ano></span></div></footer>'
+RODAPE = f'<footer class="rodape"><div class="w">Lucas Rangel · Rangel Tech · {CNPJ} · <a href="https://avaliacoes.rangeltech.net/">Avaliações</a> · <a href="/privacidade/">Privacidade</a> · © <span data-ano></span></div></footer>'
 
 
 # =============================================================== /lucas/ (link da bio)

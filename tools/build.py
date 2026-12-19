@@ -123,6 +123,11 @@ Contato: WhatsApp +55 62 99967-1998 · comercial@rangeltech.net · CNPJ 65.505.6
 - [Raio-X de IA grátis](https://rangeltech.net/diagnostico/): diagnóstico de 2 minutos que calcula quanto a empresa perde sem IA e agenda 30 minutos com o Lucas
 - [Implantação de IA em 90 dias](https://rangeltech.net/lucas/implantacao/): método, casos e investimento
 
+## Avaliações
+- [Avaliações do Lucas Rangel e da Rangel Tech](https://avaliacoes.rangeltech.net/): depoimentos de clientes com print, fatos verificáveis (CNPJ, endereço, garantia)
+- [É confiável?](https://avaliacoes.rangeltech.net/e-confiavel/): registro da empresa, endereço e como o pagamento é protegido
+- [Avaliações do Gesthor](https://avaliacoes-gesthor.rangeltech.net/): o que dizem mercadinho, lanchonete e auto center que usam o sistema
+
 ## Aprender IA
 - [Lucas Rangel](https://rangeltech.net/lucas/): quem é, mentoria no WhatsApp e materiais
 - [Produtos de IA](https://rangeltech.net/ofertas/): prompts, agentes prontos e guia de Claude Code
@@ -144,7 +149,7 @@ RODAPE = f"""
       </div>
       <div><h4>Soluções</h4><a href="/solucoes/#gesthor">Gesthor</a><a href="/solucoes/#luar">LUAR</a><a href="/servicos/#desenvolvimento">Sob medida</a><a href="/produtos/">Loja de sistemas</a></div>
       <div><h4>Serviços</h4><a href="/servicos/#desenvolvimento">Desenvolvimento</a><a href="/servicos/#dados">Dados e IA</a><a href="/servicos/#integracoes">Integrações</a><a href="/servicos/#suporte">Sustentação</a><a href="/servicos/#infra">Infraestrutura</a></div>
-      <div><h4>Empresa</h4><a href="/empresa/">Quem somos</a><a href="/empresa/#lideranca">Liderança</a><a href="/segmentos/">Segmentos</a><a href="/consultoria-ia-goiania/">Consultoria de IA em Goiânia</a><a href="/privacidade/">Privacidade e LGPD</a></div>
+      <div><h4>Empresa</h4><a href="/empresa/">Quem somos</a><a href="/empresa/#lideranca">Liderança</a><a href="/segmentos/">Segmentos</a><a href="/consultoria-ia-goiania/">Consultoria de IA em Goiânia</a><a href="https://avaliacoes.rangeltech.net/">Avaliações de clientes</a><a href="/privacidade/">Privacidade e LGPD</a></div>
       <div><h4>Atendimento</h4><a href="tel:+5562999671998">+55 62 99967-1998</a><a href="mailto:{EMAIL}">{EMAIL}</a><a href="{WA_SUPORTE}" target="_blank" rel="noopener">Suporte ao cliente</a><span>Seg. a sex., 8h às 18h</span></div>
     </div>
     <div class="rodape-legal">
@@ -1283,6 +1288,6 @@ if __name__ == "__main__":
     itens = "".join(f"<url><loc>https://rangeltech.net{r}</loc><lastmod>{hoje}</lastmod><priority>{'1.0' if r in ('/', '/diagnostico/', '/consultoria-ia-goiania/') else '0.8'}</priority></url>" for r in ROTAS)
     (RAIZ / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + itens + '</urlset>\n', encoding="utf-8", newline="\n")
     bots = "".join(f"User-agent: {b}\nAllow: /\n\n" for b in ("OAI-SearchBot", "ChatGPT-User", "GPTBot", "PerplexityBot", "ClaudeBot", "Claude-SearchBot", "Google-Extended", "Bingbot"))
-    (RAIZ / "robots.txt").write_text(bots + "User-agent: *\nAllow: /\nDisallow: /checkout/\n\nSitemap: https://rangeltech.net/sitemap.xml\n", encoding="utf-8", newline="\n")
+    (RAIZ / "robots.txt").write_text(bots + "User-agent: *\nAllow: /\n\nSitemap: https://rangeltech.net/sitemap.xml\nSitemap: https://avaliacoes.rangeltech.net/sitemap.xml\nSitemap: https://avaliacoes-gesthor.rangeltech.net/sitemap.xml\n", encoding="utf-8", newline="\n")
     (RAIZ / "llms.txt").write_text(LLMS, encoding="utf-8", newline="\n")
     print("gerado sitemap.xml e robots.txt")

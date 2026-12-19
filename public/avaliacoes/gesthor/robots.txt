@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://avaliacoes-gesthor.rangeltech.net/sitemap.xml

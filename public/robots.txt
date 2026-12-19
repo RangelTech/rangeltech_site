@@ -24,6 +24,7 @@ Allow: /
 
 User-agent: *
 Allow: /
-Disallow: /checkout/
 
 Sitemap: https://rangeltech.net/sitemap.xml
+Sitemap: https://avaliacoes.rangeltech.net/sitemap.xml
+Sitemap: https://avaliacoes-gesthor.rangeltech.net/sitemap.xml
