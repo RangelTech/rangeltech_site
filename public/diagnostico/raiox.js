@@ -25,8 +25,9 @@
   // ------------------------------------------------------------------ util
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] }) }
   function brl(v) { return 'R$ ' + Math.round(v).toLocaleString('pt-BR') }
-  function fimMes() { var d = new Date(); return new Date(d.getFullYear(), d.getMonth() + 1, 0, 23, 59, 59) }
-  function dataFim() { var f = fimMes(); return String(f.getDate()).padStart(2, '0') + '/' + String(f.getMonth() + 1).padStart(2, '0') }
+  // escassez semanal: vale até domingo 23:59:59 e reinicia toda semana
+  function fimMes() { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate() + (7 - d.getDay()) % 7, 23, 59, 59) }
+  function dataFim() { var f = fimMes(); return 'domingo, ' + String(f.getDate()).padStart(2, '0') + '/' + String(f.getMonth() + 1).padStart(2, '0') + ', à meia-noite' }
   function espera(ms) { return new Promise(function (r) { setTimeout(r, ms) }) }
   function post(url, corpo, ms) {
     var ctl = window.AbortController ? new AbortController() : null
@@ -37,7 +38,7 @@
   function ctx() { return { nome: lead.nome.split(' ')[0], perfil: ramoNome(), ramo: ROT.ramo || ROT.area || '', objetivo: ROT.objetivo || ROT.quer || '', respostas: ROT } }
   function ramoNome() { return { A: 'dono ou gestor de empresa', B: 'trabalha numa empresa', C: 'quer ganhar dinheiro com IA' }[R.perfil] || '' }
 
-  // contador até o fim do mês
+  // contador até domingo à meia-noite
   function tic() {
     var s = Math.max(0, (fimMes() - new Date()) / 1000 | 0), D = s / 86400 | 0; s %= 86400
     var h = s / 3600 | 0; s %= 3600; var m = s / 60 | 0; s %= 60
@@ -90,6 +91,12 @@
       { v: 'industria', t: 'Indústria ou distribuidora', fb: 'Indústria e distribuidora têm o maior ganho: <b>compras e previsão de demanda</b> com IA mudam o caixa.' },
       { v: 'outro', t: 'Outro', fb: 'Todo ramo tem processo repetitivo. É ali que a IA entra primeiro, <b>em qualquer negócio</b>.' }] },
     fatura: { q: 'Quanto a empresa fatura por mês?', sub: 'Mais ou menos. Isso fica só entre a gente.', ops: ops(FATURA) },
+    folha: { q: 'Quanto sai por mês com a equipe?', sub: 'Salários e encargos, mais ou menos. Isso entra na conta da sua perda.', ops: [
+      { v: 'so', t: 'Sou só eu, sem equipe', fb: 'Então <b>o seu tempo é o recurso mais caro</b> da empresa. É ele que a IA devolve primeiro.' },
+      { v: 'ate10k', t: 'Até R$ 10 mil' }, { v: 'ate30k', t: 'R$ 10 a 30 mil' }, { v: 'ate100k', t: 'R$ 30 a 100 mil' },
+      { v: '100kmais', t: 'Mais de R$ 100 mil', fb: 'Nesse tamanho, <b>cada hora repetida da equipe</b> custa caro todo mês. A IA mira aí.' },
+      { v: 'naosei', t: 'Não sei', fb: 'Sem problema. Eu uso a média do mercado para o seu porte <b>e mostro a conta</b>.' }],
+      fb: 'Boa. Folha é onde a IA mais devolve: <b>hora paga em tarefa repetida</b> vira dinheiro de volta.' },
     investeA: { chave: 'investe', q: 'Quanto você investiria para resolver isso de vez?', sub: 'Para eu te mostrar o caminho certo, sem empurrar nada.', ops: ops(INVESTE_A) },
     dores: { q: 'Onde o dinheiro escapa hoje?', sub: 'Marque quantas quiser.', multi: true, ops: ops(DORES) },
     perda: { q: 'Quanto você acha que perde por mês com isso?', sub: 'Chute honesto. Quase todo mundo erra para menos.', ops: [
@@ -140,7 +147,7 @@
   // sequência de perguntas pelo que já foi respondido (§18.3)
   function seq() {
     if (!R.perfil) return ['perfil']
-    if (R.perfil === 'A') return ['perfil', 'ramo', 'fatura', 'investeA', 'dores', 'perda']
+    if (R.perfil === 'A') return ['perfil', 'ramo', 'fatura', 'folha', 'investeA', 'dores', 'perda']
     if (R.perfil === 'B' && R.objetivo !== 'fora') {
       var b = ['perfil', 'objetivo', 'area']
       if (R.area === 'ti') { b.push('dev'); if (R.dev === 'sim') return b.concat(['trava', 'investeBC']) }
@@ -152,6 +159,12 @@
   function respondida(id) { var k = P[id].chave; return R[k] != null && !(Array.isArray(R[k]) && !R[k].length) }
   function proxima() { var s = seq(); for (var i = 0; i < s.length; i++) if (!respondida(s[i])) return s[i]; return null }
   // total estável na barra: 7 telas (6 perguntas + contato); só cresce se o caminho for mais longo
+  // o pop-up de saída (/assets/saida.js) lê em que ponto a pessoa está
+  window.rtRx = function () {
+    var fase = document.querySelector('.res') ? 'resultado' : document.querySelector('#cap') ? 'captura' : (R.perfil || !document.querySelector('#comecar')) ? 'quiz' : 'inicio'
+    var c = R.perfil ? contagem() : { feitas: 0, resta: 7 }
+    return { fase: fase, feitas: c.feitas, resta: Math.max(0, c.resta) }
+  }
   function contagem() { var s = seq(), n = 0; s.forEach(function (id) { if (respondida(id)) n++ }); return { feitas: n, total: Math.max(7, n + 1), resta: s.length - n } }
 
   // ------------------------------------------------------------------ telas
@@ -233,7 +246,7 @@
       return { fb: 'Isso é mais comum do que parece: <b>muita empresa perde dinheiro</b> exatamente aí.' }
     }
     var o = p.ops.filter(function (x) { return x.v === vals[0] })[0] || {}
-    if (p.chave === 'perda' && o.m) return { fb: 'Anotado. Agora olha o <b>tamanho disso</b> em um ano.' }
+    if (p.chave === 'perda' && o.m) return { fb: 'Anotado. Agora eu cruzo o seu chute com <b>o seu faturamento e a sua folha</b>.' }
     return { fb: o.fb || p.fb || 'Anotado. <b>Isso muda o caminho</b> que eu vou te mostrar.', selo: o.selo, chip: o.chip }
   }
 
@@ -354,12 +367,14 @@
       p: ['Pesquisa do Sebrae com a FGV, com milhares de empresas: <b>quanto maior a empresa, mais ela usa</b>. O porte é o que mais pesa.',
         'Mas usar não é o mesmo que ganhar dinheiro. A diferença está em usar <b>no lugar certo</b>: onde o dinheiro escapa hoje.'] }
   }
-  function perdaImp(m) {
-    var ano = m * 12, meses = Math.max(1, Math.round(ano / 3000))
-    return { k: 'SEU NÚMERO', h: 'Isso dá ' + brl(ano) + ' por ano saindo do seu caixa.',
+  function perdaImp() {
+    var c = contaPerda(), ano = c.total * 12, meses = Math.max(1, Math.round(ano / 3000))
+    var cmp = c.chute
+      ? 'Você chutou <b>' + brl(c.chute) + ' por mês</b>. Fiz a conta com o seu faturamento e a sua folha, ponto por ponto: só no que você marcou dá <b>' + brl(c.calc) + ' por mês</b>' + (c.chute > c.calc * 1.3 ? ', e o resto você sente em lugares que ainda não apareceram aqui.' : c.chute < c.calc * 0.7 ? '. Quase todo dono erra para menos: o vazamento de verdade é maior do que parece.' : '. Seu chute bate com a conta.')
+      : 'Você não sabia o número, e tudo bem. Fiz a conta com o seu faturamento e a sua folha, ponto por ponto: dá <b>' + brl(c.calc) + ' por mês</b>.'
+    return { k: 'SEU NÚMERO', h: 'Pelos seus números, são ' + brl(ano) + ' por ano saindo do seu caixa.',
       vis: { t: 'contador', v: brl(ano), num: ano, rot: 'por ano, se nada mudar' },
-      p: ['Guarda esse número. Ele vai aparecer no seu resultado, <b>com o plano para recuperar</b>.',
-        'Para comparar: esse dinheiro paga <b>' + meses + ' meses de um funcionário</b> de R$ 3.000. Só que hoje ele está indo embora sem trabalhar.'] }
+      p: [cmp, 'Esse dinheiro paga <b>' + meses + ' meses de um funcionário</b> de R$ 3.000. No resultado eu mostro <b>de onde vem cada real</b> e o plano para recuperar.'] }
   }
   // ordem de preferência por resposta; pega o primeiro que ainda não apareceu neste Raio-X
   function opcoesImp(p, vals) {
@@ -369,7 +384,8 @@
     if (k === 'fatura' || k === 'fatura_empresa') return [porte(v) || 'mck', 'lucas']
     if (k === 'investe') return ['lucas', 'mck', 'cit_rafael']
     if (k === 'dores') return has('atendimento') ? ['hbr', 'cit_carla', 'hbr60', 'fecha'] : has('vendas') ? ['hbr', 'hbr60', 'fecha'] : ['fecha', 'mck', 'cit_rafael']
-    if (k === 'perda') { var o = p.ops.filter(function (x) { return x.v === v })[0]; return o && o.m ? [perdaImp(o.m)] : ['fecha', 'mck'] }
+    if (k === 'perda') return R.perfil === 'A' ? [perdaImp()] : ['fecha', 'mck']
+    if (k === 'folha') return ['mck', 'ms']
     if (k === 'objetivo') return { empresa: ['mck', 'ms'], cargo: ['pwc'], fora: ['demanda'] }[v]
     if (k === 'area') return v === 'ti' ? ['mck', 'pwc'] : v === 'vendas' || v === 'atendimento' ? ['hbr', 'pwc'] : ['pwc', 'ms', 'p_agentes']
     if (k === 'dev') return v === 'sim' ? ['producao', 'mck'] : ['p_agentes', 'pwc']
@@ -383,6 +399,7 @@
   var impVistos = {}
   function escolheImp(p, vals) {
     var l = opcoesImp(p, vals) || []
+    ultImp = ''
     for (var i = 0; i < l.length; i++) {
       var x = l[i], id = typeof x === 'string' ? x : x.h
       if (!impVistos[id]) { impVistos[id] = 1; ultImp = id; return typeof x === 'string' ? IMP[x] : x }
@@ -411,12 +428,40 @@
   }
 
   var ultImp = ''
+  var GUIAS = { sebrae: 'Guia da IA no pequeno negócio', hbr: 'Guia do atendimento que vende 7 vezes mais', ibge: 'Guia da IA na indústria', ibgeDemo: 'Guia para a sua empresa não fechar',
+    mck: 'Guia para fazer a IA render na sua empresa', ms: 'Guia para virar referência em IA no trabalho', pwc: 'Guia para ganhar mais sabendo IA' }
   var ESTUDOS = { sebrae: 'estudo-sebrae-ia-pequenos-negocios', hbr: 'estudo-harvard-tempo-de-resposta', ibge: 'estudo-ibge-ia-na-industria',
     ibgeDemo: 'estudo-ibge-empresas-que-fecham', mck: 'estudo-mckinsey-ia-que-trava', ms: 'estudo-microsoft-linkedin-ia-no-trabalho', pwc: 'estudo-pwc-salario-de-quem-sabe-ia' }
   function estudoHtml(f) {
     if (!ESTUDOS[f]) return ''
     return '<a class="imp-pdf" id="imp-pdf" data-f="' + f + '" href="/lucas/estudos/' + ESTUDOS[f] + '.pdf" target="_blank" rel="noopener">' +
-      '<span class="imp-pdf-ic">PDF</span><span><b>Baixe o estudo comentado</b><small>5 páginas: o que o número mostra, dicas e o próximo passo</small></span></a>'
+      '<span class="imp-pdf-ic">GUIA</span><span><b>Grátis: ' + GUIAS[f] + '</b><small>Guia prático: o dado explicado, 5 dicas para aplicar hoje e o caminho certo para a sua empresa</small></span></a>'
+  }
+  // §20: toda tela de impacto mostra como eu resolvo e quem já resolveu comigo (curto)
+  var GES = ['Isso é o <b>Gesthor</b>: caixa, estoque, Pix e nota fiscal com IA avisando onde o dinheiro escapa.', '']
+  var REC = ['A <b>Recepcionista com IA</b> responde em segundos no seu WhatsApp, 24 horas, e só te chama quando é venda.', 'Carla, clínica em Goiânia: "hoje ele responde e agenda sozinho".']
+  var MEN = ['Na <b>mentoria</b> eu te ensino a montar IA com o seu caso real, e reviso o que você construir.', 'Fábio, assistência técnica em Uberlândia, montou os próprios agentes.']
+  var IMPL = ['Eu <b>implanto a IA dentro da sua empresa</b> com a minha equipe: atendimento, vendas e financeiro, medindo o ganho toda semana.', 'Patrícia, contabilidade em Aparecida: fechamento de 8 dias para 3.']
+  var SOL = {
+    br_eua: ['Eu coloco esse <b>ecossistema de IA</b> na sua empresa: prospecção, atendimento e financeiro trabalhando juntos.', 'Rogério, mercadinho em Trindade: caixa e estoque no celular.'],
+    demanda: ['Eu te entrego o <b>sistema pronto com a sua marca</b> e o passo a passo para vender para a primeira empresa.', 'Sérgio, auto center em Goiânia, usa um desses todo dia.'],
+    hbr: REC, cit_carla: [REC[0], ''], p_servico: [REC[0], ''],
+    hbr60: ['Eu coloco um <b>agente que cobra cada orçamento</b> no mesmo dia, sozinho, e te avisa quando o cliente responde.', 'Marcelo, distribuidora em Anápolis: o vendedor parou de digitar e voltou a vender.'],
+    ind: ['Eu monto <b>previsão de demanda e compras com IA</b> em cima dos dados que você já tem.', 'Marcelo, distribuidora em Anápolis.'],
+    mck: IMPL, cit_rafael: [IMPL[0], ''], p_outro: [IMPL[0], ''],
+    fecha: ['O <b>Gesthor</b> mostra onde o dinheiro escapa antes de virar prejuízo: caixa, estoque e nota num lugar só.', 'Aline, lanchonete em Goiânia: o caixa vendeu até com a internet caída.'],
+    p_mercado: GES, p_food: GES, p_oficina: GES, p_distribuidora: ['O Sócio do <b>Gesthor</b> lança pedido, confere estoque e cobra pelo WhatsApp.', ''],
+    ms: MEN, pwc: ['Quem domina IA vira referência. Na <b>mentoria</b> eu te levo do zero ao primeiro sistema rodando.', 'Renata, estúdio de pilates em Brasília: sistema no ar em um fim de semana.'],
+    p_renata: [MEN[0], ''], cit_juliana: [MEN[0], ''],
+    p_agentes: ['Os <b>agentes</b> atendem, cadastram e respondem pelo seu time, ligados no seu WhatsApp e nos seus sistemas.', ''],
+    p_daniela: ['Os <b>prompts prontos</b> fazem o financeiro, o marketing e o atendimento em minutos, até na versão grátis do ChatGPT.', ''],
+    dev: ['Eu te ajudo a <b>pôr o seu sistema no ar</b>: servidor, login, pagamento e segurança.', 'Renata, estúdio de pilates em Brasília: sistema no ar em um fim de semana.'],
+    lucas: ['Na <b>call de 30 minutos</b> eu olho o seu caso e digo por onde a IA começa a pagar a conta.', '']
+  }
+  SOL.producao = SOL.dev
+  function solHtml(id) {
+    var x = SOL[id] || (R.perfil === 'A' ? IMPL : R.perfil === 'B' && R.objetivo !== 'fora' ? IMPL : MEN)
+    return '<div class="imp-sol"><span>COMO EU RESOLVO</span><p>' + x[0] + '</p>' + (x[1] ? '<small>Quem já fez comigo: ' + esc(x[1]) + '</small>' : '') + '</div>'
   }
   function feedback(base, f, usaIA, vals) {
     var p = atual, imp = escolheImp(p, vals || [])
@@ -429,7 +474,7 @@
         '<span class="imp-k">' + esc(imp.k) + '</span><h2 class="imp-h">' + esc(imp.h) + '</h2>' + visHtml(imp.vis) +
         (imp.p || []).map(function (t) { return '<p class="imp-p">' + t + '</p>' }).join('') +
         (fonte ? '<p class="imp-f">Fonte: ' + esc(fonte.n) + ', ' + esc(fonte.d) + '. <a href="' + fonte.u + '" target="_blank" rel="noopener">Ver a fonte</a></p>' : '') +
-        estudoHtml(imp.f) +
+        solHtml(ultImp) + estudoHtml(imp.f) +
         '</div>' +
         '<div class="seg-fixo"><button class="btn ouro" type="button" id="seg">' + (ultimo ? 'Ver meu resultado' : 'Continuar') + '</button><a href="#" id="voltar" class="voltar">voltar</a></div>')
       sobeSelo(f.selo)
@@ -511,16 +556,41 @@
   // número do resultado (§18.7): A/B perda por ano; C quanto pode faturar por mês
   var MEIO_FAT = { ate20k: 15000, ate50k: 35000, ate200k: 110000, ate1m: 450000, '1mmais': 1500000, naosei: 80000 }
   var MEIO_PERDA = { ate2k: 1500, ate10k: 6000, ate50k: 25000, '50kmais': 60000 }
+  var MEIO_FOLHA = { so: 0, ate10k: 6000, ate30k: 20000, ate100k: 60000, '100kmais': 150000 }
+  // premissas por ponto de vazamento: [base, fração, rótulo, como explico a conta]
+  var TAXA = {
+    atendimento: ['fat', 0.05, 'Cliente que esperou no WhatsApp e comprou no concorrente', 'Quem responde em até 1 hora tem quase 7 vezes mais chance de fechar (Harvard Business Review)'],
+    vendas: ['fat', 0.06, 'Orçamento e venda que ninguém cobrou', 'Orçamento sem retorno no mesmo dia esfria e vira não'],
+    compras: ['fat', 0.03, 'Estoque parado ou faltando na hora da venda', 'Mercadoria parada, vencida ou em falta na hora da venda'],
+    caixa: ['fat', 0.02, 'Decisão sem previsão: juros, desconto e correria', 'Juros, desconto forçado e compra de última hora'],
+    manual: ['folha', 0.25, 'Hora paga em digitação, planilha e retrabalho', '1 de cada 4 horas pagas vai para tarefa que a IA já faz sozinha'],
+    dados: ['folha', 0.08, 'Tempo da equipe procurando informação espalhada', 'Tempo caçando dado em planilha, caderno e WhatsApp']
+  }
+  function contaPerda() {
+    var fat = MEIO_FAT[R.perfil === 'A' ? R.fatura : R.fatura_empresa] || 80000
+    var fo = MEIO_FOLHA[R.folha], folhaMedia = fo == null, soEu = R.folha === 'so'
+    if (folhaMedia) fo = Math.round(fat * 0.22 / 100) * 100 // sem resposta: folha média de 22% do faturamento
+    if (soEu) fo = Math.max(3000, Math.round(fat * 0.12 / 100) * 100) // sem equipe: o tempo do dono
+    var ds = (R.dores || []).length ? R.dores : ['atendimento', 'manual']
+    var estoque = /comercio|food|industria/.test(R.ramo || '')
+    var linhas = ds.filter(function (d) { return TAXA[d] }).map(function (d) {
+      var t = TAXA[d], pct = d === 'compras' && estoque ? 0.04 : t[1], base = t[0] === 'fat' ? fat : fo
+      return { d: d, rot: t[2], v: Math.round(base * pct / 50) * 50, como: Math.round(pct * 100) + '% de ' + (t[0] === 'fat' ? brl(fat) + ' de faturamento' : brl(fo) + (soEu ? ' do valor do seu tempo' : ' de folha')) + '. ' + t[3] }
+    })
+    var soma = linhas.reduce(function (a, l) { return a + l.v }, 0), teto = Math.round(fat * 0.3)
+    if (soma > teto) linhas.forEach(function (l) { l.v = Math.round(l.v * teto / soma / 10) * 10; l.como += ' Ajustado para o total não passar de 30% do faturamento.' })
+    var calc = linhas.reduce(function (a, l) { return a + l.v }, 0)
+    var chute = MEIO_PERDA[R.perda] || 0
+    // chute acima da conta: entra com peso de 1/3 numa linha própria (a conta pesa mais que a sensação)
+    var total = chute > calc ? Math.round((calc * 2 + chute) / 3 / 50) * 50 : calc
+    linhas.sort(function (a, b) { return b.v - a.v })
+    if (total > calc) linhas.push({ d: 'chute', rot: 'O que você sente e ainda não entrou na conta', v: total - calc, como: 'Seu chute foi ' + brl(chute) + ' por mês. Ele entra com peso de 1/3 sobre a conta dos seus números.' })
+    return { fat: fat, folha: fo, folhaMedia: folhaMedia, soEu: soEu, linhas: linhas, calc: calc, chute: chute, total: total }
+  }
   function calcula() {
-    if (R.perfil === 'A') {
-      // perda informada: o mesmo número que a fala prometeu ("ele vai aparecer no seu resultado")
-      if (MEIO_PERDA[R.perda]) return { tipo: 'perda', v: MEIO_PERDA[R.perda] * 12 }
-      var m = MEIO_FAT[R.fatura] * 0.08 * (1 + Math.min((R.dores || []).length, 4) * 0.05)
-      return { tipo: 'perda', v: Math.round(m * 12 / 100) * 100 }
-    }
-    if (R.perfil === 'B' && R.objetivo !== 'fora' && R.dev !== 'sim') {
-      var f = MEIO_FAT[R.fatura_empresa] || 80000
-      return { tipo: 'perda', v: Math.round(f * (0.04 + Math.min((R.dores || []).length, 4) * 0.01) * 12 / 100) * 100 }
+    if (R.perfil === 'A' || (R.perfil === 'B' && R.objetivo !== 'fora' && R.dev !== 'sim')) {
+      var c = contaPerda()
+      return { tipo: 'perda', v: c.total * 12, conta: c }
     }
     var base = { aprender: 4000, producao: 6000, softwarehouse: 15000, produto: 8000 }[R.quer] || 5000
     base *= { nunca: 0.6, pouco: 1, bastante: 1.4 }[R.usa_ia] || 1.1
@@ -577,15 +647,10 @@
   }
 
   // §19.4: a perda detalhada (por mês, semana, dia, "hoje até agora" e de onde vem)
-  var PESO_DOR = { atendimento: 0.25, vendas: 0.25, compras: 0.15, caixa: 0.12, manual: 0.15, dados: 0.08 }
   function porMes() { return numero.tipo === 'perda' ? numero.v / 12 : numero.v }
   function vazamentos() {
     var m = porMes()
-    if (numero.tipo === 'perda' && (R.dores || []).length) {
-      var ds = R.dores, tot = ds.reduce(function (a, d) { return a + (PESO_DOR[d] || 0.1) }, 0)
-      return ds.map(function (d) { var r = DORES.filter(function (x) { return x[0] === d })[0]; return [r ? r[1] : d, m * (PESO_DOR[d] || 0.1) / tot] })
-        .sort(function (x, y) { return y[1] - x[1] })
-    }
+    if (numero.conta && numero.conta.linhas.length) return numero.conta.linhas.map(function (l) { return [l.rot, l.v, l.como] })
     if (numero.tipo === 'perda') return [['Cliente que esperou e foi no concorrente', m * 0.4], ['Hora da equipe em tarefa repetida', m * 0.35], ['Decisão no chute, sem número', m * 0.25]]
     return [['Cliente que quer IA e ninguém atende', m * 0.45], ['Projeto que você não sabe cobrar', m * 0.35], ['Mês aprendendo sozinho, sem faturar', m * 0.2]]
   }
@@ -595,8 +660,18 @@
       '<div class="pv-tiles"><div><span>por mês</span><b>' + brl(m) + '</b></div><div><span>por semana</span><b>' + brl(m * 12 / 52) + '</b></div><div><span>por dia</span><b>' + brl(dia) + '</b></div></div>' +
       '<p class="pv-hoje">Só hoje, até agora, já foram <b id="pv-hoje">R$ 0,00</b></p></div>' +
       '<div class="card"><h3>De onde vem esse número</h3><div class="vaza">' + vz.map(function (v) {
-        return '<div><p><span>' + esc(v[0]) + '</span><b>' + brl(v[1]) + '/mês</b></p><i style="--w:' + Math.max(8, Math.round(v[1] / maior * 100)) + '%"></i></div>' }).join('') + '</div>' +
+        return '<div><p><span>' + esc(v[0]) + '</span><b>' + brl(v[1]) + '/mês</b></p><i style="--w:' + Math.max(8, Math.round(v[1] / maior * 100)) + '%"></i>' + (v[2] ? '<small>' + esc(v[2]) + '</small>' : '') + '</div>' }).join('') + '</div>' +
+      comoHtml() +
       '<p class="vaza-fim">Se nada mudar: <b>' + brl(m * 12) + '</b> em 1 ano e <b>' + brl(m * 36) + '</b> em 3 anos.</p></div>'
+  }
+  function comoHtml() {
+    var c = numero.conta; if (!c) return ''
+    var it = ['Faturamento: <b>' + brl(c.fat) + '/mês</b> (meio da faixa que você marcou)',
+      c.soEu ? 'Sem equipe: seu tempo vale <b>' + brl(c.folha) + '/mês</b>, 12% do faturamento' : 'Folha: <b>' + brl(c.folha) + '/mês</b>' + (c.folhaMedia ? ' (média de 22% do faturamento, porque você não sabia)' : ' (meio da faixa que você marcou)'),
+      'Soma dos pontos que você marcou, com as premissas acima: <b>' + brl(c.calc) + '/mês</b>, limitada a 30% do faturamento']
+    if (c.chute && c.total > c.calc) it.push('Seu chute: <b>' + brl(c.chute) + '/mês</b>. Entra com peso 1/3, a conta com peso 2/3: <b>' + brl(c.total) + '/mês</b>')
+    else if (c.chute) it.push('Seu chute: <b>' + brl(c.chute) + '/mês</b>, abaixo da conta. Fico com a conta: quase todo dono erra para menos')
+    return '<details class="como"><summary>Como eu calculei</summary><ul>' + it.map(function (t) { return '<li>' + t + '</li>' }).join('') + '</ul><p>Estimativa com premissas de mercado, não promessa. Na call eu refaço com os números reais da sua operação.</p></details>'
   }
   function tickHoje() {
     var el = $('#pv-hoje'); if (!el) return
@@ -635,7 +710,7 @@
       '<div class="borrado"><div class="dentro">' + numeroHtml().replace('R$ 0', brl(numero.v)) + '<div class="card" style="margin-top:12px"><h3>O que eu faria no seu lugar</h3><div class="lista"><div>' + passosIA.map(esc).join('</div><div>') + '</div></div></div></div></div>' +
       '<h2 class="q" style="margin-top:0">' + nomeTit + '. Para onde eu mando?</h2>' +
       '<form id="cap" novalidate><div class="campo"><label for="c-nome">Seu nome</label><input id="c-nome" autocomplete="name" maxlength="80" required></div>' +
-      '<div class="campo"><label for="c-zap">Seu WhatsApp com DDD</label><input id="c-zap" inputmode="tel" autocomplete="tel" placeholder="(62) 99999-9999" required><small>Mando o resultado e o PDF grátis. Sem spam: quem fala com você sou eu.</small></div>' +
+      '<div class="campo"><label for="c-zap">Seu WhatsApp com DDD</label><input id="c-zap" inputmode="tel" autocomplete="tel" placeholder="(62) 99999-9999" required><small>Mando o resultado e o seu guia grátis. Sem spam: quem fala com você sou eu.</small></div>' +
       '<div id="c-erro"></div><button class="btn ouro" id="c-ok">Ver meu resultado</button></form>' +
       '<p class="priv">Seus dados ficam com a Rangel Tech e não vão para mais ninguém. <a href="/privacidade/" target="_blank" rel="noopener">Privacidade</a></p>')
     var z = $('#c-zap')
@@ -656,9 +731,9 @@
   }
 
   function pdfDe() {
-    if (R.perfil === 'A') return { url: '/lucas/materiais/ia-no-seu-ramo.pdf', t: 'O que a IA já faz nas empresas do seu ramo' }
-    if (R.perfil === 'B' && R.objetivo !== 'fora') return { url: '/lucas/materiais/7-cargos-da-ia.pdf', t: 'Os 7 cargos que a IA está criando nas empresas' }
-    return { url: '/lucas/materiais/5-jeitos-de-ganhar-com-ia.pdf', t: 'Mapa dos 5 jeitos de ganhar dinheiro com IA em 2027' }
+    if (R.perfil === 'A') return { url: '/lucas/materiais/ia-no-seu-ramo.pdf', t: 'Guia da IA no seu ramo: o que já dá dinheiro nas empresas como a sua' }
+    if (R.perfil === 'B' && R.objetivo !== 'fora') return { url: '/lucas/materiais/7-cargos-da-ia.pdf', t: 'Guia dos 7 cargos que a IA está criando (e quanto pagam)' }
+    return { url: '/lucas/materiais/5-jeitos-de-ganhar-com-ia.pdf', t: 'Guia dos 5 jeitos de ganhar dinheiro com IA em 2027' }
   }
   function zapLink() {
     var linhas = ['Oi Lucas! Fiz o Raio-X de IA no site.', 'Nome: ' + lead.nome]
@@ -699,7 +774,7 @@
       '<p class="vira">Dá para parar de perder isso. É assim que eu faço:</p>' +
       '<div class="card oferta"><div class="of-tipo">' + esc(o.tipo) + '</div><h2>' + esc(o.h) + '</h2><p>' + esc(o.p) + '</p>' + inclui +
       (provas ? '<div class="provas-of"><span>Quem já fez comigo</span><div>' + provas + '</div></div>' : '') + corpoOferta + '</div>' +
-      '<a class="pdf" href="' + pdf.url + '" target="_blank" rel="noopener" id="pdf"><span class="cap"></span><span><b>Presente: ' + esc(pdf.t) + '</b>PDF de 5 páginas, liberado para você</span></a>' +
+      '<a class="pdf" href="' + pdf.url + '" target="_blank" rel="noopener" id="pdf"><span class="cap"></span><span><b>Presente: ' + esc(pdf.t) + '</b>Guia prático com exemplos reais, liberado para você</span></a>' +
       (o.call ? '<p class="apoio">Quer ler antes da call? <a href="/lucas/implantacao/" target="_blank" rel="noopener">Veja como eu trabalho</a></p>' : '') +
       '</div>')
     tic(); tickHoje()
@@ -776,7 +851,7 @@
       '<h2 class="q" style="margin:0 0 8px">Marcado, ' + esc(lead.nome.split(' ')[0]) + '.</h2><p class="de" style="font-size:17px"><b style="color:var(--tx)">' + esc(j.quando) + '</b> (horário de Brasília)</p></div>' +
       '<div class="card" style="margin-top:20px"><h3>O que acontece agora</h3><div class="lista"><div>O convite com o link da chamada chegou no seu e-mail ' + esc(lead.email) + '</div><div>Eu já recebi as suas respostas e chego na call sabendo onde mexer</div><div>Se precisar mudar, me chama no WhatsApp</div></div></div>' +
       '<div class="acoes" style="margin-top:16px">' + (j.meet ? '<a class="btn sec" href="' + esc(j.meet) + '" target="_blank" rel="noopener">Link da chamada</a>' : '') +
-      '<a class="pdf" href="' + pdf.url + '" target="_blank" rel="noopener"><span class="cap"></span><span><b>Enquanto isso: ' + esc(pdf.t) + '</b>PDF de 5 páginas, liberado</span></a>' +
+      '<a class="pdf" href="' + pdf.url + '" target="_blank" rel="noopener"><span class="cap"></span><span><b>Enquanto isso: ' + esc(pdf.t) + '</b>Guia prático com exemplos reais, liberado</span></a>' +
       '<a class="btn zap" href="https://wa.me/' + ZAP + '?text=' + encodeURIComponent('Oi Lucas! Marquei meu Raio-X para ' + j.quando + '.') + '" target="_blank" rel="noopener">Falar comigo no WhatsApp</a></div>')
   }
 
@@ -794,23 +869,25 @@
     function tam() { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx2.setTransform(dpr, 0, 0, dpr, 0, 0) }
     tam(); addEventListener('resize', tam)
     var a = 1, rnd = function () { return (a = (a * 16807) % 2147483647) / 2147483647 }
-    var n = innerWidth < 700 ? 64 : 110, forca = 0.8
-    var pts = []; for (var i = 0; i < n; i++) { var u = rnd() * 6.283, v = Math.acos(2 * rnd() - 1); pts.push({ x: Math.sin(v) * Math.cos(u), y: Math.cos(v) * 0.8, z: Math.sin(v) * Math.sin(u), p: rnd() * 6.28 }) }
-    var links = []; pts.forEach(function (p, i) { pts.forEach(function (q2, j) { if (j > i && Math.hypot(p.x - q2.x, p.y - q2.y, p.z - q2.z) < 0.42) links.push([i, j]) }) })
+    // cérebro: dois hemisférios (elipsoides) com um sulco no meio; mais nós e mais brilho
+    var n = innerWidth < 700 ? 110 : 200, forca = 1.35
+    var pts = []; for (var i = 0; i < n; i++) { var u = rnd() * 6.283, v = Math.acos(2 * rnd() - 1), sx = Math.sin(v) * Math.cos(u), lado = sx < 0 ? -1 : 1; pts.push({ x: sx * 1.18 + lado * 0.07, y: Math.cos(v) * 0.78 - Math.abs(sx) * 0.06, z: Math.sin(v) * Math.sin(u) * 0.95, p: rnd() * 6.28 }) }
+    var links = []; pts.forEach(function (p, i) { pts.forEach(function (q2, j) { if (j > i && Math.hypot(p.x - q2.x, p.y - q2.y, p.z - q2.z) < 0.36) links.push([i, j]) }) })
     var pulsos = []
     function quadro(t) {
       if (document.hidden) return requestAnimationFrame(quadro)
       ctx2.clearRect(0, 0, W, H); var ang = t / 26000, ca = Math.cos(ang), sa = Math.sin(ang)
-      var Rr = W < 700 ? Math.min(W, H) * 0.78 : Math.min(H * 0.62, W * 0.42), cx = W * 0.5, cy = H * 0.48
+      var Rr = W < 700 ? W * 0.6 : Math.min(H * 0.82, W * 0.5), cx = W * 0.5, cy = W < 700 ? H * 0.62 : H * 0.5
+      var halo = ctx2.createRadialGradient(cx, cy, 0, cx, cy, Rr * 1.1); halo.addColorStop(0, 'rgba(224,168,74,.10)'); halo.addColorStop(1, 'rgba(224,168,74,0)'); ctx2.fillStyle = halo; ctx2.fillRect(0, 0, W, H)
       var PP = pts.map(function (p) { var x = p.x * ca - p.z * sa, z = p.x * sa + p.z * ca, s = 1.6 / (2.6 + z); return { x: cx + x * Rr * s, y: cy + p.y * Rr * s, z: z, s: s } })
-      ctx2.lineWidth = 1
-      links.forEach(function (l) { var al = (0.05 + 0.06 * (2 - PP[l[0]].z - PP[l[1]].z) / 4) * forca; ctx2.strokeStyle = 'rgba(224,168,74,' + al + ')'; ctx2.beginPath(); ctx2.moveTo(PP[l[0]].x, PP[l[0]].y); ctx2.lineTo(PP[l[1]].x, PP[l[1]].y); ctx2.stroke() })
-      pts.forEach(function (p, i) { var q2 = PP[i], br = 0.25 + 0.25 * Math.sin(t / 900 + p.p); ctx2.fillStyle = 'rgba(242,210,122,' + (br + 0.15) * forca + ')'; ctx2.beginPath(); ctx2.arc(q2.x, q2.y, 1.4 * q2.s + 0.4, 0, 6.3); ctx2.fill() })
-      if (Math.random() < 0.035 * forca && links.length) pulsos.push({ l: links[Math.random() * links.length | 0], t: 0 })
+      ctx2.lineWidth = W < 700 ? 1 : 1.2
+      links.forEach(function (l) { var al = (0.08 + 0.12 * (2 - PP[l[0]].z - PP[l[1]].z) / 4) * forca; ctx2.strokeStyle = 'rgba(224,168,74,' + al + ')'; ctx2.beginPath(); ctx2.moveTo(PP[l[0]].x, PP[l[0]].y); ctx2.lineTo(PP[l[1]].x, PP[l[1]].y); ctx2.stroke() })
+      pts.forEach(function (p, i) { var q2 = PP[i], br = 0.35 + 0.3 * Math.sin(t / 900 + p.p); ctx2.fillStyle = 'rgba(242,210,122,' + Math.min(1, (br + 0.2) * forca) + ')'; ctx2.beginPath(); ctx2.arc(q2.x, q2.y, 2 * q2.s + 0.6, 0, 6.3); ctx2.fill() })
+      if (Math.random() < 0.09 * forca && links.length) pulsos.push({ l: links[Math.random() * links.length | 0], t: 0 })
       for (var k = pulsos.length - 1; k >= 0; k--) {
         var pu = pulsos[k]; pu.t += 0.018; if (pu.t > 1) { pulsos.splice(k, 1); continue }
         var A = PP[pu.l[0]], B = PP[pu.l[1]], x = A.x + (B.x - A.x) * pu.t, y = A.y + (B.y - A.y) * pu.t
-        var g = ctx2.createRadialGradient(x, y, 0, x, y, 7); g.addColorStop(0, 'rgba(242,210,122,' + 0.9 * forca + ')'); g.addColorStop(1, 'rgba(242,210,122,0)'); ctx2.fillStyle = g; ctx2.beginPath(); ctx2.arc(x, y, 7, 0, 6.3); ctx2.fill()
+        var g = ctx2.createRadialGradient(x, y, 0, x, y, 10); g.addColorStop(0, 'rgba(255,224,150,1)'); g.addColorStop(1, 'rgba(242,210,122,0)'); ctx2.fillStyle = g; ctx2.beginPath(); ctx2.arc(x, y, 10, 0, 6.3); ctx2.fill()
       }
       requestAnimationFrame(quadro)
     }

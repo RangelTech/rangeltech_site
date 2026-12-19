@@ -70,7 +70,7 @@ def capa(selo: str, h1: str, lead: str) -> str:
 
 
 def cta(tit: str, txt: str, preco: bool = True) -> str:
-    p = '<div class="preco"><s>R$ 997</s> &nbsp;<b>R$ 0</b> até o fim do mês</div>' if preco else ""
+    p = '<div class="preco"><s>R$ 997</s> &nbsp;<b>R$ 0</b> só até domingo</div>' if preco else ""
     return (f'<div class="cta"><div class="tag">Próximo passo</div><h2>{tit}</h2><p class="lead">{txt}</p>{p}'
             f'<span class="botao">{LINK}</span><p class="escuro">Ou me chama no WhatsApp: {ZAP}. Quem responde sou eu.</p></div>')
 
@@ -82,7 +82,7 @@ def card(t: str, txt: str, valor: str = "") -> str:
 # ------------------------------------------------------------------ A · dono
 def dono() -> list[str]:
     t = "A IA no seu ramo"
-    p = [capa("Material do Raio-X de IA", "O que a IA <em>já faz</em> nas empresas do seu ramo",
+    p = [capa("Guia prático do Raio-X de IA", "O que a IA <em>já faz</em> nas empresas do seu ramo",
               "Enquanto você lê isto, o seu concorrente já tem IA respondendo cliente, comprando certo e avisando onde o dinheiro escapa. "
               "<b>Este material mostra o que já existe.</b> A pergunta é uma só: a sua empresa está no escuro ou orientada por dados?")]
     p.append('<span class="tag">Vendas e atendimento</span><h2>Quem responde primeiro <em>leva a venda</em></h2>'
@@ -135,7 +135,7 @@ CARGOS = [
 
 def funcionario() -> list[str]:
     t = "Os 7 cargos da IA"
-    p = [capa("Material do Raio-X de IA", "Os <em>7 cargos</em> que a IA está criando dentro das empresas",
+    p = [capa("Guia prático do Raio-X de IA", "Os <em>7 cargos</em> que a IA está criando dentro das empresas",
               "Toda empresa vai precisar de alguém que entende de IA. <b>Quem ocupa essa cadeira primeiro vira insubstituível</b>, sobe de cargo e passa a ser chamado quando o assunto é importante.")]
     blocos = [CARGOS[0:3], CARGOS[3:5], CARGOS[5:7]]
     titulos = ["Os cargos que <em>já existem</em>", "Os cargos que <em>todo time</em> vai ter", "Os cargos que <em>pagam mais</em>"]
@@ -170,7 +170,7 @@ JEITOS = [
 
 def ganhar() -> list[str]:
     t = "5 jeitos de ganhar com IA"
-    p = [capa("Material do Raio-X de IA", "Mapa dos <em>5 jeitos</em> de ganhar dinheiro com IA em 2027",
+    p = [capa("Guia prático do Raio-X de IA", "Mapa dos <em>5 jeitos</em> de ganhar dinheiro com IA em 2027",
               "Nunca foi tão barato começar e nunca teve tanta empresa precisando. <b>Este mapa mostra quanto cada caminho fatura, quanto custa começar e quanto tempo leva</b> até o primeiro cliente.")]
     linhas = "".join(f"<tr><td><b>{a}</b><br>{b}</td><td><b>{c}</b></td><td>{d}</td><td>{e}</td></tr>" for a, b, c, d, e in JEITOS)
     p.append('<span class="tag">O mapa</span><h2>Os 5 caminhos <em>lado a lado</em></h2>'

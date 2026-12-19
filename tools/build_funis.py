@@ -115,7 +115,7 @@ def pagina_lucas() -> None:
 {lk('/diagnostico/', 'search', 'Descubra quanto dinheiro você está perdendo', 'Raio-X grátis · 2 minutos · resultado na hora', 'top pulso')}
 {lk('/lucas/implantacao/', 'workflow', 'IA rodando na sua empresa em 90 dias', 'Raio-X + implantação feita por mim e minha equipe')}
 {lk('/checkout/mentoria-whatsapp/', 'compass', 'Mentoria: monte sua IA comigo', 'Pelo WhatsApp ou cara a cara · garantia de 7 dias')}
-{lk('/lucas/7-processos/', 'file-down', 'PDF grátis: 7 processos que a IA assume amanhã', 'com prompt para testar hoje')}
+{lk('/lucas/7-processos/', 'file-down', 'Guia grátis: 7 processos que a IA assume amanhã', 'com quanto cada um custa e o prompt para testar hoje')}
 <p class="tit-lista">Comece hoje, gastando pouco</p>
 {lk('/ofertas/prompts/', 'file-text', '100 prompts que fazem o trabalho da sua equipe', 'R$ 27 · acesso na hora')}
 {lk('/ofertas/agentes-prontos/', 'bot', 'Agentes de IA prontos para copiar e usar', 'a partir de R$ 47')}
@@ -148,7 +148,7 @@ def pagina_diagnostico() -> None:
     st_dados = stories.gera(CNPJ)
     rx_bumps = bumps_json()
     titulo = "Descubra quanto dinheiro você está perdendo · Raio-X grátis do Lucas Rangel"
-    desc = "7 perguntas, 2 minutos: veja em reais quanto você perde e deixa de ganhar sem IA. Empresa, CLT ou dev. De R$ 997 por R$ 0 até o fim do mês."
+    desc = "7 perguntas, 2 minutos: veja em reais quanto você perde e deixa de ganhar sem IA. Empresa, CLT ou dev. De R$ 997 por R$ 0 até domingo."
     html = f"""<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -169,24 +169,24 @@ def pagina_diagnostico() -> None:
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/lucas/img/hero.webp">
-<link rel="stylesheet" href="/diagnostico/raiox.css?v=10">
-<link rel="stylesheet" href="/diagnostico/stories.css?v=9">
+<link rel="stylesheet" href="/diagnostico/raiox.css?v=12">
+<link rel="stylesheet" href="/diagnostico/stories.css?v=10">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Service","name":"Raio-X de IA","provider":{{"@type":"Organization","name":"Rangel Tech","url":"https://rangeltech.net"}},"areaServed":"BR","description":"{desc}","offers":{{"@type":"Offer","price":"0","priceCurrency":"BRL"}},"url":"https://rangeltech.net/diagnostico/","brand":{{"@type":"Person","name":"Lucas Rangel","url":"https://rangeltech.net/lucas/"}}}}</script>
 </head>
 <body>
 <canvas id="rede" aria-hidden="true"></canvas>
 <div class="rx-app">
 <header class="rx-topo"><button class="rx-quem" type="button" data-gaveta><span class="av"></span><span><b>Lucas Rangel</b><small>online agora</small></span></button><button class="rx-chip" type="button" data-gaveta>Quem é o Lucas?</button></header>
-<main class="rx-tela" id="tela" aria-live="polite"><section class="rx-estatico"><h1>Descubra quanto dinheiro você está perdendo sem IA</h1><p>Raio-X grátis do Lucas Rangel: 7 perguntas, 2 minutos, e você vê em reais quanto perde com cliente indo pro concorrente, hora jogada no lixo e salário parado. Serve pra dono de empresa, CLT e dev. De R$ 997 por R$ 0 até o fim do mês, com call de diagnóstico comigo.</p></section><noscript><p class="carregando">Ative o JavaScript para fazer o Raio-X, ou fale comigo no <a href="https://wa.me/5562999671998">WhatsApp</a>.</p></noscript></main>
+<main class="rx-tela" id="tela" aria-live="polite"><section class="rx-estatico"><h1>Descubra quanto dinheiro você está perdendo sem IA</h1><p>Raio-X grátis do Lucas Rangel: 7 perguntas, 2 minutos, e você vê em reais quanto perde com cliente indo pro concorrente, hora jogada no lixo e salário parado. Serve pra dono de empresa, CLT e dev. De R$ 997 por R$ 0 até domingo à meia-noite, com call de diagnóstico comigo.</p></section><noscript><p class="carregando">Ative o JavaScript para fazer o Raio-X, ou fale comigo no <a href="https://wa.me/5562999671998">WhatsApp</a>.</p></noscript></main>
 <footer class="rx-rod">{CNPJ} · Goiânia, GO<br><a href="/privacidade/">Privacidade e termos</a></footer>
 </div>
 <div class="st" id="st" hidden role="dialog" aria-modal="true" aria-label="Quem é o Lucas Rangel"></div>
 <script type="application/json" id="st-dados">{st_dados}</script>
 <script type="application/json" id="rx-bumps">{rx_bumps}</script>
 <script src="/assets/rastro.js?v=1" defer></script>
-<script src="/diagnostico/stories.js?v=7" defer></script>
-<script src="/diagnostico/raiox.js?v=12" defer></script>
-<script src="/assets/saida.js?v=2" defer></script>
+<script src="/diagnostico/stories.js?v=8" defer></script>
+<script src="/diagnostico/raiox.js?v=15" defer></script>
+<script src="/assets/saida.js?v=4" defer></script>
 </body>
 </html>
 """
@@ -349,8 +349,8 @@ LT = {
         dentro=[("message-circle", "Atendimento", "Resposta para cliente bravo, FAQ automático, follow-up que traz o cliente de volta."), ("trending-up", "Vendas", "Abordagem que não parece spam, proposta em 2 minutos, quebra da objeção 'está caro'."),
                 ("megaphone", "Marketing", "Calendário de 30 dias, 20 ganchos de reel, carrossel, anúncio em 3 versões."), ("wallet", "Financeiro", "Fluxo de caixa a partir do extrato, cobrança que recebe, preço que dá lucro."),
                 ("file-text", "Documentos", "Resumo de contrato, extração de nota e boleto, ata de reunião."), ("compass", "Gestão", "Conselho de sócios com IA, plano de 90 dias, onde colocar IA primeiro.")],
-        recebe=["PDF com 100 prompts em 10 áreas, prontos para copiar", "Quando usar cada um e o que trocar", "Funciona no ChatGPT, Claude e Gemini (até na versão grátis)", "Bônus: como transformar prompt em agente que lembra da sua empresa", "Acesso imediato no seu e-mail"],
-        faq=[("Preciso pagar ChatGPT?", "Não. Os prompts funcionam na versão gratuita do ChatGPT, do Claude e do Gemini."), ("Serve para o meu ramo?", "Serve para qualquer empresa: você troca o que está entre [colchetes] pelas informações do seu negócio."), ("Como recebo?", "Na hora, por e-mail, com o link para baixar o PDF.")],
+        recebe=["Guia com 100 prompts em 10 áreas, prontos para copiar", "Quando usar cada um e o que trocar", "Funciona no ChatGPT, Claude e Gemini (até na versão grátis)", "Bônus: como transformar prompt em agente que lembra da sua empresa", "Acesso imediato no seu e-mail"],
+        faq=[("Preciso pagar ChatGPT?", "Não. Os prompts funcionam na versão gratuita do ChatGPT, do Claude e do Gemini."), ("Serve para o meu ramo?", "Serve para qualquer empresa: você troca o que está entre [colchetes] pelas informações do seu negócio."), ("Como recebo?", "Na hora, por e-mail, com o link para baixar o seu guia.")],
     ),
     "claude": dict(
         titulo="Claude Code: do zero ao sistema no ar", img="lt-claude", cor=("#18181b", "#3f3f46"),
@@ -363,7 +363,7 @@ LT = {
         dentro=[("download", "Instalação em 5 minutos", "Windows, Mac ou Linux, terminal ou VS Code, passo a passo."), ("message-circle", "A fórmula do pedido", "As 5 partes de um pedido que a IA acerta de primeira."),
                 ("brain", "CLAUDE.md", "A memória do projeto: pare de repetir as mesmas regras."), ("wrench", "Mão na massa", "Construa uma ordem de serviço completa, do zero, comigo."),
                 ("rocket", "No ar com seu domínio", "Vercel, Railway ou VPS: qual escolher e quanto custa."), ("puzzle", "Skills e MCP", "Quando o Claude Code vira um time: navegador, banco, Drive.")],
-        recebe=["Guia em PDF com 12 capítulos, na ordem de fazer", "Pedidos prontos para copiar em cada etapa", "Os 10 erros que todo iniciante comete", "10 ideias de sistemas para construir este mês", "Acesso imediato no seu e-mail"],
+        recebe=["Guia completo com 12 capítulos, na ordem de fazer", "Pedidos prontos para copiar em cada etapa", "Os 10 erros que todo iniciante comete", "10 ideias de sistemas para construir este mês", "Acesso imediato no seu e-mail"],
         faq=[("Preciso saber programar?", "Não. O guia ensina você a pedir, conferir e decidir. Quem programa é a IA."), ("Quanto custa o Claude Code?", "Ele usa a sua conta do Claude (o plano Pro já serve para começar). O guia mostra como gastar menos."), ("Funciona no Windows?", "Funciona no Windows, Mac e Linux.")],
     ),
 }
@@ -428,7 +428,7 @@ def pagina_processos() -> None:
 <section class="heroi"><div class="w g">
 <div><span class="selo">Material gratuito</span><h1 class="grande">7 processos que a IA <em>assume</em> na sua empresa amanhã.</h1>
 <p class="lead">Quanto cada um custa hoje, como a IA faz, um prompt para você testar ainda hoje e como fica quando roda sozinho.</p>
-<div class="acoes"><a class="btn btn-ac btn-g" href="{pdf}" download data-lead>Baixar o PDF grátis ↓</a></div><p class="mini">10 páginas · sem cadastro · direto no seu celular</p></div>
+<div class="acoes"><a class="btn btn-ac btn-g" href="{pdf}" download data-lead>Baixar meu guia grátis ↓</a></div><p class="mini">Guia de 10 páginas · sem cadastro · direto no seu celular</p></div>
 <div class="pilha rev">{imgs}</div></div></section>
 <section class="bloco"><div class="w"><h2 class="rev">O que tem <em>dentro</em></h2>
 <div class="grade">{''.join(f'<div class="card rev"><div class="emo">{i+1}</div><h3>{t}</h3></div>' for i, t in enumerate(itens))}
@@ -439,8 +439,8 @@ def pagina_processos() -> None:
 <a class="prod rev" href="/ofertas/prompts/"><div class="tx"><b>100 prompts da equipe</b><span>Atendimento, vendas, financeiro, RH e mais, prontos para copiar.</span><em>R$ 27</em></div></a>
 <a class="prod rev" href="/lucas/implantacao/"><div class="tx"><b>IA rodando em 90 dias</b><span>Eu e a minha equipe colocamos os 7 processos rodando sozinhos.</span><em>a partir do Raio-X</em></div></a>
 </div></div></section>
-{RODAPE}<div class="fixo"><a class="btn btn-ac btn-g" href="{pdf}" download data-lead>Baixar o PDF grátis ↓</a></div>"""
-    grava("/lucas/7-processos/", doc("7 processos que a IA assume na sua empresa · PDF grátis", "Quanto cada processo custa hoje, como a IA faz e um prompt para testar ainda hoje. PDF gratuito do Lucas Rangel.", corpo, og="/ofertas/img/lt-processos-0.webp", canonical="/lucas/7-processos/"))
+{RODAPE}<div class="fixo"><a class="btn btn-ac btn-g" href="{pdf}" download data-lead>Baixar meu guia grátis ↓</a></div>"""
+    grava("/lucas/7-processos/", doc("7 processos que a IA assume na sua empresa · Guia grátis", "Quanto cada processo custa hoje, como a IA faz e um prompt para testar ainda hoje. Guia gratuito do Lucas Rangel.", corpo, og="/ofertas/img/lt-processos-0.webp", canonical="/lucas/7-processos/"))
 
 
 def re_tags(s: str) -> str:
@@ -476,7 +476,7 @@ def pagina_agentes() -> None:
 <section class="bloco"><div class="w"><h2 class="rev centro">Perguntas</h2><div class="faq">
 <details><summary>Preciso pagar o Claude ou o ChatGPT?</summary><p>Os agentes funcionam nas versões gratuitas, mas os Projetos do Claude e os GPTs personalizados rendem mais nos planos pagos (a partir de cerca de R$ 100/mês).</p></details>
 <details><summary>O agente responde sozinho no meu WhatsApp?</summary><p>Não: ele escreve a resposta e você envia. Para a IA responder sozinha no WhatsApp, veja a <a href="/ofertas/recepcionista/">Recepcionista de IA</a> ou a <a href="/lucas/implantacao/">implantação</a>.</p></details>
-<details><summary>Como recebo?</summary><p>Na hora, por e-mail, com o link para baixar o PDF com as instruções de cada agente.</p></details>
+<details><summary>Como recebo?</summary><p>Na hora, por e-mail, com o link para baixar o guia com as instruções de cada agente.</p></details>
 <details><summary>Posso começar pelo Kit e depois pegar o Pack?</summary><p>Pode. Chame no WhatsApp que a gente abate o valor do Kit.</p></details></div></div></section>
 <section class="final"><div class="w"><h2>Seu time de IA <em>começa hoje.</em></h2><p class="lead" style="margin:0 auto 28px">9 agentes por R$ 197, ou 3 por R$ 47.</p><a class="btn btn-ac" href="#pack">Escolher meu plano →</a></div></section>
 {RODAPE}<div class="fixo"><a class="btn btn-ac" href="#pack">Ver os planos →</a></div>"""
@@ -510,7 +510,7 @@ FAQ_LOCAL = [
     ("Quem faz consultoria de inteligência artificial em Goiânia?", "A Rangel Tech, do Lucas Rangel, especialista em IA e dados com 12 anos de experiência e passagem por Bradesco, Cielo e Drogasil. A empresa fica em Trindade, na Grande Goiânia, e implanta IA dentro de empresas de 5 a 200 pessoas."),
     ("Vocês atendem em Trindade e na Grande Goiânia?", "Sim. Goiânia, Trindade, Aparecida de Goiânia, Senador Canedo, Goianira e Anápolis com visita presencial quando o projeto pede. O resto do Brasil é atendido on-line."),
     ("O que a consultoria de IA entrega?", "Primeiro o Raio-X: eu meço quanto cada processo custa e mostro os 3 que a IA assume primeiro. Depois minha equipe implanta em até 90 dias: atendimento no WhatsApp, pedidos, documentos, cobrança e relatórios rodando com IA."),
-    ("Quanto custa?", "O Raio-X de IA sai de R$ 997 por R$ 0 até o fim do mês. A implantação acompanhada parte de R$ 12.000 em até 12x, com o valor final definido no Raio-X."),
+    ("Quanto custa?", "O Raio-X de IA sai de R$ 997 por R$ 0 até domingo à meia-noite. A implantação acompanhada parte de R$ 12.000 em até 12x, com o valor final definido no Raio-X."),
     ("Preciso trocar meu sistema?", "Não. A IA trabalha em cima do que a empresa já usa: WhatsApp, ERP, planilha e e-mail."),
     ("Você também ensina IA?", "Sim, separado da consultoria: tenho mentoria individual no WhatsApp para quem quer aprender a construir com IA. Os detalhes ficam em rangeltech.net/lucas."),
 ]
@@ -530,7 +530,7 @@ def pagina_local() -> None:
 <span class="mono">Consultoria de IA · Goiânia e Trindade (GO)</span>
 <h1 class="mega">Consultoria de inteligência artificial em Goiânia e Trindade.</h1>
 <div class="h2-g"><p class="lead">Eu sou o Lucas Rangel, da Rangel Tech. Entro na sua empresa, acho onde o dinheiro está vazando e deixo a IA rodando dentro da operação em até 90 dias. Atendo presencialmente na Grande Goiânia e on-line no Brasil todo.</p>
-<div><div class="acoes">{cta}<a class="btn btn-sec" data-zap data-msg="Oi Lucas! Vi a consultoria de IA em Goiânia e quero conversar." href="#">Falar no WhatsApp</a></div><p class="mini">Raio-X de 30 min · de R$ 997 por R$ 0 até o fim do mês</p></div></div>
+<div><div class="acoes">{cta}<a class="btn btn-sec" data-zap data-msg="Oi Lucas! Vi a consultoria de IA em Goiânia e quero conversar." href="#">Falar no WhatsApp</a></div><p class="mini">Raio-X de 30 min · de R$ 997 por R$ 0 até domingo à meia-noite</p></div></div>
 </div></section>
 <section class="faixa-logos"><div class="w"><p>IA que eu já coloquei na operação de</p>{logos_html()}</div></section>
 <section class="bloco"><div class="w"><span class="mono">O que a consultoria entrega</span><h2>IA trabalhando, não mais uma ferramenta parada.</h2>

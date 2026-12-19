@@ -10,6 +10,7 @@ e fatos que dá para conferir (CNPJ, endereço, garantia). Sem nota inventada: o
 from __future__ import annotations
 
 import json
+import re
 
 import build_funis as bf
 
@@ -63,8 +64,11 @@ def schema(host: str, rota: str, alvo: dict, deps: list[str], faq: list[tuple[st
 def pagina(host: str, pasta: str, rota: str, titulo: str, desc: str, selo: str, h1: str, lead: str, deps: list[str], faq: list[tuple[str, str]],
            fatos: list[tuple[str, str]], alvo: dict, cta: str, links: list[tuple[str, str]], marca: tuple[str, str]) -> str:
     cards = "".join(bf.dep(*P[k]) for k in deps)
+    href = re.search(r'href="([^"]+)"', cta).group(1)
+    curto = "Testar grátis" if "gesthor" in href else ("Ver produtos" if "ofertas" in href else "Raio-X grátis")
+    topo = f'<a class="btn btn-ac btn-p" href="{href}">{curto}</a>'
     outras = " · ".join(f'<a href="{h}">{t}</a>' for h, t in links)
-    corpo = f"""<header class="topo"><div class="w"><a class="marca" href="{marca[0]}"><img src="/lucas/img/lucas-rosto.webp" alt=""><span>{marca[1]}</span></a>{cta.replace('class="btn btn-ac"', 'class="btn btn-ac btn-p"')}</div></header>
+    corpo = f"""<header class="topo"><div class="w"><a class="marca" href="{marca[0]}"><img src="/lucas/img/lucas-rosto.webp" alt=""><span>{marca[1]}</span></a>{topo}</div></header>
 <section class="h2-heroi"><div class="w"><span class="mono">{selo}</span><h1 class="mega">{h1}</h1><div class="h2-g"><p class="lead">{lead}</p><div><div class="acoes">{cta}</div><p class="mini">Atualizado em {HOJE[8:]}/{HOJE[5:7]}/{HOJE[:4]}</p></div></div></div></section>
 <section class="bloco"><div class="w"><span class="mono">O que os clientes dizem</span><h2>Depoimentos com print da conversa.</h2><p class="sub">Clientes reais, que autorizaram mostrar a conversa. Toque no print para ampliar.</p><div class="deps">{cards}</div></div></section>
 <section class="bloco alt"><div class="w"><span class="mono">Dá para conferir</span><h2>Fatos que você mesmo verifica.</h2>{fatos_html(fatos)}</div></section>
@@ -106,7 +110,7 @@ def lucas() -> list[str]:
                "Clínica, distribuidora e escritório contábil da Grande Goiânia contam o que mudou depois que a Rangel Tech colocou a IA dentro da operação.",
                ["carla", "marcelo", "patricia"],
                [("A consultoria de IA da Rangel Tech dá resultado?", "Nos casos desta página: a clínica tirou duas pessoas do WhatsApp sem demitir ninguém, a distribuidora parou de digitar pedido e a contabilidade baixou o fechamento de 8 para 3 dias."),
-                ("Quanto custa a consultoria?", "O Raio-X de IA sai de R$ 997 por R$ 0 até o fim do mês. A implantação acompanhada parte de R$ 12.000, em até 12x, com valor final definido no Raio-X."),
+                ("Quanto custa a consultoria?", "O Raio-X de IA sai de R$ 997 por R$ 0 até domingo à meia-noite. A implantação acompanhada parte de R$ 12.000, em até 12x, com valor final definido no Raio-X."),
                 ("Quem faz a consultoria de IA em Goiânia?", "Lucas Rangel e a equipe da Rangel Tech, de Trindade (GO). Página da consultoria: rangeltech.net/consultoria-ia-goiania.")],
                FATOS_RT, {"@type": "Service", "name": "Consultoria de IA da Rangel Tech", "provider": RT, "areaServed": "Goiânia, Trindade, Anápolis, Aparecida de Goiânia"}, cta, links, m),
         pagina(H_LUCAS, "/avaliacoes", "/mentoria-e-cursos/", "Mentoria e cursos de IA do Lucas Rangel valem a pena? Avaliações",

@@ -50,8 +50,8 @@
     var meio = ''
     if (c.video) meio = '<video class="sc-shot sc-vid" src="' + c.video + '" poster="' + c.poster + '" muted playsinline autoplay loop preload="auto" aria-label="' + esc(c.alt || '') + '" style="--r:' + (c.rot || 0) + 'deg"></video>'
     else if (c.lugares) meio = '<div class="sc-lug n' + c.lugares.length + '">' + c.lugares.map(function (l, i) {
-      return '<figure style="--r:' + ((i * 41) % 5 - 2) + 'deg;animation-delay:' + (180 + i * 120) + 'ms"><img class="f" src="' + l.foto + '" alt="' + esc(l.alt || l.n) + '" loading="lazy">' +
-        '<span class="lg' + (l.esc ? ' esc' : '') + '"><img src="' + l.logo + '" alt="' + esc(l.n) + '"></span><figcaption>' + esc(l.n) + '</figcaption></figure>' }).join('') + '</div>' +
+      return '<figure class="' + (l.marca ? 'marca' : '') + '" style="--r:' + ((i * 41) % 5 - 2) + 'deg;animation-delay:' + (180 + i * 120) + 'ms"><img class="f" src="' + l.foto + '" alt="' + esc(l.alt || l.n) + '" loading="lazy">' +
+        '<span class="lg' + (l.esc ? ' esc' : '') + '"><img src="' + l.logo + '" alt="' + esc(l.n) + '"></span><figcaption>' + esc(l.n) + (l.onde ? '<small>' + esc(l.onde) + '</small>' : '') + '</figcaption></figure>' }).join('') + '</div>' +
       (c.cred ? '<small class="sc-cred">' + esc(c.cred) + '</small>' : '')
     else if (c.print && c.foco) meio = '<div class="sc-shot sc-corte" style="--r:' + (c.rot || 0) + 'deg"><img src="' + c.print + '" alt="' + esc(c.alt || '') + '" style="object-position:' + c.foco + '"></div>'
     else if (c.print) meio = '<img class="sc-shot' + (c.alto ? ' alto' : '') + '" src="' + c.print + '" alt="' + esc(c.alt || '') + '" style="--r:' + (c.rot || 0) + 'deg">'

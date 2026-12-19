@@ -1090,7 +1090,7 @@ def _checkouts_lucas() -> dict:  # noqa: C901
     cks = {
         "claude-code": {**lt, "nome": "Claude Code: do zero ao sistema no ar", "oferta": "38qa97p", "valor": 97.0, "preco": "R$ 97", "max_parcelas": 12,
                         "img": "/ofertas/img/lt-claude-0.webp", "voltar": "/ofertas/claude-code/", "itens": ["claude"],
-                        "nota": "Guia em PDF com 12 capítulos. Pix ou até 12x no cartão. Garantia de 7 dias.",
+                        "nota": "Guia completo com 12 capítulos. Pix ou até 12x no cartão. Garantia de 7 dias.",
                         "recebe": ["Instalação em 5 minutos (Windows, Mac ou Linux)", "A fórmula do pedido que a IA acerta de primeira",
                                    "Construir um sistema de verdade, do zero", "Publicar com o seu domínio", "Os 10 erros que todo iniciante comete"],
                         "bump": {"slug": "claude-code-prompts", "nome": "100 prompts que fazem o trabalho da sua equipe", "preco": "R$ 27", "de": "R$ 97",
@@ -1117,15 +1117,15 @@ def _checkouts_lucas() -> dict:  # noqa: C901
                            "depois": "Assim que o pagamento for aprovado, a nossa equipe chama no WhatsApp em até 1 dia útil para pegar os acessos e começar."},
         "kit-agentes": {**lt, "nome": "Kit 3 agentes de IA prontos", "oferta": "qbbutpw", "valor": 47.0, "preco": "R$ 47", "max_parcelas": 3,
                         "img": "/ofertas/img/lt-agentes-0.webp", "voltar": "/ofertas/agentes-prontos/", "itens": ["agentes3"],
-                        "nota": "PDF com acesso imediato. Garantia de 7 dias.",
+                        "nota": "Guia com acesso imediato. Garantia de 7 dias.",
                         "recebe": ["Atendente de WhatsApp", "Vendedor de follow-up", "Criador de conteúdo"], "depois": LUCAS_DEPOIS},
         "pack-agentes": {**lt, "nome": "Pack 9 agentes de IA prontos", "oferta": "34dshbp", "valor": 197.0, "preco": "R$ 197", "max_parcelas": 12,
                          "img": "/ofertas/img/lt-agentes-0.webp", "voltar": "/ofertas/agentes-prontos/", "itens": ["agentes9"],
-                         "nota": "PDF com acesso imediato. Garantia de 7 dias.", "recebe": ["Os 9 agentes que fazem o trabalho do dia a dia", "Instruções para colar no Claude, ChatGPT ou Gemini", "Acesso imediato no e-mail"],
+                         "nota": "Guia com acesso imediato. Garantia de 7 dias.", "recebe": ["Os 9 agentes que fazem o trabalho do dia a dia", "Instruções para colar no Claude, ChatGPT ou Gemini", "Acesso imediato no e-mail"],
                          "depois": LUCAS_DEPOIS},
         "prompts": {**lt, "nome": "100 prompts que fazem o trabalho da sua equipe", "oferta": "7hs2rmx", "valor": 27.0, "preco": "R$ 27", "max_parcelas": 3,
                     "img": "/ofertas/img/lt-prompts-0.webp", "voltar": "/ofertas/prompts/", "itens": ["prompts"],
-                    "nota": "PDF com acesso imediato. Garantia de 7 dias.", "recebe": ["100 prompts em 10 áreas", "Quando usar cada um", "Funciona na versão grátis do ChatGPT e do Claude"],
+                    "nota": "Guia com acesso imediato. Garantia de 7 dias.", "recebe": ["100 prompts em 10 áreas", "Quando usar cada um", "Funciona na versão grátis do ChatGPT e do Claude"],
                     "depois": LUCAS_DEPOIS},
     }
     cks["claude-code"]["pos"] = "pack-agentes"
@@ -1272,7 +1272,7 @@ if __name__ == "__main__":
         if _c.get("oculto"):
             continue
         pagina(f"/checkout/{_slug}/", f"Comprar {_c['nome']} | Rangel Tech", f"Finalize a compra do {_c['nome']}.", checkout(_slug, _c),
-               cabeca='\n<meta name="robots" content="noindex">', scripts='\n<script src="https://cakto-sdk.pages.dev/cakto-sdk.min.js" defer></script>\n<script src="/assets/rastro.js?v=1" defer></script>\n<script src="/assets/checkout.js?v=4" defer></script>\n<script src="/assets/saida.js?v=2" defer></script>')
+               cabeca='\n<meta name="robots" content="noindex">', scripts='\n<script src="https://cakto-sdk.pages.dev/cakto-sdk.min.js" defer></script>\n<script src="/assets/rastro.js?v=1" defer></script>\n<script src="/assets/checkout.js?v=4" defer></script>\n<script src="/assets/saida.js?v=4" defer></script>')
     pagina("/segmentos/", "Sistemas com IA por segmento | Rangel Tech", "Sistemas e IA para varejo, restaurante e delivery, serviços, distribuição, educação e saúde: caixa, nota fiscal, atendimento e relatórios no mesmo lugar.", segmentos)
     pagina("/empresa/", "A empresa | Rangel Tech, software e IA em Goiânia", "Missão, valores, liderança e dados institucionais da Rangel Tech, empresa de software, dados e inteligência artificial fundada por Lucas Rangel em Goiânia, GO.", empresa)
     pagina("/contato/", "Contato | Rangel Tech", "Fale com a Rangel Tech pelo WhatsApp ou e-mail: sistemas com IA, implantação de IA na empresa, software sob medida e dados. Resposta no mesmo dia útil.", contato)
