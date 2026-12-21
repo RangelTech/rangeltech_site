@@ -20,7 +20,7 @@ PRO_CAKTO = json.loads((Path(__file__).resolve().parent / "dados" / "pro_cakto.j
 WA = "https://wa.me/5562999671998"
 DEPOIS = "Assim que o pagamento for aprovado, o acesso chega no seu e-mail e aparece aqui nesta tela."
 TIPO = {"carreira": "Guia em PDF", "fonte": "Código-fonte + guia"}
-CSS_V = "8"
+CSS_V = "9"
 IMG_V = "3"  # troca quando as fotos mudam (o navegador guarda a imagem antiga)
 JUROS = {12: 23.94, 3: 10.99}  # % que a Cakto soma no cartão (GET /api/checkout/<slug>, 21/12/2026): a parcela da loja é a que o cliente paga
 TIPO_CURTO = {"carreira": "Guia", "fonte": "Código-fonte"}
@@ -134,7 +134,7 @@ def doc(titulo: str, desc: str, corpo: str, rota: str, og: str = "", ld: dict | 
 </head><body class="{corpo_cls}">
 <header class="topo"><div class="w topo-in"><a class="marca" href="/loja/"><span class="marca-av" aria-hidden="true"></span><span class="marca-p">Rangel Tech</span><span class="marca-s">Loja</span></a>
 <nav><a href="/loja/#pro">Rangel Tech Pro</a><a href="/loja/#kits">Kits</a><a href="/loja/#sistemas">Código-fonte</a><a href="/loja/#comigo">Fazer comigo</a>
-<a class="topo-zap" href="{WA}?text={e('Olá! Tenho uma dúvida sobre os produtos da loja.')}" target="_blank" rel="noopener">{ic('msg', 'i i-s')}Dúvidas</a></nav></div></header>
+<a class="topo-ent" href="https://user.rangeltech.net/login" aria-label="Área do cliente" title="Área do cliente"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a><a class="topo-zap" href="{WA}?text={e('Olá! Tenho uma dúvida sobre os produtos da loja.')}" target="_blank" rel="noopener">{ic('msg', 'i i-s')}Dúvidas</a></nav></div></header>
 <main>{corpo}</main>
 <footer class="rodape"><div class="w">
 <p><b>Rangel Tech</b> · Rangel Technologia e Informação Ltda · CNPJ 65.505.647/0001-10</p>

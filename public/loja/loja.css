@@ -217,7 +217,7 @@ h3{font-size:18px;line-height:1.35;letter-spacing:-.015em;margin:0 0 8px;font-we
   .heroi-in{grid-template-columns:1fr}.mosaico{max-width:560px;transform:none;margin-top:8px}}
 @media (max-width:640px){
   .grade{grid-template-columns:1fr}.duas,.previas,.evid,.evid-fotos{grid-template-columns:1fr}.evid-n{padding:0 8px 8px}
-  .topo nav a:not(.topo-zap){display:none}.heroi{padding:40px 0 24px}.colecao-c{padding:24px}
+  .topo nav a:not(.topo-zap):not(.topo-ent){display:none}.heroi{padding:40px 0 24px}.colecao-c{padding:24px}
   .secao{padding-top:48px}.item-kit{grid-template-columns:112px 1fr;gap:12px}
   .mosaico a:nth-child(2),.mosaico a:nth-child(4){transform:none}
 }
@@ -249,3 +249,6 @@ h3{font-size:18px;line-height:1.35;letter-spacing:-.015em;margin:0 0 8px;font-we
 .pare-c{font-size:17px;line-height:1.5;color:#e6e2dc;margin:0}.pare-c b{color:#F2D27A}
 .pare-ja{margin:14px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);font-size:15px;color:var(--tx2)}
 @media(max-width:560px){.pare{padding:28px 20px}}
+
+.topo nav .topo-ent{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;border:1px solid var(--bd);color:var(--tx3,var(--tx2));opacity:.55;transition:opacity .2s,color .2s}
+.topo nav .topo-ent:hover{opacity:1;color:var(--ouro3,#f0b43c)}
