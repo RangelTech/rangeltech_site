@@ -196,6 +196,48 @@ a{color:inherit}
 .imp-h.com-n{font-size:clamp(18px,4.9vw,22px);line-height:1.25;font-weight:700;margin-top:6px}
 .imp-p{font-size:14px;line-height:1.45;color:var(--tx2);margin:0 0 12px}
 .imp-p a{color:var(--tx3);white-space:nowrap}
+.imp-dado{margin:4px 0 14px;padding:14px 14px 12px;border-radius:16px;background:linear-gradient(180deg,rgba(224,168,74,.11),rgba(224,168,74,.035));border:1px solid rgba(224,168,74,.34);animation:sobe .45s .05s cubic-bezier(.2,.7,.2,1) both}
+.imp-dado>span{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--ouro2);margin-bottom:5px}
+.imp-dado>h3{font-size:17.5px;line-height:1.3;font-weight:720;color:#fff;margin:0 0 12px;text-wrap:balance}
+.imp-dado>p{font-size:14.5px;line-height:1.48;color:#d6d3cc;margin:12px 0 0}
+.imp-dado>p b{color:#fff}
+.imp-dado .imp-f{font-size:12.5px;color:var(--tx3);margin:10px 0 0;padding-top:9px;border-top:1px solid rgba(224,168,74,.18)}
+.imp-dado .imp-f a{color:var(--ouro2);font-weight:650;white-space:nowrap}
+.vis{margin:0;animation:sobe .45s .1s cubic-bezier(.2,.7,.2,1) both}
+.vis-t{font-size:13px;color:var(--tx2);margin-bottom:12px}
+.barras{background:rgba(0,0,0,.25);border:1px solid var(--borda);border-radius:14px;padding:14px}
+.bar{display:grid;grid-template-columns:1fr auto;gap:6px 10px;margin-bottom:12px;font-size:14px;color:var(--tx2)}
+.bar:last-child{margin-bottom:0}
+.bar .trilho{grid-column:1/3;grid-row:2;height:14px;background:var(--s2);border-radius:9px;overflow:hidden}
+.bar .trilho i{display:block;height:100%;border-radius:9px;background:#77727f;transform-origin:left;animation:cresce .9s cubic-bezier(.2,.7,.2,1) both}
+.bar b{font:700 15px 'Geist Mono',monospace;color:var(--tx)}
+.bar.eu span{color:var(--tx);font-weight:650}
+.bar.eu .trilho i{background:linear-gradient(90deg,#D89A37,#F2D27A);box-shadow:0 0 18px rgba(224,168,74,.45)}
+.bar.eu b{color:var(--ouro2)}
+@keyframes cresce{from{transform:scaleX(0)}}
+.medidor{position:relative;display:grid;justify-items:center;text-align:center;background:radial-gradient(circle at 50% 40%,rgba(224,168,74,.12),transparent 65%);padding:2px 0}
+.medidor svg{width:132px;height:132px;transform:rotate(-90deg)}
+.medidor circle{fill:none;stroke-width:10}
+.m-fundo{stroke:var(--s2)}
+.m-arco{stroke:var(--ouro);stroke-linecap:round;filter:drop-shadow(0 0 8px rgba(224,168,74,.5));animation:arco 1.2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes arco{from{stroke-dashoffset:var(--c)}}
+.m-num{position:absolute;top:2px;height:132px;display:grid;place-items:center}
+.m-num b{font:800 40px Geist;letter-spacing:-.03em;color:var(--ouro2)}
+.medidor p{font-size:14px;color:var(--tx2);max-width:300px;margin-top:6px}
+.contador{text-align:center;padding:18px 12px;background:linear-gradient(180deg,#1b1812,#141310);border:1px solid rgba(224,168,74,.3);border-radius:14px}
+.contador b{display:block;font:820 clamp(48px,14vw,68px) Geist;letter-spacing:-.035em;color:var(--ouro2);line-height:1;text-shadow:0 0 30px rgba(224,168,74,.35)}
+.contador p{font-size:14px;color:var(--tx2);margin-top:8px}
+.manchete{background:#F4F1EA;color:#16151a;border-radius:14px;padding:14px 16px 16px;box-shadow:0 16px 40px -20px rgba(0,0,0,.8)}
+.mc-topo{display:flex;justify-content:space-between;font:700 11.5px 'Geist Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#a3261b;border-bottom:1px solid #d9d3c7;padding-bottom:8px;margin-bottom:10px}
+.manchete h3{font:700 18px/1.25 Georgia,'Times New Roman',serif;letter-spacing:-.01em}
+.manchete p{font-size:13.5px;color:#57534b;margin-top:6px;line-height:1.45}
+.mc-barras{display:flex;gap:22px;align-items:flex-end;height:104px;margin-top:12px;padding:0 6px}
+.mc-barras div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.mc-barras i{display:block;width:100%;max-width:70px;min-height:8px;background:#b9b2a4;border-radius:6px 6px 2px 2px;transform-origin:bottom;animation:sobeBarra 1s .2s cubic-bezier(.2,.7,.2,1) both;order:2;flex:none}
+.mc-barras .eu i{background:#c8861f}
+.mc-barras b{font:800 18px Geist;order:1}
+.mc-barras span{font-size:12.5px;color:#57534b;order:3;text-align:center}
+@keyframes sobeBarra{from{transform:scaleY(0)}}
 .imp-eu{padding:12px 14px;border-radius:16px 16px 0 0;background:linear-gradient(180deg,rgba(52,211,153,.15),rgba(52,211,153,.06));border:1px solid rgba(52,211,153,.36);border-bottom:0}
 .imp-eu>span{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;color:#34D399;margin-bottom:4px}
 .imp-eu p{font-size:16px;line-height:1.38;font-weight:600;color:#fff;margin:0}

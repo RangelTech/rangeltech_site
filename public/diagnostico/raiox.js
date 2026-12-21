@@ -300,13 +300,80 @@
   // ------------------------------------------------------------------ tela de resposta (spec 111 §23.2): UMA tela de celular.
   // número/título da pessoa → uma linha do porquê → como eu resolvo → prova grande do que já existe → guia em PDF (o conteúdo longo) → botão
   var FONTES = {
-    sebrae: { n: 'Sebrae, 2026', u: 'https://agenciasebrae.com.br/dados/pequenos-negocios-do-brasil-usam-mais-ia-que-os-norte-americanos-aponta-sebrae/' },
-    fgv: { n: 'Sebrae e FGV IBRE, 2025', u: 'https://blogdoibre.fgv.br/posts/uso-de-ia-nos-negocios-no-brasil-0' },
-    ibge: { n: 'IBGE, PINTEC 2025', u: 'https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-noticias/noticias/44551-de-2022-a-2024-percentual-de-empresas-industriais-utilizando-inteligencia-artificial-subiu-de-16-9-para-41-9' },
-    hbr: { n: 'Harvard Business Review', u: 'https://hbr.org/2011/03/the-short-life-of-online-sales-leads' },
-    mck: { n: 'McKinsey, 2026', u: 'https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai' },
-    pwc: { n: 'PwC, 2025', u: 'https://www.pwc.com/gx/en/news-room/press-releases/2025/ai-linked-to-a-fourfold-increase-in-productivity-growth.html' },
-    ms: { n: 'Microsoft e LinkedIn, 2024', u: 'https://blogs.microsoft.com/blog/2024/05/08/microsoft-and-linkedin-release-the-2024-work-trend-index-on-the-state-of-ai-at-work/' }
+    sebrae: { n: 'Sebrae, Transformação Digital nos Pequenos Negócios', d: '17/08/2026', u: 'https://agenciasebrae.com.br/dados/pequenos-negocios-do-brasil-usam-mais-ia-que-os-norte-americanos-aponta-sebrae/' },
+    fgv: { n: 'Sebrae e FGV IBRE, Uso de IA nos negócios', d: '27/11/2025', u: 'https://blogdoibre.fgv.br/posts/uso-de-ia-nos-negocios-no-brasil-0' },
+    ibge: { n: 'IBGE, PINTEC Semestral', d: '24/09/2025', u: 'https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-noticias/noticias/44551-de-2022-a-2024-percentual-de-empresas-industriais-utilizando-inteligencia-artificial-subiu-de-16-9-para-41-9' },
+    ibgeDemo: { n: 'IBGE, Demografia das Empresas', d: '17/10/2019', u: 'https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/25739-seis-em-cada-dez-empresas-abertas-em-2012-encerraram-atividades-em-cinco-anos' },
+    hbr: { n: 'Harvard Business Review, The Short Life of Online Sales Leads', d: 'março de 2011', u: 'https://hbr.org/2011/03/the-short-life-of-online-sales-leads' },
+    mck: { n: 'McKinsey, The State of AI in 2026', d: 'agosto de 2026', u: 'https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai' },
+    pwc: { n: 'PwC, Global AI Jobs Barometer', d: 'junho de 2025', u: 'https://www.pwc.com/gx/en/news-room/press-releases/2025/ai-linked-to-a-fourfold-increase-in-productivity-growth.html' },
+    ms: { n: 'Microsoft e LinkedIn, Work Trend Index', d: '08/05/2024', u: 'https://blogs.microsoft.com/blog/2024/05/08/microsoft-and-linkedin-release-the-2024-work-trend-index-on-the-state-of-ai-at-work/' }
+  }
+  // o que os dados mostram (mesmo peso de tela que o "como eu resolvo"): gráfico, explicação e fonte clara
+  var DADO = {
+    br_eua: { k: 'O QUE OS DADOS MOSTRAM', h: 'Pequeno negócio brasileiro usa mais IA que o americano.', f: 'sebrae',
+      vis: { t: 'barras', tit: 'Pequenos negócios que usaram IA nas últimas 2 semanas', itens: [['Brasil', 52, 1], ['Estados Unidos', 21]] },
+      p: 'O Sebrae ouviu milhares de donos: <b>52% usaram IA</b> nas duas semanas antes da pesquisa. Nos Estados Unidos, só <b>21%</b>. Quem organiza isso primeiro fica com o cliente de quem demorar.' },
+    demanda: { k: 'O MERCADO ESTÁ COMPRANDO', h: '6 em cada 10 donos de pequeno negócio vão investir em IA nos próximos meses.', f: 'sebrae',
+      vis: { t: 'medidor', v: 60, rot: 'pretendem adotar ou ampliar IA no próximo semestre' },
+      p: 'Padaria, clínica, oficina, loja, escritório: <b>todo mundo quer</b>, e quase ninguém sabe fazer funcionar. Quem entrega IA que resolve <b>não precisa caçar cliente</b>.' },
+    hbr: { k: 'NOTÍCIA', h: 'Responder em até 1 hora dá quase 7 vezes mais chance de fechar.', f: 'hbr',
+      vis: { t: 'manchete', veic: 'Harvard Business Review', tit: 'The Short Life of Online Sales Leads', res: 'Estudo com 1,25 milhão de contatos de clientes em 42 empresas.', barras: [['Em até 1 hora', 7, 1], ['Depois de 1 hora', 1]], x: 1 },
+      p: 'Comparado com quem responde uma hora depois. Contra quem demora um dia, a diferença passa de <b>60 vezes</b>. No WhatsApp é igual: cliente que espera <b>vai no concorrente</b>.' },
+    hbr60: { k: 'O QUE OS DADOS MOSTRAM', h: 'Responder no mesmo dia vale 60 vezes mais do que responder amanhã.', f: 'hbr',
+      vis: { t: 'contador', v: '60×', rot: 'mais chance de fechar respondendo em até 1 hora do que depois de 24 horas' },
+      p: 'A Harvard Business Review analisou <b>1,25 milhão de contatos</b> de clientes. Orçamento mandado na sexta e cobrado na terça já é <b>cliente perdido</b>.' },
+    ind: { k: 'NOTÍCIA', h: 'O uso de IA mais que dobrou na indústria em dois anos.', f: 'ibge',
+      vis: { t: 'manchete', veic: 'Agência IBGE Notícias', tit: 'De 2022 a 2024, percentual de empresas industriais utilizando inteligência artificial subiu de 16,9% para 41,9%', barras: [['2022', 16.9], ['2024', 41.9, 1]] },
+      p: 'Foi a tecnologia que mais cresceu na pesquisa do IBGE. E onde ela mais entra é na <b>administração, compras e venda</b>, não só na fábrica.' },
+    mck: { k: 'O QUE OS DADOS MOSTRAM', h: 'Quase toda empresa usa IA. Menos da metade fez ela render na empresa inteira.', f: 'mck',
+      vis: { t: 'medidor', v: 44, rot: 'das empresas levaram a IA para a operação inteira' },
+      p: 'A McKinsey ouviu empresas do mundo todo: quase <b>9 em cada 10</b> já usam IA em alguma área. A maioria ainda está no teste. O que falta é <b>alguém que leve a IA para a operação</b>.' },
+    ms: { k: 'O QUE OS DADOS MOSTRAM', h: '3 em cada 4 profissionais usam IA no trabalho. Só 39% aprenderam com a empresa.', f: 'ms',
+      vis: { t: 'barras', tit: 'Profissionais em 31 países', itens: [['Usam IA no trabalho', 75], ['Levam a própria ferramenta', 78], ['Foram treinados pela empresa', 39, 1]] },
+      p: '<b>Quase todo mundo está improvisando</b>, do jeito que dá. Quem aprende do jeito certo e mostra resultado <b>vira a referência do time</b>.' },
+    pwc: { k: 'O QUE OS DADOS MOSTRAM', h: 'Quem sabe usar IA ganha 56% a mais no mesmo cargo.', f: 'pwc',
+      vis: { t: 'barras', tit: 'Diferença de salário para quem tem habilidade com IA', itens: [['Um ano antes', 25], ['Agora', 56, 1]], pct: '+' },
+      p: 'A PwC analisou quase <b>1 bilhão de vagas</b> em seis continentes. Em todos os setores a empresa paga mais para quem sabe usar IA, e <b>a diferença está subindo rápido</b>.' },
+    fecha: { k: 'NOTÍCIA', h: '6 em cada 10 empresas fecham antes de completar 5 anos.', f: 'ibgeDemo',
+      vis: { t: 'manchete', veic: 'Agência IBGE Notícias', tit: 'Seis em cada dez empresas abertas em 2012 encerraram atividades em cinco anos', barras: [['Fecharam', 60, 1], ['Continuaram', 40]] },
+      p: 'A empresa que fica é a que <b>enxerga o próprio dinheiro</b>: sabe o que vende, o que sobra e onde vaza. A IA mostra o vazamento <b>antes de virar prejuízo</b>.' }
+  }
+  function dadoPorte(fx) {
+    var i = { ate20k: 2, ate50k: 1, ate200k: 1, ate1m: 0, '1mmais': 0 }[fx]
+    if (i == null) return null
+    var itens = [['Médias e grandes', 63], ['Micro e pequenas', 46], ['MEI', 42]]
+    itens[i] = itens[i].concat([1])
+    return { k: 'O QUE OS DADOS MOSTRAM', h: itens[i][1] + '% das empresas do seu porte já usam IA generativa.', f: 'fgv', id: 'porte',
+      vis: { t: 'barras', tit: 'Empresas que usam IA generativa, por porte', itens: itens },
+      p: 'Pesquisa do Sebrae com a FGV: <b>quanto maior a empresa, mais ela usa</b>. Mas usar não é ganhar dinheiro: a diferença está em usar <b>onde o dinheiro escapa hoje</b>.' }
+  }
+  var dadoVistos = {}
+  function escolheDado(x) {
+    var l = (x.d || []).concat(['mck', 'pwc', 'demanda', 'br_eua', 'ms', 'fecha', 'hbr60', 'hbr', 'ind'])
+    for (var i = 0; i < l.length; i++) {
+      var d = typeof l[i] === 'string' ? DADO[l[i]] : l[i], id = typeof l[i] === 'string' ? l[i] : l[i].id
+      if (d && !dadoVistos[id]) { dadoVistos[id] = 1; return d }
+    }
+    return DADO[l[0]] || DADO.mck
+  }
+  function visHtml(v) {
+    if (!v) return ''
+    if (v.t === 'barras') {
+      return '<div class="vis barras"><p class="vis-t">' + esc(v.tit) + '</p>' + v.itens.map(function (it, i) {
+        return '<div class="bar' + (it[2] ? ' eu' : '') + '"><span>' + esc(it[0]) + '</span><div class="trilho"><i style="width:' + Math.min(100, it[1]) + '%;animation-delay:' + (150 + i * 180) + 'ms"></i></div><b>' + (v.pct || '') + String(it[1]).replace('.', ',') + '%</b></div>' }).join('') + '</div>' }
+    if (v.t === 'medidor') { var c = 2 * Math.PI * 52, off = c * (1 - v.v / 100)
+      return '<div class="vis medidor"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="m-fundo"/><circle cx="60" cy="60" r="52" class="m-arco" style="stroke-dasharray:' + c.toFixed(1) + ';--c:' + c.toFixed(1) + ';stroke-dashoffset:' + off.toFixed(1) + '"/></svg><div class="m-num"><b>' + v.v + '%</b></div><p>' + esc(v.rot) + '</p></div>' }
+    if (v.t === 'contador') return '<div class="vis contador"><b>' + esc(v.v) + '</b><p>' + esc(v.rot) + '</p></div>'
+    if (v.t === 'manchete') { var bm = v.barras ? Math.max.apply(null, v.barras.map(function (b) { return b[1] })) : 1
+      return '<div class="vis manchete"><div class="mc-topo"><span>' + esc(v.veic) + '</span></div><h3>' + esc(v.tit) + '</h3>' + (v.res ? '<p>' + esc(v.res) + '</p>' : '') +
+        (v.barras ? '<div class="mc-barras">' + v.barras.map(function (b) { return '<div class="' + (b[2] ? 'eu' : '') + '"><i style="height:' + Math.max(6, Math.round(b[1] / bm * 70)) + '%"></i><b>' + (v.x ? String(b[1]) + '×' : String(b[1]).replace('.', ',') + '%') + '</b><span>' + b[0] + '</span></div>' }).join('') + '</div>' : '') + '</div>' }
+    return ''
+  }
+  function dadoHtml(d) {
+    var f = FONTES[d.f]
+    return '<section class="imp-dado"><span>' + esc(d.k) + '</span><h3>' + esc(d.h) + '</h3>' + visHtml(d.vis) + '<p>' + d.p + '</p>' +
+      (f ? '<p class="imp-f">Fonte: ' + esc(f.n) + ', ' + esc(f.d) + '. <a href="' + f.u + '" target="_blank" rel="noopener">Ver a fonte</a></p>' : '') + '</section>'
   }
   // guia de cada tela: é nele que fica o conteúdo longo
   var EST = '/lucas/estudos/', MAT = '/lucas/materiais/'
@@ -480,6 +547,27 @@
     return null
   }
 
+  // qual dado mostrar em cada resposta (ordem de preferência; não repete no mesmo Raio-X)
+  function dadoDe(p, vals) {
+    var v = vals[0], k = p.chave, has = function (x) { return vals.indexOf(x) >= 0 }
+    if (k === 'perfil') return [{ dono: 'br_eua', gestor: 'mck', func: 'ms', ganhar: 'demanda' }[v]]
+    if (k === 'ramo') return { comercio: ['br_eua'], food: ['hbr'], servico: ['hbr'], oficina: ['hbr60', 'hbr'], industria: ['ind'], outro: ['mck'] }[v]
+    if (k === 'fatura' || k === 'fatura_empresa') return [dadoPorte(v) || 'mck', 'mck']
+    if (k === 'folha') return ['mck', 'ms']
+    if (k === 'investe') return R.perfil === 'A' ? ['fecha', 'mck', 'br_eua'] : ['pwc', 'demanda', 'ms']
+    if (k === 'dores') return has('atendimento') || has('vendas') || has('prospeccao') ? ['hbr', 'hbr60', 'fecha'] : ['fecha', 'mck']
+    if (k === 'perda') return ['fecha', 'hbr60', 'mck']
+    if (k === 'objetivo') return [{ empresa: 'mck', cargo: 'pwc', fora: 'demanda' }[v], 'ms']
+    if (k === 'area') return v === 'vendas' || v === 'atendimento' ? ['hbr', 'hbr60'] : v === 'ti' ? ['mck', 'pwc'] : ['pwc', 'ms']
+    if (k === 'dev') return v === 'sim' ? ['mck', 'pwc'] : ['pwc', 'ms']
+    if (k === 'trava') return ['mck', 'pwc', 'demanda']
+    if (k === 'hoje') return [{ clt: 'pwc', autonomo: 'demanda', dev: 'pwc', negocio: 'br_eua' }[v], 'demanda']
+    if (k === 'quer') return [{ aprender: 'ms', producao: 'mck', softwarehouse: 'demanda', produto: 'demanda' }[v], 'br_eua']
+    if (k === 'usa_ia') return ['ms', 'pwc']
+    if (k === 'prazo') return ['demanda', 'pwc', 'br_eua']
+    return []
+  }
+
   var pvVistas = {}, ultPv = ''
   function escolhePv(x) {
     var l = (x.pv || []).concat(['numeros', 'rafael', 'cameras'])
@@ -506,14 +594,16 @@
   }
   function feedback(base, f, daIA, vals) {
     var p = atual, x = resposta(p, vals || []) || { h: base.replace(/<[^>]+>/g, ''), eu: 'No resultado eu mostro como isso entra no seu plano.', pv: ['numeros'], g: 'processos' }
-    var c = contagem(), ultimo = !proxima(), fonte = x.f ? FONTES[x.f] : null, g = GUIAS[x.g || 'processos'], pv = escolhePv(x), chip = x.chip || f.chip
+    x.d = x.d || dadoDe(p, vals || [])
+    var c = contagem(), ultimo = !proxima(), dado = escolheDado(x), g = GUIAS[x.g || 'processos'], pv = escolhePv(x), chip = x.chip || f.chip
     setTimeout(function () {
       mostra('<div class="meta"><span>' + c.feitas + ' de ' + c.total + ' respondidas</span>' + seloHtml() + '</div>' +
         '<div class="imp' + (x.l ? ' cheia' : '') + '">' + (daIA ? '<div class="fb" id="fb"><div class="av p"></div><div class="bal">' + base + '</div></div>' : perfilHtml()) +
         (chip ? '<span class="imp-k">' + esc(chip) + '</span>' : '') +
         (x.n ? '<div class="imp-n"' + (typeof x.n === 'number' ? ' data-brl="' + Math.round(x.n / 10) * 10 + '"' : '') + '>' + (typeof x.n === 'number' ? brl(x.n) : esc(x.n)) + '</div>' : '') +
         '<h2 class="imp-h' + (x.n ? ' com-n' : '') + '">' + esc(x.h) + '</h2>' +
-        (x.p ? '<p class="imp-p">' + esc(x.p) + (fonte ? ' <a href="' + fonte.u + '" target="_blank" rel="noopener">' + esc(fonte.n) + '</a>' : '') + '</p>' : '') +
+        (x.p && !x.f ? '<p class="imp-p">' + esc(x.p) + '</p>' : '') +
+        dadoHtml(dado) +
         '<div class="imp-eu"><span>COMO EU RESOLVO</span>' + (x.eu ? '<p>' + esc(x.eu) + '</p>' : '') +
         (x.l ? '<ul>' + x.l.slice(0, 3).map(function (l) { return '<li><b>' + esc(CURTO[l.d]) + '</b><em>' + brl(l.v) + '</em><small>' + esc(FECHO[l.d][0]) + '</small></li>' }).join('') + (x.l.length > 3 ? '<li class="mais">e mais ' + (x.l.length - 3) + ', no seu resultado</li>' : '') + '</ul>' : '') + '</div>' +
         provaHtml(pv) +
