@@ -51,13 +51,13 @@
     if (c.video) meio = '<video class="sc-shot sc-vid" src="' + c.video + '" poster="' + c.poster + '" muted playsinline autoplay loop preload="auto" aria-label="' + esc(c.alt || '') + '" style="--r:' + (c.rot || 0) + 'deg"></video>'
     else if (c.lugares) meio = '<div class="sc-lug n' + c.lugares.length + '">' + c.lugares.map(function (l, i) {
       return '<figure class="' + (l.marca ? 'marca' : '') + '" style="--r:' + ((i * 41) % 5 - 2) + 'deg;animation-delay:' + (180 + i * 120) + 'ms"><img class="f" src="' + l.foto + '" alt="' + esc(l.alt || l.n) + '" loading="lazy">' +
-        '<span class="lg' + (l.esc ? ' esc' : '') + '"><img src="' + l.logo + '" alt="' + esc(l.n) + '"></span><figcaption>' + esc(l.n) + (l.onde ? '<small>' + esc(l.onde) + '</small>' : '') + '</figcaption></figure>' }).join('') + '</div>' +
-      (c.cred ? '<small class="sc-cred">' + esc(c.cred) + '</small>' : '')
+        '<span class="lg' + (l.esc ? ' esc' : '') + '"><img src="' + l.logo + '" alt="' + esc(l.n) + '"></span><figcaption>' + esc(l.n) + (l.onde ? '<small>' + esc(l.onde) + '</small>' : '') + '</figcaption></figure>' }).join('') + '</div>'
     else if (c.print && c.foco) meio = '<div class="sc-shot sc-corte" style="--r:' + (c.rot || 0) + 'deg"><img src="' + c.print + '" alt="' + esc(c.alt || '') + '" style="object-position:' + c.foco + '"></div>'
     else if (c.print) meio = '<img class="sc-shot' + (c.alto ? ' alto' : '') + '" src="' + c.print + '" alt="' + esc(c.alt || '') + '" style="--r:' + (c.rot || 0) + 'deg">'
     else if (c.logos) meio = '<div class="sc-adesivos">' + c.logos.map(function (l, i) {
       return '<span class="' + (l.esc ? 'esc' : '') + '" style="--r:' + ((i * 37) % 7 - 3) + 'deg;animation-delay:' + (200 + i * 55) + 'ms"><img src="' + l.src + '" alt="' + esc(l.n) + '"></span>' }).join('') + '</div>'
     else if (c.mapa) meio = '<img class="sc-mp" src="' + c.mapa + '" alt="Mapa do Brasil com mentorados e empresas atendidas"><div class="sc-leg"><span><i class="m"></i>mentorados</span><span><i class="e"></i>empresas</span></div>'
+    if (c.cred) meio += '<small class="sc-cred">' + esc(c.cred) + '</small>'
     var tx = '<div class="sc-tx">' + (c.tx || []).map(function (l) {
       return '<span class="x-' + l[0] + '"' + d() + '><span>' + esc(l[1]) + '</span></span>' }).join('') +
       (c.local ? '<span class="sc-local"' + d() + '>' + PIN + esc(c.local) + '</span>' : '') + '</div>'

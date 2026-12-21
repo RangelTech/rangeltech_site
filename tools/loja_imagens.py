@@ -1,24 +1,31 @@
-"""Imagens da prateleira /loja (spec 112 §6), tiradas dos PDFs reais dos guias (fora deste repositório).
+"""Imagens da prateleira /loja (spec 112 §6).
 
-Para cada produto: <slug>.webp (1200x750, capa + sumário em leque, usada no card e no checkout), <slug>-capa.webp e
-<slug>-p1/p2.webp (as duas páginas com mais diagramas, para o "veja por dentro"). Kits e Coleção: capas em leque.
-Rodar no PC do Lucas (lê Desktop/projetos/Mega_Operacao/Esteira_Produtos) e commitar o resultado em public/loja/img.
+- python loja_imagens.py --fotos: <slug>.webp (1200x800) de cada item da loja a partir das fotos geradas
+  (specs/112_produtos/loja_fotos/<slug>.png, gerador specs/112_produtos/tools/fotos_loja.py). Card, página e checkout.
+- python loja_imagens.py --evidencias: evid-cam-* (print do painel, fotos de evento e clipes do sistema de câmeras rodando),
+  de specs/112_produtos/evidencias/visao-cameras (gerador tools/evidencia_cameras.py). Loja e story do funil.
+- python loja_imagens.py: tira dos PDFs reais dos guias <slug>-capa.webp (criativos) e <slug>-p1/p2.webp (as duas
+  páginas com mais diagramas, para o "Por dentro do guia"). Desde 21/12/2026 o <slug>.webp não sai mais do PDF.
+Rodar no PC do Lucas (lê Desktop/projetos/Mega_Operacao e new_ragente/specs) e commitar o resultado em public/loja/img.
 """
 from __future__ import annotations
 
 import io
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
 import fitz
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import loja_dados as L  # noqa: E402
 
 ORIGEM = Path.home() / "Desktop" / "projetos" / "Mega_Operacao" / "Esteira_Produtos"
+FOTOS = Path.home() / "Desktop" / "new_ragente" / "specs" / "112_produtos" / "loja_fotos"
+EVID = Path.home() / "Desktop" / "new_ragente" / "specs" / "112_produtos" / "evidencias" / "visao-cameras"
 SAIDA = Path(__file__).resolve().parent.parent / "public" / "loja" / "img"
-W, H = 1200, 750
 
 
 def pdf_de(slug: str) -> Path:
@@ -31,26 +38,6 @@ def pagina(doc, i: int, alt: int) -> Image.Image:
     pix = pg.get_pixmap(matrix=fitz.Matrix(zoom * 1.0, zoom * 1.0), alpha=False)
     return Image.open(io.BytesIO(pix.tobytes("png"))).convert("RGB")
 
-
-def fundo() -> Image.Image:
-    img = Image.new("RGB", (W, H), (244, 244, 245))
-    luz = Image.new("L", (W, H), 0)
-    ImageDraw.Draw(luz).ellipse((W * 0.15, -H * 0.4, W * 1.05, H * 1.1), fill=255)
-    luz = luz.filter(ImageFilter.GaussianBlur(160))
-    quente = Image.new("RGB", (W, H), (250, 240, 222))
-    return Image.composite(quente, img, luz)
-
-
-def colar(base: Image.Image, pg: Image.Image, x: int, y: int, ang: float = 0) -> None:
-    pg = pg.convert("RGBA")
-    if ang:
-        pg = pg.rotate(ang, expand=True, resample=Image.BICUBIC)
-    sombra = Image.new("RGBA", (pg.width + 80, pg.height + 80), (0, 0, 0, 0))
-    m = pg.split()[3].point(lambda a: 90 if a else 0)
-    sombra.paste((9, 9, 11, 255), (40, 52), m)
-    sombra = sombra.filter(ImageFilter.GaussianBlur(22))
-    base.paste(sombra, (x - 40, y - 40), sombra)
-    base.paste(pg, (x, y), pg)
 
 
 def paginas_com_diagrama(doc, n: int = 2) -> list[int]:
@@ -71,46 +58,50 @@ def paginas_com_diagrama(doc, n: int = 2) -> list[int]:
     return sorted(escolhidas)
 
 
+def foto(slug: str) -> None:
+    img = Image.open(FOTOS / f"{slug}.png").convert("RGB")
+    alvo = 1200 / 800
+    w, h = img.size
+    if w / h > alvo:
+        nw = int(h * alvo)
+        img = img.crop(((w - nw) // 2, 0, (w - nw) // 2 + nw, h))
+    else:
+        nh = int(w / alvo)
+        img = img.crop((0, (h - nh) // 2, w, (h - nh) // 2 + nh))
+    img.resize((1200, 800), Image.LANCZOS).save(SAIDA / f"{slug}.webp", quality=84, method=6)
+
+
 def produto(slug: str) -> None:
     doc = fitz.open(pdf_de(slug))
-    capa = pagina(doc, 0, 640)
-    sumario = pagina(doc, 1, 600)
-    base = fundo().convert("RGBA")
-    colar(base, sumario, 610, 95, -6)
-    colar(base, capa, 250, 55, 3)
-    base.convert("RGB").save(SAIDA / f"{slug}.webp", quality=86, method=6)
     pagina(doc, 0, 900).save(SAIDA / f"{slug}-capa.webp", quality=88, method=6)
     for k, i in enumerate(paginas_com_diagrama(doc), 1):
         pagina(doc, i, 1100).save(SAIDA / f"{slug}-p{k}.webp", quality=84, method=6)
 
 
-def leque(slug: str, itens: list[str]) -> None:
-    base = fundo().convert("RGBA")
-    n = len(itens)
-    if n <= 5:
-        alt = 560
-        passo = min(190, int((W - 420) / max(n - 1, 1)))
-        x0 = (W - (passo * (n - 1) + int(alt * 0.707))) // 2
-        for k, it in enumerate(itens):
-            ang = (k - (n - 1) / 2) * 4
-            colar(base, pagina(fitz.open(pdf_de(it)), 0, alt), x0 + k * passo, 95 + int(abs(k - (n - 1) / 2) * 14), -ang)
-    else:
-        alt = 300
-        por_linha = (n + 1) // 2
-        passo = int((W - 260) / max(por_linha - 1, 1))
-        for k, it in enumerate(itens):
-            lin, col = divmod(k, por_linha)
-            colar(base, pagina(fitz.open(pdf_de(it)), 0, alt), 40 + col * passo, 40 + lin * 360, (col % 3 - 1) * 3)
-    base.convert("RGB").save(SAIDA / f"{slug}.webp", quality=86, method=6)
+def evidencias() -> None:
+    painel = Image.open(EVID / "rodada1" / "painel_30.5.png").convert("RGB")
+    painel.crop((0, 0, 2880, 1440)).resize((1800, 900), Image.LANCZOS).save(SAIDA / "evid-cam-painel.webp", quality=86, method=6)
+    painel.crop((0, 0, 1890, 1440)).resize((1050, 800), Image.LANCZOS).save(SAIDA / "evid-cam-painel-story.webp", quality=86, method=6)
+    for nome, arq in (("area", "deposito_100058_invasao_1"), ("porta", "porta_100119_entrou_5"), ("loja", "loja_100119_lotacao_0")):
+        Image.open(EVID / "rodada1" / "eventos" / f"{arq}.jpg").convert("RGB").save(SAIDA / f"evid-cam-{nome}.webp", quality=84, method=6)
+    for clipe, saida in (("clipe.mp4", "evid-cam"), ("clipe_story.mp4", "evid-cam-story")):
+        shutil.copyfile(EVID / clipe, SAIDA / f"{saida}.mp4")
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "3", "-i", str(EVID / clipe), "-frames:v", "1", "-quality", "82",
+                        str(SAIDA / f"{saida}-poster.webp")], check=True)
 
 
 def main() -> None:
     SAIDA.mkdir(parents=True, exist_ok=True)
+    if "--fotos" in sys.argv:
+        for slug in sorted(f.stem for f in FOTOS.glob("*.png")):
+            foto(slug)
+            print("foto", slug)
+        return
+    if "--evidencias" in sys.argv:
+        evidencias()
+        return
     for slug in L.PRO:
         produto(slug)
-        print("ok", slug)
-    for slug, k in L.KITS.items():
-        leque(slug, k["itens"])
         print("ok", slug)
 
 

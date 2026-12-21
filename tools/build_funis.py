@@ -201,7 +201,7 @@ def pagina_diagnostico() -> None:
 <script type="application/json" id="st-dados">{st_dados}</script>
 <script type="application/json" id="rx-bumps">{rx_bumps}</script>
 <script src="/assets/rastro.js?v=1" defer></script>
-<script src="/diagnostico/stories.js?v=8" defer></script>
+<script src="/diagnostico/stories.js?v=9" defer></script>
 <script src="/diagnostico/raiox.js?v=16" defer></script>
 <script src="/assets/saida.js?v=6" defer></script>
 </body>
