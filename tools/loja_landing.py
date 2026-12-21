@@ -9,6 +9,7 @@ import json
 import urllib.parse
 
 import loja as J
+import loja_bumps as B
 import loja_dados as L
 from loja_dores import D, PROVAS
 
@@ -91,6 +92,41 @@ def custo_html(t: str, d: str) -> str:
     return f'<section class="secao w-medio"><div class="custo"><span>Quanto custa continuar igual</span><h2>{e(t)}</h2><p>{e(d)}</p></div></section>'
 
 
+def como_funciona(nome: str, skills: list, faz: str) -> str:
+    """Pacote de habilidades explicado como conversa: você manda a IA aprender, ela aprende e continua aprendendo."""
+    sk = ", ".join(skills[:4]) + (f" e mais {len(skills) - 4}" if len(skills) > 4 else "")
+    return (f'<section class="secao w-medio"><div class="secao-t"><h2>Como funciona um pacote de habilidades</h2>'
+            f'<p>É o conhecimento de quem já fez, em arquivos que a sua IA lê. Você não estuda nada antes: manda ela aprender.</p></div>'
+            f'<div class="chat"><div class="msg msg-eu"><span>Você</span>Aprenda este pacote: copie as skills para a minha pasta de skills, leia tudo e me diga o que já consegue fazer por mim.</div>'
+            f'<div class="msg msg-ia"><span>A sua IA</span>Pronto, aprendi o {e(nome)}: {len(skills)} skills ({e(sk)}). {e(faz)}</div></div>'
+            f'<p class="texto chat-pe"><b>E ela continua aprendendo.</b> Cada conversa vira anotação no próprio pacote: o seu jeito, os nomes do seu projeto, o erro que já apareceu. Na próxima vez, ela já sabe.</p></section>')
+
+
+def bumps_txt(slug: str) -> str:
+    ks = B.BUMPS_PRO.get(slug, [])
+    if not ks:
+        return ""
+    li = "".join(f"<li><b>{e(L.PRO[k]['nome'])}</b> por {brl(B.PRECO_BUMP[L.PRO[k]['preco']])} <s>{brl(L.PRO[k]['preco'])}</s></li>" for k in ks)
+    return f'<div class="mini junto"><p>No pagamento, dá para levar junto com desconto:</p><ul>{li}</ul></div>'
+
+
+def resolve_junto(slug: str) -> str:
+    ks = B.BUMPS_PRO.get(slug, [])
+    if not ks:
+        return ""
+    cards = "".join(f"""<a class="item-kit" href="/loja/{k}/"><img src="{J.img(k)}" alt="" loading="lazy" width="600" height="400">
+<div><h3>{e(B.GANCHO[k][0].split('? ')[0])}?</h3><p>{e(L.PRO[k]['nome'])}: {e(B.GANCHO[k][1])}</p><span class="de-item">Junto com este, no pagamento: {brl(B.PRECO_BUMP[L.PRO[k]['preco']])} <s>{brl(L.PRO[k]['preco'])}</s></span></div></a>""" for k in ks)
+    return (f'<section class="secao w-medio"><div class="secao-t"><h2>Quem leva este, resolve junto</h2>'
+            f'<p>Os problemas que costumam aparecer logo depois. No pagamento, cada um sai com desconto.</p></div><div class="itens">{cards}</div></section>')
+
+
+# o que a IA diz que já consegue fazer, por pacote (curto, em português)
+FAZ = {
+    "fonte": "Já consigo ligar nas suas câmeras, desenhar a linha ou a área e te mandar o aviso com foto.",
+    "padrao": "Já consigo fazer isso no seu projeto, do jeito certo, e aviso quando algo estiver errado.",
+}
+
+
 # ------------------------------------------------------------------------------------------------ molde
 def landing(slug: str, nome: str, tipo: str, img: str, preco: float | None, bloco_o_que_e: str, meio: str = "", depois: str = "", de: float = 0,
             preco_txt: str = "", preco_sub: str = "", cta: str = "Quero resolver isso", href: str = "", cta2: tuple | None = None, garantia: bool = True,
@@ -149,7 +185,7 @@ def pacote(slug: str, p: dict) -> str:
                        [("Você compra e baixa", "O código completo e o guia, na hora."), ("Liga na câmera", "O guia e as 4 skills levam o seu agente pelo caminho."), ("Desenha a linha ou a área", "E recebe o aviso com foto no Telegram.")])
     else:
         oque = o_que_e(p["resumo"], p["tem"], ["Não é curso em vídeo para assistir", "Não é aplicativo com mensalidade", "Não é texto solto: vem com programa pronto e testado"],
-                       [("Você compra", "O acesso chega na hora, no seu e-mail."), ("Cola a pasta no seu agente", "Claude Code, Codex, Cursor ou Roo. O LEIA-ME mostra onde."), ("Pede em português", "A skill certa entra sozinha e o trabalho sai do jeito certo.")])
+                       [("Você compra", "O acesso chega na hora, no seu e-mail."), ("Manda a IA aprender", "No Claude Code ou no Codex, diga: aprenda este pacote. Ela instala e lê tudo."), ("Ela usa e continua aprendendo", "Anota o que aprende com você e melhora a cada conversa.")])
     kit = L.KITS.get(p["kit"]) if p["kit"] else None
     venda_kit = ""
     if kit:
@@ -157,10 +193,11 @@ def pacote(slug: str, p: dict) -> str:
         venda_kit = (f'<section class="w"><a class="colecao colecao-p" href="/loja/{p["kit"]}/"><img src="{J.img(p["kit"])}" alt="" width="1200" height="800" loading="lazy">'
                      f'<div class="colecao-c"><span class="selo selo-claro">Economize {eco}</span><h2>Vai precisar dos outros também?</h2>'
                      f'<p>Este pacote também está no {e(kit["nome"])}. {e(kit["chamada"])}</p>{J.preco_html(kit["preco"], kit["separados"], True)}<span class="btn btn-ac btn-g">Ver o kit {ic("seta", "i i-s")}</span></div></a></section>')
-    b, bv = p["bump"]
-    bump = f'<p class="mini">No pagamento, dá para levar junto <b>{e(L.PRO[b]["nome"])}</b> por {brl(bv)} (de {brl(L.PRO[b]["preco"])}).</p>'
+    bump = bumps_txt(slug)
+    sk = L.GUIAS.get(slug, {}).get("skills", [])
+    funciona = como_funciona(p["nome"], sk, FAZ["fonte" if p["cat"] == "fonte" else "padrao"]) if sk and p["cat"] != "carreira" else ""
     sec = J.SECAO_FONTE if p["cat"] == "fonte" else (p["cat"], dict((c, t) for c, t, _ in L.CATS)[p["cat"]])
-    return landing(slug, p["nome"], tipo, J.img(slug), p["preco"], oque, meio=guia_html(slug, p), depois=venda_kit, de=p["de"], extra_preco=bump,
+    return landing(slug, p["nome"], tipo, J.img(slug), p["preco"], oque, meio=funciona + guia_html(slug, p), depois=resolve_junto(slug) + venda_kit, de=p["de"], extra_preco=bump,
                    selo_garantia="Acesso na hora, no e-mail", faq_geral=J.FAQ if p["cat"] not in ("carreira", "fonte") else J.FAQ_GUIA, volta=(f"#{sec[0]}", sec[1]), desc=p["chamada"],
                    prova_extra=J.evidencia_cameras() if slug == "visao-cameras" else "")
 
@@ -171,7 +208,10 @@ def kit(slug: str, k: dict) -> str:
     n = len(k["itens"])
     oque = (f'<section class="secao w-medio" id="o-que-e"><div class="secao-t"><h2>Os {n} produtos que você leva</h2><p>{e(k["chamada"])} Toque em qualquer um para ver por dentro.</p></div><div class="itens">{itens}</div></section>')
     eco = brl(k["separados"] - k["preco"])
-    return landing(slug, k["nome"], f"Kit com {n} produtos", J.img(slug), k["preco"], oque, de=k["separados"], extra_preco=f'<p class="mini">Você economiza <b>{eco}</b> em relação a comprar separado.</p>',
+    sk = [x for i in k["itens"] for x in L.GUIAS.get(i, {}).get("skills", [])]
+    funciona = como_funciona(k["nome"], sk, "Já consigo trabalhar com você em todas essas frentes, e aviso quando algo estiver errado.") if sk else ""
+    return landing(slug, k["nome"], f"Kit com {n} produtos", J.img(slug), k["preco"], oque, meio=funciona, depois=resolve_junto(slug), de=k["separados"],
+                   extra_preco=f'<p class="mini">Você economiza <b>{eco}</b> em relação a comprar separado.</p>' + bumps_txt(slug),
                    selo_garantia="Acesso na hora, no e-mail", faq_geral=J.FAQ, volta=("#kits", "Kits"), desc=k["chamada"])
 
 

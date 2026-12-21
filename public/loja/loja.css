@@ -222,3 +222,16 @@ h3{font-size:18px;line-height:1.35;letter-spacing:-.015em;margin:0 0 8px;font-we
   .mosaico a:nth-child(2),.mosaico a:nth-child(4){transform:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* §6.10 pacote de habilidades em conversa, bumps e "resolve junto" */
+.chat{display:flex;flex-direction:column;gap:12px;max-width:680px;margin:8px auto 24px}
+.msg{padding:14px 16px;border-radius:16px;font-size:15px;line-height:1.5;max-width:88%}
+.msg span{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin-bottom:4px}
+.msg-eu{align-self:flex-end;background:#2a2316;border:1px solid rgba(240,180,60,.35);color:#f5e7c8;border-bottom-right-radius:4px}
+.msg-ia{align-self:flex-start;background:#15171c;border:1px solid rgba(255,255,255,.08);color:#e6e8ec;border-bottom-left-radius:4px}
+.junto{margin-top:10px}
+.junto p{margin:0 0 4px}
+.junto ul{list-style:none;padding:0;margin:0;display:grid;gap:2px}
+.junto li s{opacity:.55;margin-left:4px}
+.item-kit .de-item s{opacity:.55;margin-left:4px}
+.chat-pe{max-width:680px;margin:0 auto;text-align:center}

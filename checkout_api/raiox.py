@@ -645,3 +645,41 @@ def regua_loop(banco: "Banco", correio: "Correio", intervalo: int = 1800) -> Non
                 log.error("régua: %s", type(e).__name__)
             time.sleep(intervalo)
     threading.Thread(target=gira, daemon=True, name="regua").start()
+
+
+class Aluno:
+    """Spec 113: avisa a área do cliente (user.rangeltech.net) de cada venda aprovada e de cada estorno, para a pessoa ver as
+    compras e baixar de novo. Falhar aqui não impede a entrega (página de obrigado + e-mail): só fica no log."""
+
+    def __init__(self, url: str, token: str, transport: httpx.BaseTransport | None = None):
+        self.url, self.token = url.rstrip("/"), token
+        self.http = httpx.Client(timeout=20.0, transport=transport)
+        self.enviados: list[tuple[str, dict]] = []
+
+    @property
+    def ligado(self) -> bool:
+        return bool(self.url and self.token)
+
+    def _post(self, caminho: str, corpo: dict, tentativas: int = 3) -> bool:
+        if not self.ligado:
+            return False
+        for n in range(tentativas):
+            try:
+                r = self.http.post(self.url + caminho, json=corpo, headers={"Authorization": "Bearer " + self.token})
+                if r.status_code < 300:
+                    self.enviados.append((caminho, corpo))
+                    return True
+                if r.status_code < 500:
+                    log.error("área do cliente recusou %s: http %s", caminho, r.status_code)
+                    return False
+            except httpx.HTTPError as e:
+                log.warning("área do cliente fora (%s): %s", caminho, e)
+            time.sleep(2 * (n + 1))
+        log.error("área do cliente não recebeu %s depois de %d tentativas", caminho, tentativas)
+        return False
+
+    def compra(self, corpo: dict) -> bool:
+        return self._post("/api/compras", corpo)
+
+    def estorno(self, pedido: str) -> bool:
+        return self._post(f"/api/compras/{pedido}/estorno", {})

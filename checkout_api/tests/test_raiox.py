@@ -340,8 +340,9 @@ def test_produto_da_loja_entrega_principal_e_bump_com_nome(rx):
     app = c.app
     combo = "emissao-fiscal-ia--documentos-corporativos"
     assert combo in api.OFERTAS and api.OFERTAS[combo]["itens"] == ["emissao-fiscal-ia", "documentos-corporativos"]
-    assert api.OFERTAS["emissao-fiscal-ia"]["bump"] == combo and api.OFERTAS["emissao-fiscal-ia"]["valor"] == 297.0
-    assert api.OFERTAS[combo]["valor"] == 334.0
+    assert api.OFERTAS["emissao-fiscal-ia"]["valor"] == 297.0  # §6.10: 3 bumps por combos (o campo "bump" único saiu)
+    assert all(k in api.OFERTAS for k in (combo, "emissao-fiscal-ia--tudo"))
+    assert api.OFERTAS[combo]["valor"] == 324.0  # bump de R$ 27 (spec 112 §6.10), conferido na Cakto
     f.pedido_oferta = api.OFERTAS[combo]["oferta"]
     c2 = TestClient(api.criar_app("cid", "sec", httpx.MockTransport(f.cakto), meta=app.state.meta, correio=app.state.correio,
                                   entregas={"emissao-fiscal-ia": "https://e/fiscal/", "documentos-corporativos": "https://e/docs/"},
@@ -349,3 +350,29 @@ def test_produto_da_loja_entrega_principal_e_bump_com_nome(rx):
     e = c2.get(f"/api/checkout/status/11111111-2222-3333-4444-555555555555?p={combo}").json()
     assert e["pago"] and e["entregas"] == [{"nome": "Emissão Fiscal com IA", "url": "https://e/fiscal/"},
                                            {"nome": "Documentos Corporativos com IA", "url": "https://e/docs/"}]
+
+
+def test_webhook_avisa_area_do_cliente_e_estorno():
+    """Spec 113: venda aprovada vai para a área do cliente com os itens e links; estorno tira o botão de baixar."""
+    f = Fakes()
+    recebidos = []
+
+    def area(req):
+        recebidos.append((req.url.path, req.headers.get("authorization"), json.loads(req.content or b"{}")))
+        return httpx.Response(200, json={"ok": True})
+
+    aluno = raiox.Aluno("https://area", "tok", httpx.MockTransport(area))
+    app = api.criar_app("cid", "sec", httpx.MockTransport(f.cakto), meta=raiox.Meta("px", "tk", httpx.MockTransport(f.meta)),
+                        correio=raiox.Correio("", 465, "", "", "x@y"), entregas={"claude": "https://e/claude/", "prompts": "https://e/prompts/"},
+                        segredo_webhook="wh", banco=raiox.Banco(""), aluno=aluno)
+    c = TestClient(app)
+    corpo = {"secret": "wh", "event": "purchase_approved", "data": {"id": "p9", "amount": 124, "offer": {"id": "3fp3mje"},
+             "customer": {"name": "Ana Souza", "email": "ana@ex.com", "phone": "62999999999", "docNumber": "52998224725"}}}
+    assert c.post("/api/checkout/webhook", json=corpo).json() == {"ok": True}
+    assert esperar(lambda: any(p == "/api/compras" for p, _, _ in recebidos))
+    _, auth, j = next(r for r in recebidos if r[0] == "/api/compras")
+    assert auth == "Bearer tok" and j["pedido"] == "p9" and j["cliente"]["cpf"] == "52998224725"
+    assert {i["url"] for i in j["itens"]} == {"https://e/claude/", "https://e/prompts/"}  # o principal e o bump
+    est = {"secret": "wh", "event": "refund", "data": {"id": "p9", "offer": {"id": "3fp3mje"}}}
+    assert c.post("/api/checkout/webhook", json=est).json() == {"ok": True, "estorno": True}
+    assert esperar(lambda: any(p == "/api/compras/p9/estorno" for p, _, _ in recebidos))

@@ -1059,6 +1059,11 @@ BUMPS_DE = {"prompts": ["agentes3", "claude", "acompanhamento"], "kit-agentes": 
             "software-house": ["agentes9", "claude", "prompts"], "caixai": ["agentes9", "acompanhamento", "claude"],
             "caixai-sem-ia": ["agentes9", "acompanhamento", "claude"]}
 COMBOS_ARQ = Path(__file__).resolve().parent / "dados" / "combos.json"
+# spec 112 §6.10: 3 bumps por produto da linha Pro (e kits/Coleção), escritos pela dor; mesmo mecanismo de combos
+import loja_bumps  # noqa: E402
+_bp, _bpd = loja_bumps.bumps(loja.L.PRO)
+BUMPS.update(_bp)
+BUMPS_DE.update(_bpd)
 
 
 def leve3(main: str) -> float:
@@ -1097,6 +1102,13 @@ UPGRADE = {"kit-agentes": ("pack-agentes", "Por mais R$ 150 você leva os 9 agen
            "acompanhamento": ("mentoria-whatsapp", "Em vez de só tirar dúvida, a mentoria te leva até o sistema rodando, comigo revisando. Até " + loja.parcela(997.0) + " no cartão."),
            "caixai-sem-ia": ("caixai", "A versão com IA tem o Sócio, que lança pedido, cobra cliente e avisa onde o dinheiro escapa."),
            "prompts": ("pack-agentes", "Prompt você copia e cola. Agente faz o trabalho sozinho: 9 agentes prontos por R$ 197.")}
+# spec 112 §6.10: antes de pagar o pacote, oferece o kit da persona que já tem ele dentro
+for _s, _p in loja.L.PRO.items():
+    _k = _p.get("kit")
+    if _k and _k in loja.L.KITS and _s not in UPGRADE:
+        _kit = loja.L.KITS[_k]
+        UPGRADE[_s] = (_k, f"Por mais {loja.brl(_kit['preco'] - _p['preco'])} você leva o {_kit['nome']} inteiro: {len(_kit['itens'])} produtos que resolvem o resto, "
+                           f"que separados sairiam {loja.brl(_kit['separados'])}.")
 LEGADO_COMBO = {"claude-code-prompts": "claude-code", "mentoria-whatsapp-agentes": "mentoria-whatsapp", "caixai-agentes": "caixai", "caixai-sem-ia-agentes": "caixai-sem-ia"}
 
 
@@ -1202,6 +1214,8 @@ CHECKOUTS_LUCAS = CHECKOUTS
     {k: {**{c: v[c] for c in ("nome", "oferta", "valor", "metodos", "max_parcelas")}, "itens": v.get("itens", []), "extras": v.get("extras", []), "pos": (v.get("pos") or [""])[0], "pos_cadeia": v.get("pos", []),
          "bump": (v.get("bump") or {}).get("slug", "")} for k, v in CHECKOUTS.items()},
     ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+# spec 113: vitrine pública que a área do cliente (user.rangeltech.net) lê para o remarketing
+(RAIZ / "loja" / "catalogo.json").write_text(json.dumps(loja_bumps.catalogo(loja.L, loja.img), ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
 
 def _desc_curta(d: str, n: int = 158) -> str:

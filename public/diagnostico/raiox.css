@@ -330,3 +330,7 @@ a{color:inherit}
 
 .pv-z .pv-f{background:#efeae2}.pv-z .pv-f>img{max-height:30vh;width:100%;object-fit:contain}.cheia .pv-z .pv-f>img{max-height:19vh}
 .rx-rod .lj,.rodape .lj{display:inline-block;vertical-align:-1px;opacity:.28;line-height:0}.rx-rod .lj:hover,.rodape .lj:hover{opacity:.6}
+
+.rx-dir{display:flex;align-items:center;gap:8px}
+.rx-lj{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.12);color:var(--tx3);opacity:.7;transition:opacity .2s}
+.rx-lj:hover{opacity:1;color:#f0b43c}

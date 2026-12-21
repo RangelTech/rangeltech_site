@@ -19,7 +19,7 @@ PRO_CAKTO = json.loads((Path(__file__).resolve().parent / "dados" / "pro_cakto.j
 WA = "https://wa.me/5562999671998"
 DEPOIS = "Assim que o pagamento for aprovado, o acesso chega no seu e-mail e aparece aqui nesta tela."
 TIPO = {"carreira": "Guia em PDF", "fonte": "Código-fonte + guia"}
-CSS_V = "5"
+CSS_V = "6"
 IMG_V = "3"  # troca quando as fotos mudam (o navegador guarda a imagem antiga)
 JUROS = {12: 23.94, 3: 10.99}  # % que a Cakto soma no cartão (GET /api/checkout/<slug>, 21/12/2026): a parcela da loja é a que o cliente paga
 TIPO_CURTO = {"carreira": "Guia", "fonte": "Código-fonte"}
@@ -65,11 +65,7 @@ def checkouts_pro() -> dict:
         c = {**base, "nome": p["nome"], "oferta": PRO_CAKTO[slug]["oferta"], "valor": float(p["preco"]), "preco": brl(p["preco"]),
              "max_parcelas": mp, "tipo": tipo, "img": img(slug), "voltar": f"/loja/{slug}/", "itens": [slug],
              "nota": f"Acesso imediato no e-mail. Pix ou até {mp}x no cartão. Garantia de 7 dias.", "recebe": p["tem"][:5]}
-        b, v = p["bump"]
-        combo = PRO_CAKTO[slug]["combos"].get(b)
-        if combo:
-            c["bump"] = {"slug": f"{slug}--{b}", "nome": L.PRO[b]["nome"], "preco": brl(v), "de": brl(L.PRO[b]["preco"]), "texto": L.PRO[b]["chamada"]}
-            cks[f"{slug}--{b}"] = {**c, "oferta": combo, "valor": float(p["preco"] + v), "itens": [slug, b], "extras": [b], "oculto": True}
+        # bumps: 3 por produto, montados em build._combos (loja_bumps.py). O bump único antigo (p["bump"]) saiu em 21/12.
         cks[slug] = c
     for slug, k in L.KITS.items():
         if slug not in PRO_CAKTO:

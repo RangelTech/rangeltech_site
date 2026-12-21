@@ -308,29 +308,6 @@
   ],
   "bump": "mentoria-whatsapp-agentes"
  },
- "ia-no-seu-negocio--documentos-corporativos": {
-  "nome": "IA no seu Negócio",
-  "oferta": "ngvnbph",
-  "valor": 434.0,
-  "metodos": [
-   "pix",
-   "credit_card"
-  ],
-  "max_parcelas": 12,
-  "itens": [
-   "ia-no-seu-negocio",
-   "documentos-corporativos"
-  ],
-  "extras": [
-   "documentos-corporativos"
-  ],
-  "pos": "kit-dono-de-negocio",
-  "pos_cadeia": [
-   "kit-dono-de-negocio",
-   "documentos-corporativos"
-  ],
-  "bump": "ia-no-seu-negocio--documentos-corporativos"
- },
  "ia-no-seu-negocio": {
   "nome": "IA no seu Negócio",
   "oferta": "53eu249",
@@ -349,30 +326,7 @@
    "kit-dono-de-negocio",
    "documentos-corporativos"
   ],
-  "bump": "ia-no-seu-negocio--documentos-corporativos"
- },
- "emissao-fiscal-ia--documentos-corporativos": {
-  "nome": "Emissão Fiscal com IA",
-  "oferta": "3d67tpj",
-  "valor": 334.0,
-  "metodos": [
-   "pix",
-   "credit_card"
-  ],
-  "max_parcelas": 12,
-  "itens": [
-   "emissao-fiscal-ia",
-   "documentos-corporativos"
-  ],
-  "extras": [
-   "documentos-corporativos"
-  ],
-  "pos": "kit-dono-de-negocio",
-  "pos_cadeia": [
-   "kit-dono-de-negocio",
-   "documentos-corporativos"
-  ],
-  "bump": "emissao-fiscal-ia--documentos-corporativos"
+  "bump": ""
  },
  "emissao-fiscal-ia": {
   "nome": "Emissão Fiscal com IA",
@@ -392,30 +346,7 @@
    "kit-dono-de-negocio",
    "documentos-corporativos"
   ],
-  "bump": "emissao-fiscal-ia--documentos-corporativos"
- },
- "pix-boleto-api-bancaria--documentos-corporativos": {
-  "nome": "Pix e Boleto via API Bancária",
-  "oferta": "32ffebo",
-  "valor": 334.0,
-  "metodos": [
-   "pix",
-   "credit_card"
-  ],
-  "max_parcelas": 12,
-  "itens": [
-   "pix-boleto-api-bancaria",
-   "documentos-corporativos"
-  ],
-  "extras": [
-   "documentos-corporativos"
-  ],
-  "pos": "kit-dono-de-negocio",
-  "pos_cadeia": [
-   "kit-dono-de-negocio",
-   "documentos-corporativos"
-  ],
-  "bump": "pix-boleto-api-bancaria--documentos-corporativos"
+  "bump": ""
  },
  "pix-boleto-api-bancaria": {
   "nome": "Pix e Boleto via API Bancária",
@@ -435,30 +366,7 @@
    "kit-dono-de-negocio",
    "documentos-corporativos"
   ],
-  "bump": "pix-boleto-api-bancaria--documentos-corporativos"
- },
- "atendimento-omnicanal-ia--documentos-corporativos": {
-  "nome": "Atendimento Omnicanal com IA",
-  "oferta": "8ph869p",
-  "valor": 334.0,
-  "metodos": [
-   "pix",
-   "credit_card"
-  ],
-  "max_parcelas": 12,
-  "itens": [
-   "atendimento-omnicanal-ia",
-   "documentos-corporativos"
-  ],
-  "extras": [
-   "documentos-corporativos"
-  ],
-  "pos": "kit-dono-de-negocio",
-  "pos_cadeia": [
-   "kit-dono-de-negocio",
-   "documentos-corporativos"
-  ],
-  "bump": "atendimento-omnicanal-ia--documentos-corporativos"
+  "bump": ""
  },
  "atendimento-omnicanal-ia": {
   "nome": "Atendimento Omnicanal com IA",
@@ -478,30 +386,7 @@
    "kit-dono-de-negocio",
    "documentos-corporativos"
   ],
-  "bump": "atendimento-omnicanal-ia--documentos-corporativos"
- },
- "engenharia-de-ia--carreira-ia": {
-  "nome": "Engenharia de IA",
-  "oferta": "3dxwnoo",
-  "valor": 324.0,
-  "metodos": [
-   "pix",
-   "credit_card"
-  ],
-  "max_parcelas": 12,
-  "itens": [
-   "engenharia-de-ia",
-   "carreira-ia"
-  ],
-  "extras": [
-   "carreira-ia"
-  ],
-  "pos": "kit-dev-profissional",
-  "pos_cadeia": [
-   "kit-dev-profissional",
-   "documentos-corporativos"
-  ],
-  "bump": "engenharia-de-ia--carreira-ia"
+  "bump": ""
  },
  "engenharia-de-ia": {
   "nome": "Engenharia de IA",
@@ -521,30 +406,7 @@
    "kit-dev-profissional",
    "documentos-corporativos"
   ],
-  "bump": "engenharia-de-ia--carreira-ia"
- },
- "engenharia-de-dados--carreira-dados": {
-  "nome": "Engenharia de Dados com IA",
-  "oferta": "t8khft3",
-  "valor": 324.0,
-  "metodos": [
-   "pix",
-   "credit_card"
-  ],
-  "max_parcelas": 12,
-  "itens": [
-   "engenharia-de-dados",
-   "carreira-dados"
-  ],
-  "extras": [
-   "carreira-dados"
-  ],
-  "pos": "kit-dados",
-  "pos_cadeia": [
-   "kit-dados",
-   "documentos-corporativos"
-  ],
-  "bump": "engenharia-de-dados--carreira-dados"
+  "bump": ""
  },
  "engenharia-de-dados": {
   "nome": "Engenharia de Dados com IA",
@@ -564,30 +426,7 @@
    "kit-dados",
    "documentos-corporativos"
   ],
-  "bump": "engenharia-de-dados--carreira-dados"
- },
- "engenharia-software-ia--automacao-de-navegador-ia": {
-  "nome": "Engenharia de Software com IA",
-  "oferta": "ophkc3v",
-  "valor": 254.0,
-  "metodos": [
-   "pix",
-   "credit_card"
-  ],
-  "max_parcelas": 12,
-  "itens": [
-   "engenharia-software-ia",
-   "automacao-de-navegador-ia"
-  ],
-  "extras": [
-   "automacao-de-navegador-ia"
-  ],
-  "pos": "kit-dev-profissional",
-  "pos_cadeia": [
-   "kit-dev-profissional",
-   "documentos-corporativos"
-  ],
-  "bump": "engenharia-software-ia--automacao-de-navegador-ia"
+  "bump": ""
  },
  "engenharia-software-ia": {
   "nome": "Engenharia de Software com IA",
@@ -607,30 +446,7 @@
    "kit-dev-profissional",
    "documentos-corporativos"
   ],
-  "bump": "engenharia-software-ia--automacao-de-navegador-ia"
- },
- "publicacao-apps-lojas--pix-boleto-api-bancaria": {
-  "nome": "Publicação de Apps nas Lojas",
-  "oferta": "crmrq9s",
-  "valor": 344.0,
-  "metodos": [
-   "pix",
-   "credit_card"
-  ],
-  "max_parcelas": 12,
-  "itens": [
-   "publicacao-apps-lojas",
-   "pix-boleto-api-bancaria"
-  ],
-  "extras": [
-   "pix-boleto-api-bancaria"
-  ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa",
-   "documentos-corporativos"
-  ],
-  "bump": "publicacao-apps-lojas--pix-boleto-api-bancaria"
+  "bump": ""
  },
  "publicacao-apps-lojas": {
   "nome": "Publicação de Apps nas Lojas",
@@ -650,30 +466,7 @@
    "colecao-completa",
    "documentos-corporativos"
   ],
-  "bump": "publicacao-apps-lojas--pix-boleto-api-bancaria"
- },
- "llm-proprio--gateway-de-ia": {
-  "nome": "LLM Próprio em GPU",
-  "oferta": "8xsvzmv",
-  "valor": 194.0,
-  "metodos": [
-   "pix",
-   "credit_card"
-  ],
-  "max_parcelas": 12,
-  "itens": [
-   "llm-proprio",
-   "gateway-de-ia"
-  ],
-  "extras": [
-   "gateway-de-ia"
-  ],
-  "pos": "kit-dev-profissional",
-  "pos_cadeia": [
-   "kit-dev-profissional",
-   "documentos-corporativos"
-  ],
-  "bump": "llm-proprio--gateway-de-ia"
+  "bump": ""
  },
  "llm-proprio": {
   "nome": "LLM Próprio em GPU",
@@ -693,30 +486,7 @@
    "kit-dev-profissional",
    "documentos-corporativos"
   ],
-  "bump": "llm-proprio--gateway-de-ia"
- },
- "edicao-de-video-ia--producao-de-midia-ia": {
-  "nome": "Edição de Vídeo e Motion com IA",
-  "oferta": "phixcho",
-  "valor": 184.0,
-  "metodos": [
-   "pix",
-   "credit_card"
-  ],
-  "max_parcelas": 12,
-  "itens": [
-   "edicao-de-video-ia",
-   "producao-de-midia-ia"
-  ],
-  "extras": [
-   "producao-de-midia-ia"
-  ],
-  "pos": "kit-criador",
-  "pos_cadeia": [
-   "kit-criador",
-   "documentos-corporativos"
-  ],
-  "bump": "edicao-de-video-ia--producao-de-midia-ia"
+  "bump": ""
  },
  "edicao-de-video-ia": {
   "nome": "Edição de Vídeo e Motion com IA",
@@ -736,30 +506,7 @@
    "kit-criador",
    "documentos-corporativos"
   ],
-  "bump": "edicao-de-video-ia--producao-de-midia-ia"
- },
- "business-intelligence-ia--carreira-dados": {
-  "nome": "Business Intelligence com IA",
-  "oferta": "pz5od2r",
-  "valor": 174.0,
-  "metodos": [
-   "pix",
-   "credit_card"
-  ],
-  "max_parcelas": 12,
-  "itens": [
-   "business-intelligence-ia",
-   "carreira-dados"
-  ],
-  "extras": [
-   "carreira-dados"
-  ],
-  "pos": "kit-dados",
-  "pos_cadeia": [
-   "kit-dados",
-   "documentos-corporativos"
-  ],
-  "bump": "business-intelligence-ia--carreira-dados"
+  "bump": ""
  },
  "business-intelligence-ia": {
   "nome": "Business Intelligence com IA",
@@ -779,30 +526,7 @@
    "kit-dados",
    "documentos-corporativos"
   ],
-  "bump": "business-intelligence-ia--carreira-dados"
- },
- "gateway-de-ia--documentos-corporativos": {
-  "nome": "Gateway de IA",
-  "oferta": "66bhwdf",
-  "valor": 134.0,
-  "metodos": [
-   "pix",
-   "credit_card"
-  ],
-  "max_parcelas": 12,
-  "itens": [
-   "gateway-de-ia",
-   "documentos-corporativos"
-  ],
-  "extras": [
-   "documentos-corporativos"
-  ],
-  "pos": "kit-dev-profissional",
-  "pos_cadeia": [
-   "kit-dev-profissional",
-   "documentos-corporativos"
-  ],
-  "bump": "gateway-de-ia--documentos-corporativos"
+  "bump": ""
  },
  "gateway-de-ia": {
   "nome": "Gateway de IA",
@@ -822,30 +546,7 @@
    "kit-dev-profissional",
    "documentos-corporativos"
   ],
-  "bump": "gateway-de-ia--documentos-corporativos"
- },
- "automacao-de-navegador-ia--documentos-corporativos": {
-  "nome": "Automação de Navegador com IA",
-  "oferta": "qbnvju2",
-  "valor": 134.0,
-  "metodos": [
-   "pix",
-   "credit_card"
-  ],
-  "max_parcelas": 12,
-  "itens": [
-   "automacao-de-navegador-ia",
-   "documentos-corporativos"
-  ],
-  "extras": [
-   "documentos-corporativos"
-  ],
-  "pos": "kit-dev-profissional",
-  "pos_cadeia": [
-   "kit-dev-profissional",
-   "documentos-corporativos"
-  ],
-  "bump": "automacao-de-navegador-ia--documentos-corporativos"
+  "bump": ""
  },
  "automacao-de-navegador-ia": {
   "nome": "Automação de Navegador com IA",
@@ -865,30 +566,7 @@
    "kit-dev-profissional",
    "documentos-corporativos"
   ],
-  "bump": "automacao-de-navegador-ia--documentos-corporativos"
- },
- "bancos-de-dados-rag--carreira-dados": {
-  "nome": "Bancos de Dados e RAG",
-  "oferta": "384s6bs",
-  "valor": 124.0,
-  "metodos": [
-   "pix",
-   "credit_card"
-  ],
-  "max_parcelas": 12,
-  "itens": [
-   "bancos-de-dados-rag",
-   "carreira-dados"
-  ],
-  "extras": [
-   "carreira-dados"
-  ],
-  "pos": "kit-dados",
-  "pos_cadeia": [
-   "kit-dados",
-   "documentos-corporativos"
-  ],
-  "bump": "bancos-de-dados-rag--carreira-dados"
+  "bump": ""
  },
  "bancos-de-dados-rag": {
   "nome": "Bancos de Dados e RAG",
@@ -908,30 +586,7 @@
    "kit-dados",
    "documentos-corporativos"
   ],
-  "bump": "bancos-de-dados-rag--carreira-dados"
- },
- "ia-sem-restricoes--producao-de-midia-ia": {
-  "nome": "IA Sem Restrições",
-  "oferta": "ju9tk7g",
-  "valor": 134.0,
-  "metodos": [
-   "pix",
-   "credit_card"
-  ],
-  "max_parcelas": 12,
-  "itens": [
-   "ia-sem-restricoes",
-   "producao-de-midia-ia"
-  ],
-  "extras": [
-   "producao-de-midia-ia"
-  ],
-  "pos": "kit-criador",
-  "pos_cadeia": [
-   "kit-criador",
-   "documentos-corporativos"
-  ],
-  "bump": "ia-sem-restricoes--producao-de-midia-ia"
+  "bump": ""
  },
  "ia-sem-restricoes": {
   "nome": "IA Sem Restrições",
@@ -951,30 +606,7 @@
    "kit-criador",
    "documentos-corporativos"
   ],
-  "bump": "ia-sem-restricoes--producao-de-midia-ia"
- },
- "producao-de-midia-ia--documentos-corporativos": {
-  "nome": "Produção de Imagem e Vídeo com IA",
-  "oferta": "zxiooxx",
-  "valor": 104.0,
-  "metodos": [
-   "pix",
-   "credit_card"
-  ],
-  "max_parcelas": 3,
-  "itens": [
-   "producao-de-midia-ia",
-   "documentos-corporativos"
-  ],
-  "extras": [
-   "documentos-corporativos"
-  ],
-  "pos": "kit-criador",
-  "pos_cadeia": [
-   "kit-criador",
-   "documentos-corporativos"
-  ],
-  "bump": "producao-de-midia-ia--documentos-corporativos"
+  "bump": ""
  },
  "producao-de-midia-ia": {
   "nome": "Produção de Imagem e Vídeo com IA",
@@ -994,30 +626,7 @@
    "kit-criador",
    "documentos-corporativos"
   ],
-  "bump": "producao-de-midia-ia--documentos-corporativos"
- },
- "documentos-corporativos--carreira-ia": {
-  "nome": "Documentos Corporativos com IA",
-  "oferta": "burwfh3",
-  "valor": 74.0,
-  "metodos": [
-   "pix",
-   "credit_card"
-  ],
-  "max_parcelas": 3,
-  "itens": [
-   "documentos-corporativos",
-   "carreira-ia"
-  ],
-  "extras": [
-   "carreira-ia"
-  ],
-  "pos": "carreira-ia",
-  "pos_cadeia": [
-   "carreira-ia",
-   "colecao-completa"
-  ],
-  "bump": "documentos-corporativos--carreira-ia"
+  "bump": ""
  },
  "documentos-corporativos": {
   "nome": "Documentos Corporativos com IA",
@@ -1037,30 +646,7 @@
    "carreira-ia",
    "colecao-completa"
   ],
-  "bump": "documentos-corporativos--carreira-ia"
- },
- "carreira-ia--documentos-corporativos": {
-  "nome": "Carreira em Inteligência Artificial",
-  "oferta": "38wyyqh",
-  "valor": 84.0,
-  "metodos": [
-   "pix",
-   "credit_card"
-  ],
-  "max_parcelas": 3,
-  "itens": [
-   "carreira-ia",
-   "documentos-corporativos"
-  ],
-  "extras": [
-   "documentos-corporativos"
-  ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa",
-   "documentos-corporativos"
-  ],
-  "bump": "carreira-ia--documentos-corporativos"
+  "bump": ""
  },
  "carreira-ia": {
   "nome": "Carreira em Inteligência Artificial",
@@ -1080,30 +666,7 @@
    "colecao-completa",
    "documentos-corporativos"
   ],
-  "bump": "carreira-ia--documentos-corporativos"
- },
- "carreira-dados--documentos-corporativos": {
-  "nome": "Carreira em Dados",
-  "oferta": "pwob4xr",
-  "valor": 84.0,
-  "metodos": [
-   "pix",
-   "credit_card"
-  ],
-  "max_parcelas": 3,
-  "itens": [
-   "carreira-dados",
-   "documentos-corporativos"
-  ],
-  "extras": [
-   "documentos-corporativos"
-  ],
-  "pos": "kit-dados",
-  "pos_cadeia": [
-   "kit-dados",
-   "documentos-corporativos"
-  ],
-  "bump": "carreira-dados--documentos-corporativos"
+  "bump": ""
  },
  "carreira-dados": {
   "nome": "Carreira em Dados",
@@ -1123,30 +686,7 @@
    "kit-dados",
    "documentos-corporativos"
   ],
-  "bump": "carreira-dados--documentos-corporativos"
- },
- "visao-cameras--atendimento-omnicanal-ia": {
-  "nome": "Visão Computacional para Câmeras",
-  "oferta": "bhhnryg",
-  "valor": 5137.0,
-  "metodos": [
-   "pix",
-   "credit_card"
-  ],
-  "max_parcelas": 12,
-  "itens": [
-   "visao-cameras",
-   "atendimento-omnicanal-ia"
-  ],
-  "extras": [
-   "atendimento-omnicanal-ia"
-  ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa",
-   "documentos-corporativos"
-  ],
-  "bump": "visao-cameras--atendimento-omnicanal-ia"
+  "bump": ""
  },
  "visao-cameras": {
   "nome": "Visão Computacional para Câmeras",
@@ -1166,7 +706,7 @@
    "colecao-completa",
    "documentos-corporativos"
   ],
-  "bump": "visao-cameras--atendimento-omnicanal-ia"
+  "bump": ""
  },
  "kit-dono-de-negocio": {
   "nome": "Kit Dono de Negócio",
@@ -2970,5 +2510,4888 @@
    "pack-agentes"
   ],
   "bump": "caixai-sem-ia-agentes"
+ },
+ "ia-no-seu-negocio--atendimento-omnicanal-ia": {
+  "nome": "IA no seu Negócio + Atendimento Omnicanal com IA",
+  "oferta": "qf8ksi8",
+  "valor": 544.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "ia-no-seu-negocio",
+   "atendimento-omnicanal-ia"
+  ],
+  "extras": [
+   "atendimento-omnicanal-ia"
+  ],
+  "pos": "kit-dono-de-negocio",
+  "pos_cadeia": [
+   "kit-dono-de-negocio",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "ia-no-seu-negocio--pix-boleto-api-bancaria": {
+  "nome": "IA no seu Negócio + Pix e Boleto via API Bancária",
+  "oferta": "3cg5n55",
+  "valor": 544.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "ia-no-seu-negocio",
+   "pix-boleto-api-bancaria"
+  ],
+  "extras": [
+   "pix-boleto-api-bancaria"
+  ],
+  "pos": "kit-dono-de-negocio",
+  "pos_cadeia": [
+   "kit-dono-de-negocio",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "ia-no-seu-negocio--documentos-corporativos": {
+  "nome": "IA no seu Negócio + Documentos Corporativos com IA",
+  "oferta": "wu8gjp8",
+  "valor": 424.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "ia-no-seu-negocio",
+   "documentos-corporativos"
+  ],
+  "extras": [
+   "documentos-corporativos"
+  ],
+  "pos": "kit-dono-de-negocio",
+  "pos_cadeia": [
+   "kit-dono-de-negocio",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "ia-no-seu-negocio--atendimento-omnicanal-ia-pix-boleto-api-bancaria": {
+  "nome": "IA no seu Negócio + Atendimento Omnicanal com IA + Pix e Boleto via API Bancária",
+  "oferta": "vo38fz7",
+  "valor": 691.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "ia-no-seu-negocio",
+   "atendimento-omnicanal-ia",
+   "pix-boleto-api-bancaria"
+  ],
+  "extras": [
+   "atendimento-omnicanal-ia",
+   "pix-boleto-api-bancaria"
+  ],
+  "pos": "kit-dono-de-negocio",
+  "pos_cadeia": [
+   "kit-dono-de-negocio",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "ia-no-seu-negocio--atendimento-omnicanal-ia-documentos-corporativos": {
+  "nome": "IA no seu Negócio + Atendimento Omnicanal com IA + Documentos Corporativos com IA",
+  "oferta": "wt2gpcf",
+  "valor": 571.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "ia-no-seu-negocio",
+   "atendimento-omnicanal-ia",
+   "documentos-corporativos"
+  ],
+  "extras": [
+   "atendimento-omnicanal-ia",
+   "documentos-corporativos"
+  ],
+  "pos": "kit-dono-de-negocio",
+  "pos_cadeia": [
+   "kit-dono-de-negocio",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "ia-no-seu-negocio--pix-boleto-api-bancaria-documentos-corporativos": {
+  "nome": "IA no seu Negócio + Pix e Boleto via API Bancária + Documentos Corporativos com IA",
+  "oferta": "3a2sui8",
+  "valor": 571.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "ia-no-seu-negocio",
+   "pix-boleto-api-bancaria",
+   "documentos-corporativos"
+  ],
+  "extras": [
+   "pix-boleto-api-bancaria",
+   "documentos-corporativos"
+  ],
+  "pos": "kit-dono-de-negocio",
+  "pos_cadeia": [
+   "kit-dono-de-negocio",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "ia-no-seu-negocio--atendimento-omnicanal-ia-pix-boleto-api-bancaria-documentos-corporativos": {
+  "nome": "IA no seu Negócio + Atendimento Omnicanal com IA + Pix e Boleto via API Bancária + Documentos Corporativos com IA",
+  "oferta": "vjwep9d",
+  "valor": 718.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "ia-no-seu-negocio",
+   "atendimento-omnicanal-ia",
+   "pix-boleto-api-bancaria",
+   "documentos-corporativos"
+  ],
+  "extras": [
+   "atendimento-omnicanal-ia",
+   "pix-boleto-api-bancaria",
+   "documentos-corporativos"
+  ],
+  "pos": "kit-dono-de-negocio",
+  "pos_cadeia": [
+   "kit-dono-de-negocio",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "ia-no-seu-negocio--tudo": {
+  "nome": "IA no seu Negócio + Atendimento Omnicanal com IA + Pix e Boleto via API Bancária + Documentos Corporativos com IA (leve os 3)",
+  "oferta": "3cy7ydm",
+  "valor": 617.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "ia-no-seu-negocio",
+   "atendimento-omnicanal-ia",
+   "pix-boleto-api-bancaria",
+   "documentos-corporativos"
+  ],
+  "extras": [
+   "atendimento-omnicanal-ia",
+   "pix-boleto-api-bancaria",
+   "documentos-corporativos"
+  ],
+  "pos": "kit-dono-de-negocio",
+  "pos_cadeia": [
+   "kit-dono-de-negocio",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "emissao-fiscal-ia--pix-boleto-api-bancaria": {
+  "nome": "Emissão Fiscal com IA + Pix e Boleto via API Bancária",
+  "oferta": "36ed9dr",
+  "valor": 444.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "emissao-fiscal-ia",
+   "pix-boleto-api-bancaria"
+  ],
+  "extras": [
+   "pix-boleto-api-bancaria"
+  ],
+  "pos": "kit-dono-de-negocio",
+  "pos_cadeia": [
+   "kit-dono-de-negocio",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "emissao-fiscal-ia--engenharia-software-ia": {
+  "nome": "Emissão Fiscal com IA + Engenharia de Software com IA",
+  "oferta": "ne66sn9",
+  "valor": 394.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "emissao-fiscal-ia",
+   "engenharia-software-ia"
+  ],
+  "extras": [
+   "engenharia-software-ia"
+  ],
+  "pos": "kit-dono-de-negocio",
+  "pos_cadeia": [
+   "kit-dono-de-negocio",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "emissao-fiscal-ia--documentos-corporativos": {
+  "nome": "Emissão Fiscal com IA + Documentos Corporativos com IA",
+  "oferta": "5djr6ut",
+  "valor": 324.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "emissao-fiscal-ia",
+   "documentos-corporativos"
+  ],
+  "extras": [
+   "documentos-corporativos"
+  ],
+  "pos": "kit-dono-de-negocio",
+  "pos_cadeia": [
+   "kit-dono-de-negocio",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "emissao-fiscal-ia--pix-boleto-api-bancaria-engenharia-software-ia": {
+  "nome": "Emissão Fiscal com IA + Pix e Boleto via API Bancária + Engenharia de Software com IA",
+  "oferta": "rydeamf",
+  "valor": 541.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "emissao-fiscal-ia",
+   "pix-boleto-api-bancaria",
+   "engenharia-software-ia"
+  ],
+  "extras": [
+   "pix-boleto-api-bancaria",
+   "engenharia-software-ia"
+  ],
+  "pos": "kit-dono-de-negocio",
+  "pos_cadeia": [
+   "kit-dono-de-negocio",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "emissao-fiscal-ia--pix-boleto-api-bancaria-documentos-corporativos": {
+  "nome": "Emissão Fiscal com IA + Pix e Boleto via API Bancária + Documentos Corporativos com IA",
+  "oferta": "3c4znk4",
+  "valor": 471.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "emissao-fiscal-ia",
+   "pix-boleto-api-bancaria",
+   "documentos-corporativos"
+  ],
+  "extras": [
+   "pix-boleto-api-bancaria",
+   "documentos-corporativos"
+  ],
+  "pos": "kit-dono-de-negocio",
+  "pos_cadeia": [
+   "kit-dono-de-negocio",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "emissao-fiscal-ia--engenharia-software-ia-documentos-corporativos": {
+  "nome": "Emissão Fiscal com IA + Engenharia de Software com IA + Documentos Corporativos com IA",
+  "oferta": "45i9zqm",
+  "valor": 421.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "emissao-fiscal-ia",
+   "engenharia-software-ia",
+   "documentos-corporativos"
+  ],
+  "extras": [
+   "engenharia-software-ia",
+   "documentos-corporativos"
+  ],
+  "pos": "kit-dono-de-negocio",
+  "pos_cadeia": [
+   "kit-dono-de-negocio",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "emissao-fiscal-ia--pix-boleto-api-bancaria-engenharia-software-ia-documentos-corporativos": {
+  "nome": "Emissão Fiscal com IA + Pix e Boleto via API Bancária + Engenharia de Software com IA + Documentos Corporativos com IA",
+  "oferta": "who99v4",
+  "valor": 568.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "emissao-fiscal-ia",
+   "pix-boleto-api-bancaria",
+   "engenharia-software-ia",
+   "documentos-corporativos"
+  ],
+  "extras": [
+   "pix-boleto-api-bancaria",
+   "engenharia-software-ia",
+   "documentos-corporativos"
+  ],
+  "pos": "kit-dono-de-negocio",
+  "pos_cadeia": [
+   "kit-dono-de-negocio",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "emissao-fiscal-ia--tudo": {
+  "nome": "Emissão Fiscal com IA + Pix e Boleto via API Bancária + Engenharia de Software com IA + Documentos Corporativos com IA (leve os 3)",
+  "oferta": "pfhux5t",
+  "valor": 477.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "emissao-fiscal-ia",
+   "pix-boleto-api-bancaria",
+   "engenharia-software-ia",
+   "documentos-corporativos"
+  ],
+  "extras": [
+   "pix-boleto-api-bancaria",
+   "engenharia-software-ia",
+   "documentos-corporativos"
+  ],
+  "pos": "kit-dono-de-negocio",
+  "pos_cadeia": [
+   "kit-dono-de-negocio",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "pix-boleto-api-bancaria--emissao-fiscal-ia": {
+  "nome": "Pix e Boleto via API Bancária + Emissão Fiscal com IA",
+  "oferta": "34ghuw8",
+  "valor": 444.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "pix-boleto-api-bancaria",
+   "emissao-fiscal-ia"
+  ],
+  "extras": [
+   "emissao-fiscal-ia"
+  ],
+  "pos": "kit-dono-de-negocio",
+  "pos_cadeia": [
+   "kit-dono-de-negocio",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "pix-boleto-api-bancaria--atendimento-omnicanal-ia": {
+  "nome": "Pix e Boleto via API Bancária + Atendimento Omnicanal com IA",
+  "oferta": "fgm3wmq",
+  "valor": 444.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "pix-boleto-api-bancaria",
+   "atendimento-omnicanal-ia"
+  ],
+  "extras": [
+   "atendimento-omnicanal-ia"
+  ],
+  "pos": "kit-dono-de-negocio",
+  "pos_cadeia": [
+   "kit-dono-de-negocio",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "pix-boleto-api-bancaria--documentos-corporativos": {
+  "nome": "Pix e Boleto via API Bancária + Documentos Corporativos com IA",
+  "oferta": "3c9ejda",
+  "valor": 324.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "pix-boleto-api-bancaria",
+   "documentos-corporativos"
+  ],
+  "extras": [
+   "documentos-corporativos"
+  ],
+  "pos": "kit-dono-de-negocio",
+  "pos_cadeia": [
+   "kit-dono-de-negocio",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "pix-boleto-api-bancaria--emissao-fiscal-ia-atendimento-omnicanal-ia": {
+  "nome": "Pix e Boleto via API Bancária + Emissão Fiscal com IA + Atendimento Omnicanal com IA",
+  "oferta": "hdb4tbg",
+  "valor": 591.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "pix-boleto-api-bancaria",
+   "emissao-fiscal-ia",
+   "atendimento-omnicanal-ia"
+  ],
+  "extras": [
+   "emissao-fiscal-ia",
+   "atendimento-omnicanal-ia"
+  ],
+  "pos": "kit-dono-de-negocio",
+  "pos_cadeia": [
+   "kit-dono-de-negocio",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "pix-boleto-api-bancaria--emissao-fiscal-ia-documentos-corporativos": {
+  "nome": "Pix e Boleto via API Bancária + Emissão Fiscal com IA + Documentos Corporativos com IA",
+  "oferta": "37tc7bx",
+  "valor": 471.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "pix-boleto-api-bancaria",
+   "emissao-fiscal-ia",
+   "documentos-corporativos"
+  ],
+  "extras": [
+   "emissao-fiscal-ia",
+   "documentos-corporativos"
+  ],
+  "pos": "kit-dono-de-negocio",
+  "pos_cadeia": [
+   "kit-dono-de-negocio",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "pix-boleto-api-bancaria--atendimento-omnicanal-ia-documentos-corporativos": {
+  "nome": "Pix e Boleto via API Bancária + Atendimento Omnicanal com IA + Documentos Corporativos com IA",
+  "oferta": "a6uj34q",
+  "valor": 471.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "pix-boleto-api-bancaria",
+   "atendimento-omnicanal-ia",
+   "documentos-corporativos"
+  ],
+  "extras": [
+   "atendimento-omnicanal-ia",
+   "documentos-corporativos"
+  ],
+  "pos": "kit-dono-de-negocio",
+  "pos_cadeia": [
+   "kit-dono-de-negocio",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "pix-boleto-api-bancaria--emissao-fiscal-ia-atendimento-omnicanal-ia-documentos-corporativos": {
+  "nome": "Pix e Boleto via API Bancária + Emissão Fiscal com IA + Atendimento Omnicanal com IA + Documentos Corporativos com IA",
+  "oferta": "3378ngd",
+  "valor": 618.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "pix-boleto-api-bancaria",
+   "emissao-fiscal-ia",
+   "atendimento-omnicanal-ia",
+   "documentos-corporativos"
+  ],
+  "extras": [
+   "emissao-fiscal-ia",
+   "atendimento-omnicanal-ia",
+   "documentos-corporativos"
+  ],
+  "pos": "kit-dono-de-negocio",
+  "pos_cadeia": [
+   "kit-dono-de-negocio",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "pix-boleto-api-bancaria--tudo": {
+  "nome": "Pix e Boleto via API Bancária + Emissão Fiscal com IA + Atendimento Omnicanal com IA + Documentos Corporativos com IA (leve os 3)",
+  "oferta": "iy43onp",
+  "valor": 517.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "pix-boleto-api-bancaria",
+   "emissao-fiscal-ia",
+   "atendimento-omnicanal-ia",
+   "documentos-corporativos"
+  ],
+  "extras": [
+   "emissao-fiscal-ia",
+   "atendimento-omnicanal-ia",
+   "documentos-corporativos"
+  ],
+  "pos": "kit-dono-de-negocio",
+  "pos_cadeia": [
+   "kit-dono-de-negocio",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "atendimento-omnicanal-ia--ia-no-seu-negocio": {
+  "nome": "Atendimento Omnicanal com IA + IA no seu Negócio",
+  "oferta": "v5i9zh3",
+  "valor": 494.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "atendimento-omnicanal-ia",
+   "ia-no-seu-negocio"
+  ],
+  "extras": [
+   "ia-no-seu-negocio"
+  ],
+  "pos": "kit-dono-de-negocio",
+  "pos_cadeia": [
+   "kit-dono-de-negocio",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "atendimento-omnicanal-ia--gateway-de-ia": {
+  "nome": "Atendimento Omnicanal com IA + Gateway de IA",
+  "oferta": "39v6mbi",
+  "valor": 344.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "atendimento-omnicanal-ia",
+   "gateway-de-ia"
+  ],
+  "extras": [
+   "gateway-de-ia"
+  ],
+  "pos": "kit-dono-de-negocio",
+  "pos_cadeia": [
+   "kit-dono-de-negocio",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "atendimento-omnicanal-ia--documentos-corporativos": {
+  "nome": "Atendimento Omnicanal com IA + Documentos Corporativos com IA",
+  "oferta": "ci8uy26",
+  "valor": 324.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "atendimento-omnicanal-ia",
+   "documentos-corporativos"
+  ],
+  "extras": [
+   "documentos-corporativos"
+  ],
+  "pos": "kit-dono-de-negocio",
+  "pos_cadeia": [
+   "kit-dono-de-negocio",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "atendimento-omnicanal-ia--ia-no-seu-negocio-gateway-de-ia": {
+  "nome": "Atendimento Omnicanal com IA + IA no seu Negócio + Gateway de IA",
+  "oferta": "4utezuh",
+  "valor": 541.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "atendimento-omnicanal-ia",
+   "ia-no-seu-negocio",
+   "gateway-de-ia"
+  ],
+  "extras": [
+   "ia-no-seu-negocio",
+   "gateway-de-ia"
+  ],
+  "pos": "kit-dono-de-negocio",
+  "pos_cadeia": [
+   "kit-dono-de-negocio",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "atendimento-omnicanal-ia--ia-no-seu-negocio-documentos-corporativos": {
+  "nome": "Atendimento Omnicanal com IA + IA no seu Negócio + Documentos Corporativos com IA",
+  "oferta": "vq3r4hq",
+  "valor": 521.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "atendimento-omnicanal-ia",
+   "ia-no-seu-negocio",
+   "documentos-corporativos"
+  ],
+  "extras": [
+   "ia-no-seu-negocio",
+   "documentos-corporativos"
+  ],
+  "pos": "kit-dono-de-negocio",
+  "pos_cadeia": [
+   "kit-dono-de-negocio",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "atendimento-omnicanal-ia--gateway-de-ia-documentos-corporativos": {
+  "nome": "Atendimento Omnicanal com IA + Gateway de IA + Documentos Corporativos com IA",
+  "oferta": "398mxk7",
+  "valor": 371.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "atendimento-omnicanal-ia",
+   "gateway-de-ia",
+   "documentos-corporativos"
+  ],
+  "extras": [
+   "gateway-de-ia",
+   "documentos-corporativos"
+  ],
+  "pos": "kit-dono-de-negocio",
+  "pos_cadeia": [
+   "kit-dono-de-negocio",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "atendimento-omnicanal-ia--ia-no-seu-negocio-gateway-de-ia-documentos-corporativos": {
+  "nome": "Atendimento Omnicanal com IA + IA no seu Negócio + Gateway de IA + Documentos Corporativos com IA",
+  "oferta": "3bifdm4",
+  "valor": 568.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "atendimento-omnicanal-ia",
+   "ia-no-seu-negocio",
+   "gateway-de-ia",
+   "documentos-corporativos"
+  ],
+  "extras": [
+   "ia-no-seu-negocio",
+   "gateway-de-ia",
+   "documentos-corporativos"
+  ],
+  "pos": "kit-dono-de-negocio",
+  "pos_cadeia": [
+   "kit-dono-de-negocio",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "atendimento-omnicanal-ia--tudo": {
+  "nome": "Atendimento Omnicanal com IA + IA no seu Negócio + Gateway de IA + Documentos Corporativos com IA (leve os 3)",
+  "oferta": "fq3h7mv",
+  "valor": 477.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "atendimento-omnicanal-ia",
+   "ia-no-seu-negocio",
+   "gateway-de-ia",
+   "documentos-corporativos"
+  ],
+  "extras": [
+   "ia-no-seu-negocio",
+   "gateway-de-ia",
+   "documentos-corporativos"
+  ],
+  "pos": "kit-dono-de-negocio",
+  "pos_cadeia": [
+   "kit-dono-de-negocio",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "engenharia-de-ia--llm-proprio": {
+  "nome": "Engenharia de IA + LLM Próprio em GPU",
+  "oferta": "3i5viga",
+  "valor": 374.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "engenharia-de-ia",
+   "llm-proprio"
+  ],
+  "extras": [
+   "llm-proprio"
+  ],
+  "pos": "kit-dev-profissional",
+  "pos_cadeia": [
+   "kit-dev-profissional",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "engenharia-de-ia--gateway-de-ia": {
+  "nome": "Engenharia de IA + Gateway de IA",
+  "oferta": "9utvfeg",
+  "valor": 344.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "engenharia-de-ia",
+   "gateway-de-ia"
+  ],
+  "extras": [
+   "gateway-de-ia"
+  ],
+  "pos": "kit-dev-profissional",
+  "pos_cadeia": [
+   "kit-dev-profissional",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "engenharia-de-ia--bancos-de-dados-rag": {
+  "nome": "Engenharia de IA + Bancos de Dados e RAG",
+  "oferta": "iutkqgg",
+  "valor": 344.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "engenharia-de-ia",
+   "bancos-de-dados-rag"
+  ],
+  "extras": [
+   "bancos-de-dados-rag"
+  ],
+  "pos": "kit-dev-profissional",
+  "pos_cadeia": [
+   "kit-dev-profissional",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "engenharia-de-ia--llm-proprio-gateway-de-ia": {
+  "nome": "Engenharia de IA + LLM Próprio em GPU + Gateway de IA",
+  "oferta": "g5vx2bq",
+  "valor": 421.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "engenharia-de-ia",
+   "llm-proprio",
+   "gateway-de-ia"
+  ],
+  "extras": [
+   "llm-proprio",
+   "gateway-de-ia"
+  ],
+  "pos": "kit-dev-profissional",
+  "pos_cadeia": [
+   "kit-dev-profissional",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "engenharia-de-ia--llm-proprio-bancos-de-dados-rag": {
+  "nome": "Engenharia de IA + LLM Próprio em GPU + Bancos de Dados e RAG",
+  "oferta": "duuaw9h",
+  "valor": 421.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "engenharia-de-ia",
+   "llm-proprio",
+   "bancos-de-dados-rag"
+  ],
+  "extras": [
+   "llm-proprio",
+   "bancos-de-dados-rag"
+  ],
+  "pos": "kit-dev-profissional",
+  "pos_cadeia": [
+   "kit-dev-profissional",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "engenharia-de-ia--gateway-de-ia-bancos-de-dados-rag": {
+  "nome": "Engenharia de IA + Gateway de IA + Bancos de Dados e RAG",
+  "oferta": "nqgaevg",
+  "valor": 391.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "engenharia-de-ia",
+   "gateway-de-ia",
+   "bancos-de-dados-rag"
+  ],
+  "extras": [
+   "gateway-de-ia",
+   "bancos-de-dados-rag"
+  ],
+  "pos": "kit-dev-profissional",
+  "pos_cadeia": [
+   "kit-dev-profissional",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "engenharia-de-ia--llm-proprio-gateway-de-ia-bancos-de-dados-rag": {
+  "nome": "Engenharia de IA + LLM Próprio em GPU + Gateway de IA + Bancos de Dados e RAG",
+  "oferta": "z4ycmji",
+  "valor": 468.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "engenharia-de-ia",
+   "llm-proprio",
+   "gateway-de-ia",
+   "bancos-de-dados-rag"
+  ],
+  "extras": [
+   "llm-proprio",
+   "gateway-de-ia",
+   "bancos-de-dados-rag"
+  ],
+  "pos": "kit-dev-profissional",
+  "pos_cadeia": [
+   "kit-dev-profissional",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "engenharia-de-ia--tudo": {
+  "nome": "Engenharia de IA + LLM Próprio em GPU + Gateway de IA + Bancos de Dados e RAG (leve os 3)",
+  "oferta": "6y9xjge",
+  "valor": 407.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "engenharia-de-ia",
+   "llm-proprio",
+   "gateway-de-ia",
+   "bancos-de-dados-rag"
+  ],
+  "extras": [
+   "llm-proprio",
+   "gateway-de-ia",
+   "bancos-de-dados-rag"
+  ],
+  "pos": "kit-dev-profissional",
+  "pos_cadeia": [
+   "kit-dev-profissional",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "engenharia-de-dados--business-intelligence-ia": {
+  "nome": "Engenharia de Dados com IA + Business Intelligence com IA",
+  "oferta": "m76nbmw",
+  "valor": 374.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "engenharia-de-dados",
+   "business-intelligence-ia"
+  ],
+  "extras": [
+   "business-intelligence-ia"
+  ],
+  "pos": "kit-dados",
+  "pos_cadeia": [
+   "kit-dados",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "engenharia-de-dados--bancos-de-dados-rag": {
+  "nome": "Engenharia de Dados com IA + Bancos de Dados e RAG",
+  "oferta": "dmmn53b",
+  "valor": 344.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "engenharia-de-dados",
+   "bancos-de-dados-rag"
+  ],
+  "extras": [
+   "bancos-de-dados-rag"
+  ],
+  "pos": "kit-dados",
+  "pos_cadeia": [
+   "kit-dados",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "engenharia-de-dados--carreira-dados": {
+  "nome": "Engenharia de Dados com IA + Carreira em Dados",
+  "oferta": "4is946c",
+  "valor": 324.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "engenharia-de-dados",
+   "carreira-dados"
+  ],
+  "extras": [
+   "carreira-dados"
+  ],
+  "pos": "kit-dados",
+  "pos_cadeia": [
+   "kit-dados",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "engenharia-de-dados--business-intelligence-ia-bancos-de-dados-rag": {
+  "nome": "Engenharia de Dados com IA + Business Intelligence com IA + Bancos de Dados e RAG",
+  "oferta": "5aevgxr",
+  "valor": 421.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "engenharia-de-dados",
+   "business-intelligence-ia",
+   "bancos-de-dados-rag"
+  ],
+  "extras": [
+   "business-intelligence-ia",
+   "bancos-de-dados-rag"
+  ],
+  "pos": "kit-dados",
+  "pos_cadeia": [
+   "kit-dados",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "engenharia-de-dados--business-intelligence-ia-carreira-dados": {
+  "nome": "Engenharia de Dados com IA + Business Intelligence com IA + Carreira em Dados",
+  "oferta": "4q5sut3",
+  "valor": 401.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "engenharia-de-dados",
+   "business-intelligence-ia",
+   "carreira-dados"
+  ],
+  "extras": [
+   "business-intelligence-ia",
+   "carreira-dados"
+  ],
+  "pos": "kit-dados",
+  "pos_cadeia": [
+   "kit-dados",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "engenharia-de-dados--bancos-de-dados-rag-carreira-dados": {
+  "nome": "Engenharia de Dados com IA + Bancos de Dados e RAG + Carreira em Dados",
+  "oferta": "euepm5d",
+  "valor": 371.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "engenharia-de-dados",
+   "bancos-de-dados-rag",
+   "carreira-dados"
+  ],
+  "extras": [
+   "bancos-de-dados-rag",
+   "carreira-dados"
+  ],
+  "pos": "kit-dados",
+  "pos_cadeia": [
+   "kit-dados",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "engenharia-de-dados--business-intelligence-ia-bancos-de-dados-rag-carreira-dados": {
+  "nome": "Engenharia de Dados com IA + Business Intelligence com IA + Bancos de Dados e RAG + Carreira em Dados",
+  "oferta": "9w755ws",
+  "valor": 448.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "engenharia-de-dados",
+   "business-intelligence-ia",
+   "bancos-de-dados-rag",
+   "carreira-dados"
+  ],
+  "extras": [
+   "business-intelligence-ia",
+   "bancos-de-dados-rag",
+   "carreira-dados"
+  ],
+  "pos": "kit-dados",
+  "pos_cadeia": [
+   "kit-dados",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "engenharia-de-dados--tudo": {
+  "nome": "Engenharia de Dados com IA + Business Intelligence com IA + Bancos de Dados e RAG + Carreira em Dados (leve os 3)",
+  "oferta": "uyuooi6",
+  "valor": 397.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "engenharia-de-dados",
+   "business-intelligence-ia",
+   "bancos-de-dados-rag",
+   "carreira-dados"
+  ],
+  "extras": [
+   "business-intelligence-ia",
+   "bancos-de-dados-rag",
+   "carreira-dados"
+  ],
+  "pos": "kit-dados",
+  "pos_cadeia": [
+   "kit-dados",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "engenharia-software-ia--publicacao-apps-lojas": {
+  "nome": "Engenharia de Software com IA + Publicação de Apps nas Lojas",
+  "oferta": "3ecgxip",
+  "valor": 294.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "engenharia-software-ia",
+   "publicacao-apps-lojas"
+  ],
+  "extras": [
+   "publicacao-apps-lojas"
+  ],
+  "pos": "kit-dev-profissional",
+  "pos_cadeia": [
+   "kit-dev-profissional",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "engenharia-software-ia--automacao-de-navegador-ia": {
+  "nome": "Engenharia de Software com IA + Automação de Navegador com IA",
+  "oferta": "3f9dkvz",
+  "valor": 244.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "engenharia-software-ia",
+   "automacao-de-navegador-ia"
+  ],
+  "extras": [
+   "automacao-de-navegador-ia"
+  ],
+  "pos": "kit-dev-profissional",
+  "pos_cadeia": [
+   "kit-dev-profissional",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "engenharia-software-ia--gateway-de-ia": {
+  "nome": "Engenharia de Software com IA + Gateway de IA",
+  "oferta": "ggtd6js",
+  "valor": 244.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "engenharia-software-ia",
+   "gateway-de-ia"
+  ],
+  "extras": [
+   "gateway-de-ia"
+  ],
+  "pos": "kit-dev-profissional",
+  "pos_cadeia": [
+   "kit-dev-profissional",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "engenharia-software-ia--publicacao-apps-lojas-automacao-de-navegador-ia": {
+  "nome": "Engenharia de Software com IA + Publicação de Apps nas Lojas + Automação de Navegador com IA",
+  "oferta": "35xumd6",
+  "valor": 341.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "engenharia-software-ia",
+   "publicacao-apps-lojas",
+   "automacao-de-navegador-ia"
+  ],
+  "extras": [
+   "publicacao-apps-lojas",
+   "automacao-de-navegador-ia"
+  ],
+  "pos": "kit-dev-profissional",
+  "pos_cadeia": [
+   "kit-dev-profissional",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "engenharia-software-ia--publicacao-apps-lojas-gateway-de-ia": {
+  "nome": "Engenharia de Software com IA + Publicação de Apps nas Lojas + Gateway de IA",
+  "oferta": "37ahi7r",
+  "valor": 341.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "engenharia-software-ia",
+   "publicacao-apps-lojas",
+   "gateway-de-ia"
+  ],
+  "extras": [
+   "publicacao-apps-lojas",
+   "gateway-de-ia"
+  ],
+  "pos": "kit-dev-profissional",
+  "pos_cadeia": [
+   "kit-dev-profissional",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "engenharia-software-ia--automacao-de-navegador-ia-gateway-de-ia": {
+  "nome": "Engenharia de Software com IA + Automação de Navegador com IA + Gateway de IA",
+  "oferta": "vi3j4qo",
+  "valor": 291.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "engenharia-software-ia",
+   "automacao-de-navegador-ia",
+   "gateway-de-ia"
+  ],
+  "extras": [
+   "automacao-de-navegador-ia",
+   "gateway-de-ia"
+  ],
+  "pos": "kit-dev-profissional",
+  "pos_cadeia": [
+   "kit-dev-profissional",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "engenharia-software-ia--publicacao-apps-lojas-automacao-de-navegador-ia-gateway-de-ia": {
+  "nome": "Engenharia de Software com IA + Publicação de Apps nas Lojas + Automação de Navegador com IA + Gateway de IA",
+  "oferta": "eexa7zx",
+  "valor": 388.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "engenharia-software-ia",
+   "publicacao-apps-lojas",
+   "automacao-de-navegador-ia",
+   "gateway-de-ia"
+  ],
+  "extras": [
+   "publicacao-apps-lojas",
+   "automacao-de-navegador-ia",
+   "gateway-de-ia"
+  ],
+  "pos": "kit-dev-profissional",
+  "pos_cadeia": [
+   "kit-dev-profissional",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "engenharia-software-ia--tudo": {
+  "nome": "Engenharia de Software com IA + Publicação de Apps nas Lojas + Automação de Navegador com IA + Gateway de IA (leve os 3)",
+  "oferta": "38i8wu8",
+  "valor": 327.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "engenharia-software-ia",
+   "publicacao-apps-lojas",
+   "automacao-de-navegador-ia",
+   "gateway-de-ia"
+  ],
+  "extras": [
+   "publicacao-apps-lojas",
+   "automacao-de-navegador-ia",
+   "gateway-de-ia"
+  ],
+  "pos": "kit-dev-profissional",
+  "pos_cadeia": [
+   "kit-dev-profissional",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "publicacao-apps-lojas--pix-boleto-api-bancaria": {
+  "nome": "Publicação de Apps nas Lojas + Pix e Boleto via API Bancária",
+  "oferta": "6qzvz6i",
+  "valor": 344.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "publicacao-apps-lojas",
+   "pix-boleto-api-bancaria"
+  ],
+  "extras": [
+   "pix-boleto-api-bancaria"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "publicacao-apps-lojas--engenharia-software-ia": {
+  "nome": "Publicação de Apps nas Lojas + Engenharia de Software com IA",
+  "oferta": "38yxbar",
+  "valor": 294.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "publicacao-apps-lojas",
+   "engenharia-software-ia"
+  ],
+  "extras": [
+   "engenharia-software-ia"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "publicacao-apps-lojas--automacao-de-navegador-ia": {
+  "nome": "Publicação de Apps nas Lojas + Automação de Navegador com IA",
+  "oferta": "cdegg4r",
+  "valor": 244.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "publicacao-apps-lojas",
+   "automacao-de-navegador-ia"
+  ],
+  "extras": [
+   "automacao-de-navegador-ia"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "publicacao-apps-lojas--pix-boleto-api-bancaria-engenharia-software-ia": {
+  "nome": "Publicação de Apps nas Lojas + Pix e Boleto via API Bancária + Engenharia de Software com IA",
+  "oferta": "32kwj7e",
+  "valor": 441.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "publicacao-apps-lojas",
+   "pix-boleto-api-bancaria",
+   "engenharia-software-ia"
+  ],
+  "extras": [
+   "pix-boleto-api-bancaria",
+   "engenharia-software-ia"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "publicacao-apps-lojas--pix-boleto-api-bancaria-automacao-de-navegador-ia": {
+  "nome": "Publicação de Apps nas Lojas + Pix e Boleto via API Bancária + Automação de Navegador com IA",
+  "oferta": "33rvmtv",
+  "valor": 391.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "publicacao-apps-lojas",
+   "pix-boleto-api-bancaria",
+   "automacao-de-navegador-ia"
+  ],
+  "extras": [
+   "pix-boleto-api-bancaria",
+   "automacao-de-navegador-ia"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "publicacao-apps-lojas--engenharia-software-ia-automacao-de-navegador-ia": {
+  "nome": "Publicação de Apps nas Lojas + Engenharia de Software com IA + Automação de Navegador com IA",
+  "oferta": "387zgcp",
+  "valor": 341.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "publicacao-apps-lojas",
+   "engenharia-software-ia",
+   "automacao-de-navegador-ia"
+  ],
+  "extras": [
+   "engenharia-software-ia",
+   "automacao-de-navegador-ia"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "publicacao-apps-lojas--pix-boleto-api-bancaria-engenharia-software-ia-automacao-de-navegador-ia": {
+  "nome": "Publicação de Apps nas Lojas + Pix e Boleto via API Bancária + Engenharia de Software com IA + Automação de Navegador com IA",
+  "oferta": "35rmyr8",
+  "valor": 488.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "publicacao-apps-lojas",
+   "pix-boleto-api-bancaria",
+   "engenharia-software-ia",
+   "automacao-de-navegador-ia"
+  ],
+  "extras": [
+   "pix-boleto-api-bancaria",
+   "engenharia-software-ia",
+   "automacao-de-navegador-ia"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "publicacao-apps-lojas--tudo": {
+  "nome": "Publicação de Apps nas Lojas + Pix e Boleto via API Bancária + Engenharia de Software com IA + Automação de Navegador com IA (leve os 3)",
+  "oferta": "d8kfzdq",
+  "valor": 397.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "publicacao-apps-lojas",
+   "pix-boleto-api-bancaria",
+   "engenharia-software-ia",
+   "automacao-de-navegador-ia"
+  ],
+  "extras": [
+   "pix-boleto-api-bancaria",
+   "engenharia-software-ia",
+   "automacao-de-navegador-ia"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "llm-proprio--gateway-de-ia": {
+  "nome": "LLM Próprio em GPU + Gateway de IA",
+  "oferta": "34fkmxo",
+  "valor": 194.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "llm-proprio",
+   "gateway-de-ia"
+  ],
+  "extras": [
+   "gateway-de-ia"
+  ],
+  "pos": "kit-dev-profissional",
+  "pos_cadeia": [
+   "kit-dev-profissional",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "llm-proprio--engenharia-de-ia": {
+  "nome": "LLM Próprio em GPU + Engenharia de IA",
+  "oferta": "hdnn7dh",
+  "valor": 294.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "llm-proprio",
+   "engenharia-de-ia"
+  ],
+  "extras": [
+   "engenharia-de-ia"
+  ],
+  "pos": "kit-dev-profissional",
+  "pos_cadeia": [
+   "kit-dev-profissional",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "llm-proprio--ia-sem-restricoes": {
+  "nome": "LLM Próprio em GPU + IA Sem Restrições",
+  "oferta": "iypz2a6",
+  "valor": 194.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "llm-proprio",
+   "ia-sem-restricoes"
+  ],
+  "extras": [
+   "ia-sem-restricoes"
+  ],
+  "pos": "kit-dev-profissional",
+  "pos_cadeia": [
+   "kit-dev-profissional",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "llm-proprio--gateway-de-ia-engenharia-de-ia": {
+  "nome": "LLM Próprio em GPU + Gateway de IA + Engenharia de IA",
+  "oferta": "kzyzwzq",
+  "valor": 341.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "llm-proprio",
+   "gateway-de-ia",
+   "engenharia-de-ia"
+  ],
+  "extras": [
+   "gateway-de-ia",
+   "engenharia-de-ia"
+  ],
+  "pos": "kit-dev-profissional",
+  "pos_cadeia": [
+   "kit-dev-profissional",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "llm-proprio--gateway-de-ia-ia-sem-restricoes": {
+  "nome": "LLM Próprio em GPU + Gateway de IA + IA Sem Restrições",
+  "oferta": "h39j4nb",
+  "valor": 241.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "llm-proprio",
+   "gateway-de-ia",
+   "ia-sem-restricoes"
+  ],
+  "extras": [
+   "gateway-de-ia",
+   "ia-sem-restricoes"
+  ],
+  "pos": "kit-dev-profissional",
+  "pos_cadeia": [
+   "kit-dev-profissional",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "llm-proprio--engenharia-de-ia-ia-sem-restricoes": {
+  "nome": "LLM Próprio em GPU + Engenharia de IA + IA Sem Restrições",
+  "oferta": "3enyf7o",
+  "valor": 341.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "llm-proprio",
+   "engenharia-de-ia",
+   "ia-sem-restricoes"
+  ],
+  "extras": [
+   "engenharia-de-ia",
+   "ia-sem-restricoes"
+  ],
+  "pos": "kit-dev-profissional",
+  "pos_cadeia": [
+   "kit-dev-profissional",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "llm-proprio--gateway-de-ia-engenharia-de-ia-ia-sem-restricoes": {
+  "nome": "LLM Próprio em GPU + Gateway de IA + Engenharia de IA + IA Sem Restrições",
+  "oferta": "rk8jnjr",
+  "valor": 388.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "llm-proprio",
+   "gateway-de-ia",
+   "engenharia-de-ia",
+   "ia-sem-restricoes"
+  ],
+  "extras": [
+   "gateway-de-ia",
+   "engenharia-de-ia",
+   "ia-sem-restricoes"
+  ],
+  "pos": "kit-dev-profissional",
+  "pos_cadeia": [
+   "kit-dev-profissional",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "llm-proprio--tudo": {
+  "nome": "LLM Próprio em GPU + Gateway de IA + Engenharia de IA + IA Sem Restrições (leve os 3)",
+  "oferta": "8qksnia",
+  "valor": 307.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "llm-proprio",
+   "gateway-de-ia",
+   "engenharia-de-ia",
+   "ia-sem-restricoes"
+  ],
+  "extras": [
+   "gateway-de-ia",
+   "engenharia-de-ia",
+   "ia-sem-restricoes"
+  ],
+  "pos": "kit-dev-profissional",
+  "pos_cadeia": [
+   "kit-dev-profissional",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "edicao-de-video-ia--producao-de-midia-ia": {
+  "nome": "Edição de Vídeo e Motion com IA + Produção de Imagem e Vídeo com IA",
+  "oferta": "jzkfcvx",
+  "valor": 184.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "edicao-de-video-ia",
+   "producao-de-midia-ia"
+  ],
+  "extras": [
+   "producao-de-midia-ia"
+  ],
+  "pos": "kit-criador",
+  "pos_cadeia": [
+   "kit-criador",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "edicao-de-video-ia--ia-sem-restricoes": {
+  "nome": "Edição de Vídeo e Motion com IA + IA Sem Restrições",
+  "oferta": "8h9ckya",
+  "valor": 194.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "edicao-de-video-ia",
+   "ia-sem-restricoes"
+  ],
+  "extras": [
+   "ia-sem-restricoes"
+  ],
+  "pos": "kit-criador",
+  "pos_cadeia": [
+   "kit-criador",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "edicao-de-video-ia--automacao-de-navegador-ia": {
+  "nome": "Edição de Vídeo e Motion com IA + Automação de Navegador com IA",
+  "oferta": "3cxag8x",
+  "valor": 194.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "edicao-de-video-ia",
+   "automacao-de-navegador-ia"
+  ],
+  "extras": [
+   "automacao-de-navegador-ia"
+  ],
+  "pos": "kit-criador",
+  "pos_cadeia": [
+   "kit-criador",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "edicao-de-video-ia--producao-de-midia-ia-ia-sem-restricoes": {
+  "nome": "Edição de Vídeo e Motion com IA + Produção de Imagem e Vídeo com IA + IA Sem Restrições",
+  "oferta": "wgf6hsz",
+  "valor": 231.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "edicao-de-video-ia",
+   "producao-de-midia-ia",
+   "ia-sem-restricoes"
+  ],
+  "extras": [
+   "producao-de-midia-ia",
+   "ia-sem-restricoes"
+  ],
+  "pos": "kit-criador",
+  "pos_cadeia": [
+   "kit-criador",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "edicao-de-video-ia--producao-de-midia-ia-automacao-de-navegador-ia": {
+  "nome": "Edição de Vídeo e Motion com IA + Produção de Imagem e Vídeo com IA + Automação de Navegador com IA",
+  "oferta": "qdhe7k4",
+  "valor": 231.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "edicao-de-video-ia",
+   "producao-de-midia-ia",
+   "automacao-de-navegador-ia"
+  ],
+  "extras": [
+   "producao-de-midia-ia",
+   "automacao-de-navegador-ia"
+  ],
+  "pos": "kit-criador",
+  "pos_cadeia": [
+   "kit-criador",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "edicao-de-video-ia--ia-sem-restricoes-automacao-de-navegador-ia": {
+  "nome": "Edição de Vídeo e Motion com IA + IA Sem Restrições + Automação de Navegador com IA",
+  "oferta": "fyikjot",
+  "valor": 241.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "edicao-de-video-ia",
+   "ia-sem-restricoes",
+   "automacao-de-navegador-ia"
+  ],
+  "extras": [
+   "ia-sem-restricoes",
+   "automacao-de-navegador-ia"
+  ],
+  "pos": "kit-criador",
+  "pos_cadeia": [
+   "kit-criador",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "edicao-de-video-ia--producao-de-midia-ia-ia-sem-restricoes-automacao-de-navegador-ia": {
+  "nome": "Edição de Vídeo e Motion com IA + Produção de Imagem e Vídeo com IA + IA Sem Restrições + Automação de Navegador com IA",
+  "oferta": "mwaifw6",
+  "valor": 278.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "edicao-de-video-ia",
+   "producao-de-midia-ia",
+   "ia-sem-restricoes",
+   "automacao-de-navegador-ia"
+  ],
+  "extras": [
+   "producao-de-midia-ia",
+   "ia-sem-restricoes",
+   "automacao-de-navegador-ia"
+  ],
+  "pos": "kit-criador",
+  "pos_cadeia": [
+   "kit-criador",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "edicao-de-video-ia--tudo": {
+  "nome": "Edição de Vídeo e Motion com IA + Produção de Imagem e Vídeo com IA + IA Sem Restrições + Automação de Navegador com IA (leve os 3)",
+  "oferta": "mhpdb7f",
+  "valor": 227.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "edicao-de-video-ia",
+   "producao-de-midia-ia",
+   "ia-sem-restricoes",
+   "automacao-de-navegador-ia"
+  ],
+  "extras": [
+   "producao-de-midia-ia",
+   "ia-sem-restricoes",
+   "automacao-de-navegador-ia"
+  ],
+  "pos": "kit-criador",
+  "pos_cadeia": [
+   "kit-criador",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "business-intelligence-ia--engenharia-de-dados": {
+  "nome": "Business Intelligence com IA + Engenharia de Dados com IA",
+  "oferta": "36wkapp",
+  "valor": 294.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "business-intelligence-ia",
+   "engenharia-de-dados"
+  ],
+  "extras": [
+   "engenharia-de-dados"
+  ],
+  "pos": "kit-dados",
+  "pos_cadeia": [
+   "kit-dados",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "business-intelligence-ia--bancos-de-dados-rag": {
+  "nome": "Business Intelligence com IA + Bancos de Dados e RAG",
+  "oferta": "36rh64k",
+  "valor": 194.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "business-intelligence-ia",
+   "bancos-de-dados-rag"
+  ],
+  "extras": [
+   "bancos-de-dados-rag"
+  ],
+  "pos": "kit-dados",
+  "pos_cadeia": [
+   "kit-dados",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "business-intelligence-ia--carreira-dados": {
+  "nome": "Business Intelligence com IA + Carreira em Dados",
+  "oferta": "37dhhhd",
+  "valor": 174.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "business-intelligence-ia",
+   "carreira-dados"
+  ],
+  "extras": [
+   "carreira-dados"
+  ],
+  "pos": "kit-dados",
+  "pos_cadeia": [
+   "kit-dados",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "business-intelligence-ia--engenharia-de-dados-bancos-de-dados-rag": {
+  "nome": "Business Intelligence com IA + Engenharia de Dados com IA + Bancos de Dados e RAG",
+  "oferta": "3ba5iiq",
+  "valor": 341.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "business-intelligence-ia",
+   "engenharia-de-dados",
+   "bancos-de-dados-rag"
+  ],
+  "extras": [
+   "engenharia-de-dados",
+   "bancos-de-dados-rag"
+  ],
+  "pos": "kit-dados",
+  "pos_cadeia": [
+   "kit-dados",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "business-intelligence-ia--engenharia-de-dados-carreira-dados": {
+  "nome": "Business Intelligence com IA + Engenharia de Dados com IA + Carreira em Dados",
+  "oferta": "32yp72z",
+  "valor": 321.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "business-intelligence-ia",
+   "engenharia-de-dados",
+   "carreira-dados"
+  ],
+  "extras": [
+   "engenharia-de-dados",
+   "carreira-dados"
+  ],
+  "pos": "kit-dados",
+  "pos_cadeia": [
+   "kit-dados",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "business-intelligence-ia--bancos-de-dados-rag-carreira-dados": {
+  "nome": "Business Intelligence com IA + Bancos de Dados e RAG + Carreira em Dados",
+  "oferta": "mrzw8uy",
+  "valor": 221.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "business-intelligence-ia",
+   "bancos-de-dados-rag",
+   "carreira-dados"
+  ],
+  "extras": [
+   "bancos-de-dados-rag",
+   "carreira-dados"
+  ],
+  "pos": "kit-dados",
+  "pos_cadeia": [
+   "kit-dados",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "business-intelligence-ia--engenharia-de-dados-bancos-de-dados-rag-carreira-dados": {
+  "nome": "Business Intelligence com IA + Engenharia de Dados com IA + Bancos de Dados e RAG + Carreira em Dados",
+  "oferta": "38bzb5k",
+  "valor": 368.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "business-intelligence-ia",
+   "engenharia-de-dados",
+   "bancos-de-dados-rag",
+   "carreira-dados"
+  ],
+  "extras": [
+   "engenharia-de-dados",
+   "bancos-de-dados-rag",
+   "carreira-dados"
+  ],
+  "pos": "kit-dados",
+  "pos_cadeia": [
+   "kit-dados",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "business-intelligence-ia--tudo": {
+  "nome": "Business Intelligence com IA + Engenharia de Dados com IA + Bancos de Dados e RAG + Carreira em Dados (leve os 3)",
+  "oferta": "i4p3mzx",
+  "valor": 297.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "business-intelligence-ia",
+   "engenharia-de-dados",
+   "bancos-de-dados-rag",
+   "carreira-dados"
+  ],
+  "extras": [
+   "engenharia-de-dados",
+   "bancos-de-dados-rag",
+   "carreira-dados"
+  ],
+  "pos": "kit-dados",
+  "pos_cadeia": [
+   "kit-dados",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "gateway-de-ia--llm-proprio": {
+  "nome": "Gateway de IA + LLM Próprio em GPU",
+  "oferta": "dfigi2k",
+  "valor": 174.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "gateway-de-ia",
+   "llm-proprio"
+  ],
+  "extras": [
+   "llm-proprio"
+  ],
+  "pos": "kit-dev-profissional",
+  "pos_cadeia": [
+   "kit-dev-profissional",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "gateway-de-ia--engenharia-de-ia": {
+  "nome": "Gateway de IA + Engenharia de IA",
+  "oferta": "vjojn7n",
+  "valor": 244.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "gateway-de-ia",
+   "engenharia-de-ia"
+  ],
+  "extras": [
+   "engenharia-de-ia"
+  ],
+  "pos": "kit-dev-profissional",
+  "pos_cadeia": [
+   "kit-dev-profissional",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "gateway-de-ia--automacao-de-navegador-ia": {
+  "nome": "Gateway de IA + Automação de Navegador com IA",
+  "oferta": "6wonrup",
+  "valor": 144.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "gateway-de-ia",
+   "automacao-de-navegador-ia"
+  ],
+  "extras": [
+   "automacao-de-navegador-ia"
+  ],
+  "pos": "kit-dev-profissional",
+  "pos_cadeia": [
+   "kit-dev-profissional",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "gateway-de-ia--llm-proprio-engenharia-de-ia": {
+  "nome": "Gateway de IA + LLM Próprio em GPU + Engenharia de IA",
+  "oferta": "e5t9iqa",
+  "valor": 321.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "gateway-de-ia",
+   "llm-proprio",
+   "engenharia-de-ia"
+  ],
+  "extras": [
+   "llm-proprio",
+   "engenharia-de-ia"
+  ],
+  "pos": "kit-dev-profissional",
+  "pos_cadeia": [
+   "kit-dev-profissional",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "gateway-de-ia--llm-proprio-automacao-de-navegador-ia": {
+  "nome": "Gateway de IA + LLM Próprio em GPU + Automação de Navegador com IA",
+  "oferta": "cmokjd8",
+  "valor": 221.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "gateway-de-ia",
+   "llm-proprio",
+   "automacao-de-navegador-ia"
+  ],
+  "extras": [
+   "llm-proprio",
+   "automacao-de-navegador-ia"
+  ],
+  "pos": "kit-dev-profissional",
+  "pos_cadeia": [
+   "kit-dev-profissional",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "gateway-de-ia--engenharia-de-ia-automacao-de-navegador-ia": {
+  "nome": "Gateway de IA + Engenharia de IA + Automação de Navegador com IA",
+  "oferta": "3d5arhh",
+  "valor": 291.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "gateway-de-ia",
+   "engenharia-de-ia",
+   "automacao-de-navegador-ia"
+  ],
+  "extras": [
+   "engenharia-de-ia",
+   "automacao-de-navegador-ia"
+  ],
+  "pos": "kit-dev-profissional",
+  "pos_cadeia": [
+   "kit-dev-profissional",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "gateway-de-ia--llm-proprio-engenharia-de-ia-automacao-de-navegador-ia": {
+  "nome": "Gateway de IA + LLM Próprio em GPU + Engenharia de IA + Automação de Navegador com IA",
+  "oferta": "3adxg2z",
+  "valor": 368.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "gateway-de-ia",
+   "llm-proprio",
+   "engenharia-de-ia",
+   "automacao-de-navegador-ia"
+  ],
+  "extras": [
+   "llm-proprio",
+   "engenharia-de-ia",
+   "automacao-de-navegador-ia"
+  ],
+  "pos": "kit-dev-profissional",
+  "pos_cadeia": [
+   "kit-dev-profissional",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "gateway-de-ia--tudo": {
+  "nome": "Gateway de IA + LLM Próprio em GPU + Engenharia de IA + Automação de Navegador com IA (leve os 3)",
+  "oferta": "nqn6dvb",
+  "valor": 277.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "gateway-de-ia",
+   "llm-proprio",
+   "engenharia-de-ia",
+   "automacao-de-navegador-ia"
+  ],
+  "extras": [
+   "llm-proprio",
+   "engenharia-de-ia",
+   "automacao-de-navegador-ia"
+  ],
+  "pos": "kit-dev-profissional",
+  "pos_cadeia": [
+   "kit-dev-profissional",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "automacao-de-navegador-ia--engenharia-software-ia": {
+  "nome": "Automação de Navegador com IA + Engenharia de Software com IA",
+  "oferta": "3f9ku9z",
+  "valor": 194.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "automacao-de-navegador-ia",
+   "engenharia-software-ia"
+  ],
+  "extras": [
+   "engenharia-software-ia"
+  ],
+  "pos": "kit-dev-profissional",
+  "pos_cadeia": [
+   "kit-dev-profissional",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "automacao-de-navegador-ia--gateway-de-ia": {
+  "nome": "Automação de Navegador com IA + Gateway de IA",
+  "oferta": "fkbba3s",
+  "valor": 144.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "automacao-de-navegador-ia",
+   "gateway-de-ia"
+  ],
+  "extras": [
+   "gateway-de-ia"
+  ],
+  "pos": "kit-dev-profissional",
+  "pos_cadeia": [
+   "kit-dev-profissional",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "automacao-de-navegador-ia--documentos-corporativos": {
+  "nome": "Automação de Navegador com IA + Documentos Corporativos com IA",
+  "oferta": "mj28fme",
+  "valor": 124.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "automacao-de-navegador-ia",
+   "documentos-corporativos"
+  ],
+  "extras": [
+   "documentos-corporativos"
+  ],
+  "pos": "kit-dev-profissional",
+  "pos_cadeia": [
+   "kit-dev-profissional",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "automacao-de-navegador-ia--engenharia-software-ia-gateway-de-ia": {
+  "nome": "Automação de Navegador com IA + Engenharia de Software com IA + Gateway de IA",
+  "oferta": "bwk3cki",
+  "valor": 241.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "automacao-de-navegador-ia",
+   "engenharia-software-ia",
+   "gateway-de-ia"
+  ],
+  "extras": [
+   "engenharia-software-ia",
+   "gateway-de-ia"
+  ],
+  "pos": "kit-dev-profissional",
+  "pos_cadeia": [
+   "kit-dev-profissional",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "automacao-de-navegador-ia--engenharia-software-ia-documentos-corporativos": {
+  "nome": "Automação de Navegador com IA + Engenharia de Software com IA + Documentos Corporativos com IA",
+  "oferta": "37zvhq3",
+  "valor": 221.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "automacao-de-navegador-ia",
+   "engenharia-software-ia",
+   "documentos-corporativos"
+  ],
+  "extras": [
+   "engenharia-software-ia",
+   "documentos-corporativos"
+  ],
+  "pos": "kit-dev-profissional",
+  "pos_cadeia": [
+   "kit-dev-profissional",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "automacao-de-navegador-ia--gateway-de-ia-documentos-corporativos": {
+  "nome": "Automação de Navegador com IA + Gateway de IA + Documentos Corporativos com IA",
+  "oferta": "g6v3p44",
+  "valor": 171.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "automacao-de-navegador-ia",
+   "gateway-de-ia",
+   "documentos-corporativos"
+  ],
+  "extras": [
+   "gateway-de-ia",
+   "documentos-corporativos"
+  ],
+  "pos": "kit-dev-profissional",
+  "pos_cadeia": [
+   "kit-dev-profissional",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "automacao-de-navegador-ia--engenharia-software-ia-gateway-de-ia-documentos-corporativos": {
+  "nome": "Automação de Navegador com IA + Engenharia de Software com IA + Gateway de IA + Documentos Corporativos com IA",
+  "oferta": "3dtufv4",
+  "valor": 268.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "automacao-de-navegador-ia",
+   "engenharia-software-ia",
+   "gateway-de-ia",
+   "documentos-corporativos"
+  ],
+  "extras": [
+   "engenharia-software-ia",
+   "gateway-de-ia",
+   "documentos-corporativos"
+  ],
+  "pos": "kit-dev-profissional",
+  "pos_cadeia": [
+   "kit-dev-profissional",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "automacao-de-navegador-ia--tudo": {
+  "nome": "Automação de Navegador com IA + Engenharia de Software com IA + Gateway de IA + Documentos Corporativos com IA (leve os 3)",
+  "oferta": "bjdihr2",
+  "valor": 207.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "automacao-de-navegador-ia",
+   "engenharia-software-ia",
+   "gateway-de-ia",
+   "documentos-corporativos"
+  ],
+  "extras": [
+   "engenharia-software-ia",
+   "gateway-de-ia",
+   "documentos-corporativos"
+  ],
+  "pos": "kit-dev-profissional",
+  "pos_cadeia": [
+   "kit-dev-profissional",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "bancos-de-dados-rag--engenharia-de-ia": {
+  "nome": "Bancos de Dados e RAG + Engenharia de IA",
+  "oferta": "kgivz7n",
+  "valor": 244.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "bancos-de-dados-rag",
+   "engenharia-de-ia"
+  ],
+  "extras": [
+   "engenharia-de-ia"
+  ],
+  "pos": "kit-dados",
+  "pos_cadeia": [
+   "kit-dados",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "bancos-de-dados-rag--business-intelligence-ia": {
+  "nome": "Bancos de Dados e RAG + Business Intelligence com IA",
+  "oferta": "32wxvcc",
+  "valor": 174.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "bancos-de-dados-rag",
+   "business-intelligence-ia"
+  ],
+  "extras": [
+   "business-intelligence-ia"
+  ],
+  "pos": "kit-dados",
+  "pos_cadeia": [
+   "kit-dados",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "bancos-de-dados-rag--engenharia-de-dados": {
+  "nome": "Bancos de Dados e RAG + Engenharia de Dados com IA",
+  "oferta": "3deuwog",
+  "valor": 244.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "bancos-de-dados-rag",
+   "engenharia-de-dados"
+  ],
+  "extras": [
+   "engenharia-de-dados"
+  ],
+  "pos": "kit-dados",
+  "pos_cadeia": [
+   "kit-dados",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "bancos-de-dados-rag--engenharia-de-ia-business-intelligence-ia": {
+  "nome": "Bancos de Dados e RAG + Engenharia de IA + Business Intelligence com IA",
+  "oferta": "7ezd98x",
+  "valor": 321.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "bancos-de-dados-rag",
+   "engenharia-de-ia",
+   "business-intelligence-ia"
+  ],
+  "extras": [
+   "engenharia-de-ia",
+   "business-intelligence-ia"
+  ],
+  "pos": "kit-dados",
+  "pos_cadeia": [
+   "kit-dados",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "bancos-de-dados-rag--engenharia-de-ia-engenharia-de-dados": {
+  "nome": "Bancos de Dados e RAG + Engenharia de IA + Engenharia de Dados com IA",
+  "oferta": "9t3fbvx",
+  "valor": 391.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "bancos-de-dados-rag",
+   "engenharia-de-ia",
+   "engenharia-de-dados"
+  ],
+  "extras": [
+   "engenharia-de-ia",
+   "engenharia-de-dados"
+  ],
+  "pos": "kit-dados",
+  "pos_cadeia": [
+   "kit-dados",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "bancos-de-dados-rag--business-intelligence-ia-engenharia-de-dados": {
+  "nome": "Bancos de Dados e RAG + Business Intelligence com IA + Engenharia de Dados com IA",
+  "oferta": "36v3ohs",
+  "valor": 321.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "bancos-de-dados-rag",
+   "business-intelligence-ia",
+   "engenharia-de-dados"
+  ],
+  "extras": [
+   "business-intelligence-ia",
+   "engenharia-de-dados"
+  ],
+  "pos": "kit-dados",
+  "pos_cadeia": [
+   "kit-dados",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "bancos-de-dados-rag--engenharia-de-ia-business-intelligence-ia-engenharia-de-dados": {
+  "nome": "Bancos de Dados e RAG + Engenharia de IA + Business Intelligence com IA + Engenharia de Dados com IA",
+  "oferta": "32ftu6v",
+  "valor": 468.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "bancos-de-dados-rag",
+   "engenharia-de-ia",
+   "business-intelligence-ia",
+   "engenharia-de-dados"
+  ],
+  "extras": [
+   "engenharia-de-ia",
+   "business-intelligence-ia",
+   "engenharia-de-dados"
+  ],
+  "pos": "kit-dados",
+  "pos_cadeia": [
+   "kit-dados",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "bancos-de-dados-rag--tudo": {
+  "nome": "Bancos de Dados e RAG + Engenharia de IA + Business Intelligence com IA + Engenharia de Dados com IA (leve os 3)",
+  "oferta": "3bsvyjk",
+  "valor": 347.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "bancos-de-dados-rag",
+   "engenharia-de-ia",
+   "business-intelligence-ia",
+   "engenharia-de-dados"
+  ],
+  "extras": [
+   "engenharia-de-ia",
+   "business-intelligence-ia",
+   "engenharia-de-dados"
+  ],
+  "pos": "kit-dados",
+  "pos_cadeia": [
+   "kit-dados",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "ia-sem-restricoes--llm-proprio": {
+  "nome": "IA Sem Restrições + LLM Próprio em GPU",
+  "oferta": "ho9xcgn",
+  "valor": 174.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "ia-sem-restricoes",
+   "llm-proprio"
+  ],
+  "extras": [
+   "llm-proprio"
+  ],
+  "pos": "kit-criador",
+  "pos_cadeia": [
+   "kit-criador",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "ia-sem-restricoes--producao-de-midia-ia": {
+  "nome": "IA Sem Restrições + Produção de Imagem e Vídeo com IA",
+  "oferta": "i3r2rsa",
+  "valor": 134.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "ia-sem-restricoes",
+   "producao-de-midia-ia"
+  ],
+  "extras": [
+   "producao-de-midia-ia"
+  ],
+  "pos": "kit-criador",
+  "pos_cadeia": [
+   "kit-criador",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "ia-sem-restricoes--gateway-de-ia": {
+  "nome": "IA Sem Restrições + Gateway de IA",
+  "oferta": "e54u3qb",
+  "valor": 144.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "ia-sem-restricoes",
+   "gateway-de-ia"
+  ],
+  "extras": [
+   "gateway-de-ia"
+  ],
+  "pos": "kit-criador",
+  "pos_cadeia": [
+   "kit-criador",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "ia-sem-restricoes--llm-proprio-producao-de-midia-ia": {
+  "nome": "IA Sem Restrições + LLM Próprio em GPU + Produção de Imagem e Vídeo com IA",
+  "oferta": "36vn2zs",
+  "valor": 211.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "ia-sem-restricoes",
+   "llm-proprio",
+   "producao-de-midia-ia"
+  ],
+  "extras": [
+   "llm-proprio",
+   "producao-de-midia-ia"
+  ],
+  "pos": "kit-criador",
+  "pos_cadeia": [
+   "kit-criador",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "ia-sem-restricoes--llm-proprio-gateway-de-ia": {
+  "nome": "IA Sem Restrições + LLM Próprio em GPU + Gateway de IA",
+  "oferta": "3c5ugpe",
+  "valor": 221.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "ia-sem-restricoes",
+   "llm-proprio",
+   "gateway-de-ia"
+  ],
+  "extras": [
+   "llm-proprio",
+   "gateway-de-ia"
+  ],
+  "pos": "kit-criador",
+  "pos_cadeia": [
+   "kit-criador",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "ia-sem-restricoes--producao-de-midia-ia-gateway-de-ia": {
+  "nome": "IA Sem Restrições + Produção de Imagem e Vídeo com IA + Gateway de IA",
+  "oferta": "9e5enz4",
+  "valor": 181.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "ia-sem-restricoes",
+   "producao-de-midia-ia",
+   "gateway-de-ia"
+  ],
+  "extras": [
+   "producao-de-midia-ia",
+   "gateway-de-ia"
+  ],
+  "pos": "kit-criador",
+  "pos_cadeia": [
+   "kit-criador",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "ia-sem-restricoes--llm-proprio-producao-de-midia-ia-gateway-de-ia": {
+  "nome": "IA Sem Restrições + LLM Próprio em GPU + Produção de Imagem e Vídeo com IA + Gateway de IA",
+  "oferta": "zy3a5bf",
+  "valor": 258.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "ia-sem-restricoes",
+   "llm-proprio",
+   "producao-de-midia-ia",
+   "gateway-de-ia"
+  ],
+  "extras": [
+   "llm-proprio",
+   "producao-de-midia-ia",
+   "gateway-de-ia"
+  ],
+  "pos": "kit-criador",
+  "pos_cadeia": [
+   "kit-criador",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "ia-sem-restricoes--tudo": {
+  "nome": "IA Sem Restrições + LLM Próprio em GPU + Produção de Imagem e Vídeo com IA + Gateway de IA (leve os 3)",
+  "oferta": "igkgj32",
+  "valor": 197.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "ia-sem-restricoes",
+   "llm-proprio",
+   "producao-de-midia-ia",
+   "gateway-de-ia"
+  ],
+  "extras": [
+   "llm-proprio",
+   "producao-de-midia-ia",
+   "gateway-de-ia"
+  ],
+  "pos": "kit-criador",
+  "pos_cadeia": [
+   "kit-criador",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "producao-de-midia-ia--edicao-de-video-ia": {
+  "nome": "Produção de Imagem e Vídeo com IA + Edição de Vídeo e Motion com IA",
+  "oferta": "pjrvk5s",
+  "valor": 144.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 3,
+  "itens": [
+   "producao-de-midia-ia",
+   "edicao-de-video-ia"
+  ],
+  "extras": [
+   "edicao-de-video-ia"
+  ],
+  "pos": "kit-criador",
+  "pos_cadeia": [
+   "kit-criador",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "producao-de-midia-ia--ia-sem-restricoes": {
+  "nome": "Produção de Imagem e Vídeo com IA + IA Sem Restrições",
+  "oferta": "fzytpo9",
+  "valor": 114.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 3,
+  "itens": [
+   "producao-de-midia-ia",
+   "ia-sem-restricoes"
+  ],
+  "extras": [
+   "ia-sem-restricoes"
+  ],
+  "pos": "kit-criador",
+  "pos_cadeia": [
+   "kit-criador",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "producao-de-midia-ia--gateway-de-ia": {
+  "nome": "Produção de Imagem e Vídeo com IA + Gateway de IA",
+  "oferta": "36ukkwx",
+  "valor": 114.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 3,
+  "itens": [
+   "producao-de-midia-ia",
+   "gateway-de-ia"
+  ],
+  "extras": [
+   "gateway-de-ia"
+  ],
+  "pos": "kit-criador",
+  "pos_cadeia": [
+   "kit-criador",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "producao-de-midia-ia--edicao-de-video-ia-ia-sem-restricoes": {
+  "nome": "Produção de Imagem e Vídeo com IA + Edição de Vídeo e Motion com IA + IA Sem Restrições",
+  "oferta": "ujokwjc",
+  "valor": 191.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 3,
+  "itens": [
+   "producao-de-midia-ia",
+   "edicao-de-video-ia",
+   "ia-sem-restricoes"
+  ],
+  "extras": [
+   "edicao-de-video-ia",
+   "ia-sem-restricoes"
+  ],
+  "pos": "kit-criador",
+  "pos_cadeia": [
+   "kit-criador",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "producao-de-midia-ia--edicao-de-video-ia-gateway-de-ia": {
+  "nome": "Produção de Imagem e Vídeo com IA + Edição de Vídeo e Motion com IA + Gateway de IA",
+  "oferta": "8kyaoog",
+  "valor": 191.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 3,
+  "itens": [
+   "producao-de-midia-ia",
+   "edicao-de-video-ia",
+   "gateway-de-ia"
+  ],
+  "extras": [
+   "edicao-de-video-ia",
+   "gateway-de-ia"
+  ],
+  "pos": "kit-criador",
+  "pos_cadeia": [
+   "kit-criador",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "producao-de-midia-ia--ia-sem-restricoes-gateway-de-ia": {
+  "nome": "Produção de Imagem e Vídeo com IA + IA Sem Restrições + Gateway de IA",
+  "oferta": "vwcfsvr",
+  "valor": 161.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 3,
+  "itens": [
+   "producao-de-midia-ia",
+   "ia-sem-restricoes",
+   "gateway-de-ia"
+  ],
+  "extras": [
+   "ia-sem-restricoes",
+   "gateway-de-ia"
+  ],
+  "pos": "kit-criador",
+  "pos_cadeia": [
+   "kit-criador",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "producao-de-midia-ia--edicao-de-video-ia-ia-sem-restricoes-gateway-de-ia": {
+  "nome": "Produção de Imagem e Vídeo com IA + Edição de Vídeo e Motion com IA + IA Sem Restrições + Gateway de IA",
+  "oferta": "37b7jyy",
+  "valor": 238.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 3,
+  "itens": [
+   "producao-de-midia-ia",
+   "edicao-de-video-ia",
+   "ia-sem-restricoes",
+   "gateway-de-ia"
+  ],
+  "extras": [
+   "edicao-de-video-ia",
+   "ia-sem-restricoes",
+   "gateway-de-ia"
+  ],
+  "pos": "kit-criador",
+  "pos_cadeia": [
+   "kit-criador",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "producao-de-midia-ia--tudo": {
+  "nome": "Produção de Imagem e Vídeo com IA + Edição de Vídeo e Motion com IA + IA Sem Restrições + Gateway de IA (leve os 3)",
+  "oferta": "oagzm86",
+  "valor": 177.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 3,
+  "itens": [
+   "producao-de-midia-ia",
+   "edicao-de-video-ia",
+   "ia-sem-restricoes",
+   "gateway-de-ia"
+  ],
+  "extras": [
+   "edicao-de-video-ia",
+   "ia-sem-restricoes",
+   "gateway-de-ia"
+  ],
+  "pos": "kit-criador",
+  "pos_cadeia": [
+   "kit-criador",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "documentos-corporativos--ia-no-seu-negocio": {
+  "nome": "Documentos Corporativos com IA + IA no seu Negócio",
+  "oferta": "xnbm6gw",
+  "valor": 244.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 3,
+  "itens": [
+   "documentos-corporativos",
+   "ia-no-seu-negocio"
+  ],
+  "extras": [
+   "ia-no-seu-negocio"
+  ],
+  "pos": "carreira-ia",
+  "pos_cadeia": [
+   "carreira-ia",
+   "colecao-completa"
+  ],
+  "bump": ""
+ },
+ "documentos-corporativos--business-intelligence-ia": {
+  "nome": "Documentos Corporativos com IA + Business Intelligence com IA",
+  "oferta": "aoe6utj",
+  "valor": 124.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 3,
+  "itens": [
+   "documentos-corporativos",
+   "business-intelligence-ia"
+  ],
+  "extras": [
+   "business-intelligence-ia"
+  ],
+  "pos": "carreira-ia",
+  "pos_cadeia": [
+   "carreira-ia",
+   "colecao-completa"
+  ],
+  "bump": ""
+ },
+ "documentos-corporativos--automacao-de-navegador-ia": {
+  "nome": "Documentos Corporativos com IA + Automação de Navegador com IA",
+  "oferta": "wbzzjgm",
+  "valor": 94.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 3,
+  "itens": [
+   "documentos-corporativos",
+   "automacao-de-navegador-ia"
+  ],
+  "extras": [
+   "automacao-de-navegador-ia"
+  ],
+  "pos": "carreira-ia",
+  "pos_cadeia": [
+   "carreira-ia",
+   "colecao-completa"
+  ],
+  "bump": ""
+ },
+ "documentos-corporativos--ia-no-seu-negocio-business-intelligence-ia": {
+  "nome": "Documentos Corporativos com IA + IA no seu Negócio + Business Intelligence com IA",
+  "oferta": "pxo6chu",
+  "valor": 321.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 3,
+  "itens": [
+   "documentos-corporativos",
+   "ia-no-seu-negocio",
+   "business-intelligence-ia"
+  ],
+  "extras": [
+   "ia-no-seu-negocio",
+   "business-intelligence-ia"
+  ],
+  "pos": "carreira-ia",
+  "pos_cadeia": [
+   "carreira-ia",
+   "colecao-completa"
+  ],
+  "bump": ""
+ },
+ "documentos-corporativos--ia-no-seu-negocio-automacao-de-navegador-ia": {
+  "nome": "Documentos Corporativos com IA + IA no seu Negócio + Automação de Navegador com IA",
+  "oferta": "6iihy2w",
+  "valor": 291.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 3,
+  "itens": [
+   "documentos-corporativos",
+   "ia-no-seu-negocio",
+   "automacao-de-navegador-ia"
+  ],
+  "extras": [
+   "ia-no-seu-negocio",
+   "automacao-de-navegador-ia"
+  ],
+  "pos": "carreira-ia",
+  "pos_cadeia": [
+   "carreira-ia",
+   "colecao-completa"
+  ],
+  "bump": ""
+ },
+ "documentos-corporativos--business-intelligence-ia-automacao-de-navegador-ia": {
+  "nome": "Documentos Corporativos com IA + Business Intelligence com IA + Automação de Navegador com IA",
+  "oferta": "38mi83f",
+  "valor": 171.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 3,
+  "itens": [
+   "documentos-corporativos",
+   "business-intelligence-ia",
+   "automacao-de-navegador-ia"
+  ],
+  "extras": [
+   "business-intelligence-ia",
+   "automacao-de-navegador-ia"
+  ],
+  "pos": "carreira-ia",
+  "pos_cadeia": [
+   "carreira-ia",
+   "colecao-completa"
+  ],
+  "bump": ""
+ },
+ "documentos-corporativos--ia-no-seu-negocio-business-intelligence-ia-automacao-de-navegador-ia": {
+  "nome": "Documentos Corporativos com IA + IA no seu Negócio + Business Intelligence com IA + Automação de Navegador com IA",
+  "oferta": "o97z5gx",
+  "valor": 368.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 3,
+  "itens": [
+   "documentos-corporativos",
+   "ia-no-seu-negocio",
+   "business-intelligence-ia",
+   "automacao-de-navegador-ia"
+  ],
+  "extras": [
+   "ia-no-seu-negocio",
+   "business-intelligence-ia",
+   "automacao-de-navegador-ia"
+  ],
+  "pos": "carreira-ia",
+  "pos_cadeia": [
+   "carreira-ia",
+   "colecao-completa"
+  ],
+  "bump": ""
+ },
+ "documentos-corporativos--tudo": {
+  "nome": "Documentos Corporativos com IA + IA no seu Negócio + Business Intelligence com IA + Automação de Navegador com IA (leve os 3)",
+  "oferta": "35j3auk",
+  "valor": 267.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 3,
+  "itens": [
+   "documentos-corporativos",
+   "ia-no-seu-negocio",
+   "business-intelligence-ia",
+   "automacao-de-navegador-ia"
+  ],
+  "extras": [
+   "ia-no-seu-negocio",
+   "business-intelligence-ia",
+   "automacao-de-navegador-ia"
+  ],
+  "pos": "carreira-ia",
+  "pos_cadeia": [
+   "carreira-ia",
+   "colecao-completa"
+  ],
+  "bump": ""
+ },
+ "carreira-ia--engenharia-de-ia": {
+  "nome": "Carreira em Inteligência Artificial + Engenharia de IA",
+  "oferta": "3fqrymq",
+  "valor": 194.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 3,
+  "itens": [
+   "carreira-ia",
+   "engenharia-de-ia"
+  ],
+  "extras": [
+   "engenharia-de-ia"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "carreira-ia--engenharia-software-ia": {
+  "nome": "Carreira em Inteligência Artificial + Engenharia de Software com IA",
+  "oferta": "veus7fn",
+  "valor": 144.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 3,
+  "itens": [
+   "carreira-ia",
+   "engenharia-software-ia"
+  ],
+  "extras": [
+   "engenharia-software-ia"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "carreira-ia--llm-proprio": {
+  "nome": "Carreira em Inteligência Artificial + LLM Próprio em GPU",
+  "oferta": "388h4a7",
+  "valor": 124.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 3,
+  "itens": [
+   "carreira-ia",
+   "llm-proprio"
+  ],
+  "extras": [
+   "llm-proprio"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "carreira-ia--engenharia-de-ia-engenharia-software-ia": {
+  "nome": "Carreira em Inteligência Artificial + Engenharia de IA + Engenharia de Software com IA",
+  "oferta": "ocfhbwu",
+  "valor": 291.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 3,
+  "itens": [
+   "carreira-ia",
+   "engenharia-de-ia",
+   "engenharia-software-ia"
+  ],
+  "extras": [
+   "engenharia-de-ia",
+   "engenharia-software-ia"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "carreira-ia--engenharia-de-ia-llm-proprio": {
+  "nome": "Carreira em Inteligência Artificial + Engenharia de IA + LLM Próprio em GPU",
+  "oferta": "3bhdv4f",
+  "valor": 271.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 3,
+  "itens": [
+   "carreira-ia",
+   "engenharia-de-ia",
+   "llm-proprio"
+  ],
+  "extras": [
+   "engenharia-de-ia",
+   "llm-proprio"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "carreira-ia--engenharia-software-ia-llm-proprio": {
+  "nome": "Carreira em Inteligência Artificial + Engenharia de Software com IA + LLM Próprio em GPU",
+  "oferta": "zbobc6h",
+  "valor": 221.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 3,
+  "itens": [
+   "carreira-ia",
+   "engenharia-software-ia",
+   "llm-proprio"
+  ],
+  "extras": [
+   "engenharia-software-ia",
+   "llm-proprio"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "carreira-ia--engenharia-de-ia-engenharia-software-ia-llm-proprio": {
+  "nome": "Carreira em Inteligência Artificial + Engenharia de IA + Engenharia de Software com IA + LLM Próprio em GPU",
+  "oferta": "37y8mak",
+  "valor": 368.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 3,
+  "itens": [
+   "carreira-ia",
+   "engenharia-de-ia",
+   "engenharia-software-ia",
+   "llm-proprio"
+  ],
+  "extras": [
+   "engenharia-de-ia",
+   "engenharia-software-ia",
+   "llm-proprio"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "carreira-ia--tudo": {
+  "nome": "Carreira em Inteligência Artificial + Engenharia de IA + Engenharia de Software com IA + LLM Próprio em GPU (leve os 3)",
+  "oferta": "mr6q664",
+  "valor": 267.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 3,
+  "itens": [
+   "carreira-ia",
+   "engenharia-de-ia",
+   "engenharia-software-ia",
+   "llm-proprio"
+  ],
+  "extras": [
+   "engenharia-de-ia",
+   "engenharia-software-ia",
+   "llm-proprio"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "carreira-dados--engenharia-de-dados": {
+  "nome": "Carreira em Dados + Engenharia de Dados com IA",
+  "oferta": "3feyh79",
+  "valor": 194.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 3,
+  "itens": [
+   "carreira-dados",
+   "engenharia-de-dados"
+  ],
+  "extras": [
+   "engenharia-de-dados"
+  ],
+  "pos": "kit-dados",
+  "pos_cadeia": [
+   "kit-dados",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "carreira-dados--business-intelligence-ia": {
+  "nome": "Carreira em Dados + Business Intelligence com IA",
+  "oferta": "qkjnbmw",
+  "valor": 124.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 3,
+  "itens": [
+   "carreira-dados",
+   "business-intelligence-ia"
+  ],
+  "extras": [
+   "business-intelligence-ia"
+  ],
+  "pos": "kit-dados",
+  "pos_cadeia": [
+   "kit-dados",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "carreira-dados--bancos-de-dados-rag": {
+  "nome": "Carreira em Dados + Bancos de Dados e RAG",
+  "oferta": "dyn3voq",
+  "valor": 94.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 3,
+  "itens": [
+   "carreira-dados",
+   "bancos-de-dados-rag"
+  ],
+  "extras": [
+   "bancos-de-dados-rag"
+  ],
+  "pos": "kit-dados",
+  "pos_cadeia": [
+   "kit-dados",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "carreira-dados--engenharia-de-dados-business-intelligence-ia": {
+  "nome": "Carreira em Dados + Engenharia de Dados com IA + Business Intelligence com IA",
+  "oferta": "38p34dq",
+  "valor": 271.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 3,
+  "itens": [
+   "carreira-dados",
+   "engenharia-de-dados",
+   "business-intelligence-ia"
+  ],
+  "extras": [
+   "engenharia-de-dados",
+   "business-intelligence-ia"
+  ],
+  "pos": "kit-dados",
+  "pos_cadeia": [
+   "kit-dados",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "carreira-dados--engenharia-de-dados-bancos-de-dados-rag": {
+  "nome": "Carreira em Dados + Engenharia de Dados com IA + Bancos de Dados e RAG",
+  "oferta": "o863s9o",
+  "valor": 241.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 3,
+  "itens": [
+   "carreira-dados",
+   "engenharia-de-dados",
+   "bancos-de-dados-rag"
+  ],
+  "extras": [
+   "engenharia-de-dados",
+   "bancos-de-dados-rag"
+  ],
+  "pos": "kit-dados",
+  "pos_cadeia": [
+   "kit-dados",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "carreira-dados--business-intelligence-ia-bancos-de-dados-rag": {
+  "nome": "Carreira em Dados + Business Intelligence com IA + Bancos de Dados e RAG",
+  "oferta": "38gj4jw",
+  "valor": 171.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 3,
+  "itens": [
+   "carreira-dados",
+   "business-intelligence-ia",
+   "bancos-de-dados-rag"
+  ],
+  "extras": [
+   "business-intelligence-ia",
+   "bancos-de-dados-rag"
+  ],
+  "pos": "kit-dados",
+  "pos_cadeia": [
+   "kit-dados",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "carreira-dados--engenharia-de-dados-business-intelligence-ia-bancos-de-dados-rag": {
+  "nome": "Carreira em Dados + Engenharia de Dados com IA + Business Intelligence com IA + Bancos de Dados e RAG",
+  "oferta": "ec9g2ix",
+  "valor": 318.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 3,
+  "itens": [
+   "carreira-dados",
+   "engenharia-de-dados",
+   "business-intelligence-ia",
+   "bancos-de-dados-rag"
+  ],
+  "extras": [
+   "engenharia-de-dados",
+   "business-intelligence-ia",
+   "bancos-de-dados-rag"
+  ],
+  "pos": "kit-dados",
+  "pos_cadeia": [
+   "kit-dados",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "carreira-dados--tudo": {
+  "nome": "Carreira em Dados + Engenharia de Dados com IA + Business Intelligence com IA + Bancos de Dados e RAG (leve os 3)",
+  "oferta": "4bsq443",
+  "valor": 227.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 3,
+  "itens": [
+   "carreira-dados",
+   "engenharia-de-dados",
+   "business-intelligence-ia",
+   "bancos-de-dados-rag"
+  ],
+  "extras": [
+   "engenharia-de-dados",
+   "business-intelligence-ia",
+   "bancos-de-dados-rag"
+  ],
+  "pos": "kit-dados",
+  "pos_cadeia": [
+   "kit-dados",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "visao-cameras--atendimento-omnicanal-ia": {
+  "nome": "Visão Computacional para Câmeras + Atendimento Omnicanal com IA",
+  "oferta": "9groki2",
+  "valor": 5137.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "visao-cameras",
+   "atendimento-omnicanal-ia"
+  ],
+  "extras": [
+   "atendimento-omnicanal-ia"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "visao-cameras--llm-proprio": {
+  "nome": "Visão Computacional para Câmeras + LLM Próprio em GPU",
+  "oferta": "e5tjcgm",
+  "valor": 5067.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "visao-cameras",
+   "llm-proprio"
+  ],
+  "extras": [
+   "llm-proprio"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "visao-cameras--engenharia-de-ia": {
+  "nome": "Visão Computacional para Câmeras + Engenharia de IA",
+  "oferta": "oq6jn7o",
+  "valor": 5137.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "visao-cameras",
+   "engenharia-de-ia"
+  ],
+  "extras": [
+   "engenharia-de-ia"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "visao-cameras--atendimento-omnicanal-ia-llm-proprio": {
+  "nome": "Visão Computacional para Câmeras + Atendimento Omnicanal com IA + LLM Próprio em GPU",
+  "oferta": "3c6pkjg",
+  "valor": 5214.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "visao-cameras",
+   "atendimento-omnicanal-ia",
+   "llm-proprio"
+  ],
+  "extras": [
+   "atendimento-omnicanal-ia",
+   "llm-proprio"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "visao-cameras--atendimento-omnicanal-ia-engenharia-de-ia": {
+  "nome": "Visão Computacional para Câmeras + Atendimento Omnicanal com IA + Engenharia de IA",
+  "oferta": "wn33u9d",
+  "valor": 5284.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "visao-cameras",
+   "atendimento-omnicanal-ia",
+   "engenharia-de-ia"
+  ],
+  "extras": [
+   "atendimento-omnicanal-ia",
+   "engenharia-de-ia"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "visao-cameras--llm-proprio-engenharia-de-ia": {
+  "nome": "Visão Computacional para Câmeras + LLM Próprio em GPU + Engenharia de IA",
+  "oferta": "7x4mnvo",
+  "valor": 5214.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "visao-cameras",
+   "llm-proprio",
+   "engenharia-de-ia"
+  ],
+  "extras": [
+   "llm-proprio",
+   "engenharia-de-ia"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "visao-cameras--atendimento-omnicanal-ia-llm-proprio-engenharia-de-ia": {
+  "nome": "Visão Computacional para Câmeras + Atendimento Omnicanal com IA + LLM Próprio em GPU + Engenharia de IA",
+  "oferta": "34pdcyg",
+  "valor": 5361.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "visao-cameras",
+   "atendimento-omnicanal-ia",
+   "llm-proprio",
+   "engenharia-de-ia"
+  ],
+  "extras": [
+   "atendimento-omnicanal-ia",
+   "llm-proprio",
+   "engenharia-de-ia"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "visao-cameras--tudo": {
+  "nome": "Visão Computacional para Câmeras + Atendimento Omnicanal com IA + LLM Próprio em GPU + Engenharia de IA (leve os 3)",
+  "oferta": "e5ttk9u",
+  "valor": 5237.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "visao-cameras",
+   "atendimento-omnicanal-ia",
+   "llm-proprio",
+   "engenharia-de-ia"
+  ],
+  "extras": [
+   "atendimento-omnicanal-ia",
+   "llm-proprio",
+   "engenharia-de-ia"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa",
+   "documentos-corporativos"
+  ],
+  "bump": ""
+ },
+ "kit-dono-de-negocio--documentos-corporativos": {
+  "nome": "Kit Dono de Negócio + Documentos Corporativos com IA",
+  "oferta": "4cznwb7",
+  "valor": 724.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "kit-dono-de-negocio",
+   "documentos-corporativos"
+  ],
+  "extras": [
+   "documentos-corporativos"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa"
+  ],
+  "bump": ""
+ },
+ "kit-dono-de-negocio--automacao-de-navegador-ia": {
+  "nome": "Kit Dono de Negócio + Automação de Navegador com IA",
+  "oferta": "ufqo5xe",
+  "valor": 744.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "kit-dono-de-negocio",
+   "automacao-de-navegador-ia"
+  ],
+  "extras": [
+   "automacao-de-navegador-ia"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa"
+  ],
+  "bump": ""
+ },
+ "kit-dono-de-negocio--business-intelligence-ia": {
+  "nome": "Kit Dono de Negócio + Business Intelligence com IA",
+  "oferta": "sfg66xq",
+  "valor": 774.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "kit-dono-de-negocio",
+   "business-intelligence-ia"
+  ],
+  "extras": [
+   "business-intelligence-ia"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa"
+  ],
+  "bump": ""
+ },
+ "kit-dono-de-negocio--documentos-corporativos-automacao-de-navegador-ia": {
+  "nome": "Kit Dono de Negócio + Documentos Corporativos com IA + Automação de Navegador com IA",
+  "oferta": "3divyzx",
+  "valor": 771.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "kit-dono-de-negocio",
+   "documentos-corporativos",
+   "automacao-de-navegador-ia"
+  ],
+  "extras": [
+   "documentos-corporativos",
+   "automacao-de-navegador-ia"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa"
+  ],
+  "bump": ""
+ },
+ "kit-dono-de-negocio--documentos-corporativos-business-intelligence-ia": {
+  "nome": "Kit Dono de Negócio + Documentos Corporativos com IA + Business Intelligence com IA",
+  "oferta": "8asx5xy",
+  "valor": 801.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "kit-dono-de-negocio",
+   "documentos-corporativos",
+   "business-intelligence-ia"
+  ],
+  "extras": [
+   "documentos-corporativos",
+   "business-intelligence-ia"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa"
+  ],
+  "bump": ""
+ },
+ "kit-dono-de-negocio--automacao-de-navegador-ia-business-intelligence-ia": {
+  "nome": "Kit Dono de Negócio + Automação de Navegador com IA + Business Intelligence com IA",
+  "oferta": "u92u6qw",
+  "valor": 821.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "kit-dono-de-negocio",
+   "automacao-de-navegador-ia",
+   "business-intelligence-ia"
+  ],
+  "extras": [
+   "automacao-de-navegador-ia",
+   "business-intelligence-ia"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa"
+  ],
+  "bump": ""
+ },
+ "kit-dono-de-negocio--documentos-corporativos-automacao-de-navegador-ia-business-intelligence-ia": {
+  "nome": "Kit Dono de Negócio + Documentos Corporativos com IA + Automação de Navegador com IA + Business Intelligence com IA",
+  "oferta": "q49zeta",
+  "valor": 848.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "kit-dono-de-negocio",
+   "documentos-corporativos",
+   "automacao-de-navegador-ia",
+   "business-intelligence-ia"
+  ],
+  "extras": [
+   "documentos-corporativos",
+   "automacao-de-navegador-ia",
+   "business-intelligence-ia"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa"
+  ],
+  "bump": ""
+ },
+ "kit-dono-de-negocio--tudo": {
+  "nome": "Kit Dono de Negócio + Documentos Corporativos com IA + Automação de Navegador com IA + Business Intelligence com IA (leve os 3)",
+  "oferta": "hvfudwx",
+  "valor": 797.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "kit-dono-de-negocio",
+   "documentos-corporativos",
+   "automacao-de-navegador-ia",
+   "business-intelligence-ia"
+  ],
+  "extras": [
+   "documentos-corporativos",
+   "automacao-de-navegador-ia",
+   "business-intelligence-ia"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa"
+  ],
+  "bump": ""
+ },
+ "kit-dev-profissional--bancos-de-dados-rag": {
+  "nome": "Kit Dev Profissional + Bancos de Dados e RAG",
+  "oferta": "rtgbtbc",
+  "valor": 644.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "kit-dev-profissional",
+   "bancos-de-dados-rag"
+  ],
+  "extras": [
+   "bancos-de-dados-rag"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa"
+  ],
+  "bump": ""
+ },
+ "kit-dev-profissional--publicacao-apps-lojas": {
+  "nome": "Kit Dev Profissional + Publicação de Apps nas Lojas",
+  "oferta": "395g3g2",
+  "valor": 694.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "kit-dev-profissional",
+   "publicacao-apps-lojas"
+  ],
+  "extras": [
+   "publicacao-apps-lojas"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa"
+  ],
+  "bump": ""
+ },
+ "kit-dev-profissional--carreira-ia": {
+  "nome": "Kit Dev Profissional + Carreira em Inteligência Artificial",
+  "oferta": "38pi7mj",
+  "valor": 624.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "kit-dev-profissional",
+   "carreira-ia"
+  ],
+  "extras": [
+   "carreira-ia"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa"
+  ],
+  "bump": ""
+ },
+ "kit-dev-profissional--bancos-de-dados-rag-publicacao-apps-lojas": {
+  "nome": "Kit Dev Profissional + Bancos de Dados e RAG + Publicação de Apps nas Lojas",
+  "oferta": "33f5cv7",
+  "valor": 741.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "kit-dev-profissional",
+   "bancos-de-dados-rag",
+   "publicacao-apps-lojas"
+  ],
+  "extras": [
+   "bancos-de-dados-rag",
+   "publicacao-apps-lojas"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa"
+  ],
+  "bump": ""
+ },
+ "kit-dev-profissional--bancos-de-dados-rag-carreira-ia": {
+  "nome": "Kit Dev Profissional + Bancos de Dados e RAG + Carreira em Inteligência Artificial",
+  "oferta": "pdvfj3q",
+  "valor": 671.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "kit-dev-profissional",
+   "bancos-de-dados-rag",
+   "carreira-ia"
+  ],
+  "extras": [
+   "bancos-de-dados-rag",
+   "carreira-ia"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa"
+  ],
+  "bump": ""
+ },
+ "kit-dev-profissional--publicacao-apps-lojas-carreira-ia": {
+  "nome": "Kit Dev Profissional + Publicação de Apps nas Lojas + Carreira em Inteligência Artificial",
+  "oferta": "vh8jpsi",
+  "valor": 721.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "kit-dev-profissional",
+   "publicacao-apps-lojas",
+   "carreira-ia"
+  ],
+  "extras": [
+   "publicacao-apps-lojas",
+   "carreira-ia"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa"
+  ],
+  "bump": ""
+ },
+ "kit-dev-profissional--bancos-de-dados-rag-publicacao-apps-lojas-carreira-ia": {
+  "nome": "Kit Dev Profissional + Bancos de Dados e RAG + Publicação de Apps nas Lojas + Carreira em Inteligência Artificial",
+  "oferta": "wxv3p9j",
+  "valor": 768.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "kit-dev-profissional",
+   "bancos-de-dados-rag",
+   "publicacao-apps-lojas",
+   "carreira-ia"
+  ],
+  "extras": [
+   "bancos-de-dados-rag",
+   "publicacao-apps-lojas",
+   "carreira-ia"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa"
+  ],
+  "bump": ""
+ },
+ "kit-dev-profissional--tudo": {
+  "nome": "Kit Dev Profissional + Bancos de Dados e RAG + Publicação de Apps nas Lojas + Carreira em Inteligência Artificial (leve os 3)",
+  "oferta": "3a93ak6",
+  "valor": 707.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "kit-dev-profissional",
+   "bancos-de-dados-rag",
+   "publicacao-apps-lojas",
+   "carreira-ia"
+  ],
+  "extras": [
+   "bancos-de-dados-rag",
+   "publicacao-apps-lojas",
+   "carreira-ia"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa"
+  ],
+  "bump": ""
+ },
+ "kit-dados--engenharia-de-ia": {
+  "nome": "Kit Dados + Engenharia de IA",
+  "oferta": "tb7p4x7",
+  "valor": 544.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "kit-dados",
+   "engenharia-de-ia"
+  ],
+  "extras": [
+   "engenharia-de-ia"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa"
+  ],
+  "bump": ""
+ },
+ "kit-dados--automacao-de-navegador-ia": {
+  "nome": "Kit Dados + Automação de Navegador com IA",
+  "oferta": "rqnrbxx",
+  "valor": 444.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "kit-dados",
+   "automacao-de-navegador-ia"
+  ],
+  "extras": [
+   "automacao-de-navegador-ia"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa"
+  ],
+  "bump": ""
+ },
+ "kit-dados--documentos-corporativos": {
+  "nome": "Kit Dados + Documentos Corporativos com IA",
+  "oferta": "6yjmw4h",
+  "valor": 424.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "kit-dados",
+   "documentos-corporativos"
+  ],
+  "extras": [
+   "documentos-corporativos"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa"
+  ],
+  "bump": ""
+ },
+ "kit-dados--engenharia-de-ia-automacao-de-navegador-ia": {
+  "nome": "Kit Dados + Engenharia de IA + Automação de Navegador com IA",
+  "oferta": "ktxytr2",
+  "valor": 591.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "kit-dados",
+   "engenharia-de-ia",
+   "automacao-de-navegador-ia"
+  ],
+  "extras": [
+   "engenharia-de-ia",
+   "automacao-de-navegador-ia"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa"
+  ],
+  "bump": ""
+ },
+ "kit-dados--engenharia-de-ia-documentos-corporativos": {
+  "nome": "Kit Dados + Engenharia de IA + Documentos Corporativos com IA",
+  "oferta": "367nobv",
+  "valor": 571.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "kit-dados",
+   "engenharia-de-ia",
+   "documentos-corporativos"
+  ],
+  "extras": [
+   "engenharia-de-ia",
+   "documentos-corporativos"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa"
+  ],
+  "bump": ""
+ },
+ "kit-dados--automacao-de-navegador-ia-documentos-corporativos": {
+  "nome": "Kit Dados + Automação de Navegador com IA + Documentos Corporativos com IA",
+  "oferta": "3bf2o4u",
+  "valor": 471.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "kit-dados",
+   "automacao-de-navegador-ia",
+   "documentos-corporativos"
+  ],
+  "extras": [
+   "automacao-de-navegador-ia",
+   "documentos-corporativos"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa"
+  ],
+  "bump": ""
+ },
+ "kit-dados--engenharia-de-ia-automacao-de-navegador-ia-documentos-corporativos": {
+  "nome": "Kit Dados + Engenharia de IA + Automação de Navegador com IA + Documentos Corporativos com IA",
+  "oferta": "sojaw3g",
+  "valor": 618.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "kit-dados",
+   "engenharia-de-ia",
+   "automacao-de-navegador-ia",
+   "documentos-corporativos"
+  ],
+  "extras": [
+   "engenharia-de-ia",
+   "automacao-de-navegador-ia",
+   "documentos-corporativos"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa"
+  ],
+  "bump": ""
+ },
+ "kit-dados--tudo": {
+  "nome": "Kit Dados + Engenharia de IA + Automação de Navegador com IA + Documentos Corporativos com IA (leve os 3)",
+  "oferta": "3fhjsks",
+  "valor": 547.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "kit-dados",
+   "engenharia-de-ia",
+   "automacao-de-navegador-ia",
+   "documentos-corporativos"
+  ],
+  "extras": [
+   "engenharia-de-ia",
+   "automacao-de-navegador-ia",
+   "documentos-corporativos"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa"
+  ],
+  "bump": ""
+ },
+ "kit-criador--gateway-de-ia": {
+  "nome": "Kit Criador + Gateway de IA",
+  "oferta": "euo77fb",
+  "valor": 244.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "kit-criador",
+   "gateway-de-ia"
+  ],
+  "extras": [
+   "gateway-de-ia"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa"
+  ],
+  "bump": ""
+ },
+ "kit-criador--llm-proprio": {
+  "nome": "Kit Criador + LLM Próprio em GPU",
+  "oferta": "3fcvge8",
+  "valor": 274.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "kit-criador",
+   "llm-proprio"
+  ],
+  "extras": [
+   "llm-proprio"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa"
+  ],
+  "bump": ""
+ },
+ "kit-criador--automacao-de-navegador-ia": {
+  "nome": "Kit Criador + Automação de Navegador com IA",
+  "oferta": "vhqxpye",
+  "valor": 244.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "kit-criador",
+   "automacao-de-navegador-ia"
+  ],
+  "extras": [
+   "automacao-de-navegador-ia"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa"
+  ],
+  "bump": ""
+ },
+ "kit-criador--gateway-de-ia-llm-proprio": {
+  "nome": "Kit Criador + Gateway de IA + LLM Próprio em GPU",
+  "oferta": "5o72f8z",
+  "valor": 321.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "kit-criador",
+   "gateway-de-ia",
+   "llm-proprio"
+  ],
+  "extras": [
+   "gateway-de-ia",
+   "llm-proprio"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa"
+  ],
+  "bump": ""
+ },
+ "kit-criador--gateway-de-ia-automacao-de-navegador-ia": {
+  "nome": "Kit Criador + Gateway de IA + Automação de Navegador com IA",
+  "oferta": "oemeow7",
+  "valor": 291.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "kit-criador",
+   "gateway-de-ia",
+   "automacao-de-navegador-ia"
+  ],
+  "extras": [
+   "gateway-de-ia",
+   "automacao-de-navegador-ia"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa"
+  ],
+  "bump": ""
+ },
+ "kit-criador--llm-proprio-automacao-de-navegador-ia": {
+  "nome": "Kit Criador + LLM Próprio em GPU + Automação de Navegador com IA",
+  "oferta": "o9k92qz",
+  "valor": 321.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "kit-criador",
+   "llm-proprio",
+   "automacao-de-navegador-ia"
+  ],
+  "extras": [
+   "llm-proprio",
+   "automacao-de-navegador-ia"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa"
+  ],
+  "bump": ""
+ },
+ "kit-criador--gateway-de-ia-llm-proprio-automacao-de-navegador-ia": {
+  "nome": "Kit Criador + Gateway de IA + LLM Próprio em GPU + Automação de Navegador com IA",
+  "oferta": "i65n4as",
+  "valor": 368.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "kit-criador",
+   "gateway-de-ia",
+   "llm-proprio",
+   "automacao-de-navegador-ia"
+  ],
+  "extras": [
+   "gateway-de-ia",
+   "llm-proprio",
+   "automacao-de-navegador-ia"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa"
+  ],
+  "bump": ""
+ },
+ "kit-criador--tudo": {
+  "nome": "Kit Criador + Gateway de IA + LLM Próprio em GPU + Automação de Navegador com IA (leve os 3)",
+  "oferta": "366dzqc",
+  "valor": 307.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "kit-criador",
+   "gateway-de-ia",
+   "llm-proprio",
+   "automacao-de-navegador-ia"
+  ],
+  "extras": [
+   "gateway-de-ia",
+   "llm-proprio",
+   "automacao-de-navegador-ia"
+  ],
+  "pos": "colecao-completa",
+  "pos_cadeia": [
+   "colecao-completa"
+  ],
+  "bump": ""
+ },
+ "colecao-completa--agentes9": {
+  "nome": "Coleção Completa Rangel Tech Pro + Pack 9 agentes de IA prontos",
+  "oferta": "7jco6bv",
+  "valor": 1694.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "colecao-completa",
+   "agentes9"
+  ],
+  "extras": [
+   "agentes9"
+  ],
+  "pos": "",
+  "pos_cadeia": [],
+  "bump": ""
+ },
+ "colecao-completa--claude": {
+  "nome": "Coleção Completa Rangel Tech Pro + Guia Claude Code: do zero ao sistema no ar",
+  "oferta": "hzsiwe9",
+  "valor": 1594.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "colecao-completa",
+   "claude"
+  ],
+  "extras": [
+   "claude"
+  ],
+  "pos": "",
+  "pos_cadeia": [],
+  "bump": ""
+ },
+ "colecao-completa--acompanhamento": {
+  "nome": "Coleção Completa Rangel Tech Pro + Acompanhamento comigo no WhatsApp por 60 dias",
+  "oferta": "ktgd3ry",
+  "valor": 1694.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "colecao-completa"
+  ],
+  "extras": [],
+  "pos": "",
+  "pos_cadeia": [],
+  "bump": ""
+ },
+ "colecao-completa--agentes9-claude": {
+  "nome": "Coleção Completa Rangel Tech Pro + Pack 9 agentes de IA prontos + Guia Claude Code: do zero ao sistema no ar",
+  "oferta": "32tbfjg",
+  "valor": 1791.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "colecao-completa",
+   "agentes9",
+   "claude"
+  ],
+  "extras": [
+   "agentes9",
+   "claude"
+  ],
+  "pos": "",
+  "pos_cadeia": [],
+  "bump": ""
+ },
+ "colecao-completa--agentes9-acompanhamento": {
+  "nome": "Coleção Completa Rangel Tech Pro + Pack 9 agentes de IA prontos + Acompanhamento comigo no WhatsApp por 60 dias",
+  "oferta": "t8v7stc",
+  "valor": 1891.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "colecao-completa",
+   "agentes9"
+  ],
+  "extras": [
+   "agentes9"
+  ],
+  "pos": "",
+  "pos_cadeia": [],
+  "bump": ""
+ },
+ "colecao-completa--claude-acompanhamento": {
+  "nome": "Coleção Completa Rangel Tech Pro + Guia Claude Code: do zero ao sistema no ar + Acompanhamento comigo no WhatsApp por 60 dias",
+  "oferta": "rmgwt7s",
+  "valor": 1791.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "colecao-completa",
+   "claude"
+  ],
+  "extras": [
+   "claude"
+  ],
+  "pos": "",
+  "pos_cadeia": [],
+  "bump": ""
+ },
+ "colecao-completa--agentes9-claude-acompanhamento": {
+  "nome": "Coleção Completa Rangel Tech Pro + Pack 9 agentes de IA prontos + Guia Claude Code: do zero ao sistema no ar + Acompanhamento comigo no WhatsApp por 60 dias",
+  "oferta": "gaxw2a6",
+  "valor": 1988.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "colecao-completa",
+   "agentes9",
+   "claude"
+  ],
+  "extras": [
+   "agentes9",
+   "claude"
+  ],
+  "pos": "",
+  "pos_cadeia": [],
+  "bump": ""
+ },
+ "colecao-completa--tudo": {
+  "nome": "Coleção Completa Rangel Tech Pro + Pack 9 agentes de IA prontos + Guia Claude Code: do zero ao sistema no ar + Acompanhamento comigo no WhatsApp por 60 dias (leve os 3)",
+  "oferta": "j8eo48r",
+  "valor": 1837.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "colecao-completa",
+   "agentes9",
+   "claude"
+  ],
+  "extras": [
+   "agentes9",
+   "claude"
+  ],
+  "pos": "",
+  "pos_cadeia": [],
+  "bump": ""
  }
 }

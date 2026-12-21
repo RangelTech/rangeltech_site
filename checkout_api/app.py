@@ -43,7 +43,7 @@ def _env_json(nome: str) -> dict:
 def criar_app(client_id: str | None = None, client_secret: str | None = None, transport: httpx.BaseTransport | None = None,
               ia: raiox.IA | None = None, meta: raiox.Meta | None = None, correio: raiox.Correio | None = None,
               entregas: dict | None = None, segredo_webhook: str | None = None, agenda: raiox.Agenda | None = None,
-              banco: raiox.Banco | None = None) -> FastAPI:
+              banco: raiox.Banco | None = None, aluno: raiox.Aluno | None = None) -> FastAPI:
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
     ia = ia or raiox.IA(os.environ.get("RAIOX_IA_URL", ""), os.environ.get("RAIOX_IA_CHAVE", ""))
     meta = meta or raiox.Meta(os.environ.get("META_PIXEL_ID", ""), os.environ.get("META_CAPI_TOKEN", ""))
@@ -55,6 +55,14 @@ def criar_app(client_id: str | None = None, client_secret: str | None = None, tr
     if banco.ligado and os.environ.get("REGUA_LIGADA", "1") == "1":
         raiox.regua_loop(banco, correio)  # §22: quem fez o Raio-X e não marcou call
     segredo_webhook = os.environ.get("CAKTO_WEBHOOK_SECRET", "") if segredo_webhook is None else segredo_webhook
+    aluno = aluno or raiox.Aluno(os.environ.get("ALUNO_URL", "https://user.rangeltech.net"), os.environ.get("ALUNO_API_TOKEN", ""))
+    app.state.aluno = aluno
+    tarefas: set = set()
+
+    def em_segundo_plano(fn, *a) -> None:
+        t = asyncio.create_task(asyncio.to_thread(fn, *a))
+        tarefas.add(t)
+        t.add_done_callback(tarefas.discard)
     por_oferta = {v["oferta"]: k for k, v in OFERTAS.items()}
     webhooks_vistos: set[str] = set()
     app.state.correio, app.state.meta = correio, meta
@@ -237,6 +245,10 @@ def criar_app(client_id: str | None = None, client_secret: str | None = None, tr
             raise HTTPException(403, "segredo inválido")
         d = j.get("data")
         d = d[0] if isinstance(d, list) and d else d
+        if j.get("event") in ("refund", "chargeback") and isinstance(d, dict) and d.get("id"):
+            if por_oferta.get(str((d.get("offer") or {}).get("id") or "")):
+                em_segundo_plano(aluno.estorno, str(d["id"]))  # spec 113: some o botão de baixar na área do cliente
+            return {"ok": True, "estorno": True}
         if j.get("event") != "purchase_approved" or not isinstance(d, dict):
             return {"ok": True, "ignorado": True}
         pid = str(d.get("id") or "")
@@ -253,6 +265,12 @@ def criar_app(client_id: str | None = None, client_secret: str | None = None, tr
             return {"ok": True, "fora": True}
         principal = OFERTAS[slug]
         banco.venda(pid, slug, oferta, float(d.get("amount") or 0), str(cli.get("email") or ""), str(cli.get("phone") or ""))
+        itens_area = [{"slug": i, "nome": nome_entrega(i), "url": entregas[i]} for i in dict.fromkeys(principal.get("itens", []) + principal.get("extras", [])) if entregas.get(i)]
+        if itens_area:  # spec 113: a compra aparece em "Minhas compras" (login e senha vão por e-mail para quem é novo)
+            em_segundo_plano(aluno.compra, {"pedido": pid, "slug": slug, "nome": principal["nome"], "valor": float(d.get("amount") or 0),
+                                            "cliente": {"nome": str(cli.get("name") or ""), "email": str(cli.get("email") or ""),
+                                                        "cpf": str(cli.get("docNumber") or ""), "telefone": str(cli.get("phone") or "")},
+                                            "itens": itens_area})
         extras = [{"nome": nome_entrega(i), "url": entregas[i]} for i in principal.get("extras", []) if entregas.get(i)]
         if cli.get("email") and extras:
             itens = "".join(f"<li><a href='{x['url']}'>{x['nome']}</a></li>" for x in extras)
