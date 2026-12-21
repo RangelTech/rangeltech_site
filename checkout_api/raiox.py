@@ -34,7 +34,7 @@ SISTEMA = (
 )
 FATOS = (
     "Fatos que você pode usar: a Rangel Tech é empresa de verdade, CNPJ 65.505.647/0001-10, em Goiânia. O Raio-X é uma "
-    "conversa de 30 minutos com o Lucas, que sai de R$ 997 por R$ 0 para quem faz este chat, no máximo 6 por dia. Este chat leva 2 minutos e no fim "
+    "conversa grátis de 30 minutos com o Lucas, que neste mês sai de R$ 997 por R$ 0. Este chat leva 2 minutos e no fim "
     "mostra o caminho certo para a pessoa, com preço quando for produto. Os prints de clientes estão no botão Quem é o Lucas."
 )
 EVENTOS = {"ViewContent", "Lead", "Schedule", "InitiateCheckout", "Contact", "StartQuiz", "RaioXPasso", "RaioXResultado", "RaioXSemCall", "RaioXVoltou"}
@@ -445,17 +445,6 @@ class Agenda:
             self._cache = (time.time(), saida)
         return saida
 
-    @staticmethod
-    def com_limite(dias: list[dict], marcadas: dict[str, int], por_dia: int) -> tuple[list[dict], int]:
-        """Escassez verdadeira (spec 114): no máximo `por_dia` calls por dia. Some com o dia cheio e conta quantas ainda cabem."""
-        saida, vagas = [], 0
-        for d in dias:
-            resta = por_dia - marcadas.get(d["data"], 0)
-            if resta > 0:
-                saida.append(d)
-                vagas += min(resta, len(d["horarios"]))
-        return saida, vagas
-
     def marcar(self, inicio: datetime, titulo: str, descricao: str, email: str, nome: str) -> dict:
         livre = self.ocupado(inicio - FOLGA, inicio + DURACAO + FOLGA)
         if livre:
@@ -541,12 +530,6 @@ class Banco:
         self._exec("insert into raiox_agendamento (sessao, inicio, nome, whatsapp, email, nota, evento_id, meet) values (%s,%s,%s,%s,%s,%s,%s,%s)",
                    (sessao, inicio, nome, whatsapp, email or None, nota_, evento, meet))
 
-    def calls_por_dia(self) -> dict[str, int]:
-        """Quantas calls já estão marcadas em cada dia, de hoje em diante (fora as de teste)."""
-        linhas = self._exec("""select to_char(inicio at time zone 'America/Sao_Paulo', 'YYYY-MM-DD'), count(*) from raiox_agendamento
-            where inicio >= date_trunc('day', now()) and coalesce(nome, '') !~* '\\m(teste|qa)\\M' group by 1""", buscar=True) or []
-        return {r[0]: int(r[1]) for r in linhas}
-
     def venda(self, pedido: str, slug: str, oferta: str, valor: float, email: str, telefone: str) -> None:
         self._exec("insert into venda (pedido, slug, oferta, valor, email, telefone) values (%s,%s,%s,%s,%s,%s) on conflict do nothing",
                    (pedido, slug, oferta, valor, email, telefone))
@@ -571,8 +554,8 @@ class Banco:
 
 # ------------------------------------------------------------------ §22 régua de quem fez o Raio-X e não marcou call
 # Não manda WhatsApp sozinho (o número comercial não tem API ligada ao site): o Lucas recebe um resumo com links wa.me de 1 clique,
-# com a mensagem pronta; o lead recebe um e-mail curto. Toques: 24 h, 72 h e 6 dias (o último). Spec 114: sem
-# prazo inventado, e quem recebeu indicação de produto não é chamado para call.
+# com a mensagem pronta; o lead recebe um e-mail curto. Toques: 24 h, 72 h e domingo antes do preço voltar (R$ 997 → R$ 0 até domingo).
+# Spec 114: quem recebeu indicação de produto ouve sobre o produto, não sobre call; quem comprou sai da régua.
 VOLTA = "https://rangeltech.net/diagnostico/?utm_source=regua&utm_medium=email&utm_campaign=sem_call"
 
 
@@ -580,11 +563,13 @@ CALLS = ("individual", "agentes", "projeto", "projetoBC", "prospeccao")
 
 
 def etapa_regua(criado: datetime, feitas: list[str], agora: datetime) -> tuple[str, list[str]]:
-    """Qual toque cabe agora e o que marcar como feito. O mais tarde engole os anteriores; nunca 2 toques na mesma rodada."""
+    """Qual toque cabe agora e o que marcar como feito. Domingo engole os anteriores; nunca 2 toques na mesma rodada."""
+    a = agora.astimezone(BRT)
     h = (agora - criado).total_seconds() / 3600
-    if 144 <= h < 192 and "6d" not in feitas:
-        return "6d", ["6d", "72h", "24h"]
-    if 72 <= h < 144 and "72h" not in feitas:
+    dom = "domingo-" + a.strftime("%Y%m%d")
+    if a.weekday() == 6 and 10 <= a.hour < 21 and h >= 6 and dom not in feitas:
+        return "domingo", [dom, "24h", "72h"]
+    if h >= 72 and "72h" not in feitas and h < 8 * 24:
         return "72h", ["72h", "24h"]
     if 20 <= h < 72 and "24h" not in feitas:
         return "24h", ["24h"]
@@ -606,18 +591,20 @@ def msg_regua(etapa: str, nome: str, oferta: str) -> str:
                    else f"O caminho que eu te indiquei foi: {h}. Ficou alguma dúvida? Pode me perguntar por aqui."))
     if etapa == "72h":
         return (f"Oi {pn}, Lucas aqui. O seu Raio-X mostrou onde o dinheiro está escapando. "
-                + ("A call de diagnóstico comigo é grátis, e eu faço no máximo 6 por dia. Te mando dois horários?" if call
+                + ("A call de diagnóstico, que custa R$ 997, está de graça só até domingo à meia-noite. Te mando dois horários?" if call
                    else f"Quer que eu te explique em 1 minuto como isso funciona no seu caso? ({h})"))
-    return (f"Oi {pn}, última mensagem minha sobre o seu Raio-X, para não ficar te enchendo. "
-            + ("Se ainda fizer sentido, eu guardo um horário seu nesta semana. Quer?" if call else "Se ainda quiser resolver isso, é só me responder aqui."))
+    if call:
+        return (f"Oi {pn}, último aviso: hoje à meia-noite a call de diagnóstico volta a custar R$ 997. "
+                "Ainda dá tempo de garantir de graça. Quer um horário amanhã cedo?")
+    return f"Oi {pn}, Lucas aqui de novo. Se ainda quiser resolver o que o seu Raio-X mostrou ({h}), é só me responder aqui."
 
 
 def email_lead_regua(etapa: str, nome: str) -> tuple[str, str]:
     pn = html.escape((nome or "").strip().split(" ")[0].title())
-    if etapa == "6d":
-        assunto, txt = "Última mensagem sobre o seu Raio-X", "É a última vez que eu escrevo sobre o seu Raio-X. Se ainda fizer sentido, escolha um horário: a call é grátis e eu faço no máximo 6 por dia."
+    if etapa == "domingo":
+        assunto, txt = "Hoje à meia-noite o preço volta", "Hoje à meia-noite a call de diagnóstico volta a custar <b>R$ 997</b>. Até lá, é de graça."
     elif etapa == "72h":
-        assunto, txt = "O seu Raio-X ainda está esperando", "O seu Raio-X mostrou onde o dinheiro escapa. A call de diagnóstico comigo é <b>grátis</b>, e eu faço no máximo 6 por dia."
+        assunto, txt = "O seu Raio-X ainda está esperando", "O seu Raio-X mostrou onde o dinheiro escapa. A call de diagnóstico comigo, de <b>R$ 997</b>, está <b>de graça até domingo</b>."
     else:
         assunto, txt = "Vi o seu Raio-X de IA", "Olhei o seu Raio-X e já sei por onde a IA começa a pagar a conta aí. Em 30 minutos eu te mostro o caminho, sem custo."
     corpo = ("<div style='font-family:Arial,sans-serif;font-size:16px;color:#111;line-height:1.5;max-width:520px'>"
@@ -652,7 +639,7 @@ def regua_rodada(banco: "Banco", correio: "Correio", agora: datetime | None = No
             correio.enviar(assunto, corpo, para=l["email"], responder="comercial@rangeltech.net")
         banco.regua_marca(l["id"], marca)
     if itens:
-        nomes = {"24h": "24 horas", "72h": "72 horas", "6d": "6 dias (último toque)"}
+        nomes = {"24h": "24 horas", "72h": "72 horas", "domingo": "domingo (último dia de graça)"}
         linhas = "".join(
             f"<tr><td style='padding:8px 12px 8px 0'><b>{html.escape(_curto(l.get('nome'), 60))}</b><br><span style='color:#666'>nota {l.get('nota') or 0} · {html.escape(_curto(l.get('oferta'), 60))}</span></td>"
             f"<td style='padding:8px 12px 8px 0'>{nomes[e]}</td><td style='padding:8px 0'><a href='{html.escape(u)}'>mandar no WhatsApp</a></td></tr>"

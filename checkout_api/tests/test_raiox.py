@@ -285,22 +285,29 @@ def _utc(ano, mes, dia, hora_brt):
     return datetime(ano, mes, dia, hora_brt, 0, tzinfo=raiox.BRT)
 
 
-def test_etapa_regua_24h_72h_e_6_dias():
-    qua = _utc(2026, 12, 16, 11)
-    em = lambda h, feitas: raiox.etapa_regua(qua, feitas, qua + timedelta(hours=h))  # noqa: E731
-    assert em(10, []) == ("", []) and em(24, [])[0] == "24h" and em(30, ["24h"]) == ("", [])
-    assert em(73, ["24h"])[0] == "72h" and em(100, ["24h", "72h"]) == ("", [])
-    e, marca = em(145, [])
-    assert e == "6d" and {"24h", "72h", "6d"} == set(marca) and em(150, marca) == ("", []) and em(200, []) == ("", [])
+def test_etapa_regua_24h_72h_e_domingo():
+    qua = _utc(2026, 12, 16, 11)  # quarta
+    assert raiox.etapa_regua(qua, [], qua + timedelta(hours=10)) == ("", [])
+    assert raiox.etapa_regua(qua, [], qua + timedelta(hours=24))[0] == "24h"
+    assert raiox.etapa_regua(qua, ["24h"], qua + timedelta(hours=30)) == ("", [])
+    assert raiox.etapa_regua(qua, ["24h"], qua + timedelta(hours=73))[0] == "72h"
+    dom = _utc(2026, 12, 20, 12)
+    e, marca = raiox.etapa_regua(qua, ["24h", "72h"], dom)
+    assert e == "domingo" and "domingo-20261220" in marca
+    assert raiox.etapa_regua(qua, marca, dom + timedelta(hours=2)) == ("", [])
+    # domingo engole os anteriores de quem fez no sábado
+    sab = _utc(2026, 12, 19, 9)
+    e, marca = raiox.etapa_regua(sab, [], dom)
+    assert e == "domingo" and "24h" in marca and "72h" in marca
 
 
-def test_regua_fala_do_produto_indicado_e_nunca_inventa_prazo():
-    """spec 114: quem recebeu indicação de produto não é chamado para call; ninguém recebe prazo falso."""
-    for etapa in ("24h", "72h", "6d"):
+def test_regua_fala_do_produto_indicado():
+    """spec 114: quem recebeu indicação de produto ouve sobre o produto; quem recebeu call ouve o prazo de domingo."""
+    for etapa in ("24h", "72h", "domingo"):
         call, prod = raiox.msg_regua(etapa, "ana", "individual · Mentoria individual comigo"), raiox.msg_regua(etapa, "ana", "claude-code · Claude Code: do zero ao sistema no ar")
-        assert "horário" in call and "horário" not in prod and prod != call
-        assert "domingo" not in call + prod + "".join(raiox.email_lead_regua(etapa, "ana")) and "R$ 997" not in call + prod
-    assert "Claude Code" in raiox.msg_regua("24h", "ana", "claude-code · Claude Code: do zero ao sistema no ar")
+        assert "horário" in call and "horário" not in prod and prod != call and "Claude Code" in prod
+    assert "domingo" in raiox.msg_regua("72h", "ana", "individual · Mentoria individual comigo")
+    assert "meia-noite" in raiox.msg_regua("domingo", "ana", "individual · Mentoria individual comigo")
 
 
 class BancoCalls(raiox.Banco):
@@ -308,8 +315,8 @@ class BancoCalls(raiox.Banco):
         super().__init__("")
         self.dias = dias
 
-    def calls_por_dia(self):
-        return self.dias
+    def agendamento(self, *a, **k):
+        return None
 
 
 def _app_agenda(f, banco):
@@ -318,17 +325,14 @@ def _app_agenda(f, banco):
                                     agenda=raiox.Agenda("https://agenda", "seg", httpx.MockTransport(f.agenda)), banco=banco))
 
 
-def test_escassez_e_verdadeira_no_maximo_6_calls_por_dia():
+def test_agenda_sem_limite_por_dia():
+    """Lucas (21/12): pode marcar quantas calls couberem na agenda; a escassez é só a da tela."""
     f = Fakes()
-    livre = _app_agenda(f, BancoCalls({})).get("/api/raiox/horarios").json()
-    assert livre["por_dia"] == 6 and livre["vagas"] == sum(min(6, len(d["horarios"])) for d in livre["dias"])
-    cheio, quase = livre["dias"][-1]["data"], livre["dias"][-2]["data"]
-    c = _app_agenda(f, BancoCalls({cheio: 6, quase: 5}))
+    c = _app_agenda(f, BancoCalls({}))
     j = c.get("/api/raiox/horarios").json()
-    assert cheio not in [d["data"] for d in j["dias"]] and j["vagas"] == livre["vagas"] - 11
-    # nem forçando a API dá para passar do limite do dia
-    r = c.post("/api/raiox/agendar", json={"nome": "Ana Souza", "whatsapp": "62999999999", "email": "a@b.com", "inicio": livre["dias"][-1]["horarios"][-1]["inicio"]})
-    assert r.status_code == 409 and not f.marcados
+    assert set(j) == {"dias"} and j["dias"]
+    r = c.post("/api/raiox/agendar", json={"nome": "Ana Souza", "whatsapp": "62999999999", "email": "a@b.com", "inicio": j["dias"][-1]["horarios"][-1]["inicio"]})
+    assert r.status_code == 200 and f.marcados
 
 
 def test_webhook_de_assinatura_avisa_o_lucas_uma_vez(rx):

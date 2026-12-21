@@ -71,7 +71,6 @@ def criar_app(client_id: str | None = None, client_secret: str | None = None, tr
     sec = os.environ.get("CAKTO_CLIENT_SECRET", "") if client_secret is None else client_secret
     pag = pagamento.Cakto(cid, sec, transport)
     tentativas: dict[str, list[float]] = {}
-    calls_dia = int(os.environ.get("RAIOX_CALLS_DIA") or 6)
     taxas: dict = {"em": 0.0, "juros": {}, "taxa": 0.0}
 
     def produto(slug: str) -> dict:
@@ -183,8 +182,7 @@ def criar_app(client_id: str | None = None, client_secret: str | None = None, tr
         if not agenda.ligada:
             raise HTTPException(503, "agenda indisponível")
         try:
-            dias, vagas = agenda.com_limite(await asyncio.to_thread(agenda.horarios), await asyncio.to_thread(banco.calls_por_dia), calls_dia)
-            return {"dias": dias, "vagas": vagas, "por_dia": calls_dia}
+            return {"dias": await asyncio.to_thread(agenda.horarios)}
         except (RuntimeError, httpx.HTTPError) as e:
             log.error("agenda horarios: %s", e)
             raise HTTPException(503, "agenda indisponível")
@@ -206,8 +204,6 @@ def criar_app(client_id: str | None = None, client_secret: str | None = None, tr
             inicio = raiox.horario_valido(str(j.get("inicio") or ""))
         except ValueError as e:
             raise HTTPException(400, str(e) if str(e) else "Horário inválido.")
-        if (await asyncio.to_thread(banco.calls_por_dia)).get(inicio.strftime("%Y-%m-%d"), 0) >= calls_dia:
-            raise HTTPException(409, "Esse dia já fechou.")
         resp = j.get("respostas") if isinstance(j.get("respostas"), dict) else {}
         n = raiox.nota(resp)
         lead = {**j, "nome": nome, "respostas": resp, "origem": f"{str(j.get('url') or '')[:160]} · IP {ip}"}

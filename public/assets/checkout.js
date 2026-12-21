@@ -227,7 +227,7 @@
     var fim = function () {
       rastro('pos_convite', { de: base })
       mostraPasso(doRaiox ? '<span class="ck-tipo">Tudo certo</span><h3>Agora é comigo.</h3><p>O acesso já está no seu e-mail. Qualquer dúvida, me chama.</p><a class="botao botao-primario ck-botao" target="_blank" rel="noopener" href="https://wa.me/5562999671998?text=' + encodeURIComponent('Oi Lucas! Acabei de comprar no site e quero tirar uma dúvida.') + '">Falar no WhatsApp</a>'
-        : '<span class="ck-tipo">Um convite</span><h3>Quer saber onde a IA devolve mais dinheiro para você?</h3><p>Em 2 minutos o Raio-X mostra quanto está escapando e o que eu faria primeiro. Sem custo.</p><a class="botao botao-primario ck-botao" href="/diagnostico/?utm_source=checkout&amp;utm_medium=pos">Fazer o Raio-X grátis</a>')
+        : '<span class="ck-tipo">Um convite</span><h3>Quer saber onde a IA devolve mais dinheiro para você?</h3><p>Faça o Raio-X: em 2 minutos você vê quanto está deixando na mesa e marca uma call de diagnóstico comigo, sem custo até domingo.</p><a class="botao botao-primario ck-botao" href="/diagnostico/?utm_source=checkout&amp;utm_medium=pos">Fazer o Raio-X grátis</a>')
     }
     var recorrencia = function () {
       var id = q.get('rec')

@@ -25,17 +25,21 @@
   // ------------------------------------------------------------------ util
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] }) }
   function brl(v) { return 'R$\u00a0' + Math.round(v).toLocaleString('pt-BR') }
-  // escassez verdadeira (spec 114): eu atendo poucas calls por dia e o servidor recusa a partir daí. O número vem da agenda.
-  var RX = window.RX_REGRAS, vagas = null, porDia = 6, agendaPronta = null
+  // escassez semanal: vale até domingo 23:59:59 e reinicia toda semana
+  function fimMes() { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate() + (7 - d.getDay()) % 7, 23, 59, 59) }
+  function dataFim() { var f = fimMes(); return 'domingo, ' + String(f.getDate()).padStart(2, '0') + '/' + String(f.getMonth() + 1).padStart(2, '0') + ', à meia-noite' }
+  // escassez programada (decisão do Lucas): a tela mostra poucos horários na semana, caindo até domingo; a agenda real não tem limite
+  var RX = window.RX_REGRAS, livres = null, agendaPronta = null
   function buscaAgenda() {
     if (!agendaPronta) agendaPronta = fetch('/api/raiox/horarios').then(function (r) { if (!r.ok) throw new Error(); return r.json() }).then(function (j) {
-      porDia = j.por_dia || porDia; vagas = j.vagas == null ? null : j.vagas; poeVagas(); return j
+      livres = (j.dias || []).reduce(function (n, d) { return n + ((d.horarios || []).length) }, 0); poeVagas(); return j
     }).catch(function (e) { agendaPronta = null; throw e })
     return agendaPronta
   }
   function txVagas() {
-    if (!vagas) return 'No máximo ' + porDia + ' calls por dia, todas comigo'
-    return (vagas === 1 ? 'Resta 1 horário' : 'Restam ' + vagas + ' horários') + ' nos próximos dias'
+    var n = [2, 6, 6, 5, 4, 3, 2][new Date().getDay()]
+    if (livres) n = Math.min(n, livres)
+    return n === 1 ? 'Resta só 1 horário nesta semana' : 'Restam só ' + n + ' horários nesta semana'
   }
   function poeVagas() { document.querySelectorAll('.vagas').forEach(function (e) { e.textContent = txVagas() }) }
   function espera(ms) { return new Promise(function (r) { setTimeout(r, ms) }) }
@@ -45,6 +49,14 @@
     return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo), signal: ctl ? ctl.signal : undefined })
       .then(function (r) { clearTimeout(t); return r.json().catch(function () { return {} }).then(function (j) { if (!r.ok) { var e = new Error(j.detail || 'erro'); e.status = r.status; throw e } return j }) })
   }
+  // contador até domingo à meia-noite
+  function tic() {
+    var s = Math.max(0, (fimMes() - new Date()) / 1000 | 0), D = s / 86400 | 0; s %= 86400
+    var h = s / 3600 | 0; s %= 3600; var m = s / 60 | 0; s %= 60
+    var t = D + 'd ' + String(h).padStart(2, '0') + 'h ' + String(m).padStart(2, '0') + 'm ' + String(s).padStart(2, '0') + 's'
+    document.querySelectorAll('.cont').forEach(function (e) { e.textContent = t })
+  }
+  setInterval(tic, 1000)
   function ctx() { return { nome: lead.nome.split(' ')[0], perfil: ramoNome(), ramo: ROT.ramo || ROT.area || '', objetivo: ROT.objetivo || ROT.quer || '', respostas: ROT } }
   function ramoNome() { return { A: 'dono ou gestor de empresa', B: 'trabalha numa empresa', C: 'quer ganhar dinheiro com IA' }[R.perfil] || '' }
 
@@ -203,7 +215,7 @@
     faixa: function () {
       var d = this.le(); if (!d) return ''
       var n = ((d.lead && d.lead.nome) || '').split(' ')[0]
-      return '<div class="rx-volta" id="rx-volta"><b>' + (n ? esc(n) + ', o' : 'O') + ' seu resultado ainda está aqui.</b><span>A call de diagnóstico comigo é grátis. <em class="vagas">' + txVagas() + '</em>.</span>' +
+      return '<div class="rx-volta" id="rx-volta"><b>' + (n ? esc(n) + ', o' : 'O') + ' seu horário grátis ainda está livre.</b><span>A call de diagnóstico volta para R$ 997 em ' + dataFim() + '.</span>' +
         '<button class="btn ouro" type="button" id="rx-volta-b">Ver meu resultado e marcar</button></div>'
     },
     restaura: function () {
@@ -221,12 +233,12 @@
       '<p class="ab-sub">Cliente indo pro concorrente. Hora jogada no lixo. Salário parado. <b>Em 2 minutos eu te mostro, em reais, quanto isso já te custou.</b></p></div>' +
       '<div class="oferta"><span class="of-k">Raio-X + call de diagnóstico comigo</span>' +
       '<div class="of-preco"><s>R$ 997</s><b>R$ 0</b></div>' +
-      '<div class="of-fim">Eu mesmo atendo, no máximo ' + porDia + ' por dia. <span class="vagas">' + txVagas() + '</span></div></div>' +
-      '<div class="ab-acao"><button class="btn ouro grande" id="comecar" type="button">Quero saber quanto eu perco &#8594;</button><p class="mini">7 perguntas · 2 minutos · de graça</p></div>' +
+      '<div class="of-fim">Só até ' + dataFim() + '. Depois volta pra R$ 997. <span>Acaba em <b class="cont">--</b></span></div></div>' +
+      '<div class="ab-acao"><button class="btn ouro grande" id="comecar" type="button">Quero saber quanto eu perco &#8594;</button><p class="mini">7 perguntas · sem cadastro · resultado na hora</p></div>' +
       '<div class="ab-aut"><p>12 anos com dados e IA. Já passou por:</p><div class="ab-lg">' + LG.map(function (f) { return '<span><img src="/lucas/logos/' + f + '" alt=""></span>' }).join('') + '</div>' +
       '<p><b>61 mentorados</b> em 25 estados.</p></div>' +
       '<div class="fala"><button class="av p" type="button" data-gaveta aria-label="Quem é o Lucas"></button><p><b>Essa conversa é com a minha IA.</b> Treinei ela pra falar igual eu. Se ela te convence em 2 minutos, imagina o que faz na sua empresa.</p></div>')
-    buscaAgenda().catch(function () {})
+    tic()
     var vb = $('#rx-volta-b'); if (vb) vb.onclick = function () { volta.restaura() }
     $('#comecar').onclick = function () { rt('StartQuiz', { origem: origem.utm_source || origem.ref || 'direto' }, { servidor: true }); pergunta('perfil') }
   }
@@ -940,7 +952,7 @@
     if (o.call) volta.guarda()
     var corpo
     if (o.call) {
-      corpo = '<div class="preco"><s>R$ 997</s><strong>R$ 0</strong><span>call de 30 min comigo</span></div><p class="vagas-l"><i></i><span class="vagas">' + txVagas() + '</span></p>' +
+      corpo = '<div class="preco"><s>R$ 997</s><strong>R$ 0</strong><span>call de 30 min · só até ' + dataFim() + '</span></div><p class="vagas-l"><i></i><span class="vagas">' + txVagas() + '</span></p>' +
         '<div class="acoes"><button class="btn ouro" type="button" id="agendar">Escolher meu horário grátis</button></div><p class="inv">' + esc(o.inv) + '</p>'
     } else {
       corpo = '<div class="preco">' + (o.de ? '<s>' + o.de + '</s>' : '') + '<strong>' + o.preco + '</strong><span>' + o.unid + '</span></div>' +
@@ -949,7 +961,8 @@
         '<div class="garantia"><span>Garantia de 7 dias</span><span>' + (o.gesthor ? 'Cancele quando quiser' : 'Pix ou cartão') + '</span></div>'
     }
     var provas = provasDaOferta(o).map(provaHtml).join(''), inc = INCLUI[o.gesthor ? 'gesthor' : o.k]
-    mostra('<div class="res"><div>' + seloHtml() + numeroHtml() + '</div>' + perdaHtml() +
+    mostra('<div class="faixa"><span>' + (o.call ? 'Raio-X grátis só até ' + dataFim() : 'Condição do Raio-X vale até ' + dataFim()) + '</span><b class="cont">--</b></div>' +
+      '<div class="res"><div>' + seloHtml() + numeroHtml() + '</div>' + perdaHtml() +
       '<div class="card oferta"><div class="of-tipo">' + esc(o.tipo) + '</div><h2>' + esc(o.h) + '</h2><p>' + esc(o.p) + '</p>' +
       (inc ? '<ul class="inclui">' + inc.map(function (x) { return '<li>' + esc(x) + '</li>' }).join('') + '</ul>' : '') + corpo + '</div>' +
       '<div class="card"><h3>O que eu faria no seu lugar</h3><div class="lista"><div>' + passosIA.map(esc).join('</div><div>') + '</div></div></div>' +
@@ -959,7 +972,7 @@
       '<p class="apoio">Ficou com dúvida? <a href="' + zapLink() + '" target="_blank" rel="noopener" id="zap">Fala comigo no WhatsApp</a></p></div>' +
       '<div class="compra-fixa" id="fixa" hidden><span><small>' + esc(o.call ? 'Call de 30 min comigo' : o.gesthor ? 'Gesthor' : o.tipo) + '</small><b>' + (o.call ? 'Grátis' : o.preco) + '</b></span><button class="btn ouro" type="button">' + esc(o.call ? 'Escolher horário' : o.cta) + '</button></div>')
     if (o.call || extra) buscaAgenda().catch(function () {})
-    tickHoje()
+    tic(); tickHoje()
     var alvo = numero.v, el = $('#num'), ini = performance.now()
     ;(function f(t) { var k = Math.min(1, (t - ini) / 1600), e = 1 - Math.pow(1 - k, 3); el.textContent = brl(alvo * e); if (k < 1) requestAnimationFrame(f) })(ini)
     setTimeout(function () { el.textContent = brl(alvo) }, 1700) // aba em segundo plano não roda requestAnimationFrame

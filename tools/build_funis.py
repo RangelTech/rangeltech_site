@@ -129,7 +129,7 @@ def pagina_diagnostico() -> None:
     st_dados = stories.gera(CNPJ)
     rx_loja = loja_json()
     titulo = "Quanto dinheiro você perde sem IA? Raio-X grátis · Lucas Rangel"
-    desc = "7 perguntas, 2 minutos: veja em reais quanto você perde e deixa de ganhar sem IA. Empresa, CLT ou dev. Com call grátis comigo."
+    desc = "7 perguntas, 2 minutos: veja em reais quanto você perde e deixa de ganhar sem IA. Empresa, CLT ou dev. De R$ 997 por R$ 0 até domingo."
     html = f"""<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -159,7 +159,7 @@ def pagina_diagnostico() -> None:
 <canvas id="rede" aria-hidden="true"></canvas>
 <div class="rx-app">
 <header class="rx-topo"><button class="rx-quem" type="button" data-gaveta><span class="av"></span><span><b>Lucas Rangel</b><small>online agora</small></span></button><span class="rx-dir"><button class="rx-chip" type="button" data-gaveta>Quem é o Lucas?</button><a class="rx-lj" href="/loja/" aria-label="Loja" title="Loja"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></a></span></header>
-<main class="rx-tela" id="tela" aria-live="polite"><section class="rx-estatico"><h1>Descubra quanto dinheiro você está perdendo sem IA</h1><p>Raio-X grátis do Lucas Rangel: 7 perguntas, 2 minutos, e você vê em reais quanto perde com cliente indo pro concorrente, hora jogada no lixo e salário parado. Serve pra dono de empresa, CLT e dev. No fim, a call de diagnóstico comigo sai de R$ 997 por R$ 0, com no máximo 6 por dia.</p></section><noscript><p class="carregando">Ative o JavaScript para fazer o Raio-X, ou fale comigo no <a href="https://wa.me/5562999671998">WhatsApp</a>.</p></noscript></main>
+<main class="rx-tela" id="tela" aria-live="polite"><section class="rx-estatico"><h1>Descubra quanto dinheiro você está perdendo sem IA</h1><p>Raio-X grátis do Lucas Rangel: 7 perguntas, 2 minutos, e você vê em reais quanto perde com cliente indo pro concorrente, hora jogada no lixo e salário parado. Serve pra dono de empresa, CLT e dev. De R$ 997 por R$ 0 até domingo à meia-noite, com call de diagnóstico comigo.</p></section><noscript><p class="carregando">Ative o JavaScript para fazer o Raio-X, ou fale comigo no <a href="https://wa.me/5562999671998">WhatsApp</a>.</p></noscript></main>
 <footer class="rx-rod">{CNPJ} · Goiânia, GO<br><a href="/privacidade/">Privacidade e termos</a> <a class="lj" href="/loja/" aria-label="Loja" title="Loja"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></a></footer>
 </div>
 <div class="st" id="st" hidden role="dialog" aria-modal="true" aria-label="Quem é o Lucas Rangel"></div>
@@ -168,8 +168,8 @@ def pagina_diagnostico() -> None:
 <script src="/assets/rastro.js?v=1" defer></script>
 <script src="/diagnostico/stories.js?v=9" defer></script>
 <script src="/diagnostico/regras.js?v=1" defer></script>
-<script src="/diagnostico/raiox.js?v=21" defer></script>
-<script src="/assets/saida.js?v=8" defer></script>
+<script src="/diagnostico/raiox.js?v=22" defer></script>
+<script src="/assets/saida.js?v=9" defer></script>
 </body>
 </html>
 """
@@ -401,7 +401,7 @@ FAQ_LOCAL = [
     ("Quem faz consultoria de inteligência artificial em Goiânia?", "A Rangel Tech, do Lucas Rangel, especialista em IA e dados com 12 anos de experiência e passagem por Bradesco, Cielo e Drogasil. A empresa fica em Trindade, na Grande Goiânia, e implanta IA dentro de empresas de 5 a 200 pessoas."),
     ("Vocês atendem em Trindade e na Grande Goiânia?", "Sim. Goiânia, Trindade, Aparecida de Goiânia, Senador Canedo, Goianira e Anápolis com visita presencial quando o projeto pede. O resto do Brasil é atendido on-line."),
     ("O que a consultoria de IA entrega?", "Primeiro o Raio-X: eu meço quanto cada processo custa e mostro os 3 que a IA assume primeiro. Depois minha equipe implanta em até 90 dias: atendimento no WhatsApp, pedidos, documentos, cobrança e relatórios rodando com IA."),
-    ("Quanto custa?", "O Raio-X de IA sai de R$ 997 por R$ 0, com no máximo 6 calls por dia. A implantação acompanhada parte de R$ 12.000 em até 12x, com o valor final definido no Raio-X."),
+    ("Quanto custa?", "O Raio-X de IA sai de R$ 997 por R$ 0 até domingo à meia-noite. A implantação acompanhada parte de R$ 12.000 em até 12x, com o valor final definido no Raio-X."),
     ("Preciso trocar meu sistema?", "Não. A IA trabalha em cima do que a empresa já usa: WhatsApp, ERP, planilha e e-mail."),
     ("Você também ensina IA?", "Sim, separado da consultoria: tenho mentoria individual no WhatsApp para quem quer aprender a construir com IA. Os detalhes ficam em rangeltech.net/lucas."),
 ]
@@ -421,7 +421,7 @@ def pagina_local() -> None:
 <span class="mono">Consultoria de IA · Goiânia e Trindade (GO)</span>
 <h1 class="mega">Consultoria de inteligência artificial em Goiânia e Trindade.</h1>
 <div class="h2-g"><p class="lead">Eu sou o Lucas Rangel, da Rangel Tech. Entro na sua empresa, acho onde o dinheiro está vazando e deixo a IA rodando dentro da operação em até 90 dias. Atendo presencialmente na Grande Goiânia e on-line no Brasil todo.</p>
-<div><div class="acoes">{cta}<a class="btn btn-sec" data-zap data-msg="Oi Lucas! Vi a consultoria de IA em Goiânia e quero conversar." href="#">Falar no WhatsApp</a></div><p class="mini">Raio-X de 30 min · de R$ 997 por R$ 0 · no máximo 6 por dia</p></div></div>
+<div><div class="acoes">{cta}<a class="btn btn-sec" data-zap data-msg="Oi Lucas! Vi a consultoria de IA em Goiânia e quero conversar." href="#">Falar no WhatsApp</a></div><p class="mini">Raio-X de 30 min · de R$ 997 por R$ 0 até domingo à meia-noite</p></div></div>
 </div></section>
 <section class="faixa-logos"><div class="w"><p>IA que eu já coloquei na operação de</p>{logos_html()}</div></section>
 <section class="bloco"><div class="w"><span class="mono">O que a consultoria entrega</span><h2>IA trabalhando, não mais uma ferramenta parada.</h2>
