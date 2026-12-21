@@ -261,11 +261,19 @@ def prospeccao() -> str:
     oque = o_que_e("É um agente de IA que trabalha para o seu comercial. Você diz quem é o seu cliente ideal: ramo, cidade, bairro, tamanho e tempo de empresa. Ele busca, separa, dá nota e entrega a lista pronta para o seu time ligar.",
                    ["Busca no Google Maps e na base aberta de CNPJ", "Nome, ramo, bairro, telefone e, quando existe, e-mail", "Nota de 0 a 100: quem parece mais com o seu cliente vem primeiro", "Empresas recém-abertas da sua região separadas", "Agente instalado dentro da sua empresa, ajustado ao seu ramo", "Uma busca real na sua região antes de você decidir"],
                    ["Não é lista comprada de terceiro", "Não é plataforma com mensalidade", "Não é disparo em massa: quem fala com o cliente é o seu time"],
-                   [("Você me conta quem compra de você", "Numa conversa rápida, no WhatsApp ou por vídeo."), ("Eu faço uma busca real na sua região", "Você vê com os seus olhos quantas empresas existem para abordar."), ("Eu implanto na sua empresa", "O agente fica rodando e o time recebe a lista em ordem.")])
-    msg = zap("Olá, Lucas! Quero ver uma busca de clientes na minha região. Meu ramo é: ")
-    return landing(slug, "Agente de prospecção com IA", "Implantação na sua empresa", J.img(slug), None, oque, cta="Ver uma busca na minha região", href=msg, cta2=("Fazer o Raio-X grátis da empresa", "/diagnostico/"),
-                   garantia=False, volta=("#comigo", "Fazer comigo"), fixo_txt="1ª busca grátis",
-                   extra_preco='<p class="mini">A primeira busca é por minha conta. O valor da implantação você sabe antes de decidir.</p>')
+                   [("Você compra e me conta quem compra de você", "A equipe chama no WhatsApp em até 1 dia útil."), ("Eu implanto na sua empresa", "Ajusto a busca ao seu ramo e à sua região."), ("O time recebe a lista em ordem", "Toda semana, com as empresas que acabaram de abrir separadas.")])
+    cmp = ("".join(f'<div class="cmp-l{" cmp-eu" if eu else ""}"><b>{e(a)}</b><span>{e(b)}</span><strong>{e(c)}</strong></div>' for a, b, c, eu in (
+        ("Vendedor só para prospectar", "salário e encargos, todo mês", "R$ 4.000+/mês", False),
+        ("Base de dados de empresas", "plano anual com fidelidade", "R$ 719+/mês", False),
+        ("Agente de prospecção por assinatura", "enquanto pagar, funciona", "R$ 997 a R$ 1.997/mês", False),
+        ("Este agente, implantado na sua empresa", "paga uma vez, o agente fica seu", "R$ 1.997 uma vez", True))))
+    meio = (f'<section class="secao w-medio"><div class="secao-t"><h2>Pare de pagar todo mês para achar cliente</h2>'
+            f'<p>O mercado cobra a prospecção por mês. Aqui você paga uma vez e o agente continua trabalhando para você.</p></div><div class="cmp">{cmp}</div>'
+            f'<p class="mini">Valores de referência pesquisados em dezembro de 2026 em páginas públicas de ferramentas e agentes de prospecção vendidos no Brasil.</p></section>')
+    msg = zap("Olá, Lucas! Quero ver uma busca de clientes na minha região antes de comprar. Meu ramo é: ")
+    return landing(slug, "Agente de prospecção com IA", "Implantação na sua empresa", J.img(slug), 1997.0, oque, meio=meio, cta="Quero o agente", cta2=("Ver uma busca grátis na minha região", msg),
+                   selo_garantia="Implantação inclusa, sem mensalidade", volta=("#comigo", "Fazer comigo"),
+                   extra_preco='<p class="mini">Pagamento único. Quer ver antes? A primeira busca na sua região é por minha conta.</p>')
 
 
 def mentoria(c: dict) -> str:

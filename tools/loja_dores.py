@@ -362,10 +362,10 @@ D = {
                ("Todo contato recebe a mesma atenção.", "A lista vem em ordem: do mais parecido com o seu cliente ao menos.")],
         prova=["prospeccao"],
         custo=("Quem chega primeiro na empresa que acabou de abrir conversa sem concorrente.", "Quem espera indicação disputa preço."),
-        faq=[("É um site com mensalidade?", "Não. É um agente instalado dentro da sua empresa, do jeito do seu negócio."),
+        faq=[("Tem mensalidade?", "Não. Você paga R$ 1.997 uma vez e o agente fica instalado dentro da sua empresa, do jeito do seu negócio."),
              ("Vem telefone e e-mail?", "Vem o que é público. Telefone aparece em boa parte: na busca de Goiânia, 768 de 2.121 empresas tinham. E-mail vem quando a empresa publica."),
              ("Isso é permitido?", "O agente usa dado público de empresa. Na implantação eu deixo a abordagem dentro da LGPD e com opção de não receber mais contato."),
-             ("Quanto custa?", "Depende da região, do ramo e do que ele vai fazer com a lista. Eu te passo o valor antes de começar."),
+             ("Posso ver funcionando antes de comprar?", "Pode. Me chame no WhatsApp com o seu ramo e a sua cidade: a primeira busca é por minha conta."),
              ("Garante venda?", "Não. Ele te coloca na frente de quem pode comprar. Quem fecha é o seu time.")]),
     "mentoria-whatsapp": dict(
         h="Curso você já tem. Falta alguém para destravar você.",

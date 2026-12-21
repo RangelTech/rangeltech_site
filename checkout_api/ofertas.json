@@ -203,6 +203,21 @@
   ],
   "bump": ""
  },
+ "prospeccao-ia": {
+  "nome": "Agente de prospecção com IA",
+  "oferta": "39gzu2m",
+  "valor": 1997.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [],
+  "extras": [],
+  "pos": "",
+  "pos_cadeia": [],
+  "bump": ""
+ },
  "kit-agentes": {
   "nome": "Kit 3 agentes de IA prontos",
   "oferta": "qbbutpw",

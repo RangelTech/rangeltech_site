@@ -19,7 +19,7 @@ PRO_CAKTO = json.loads((Path(__file__).resolve().parent / "dados" / "pro_cakto.j
 WA = "https://wa.me/5562999671998"
 DEPOIS = "Assim que o pagamento for aprovado, o acesso chega no seu e-mail e aparece aqui nesta tela."
 TIPO = {"carreira": "Guia em PDF", "fonte": "Código-fonte + guia"}
-CSS_V = "6"
+CSS_V = "7"
 IMG_V = "3"  # troca quando as fotos mudam (o navegador guarda a imagem antiga)
 JUROS = {12: 23.94, 3: 10.99}  # % que a Cakto soma no cartão (GET /api/checkout/<slug>, 21/12/2026): a parcela da loja é a que o cliente paga
 TIPO_CURTO = {"carreira": "Guia", "fonte": "Código-fonte"}
@@ -234,9 +234,8 @@ def loja_index(checkouts: dict, codigo: dict) -> str:
     sistemas += [card(s, p) for s, p in L.PRO.items() if p["cat"] == "fonte" and s in PRO_CAKTO]
     sistemas.append(card_simples("/loja/gesthor-essencial/", "/checkout/gesthor-essencial-teste/", img("gesthor-essencial"), "Gesthor: o sistema da sua loja", D["gesthor-essencial"]["h"],
                                  "R$ 129,90", "Assinatura, sem código", "por mês, 3 dias grátis", "Testar"))
-    zap_p = WA + "?text=" + urllib.parse.quote("Olá, Lucas! Quero ver uma busca de clientes na minha região. Meu ramo é: ")
     comigo = "".join((
-        card_simples("/loja/prospeccao-ia/", zap_p, img("prospeccao-ia"), "Agente de prospecção com IA", D["prospeccao-ia"]["h"], "Sob medida", "Implantação na sua empresa", "a primeira busca é por minha conta", "Ver busca"),
+        card_simples("/loja/prospeccao-ia/", "/checkout/prospeccao-ia/", img("prospeccao-ia"), "Agente de prospecção com IA", D["prospeccao-ia"]["h"], "R$ 1.997", "Implantação na sua empresa", f"uma vez só, sem mensalidade, ou até {parcela(1997)} no cartão", "Quero"),
         card_simples("/loja/agentes/", "/checkout/agentes/", capa("agentes"), "Agentes de IA sob medida", D["agentes"]["h"], "R$ 4.900", "Projeto", "projeto base", "Contratar"),
         card_simples("/loja/mentoria-whatsapp/", "/checkout/mentoria-whatsapp/", img("mentoria-whatsapp"), "Mentoria no WhatsApp comigo", D["mentoria-whatsapp"]["h"], "R$ 997", "Mentoria", f"no Pix, ou até {parcela(997)} no cartão", "Quero"),
         card_simples("/loja/software-house/", "/checkout/software-house/", img("software-house"), "Software house pronta", D["software-house"]["h"], "R$ 9.900", "Código + marca + mentoria", f"no Pix, ou até {parcela(9900)} no cartão", "Quero")))
