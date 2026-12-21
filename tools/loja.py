@@ -2,21 +2,26 @@
 
 - checkouts_pro(): entradas do checkout próprio para a linha Rangel Tech Pro (pacotes, guias, M1, kits, Coleção) e as
   ofertas-combo do order bump. build.py junta com os outros checkouts (o mesmo ofertas.json cobra e mostra o preço).
-- gerar(raiz, checkouts, codigo): páginas /loja/ e /loja/<slug>/ (visual de loja, sem o menu do site institucional).
+- gerar(raiz, checkouts, codigo, faq): vitrine /loja/ e uma landing de venda por item em /loja/<slug>/ (loja_landing.py + loja_dores.py).
 """
 from __future__ import annotations
 
 import html
 import json
+import math
+import urllib.parse
 from pathlib import Path
 
 import loja_dados as L
+from loja_dores import D
 
 PRO_CAKTO = json.loads((Path(__file__).resolve().parent / "dados" / "pro_cakto.json").read_text(encoding="utf-8"))
 WA = "https://wa.me/5562999671998"
 DEPOIS = "Assim que o pagamento for aprovado, o acesso chega no seu e-mail e aparece aqui nesta tela."
 TIPO = {"carreira": "Guia em PDF", "fonte": "Código-fonte + guia"}
-CSS_V = "4"
+CSS_V = "5"
+IMG_V = "2"  # troca quando as fotos mudam (o navegador guarda a imagem antiga)
+JUROS = {12: 23.94, 3: 10.99}  # % que a Cakto soma no cartão (GET /api/checkout/<slug>, 21/12/2026): a parcela da loja é a que o cliente paga
 TIPO_CURTO = {"carreira": "Guia", "fonte": "Código-fonte"}
 SECAO_FONTE = ("sistemas", "Sistemas e código-fonte")
 
@@ -28,6 +33,20 @@ def brl(v: float) -> str:
 
 def parcelas(v: float) -> int:
     return 12 if v >= 97 else 3
+
+
+def parcela(v: float) -> str:
+    n = parcelas(v)
+    return f"{n}x de " + brl(math.ceil(round(v * (1 + JUROS[n] / 100) / n * 100, 6)) / 100)
+
+
+def img(slug: str) -> str:
+    return f"/loja/img/{slug}.webp?v={IMG_V}"
+
+
+def capa(slug: str) -> str:
+    """Capa de código-fonte: a tela real do sistema com o rótulo do que é (loja_imagens.py --capas)."""
+    return f"/loja/img/capa-{slug}.webp?v={IMG_V}"
 
 
 def e(t: str) -> str:
@@ -44,7 +63,7 @@ def checkouts_pro() -> dict:
         tipo = TIPO.get(p["cat"], "Pacote de skills + guia")
         mp = parcelas(p["preco"])
         c = {**base, "nome": p["nome"], "oferta": PRO_CAKTO[slug]["oferta"], "valor": float(p["preco"]), "preco": brl(p["preco"]),
-             "max_parcelas": mp, "tipo": tipo, "img": f"/loja/img/{slug}.webp", "voltar": f"/loja/{slug}/", "itens": [slug],
+             "max_parcelas": mp, "tipo": tipo, "img": img(slug), "voltar": f"/loja/{slug}/", "itens": [slug],
              "nota": f"Acesso imediato no e-mail. Pix ou até {mp}x no cartão. Garantia de 7 dias.", "recebe": p["tem"][:5]}
         b, v = p["bump"]
         combo = PRO_CAKTO[slug]["combos"].get(b)
@@ -57,7 +76,7 @@ def checkouts_pro() -> dict:
             continue
         mp = parcelas(k["preco"])
         cks[slug] = {**base, "nome": k["nome"], "oferta": PRO_CAKTO[slug]["oferta"], "valor": float(k["preco"]), "preco": brl(k["preco"]),
-                     "max_parcelas": mp, "tipo": f"Kit com {len(k['itens'])} produtos", "img": f"/loja/img/{slug}.webp", "voltar": f"/loja/{slug}/",
+                     "max_parcelas": mp, "tipo": f"Kit com {len(k['itens'])} produtos", "img": img(slug), "voltar": f"/loja/{slug}/",
                      "itens": [slug], "nota": f"Separados sairiam {brl(k['separados'])}. Acesso imediato no e-mail. Pix ou até {mp}x. Garantia de 7 dias.",
                      "recebe": [L.PRO[i]["nome"] for i in k["itens"]][:8]}
     return cks
@@ -85,6 +104,7 @@ def pos_txt() -> dict:
 
 # ------------------------------------------------------------------------------------------------ páginas
 ICO = {
+    "x": '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
     "check": '<path d="M20 6 9 17l-5-5"/>',
     "seta": '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
     "zap": '<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>',
@@ -101,7 +121,7 @@ def ic(n: str, cls: str = "i") -> str:
     return f'<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICO[n]}</svg>'
 
 
-def doc(titulo: str, desc: str, corpo: str, rota: str, og: str = "", ld: dict | None = None, extra: str = "") -> str:
+def doc(titulo: str, desc: str, corpo: str, rota: str, og: str = "", ld: dict | list | None = None, extra: str = "", corpo_cls: str = "") -> str:
     og = og or "/loja/img/colecao-completa.webp"
     lds = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>' if ld else ""
     return f"""<!doctype html>
@@ -114,9 +134,9 @@ def doc(titulo: str, desc: str, corpo: str, rota: str, og: str = "", ld: dict | 
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet"><meta name="theme-color" content="#0B0B0E">
 <link rel="stylesheet" href="/loja/loja.css?v={CSS_V}">{lds}
 <script src="/assets/rastro.js?v=1" defer></script>{extra}
-</head><body>
+</head><body class="{corpo_cls}">
 <header class="topo"><div class="w topo-in"><a class="marca" href="/loja/"><span class="marca-av" aria-hidden="true"></span><span class="marca-p">Rangel Tech</span><span class="marca-s">Loja</span></a>
-<nav><a href="/loja/#pro">Rangel Tech Pro</a><a href="/loja/#kits">Kits</a><a href="/loja/#sistemas">Sistemas</a>
+<nav><a href="/loja/#pro">Rangel Tech Pro</a><a href="/loja/#kits">Kits</a><a href="/loja/#sistemas">Código-fonte</a><a href="/loja/#comigo">Fazer comigo</a>
 <a class="topo-zap" href="{WA}?text={e('Olá! Tenho uma dúvida sobre os produtos da loja.')}" target="_blank" rel="noopener">{ic('msg', 'i i-s')}Dúvidas</a></nav></div></header>
 <main>{corpo}</main>
 <footer class="rodape"><div class="w">
@@ -129,11 +149,9 @@ def doc(titulo: str, desc: str, corpo: str, rota: str, og: str = "", ld: dict | 
 
 
 def preco_html(preco: float, de: float, grande: bool = False) -> str:
-    mp = parcelas(preco)
-    par = brl(preco / mp).replace("R$ ", "")
     de_h = f'<s>{brl(de)}</s>' if de else ""
     return (f'<div class="preco{" preco-g" if grande else ""}">{de_h}<strong>{brl(preco)}</strong>'
-            f'<span>ou {mp}x de R$ {par}</span></div>')
+            f'<span>no Pix, ou até {parcela(preco)} no cartão</span></div>')
 
 
 def selos(p: dict) -> str:
@@ -148,11 +166,11 @@ def selos(p: dict) -> str:
 
 def card(slug: str, p: dict) -> str:
     return f"""<article class="card" data-cat="{p['cat']}">
-<a class="card-img" href="/loja/{slug}/"><img src="/loja/img/{slug}.webp" alt="{e(p['nome'])}" width="1200" height="800" loading="lazy"><span class="tipo">{TIPO_CURTO.get(p['cat'], 'Pacote de skills')}</span></a>
+<a class="card-img" href="/loja/{slug}/"><img src="{capa(slug) if p['cat'] == 'fonte' else img(slug)}" alt="{e(p['nome'])}" width="1200" height="800" loading="lazy">{'' if p['cat'] == 'fonte' else f'<span class="tipo">{TIPO_CURTO.get(p["cat"], "Pacote de skills")}</span>'}</a>
 <div class="card-c"><div class="tags">{selos(p)}</div>
-<h3><a href="/loja/{slug}/">{e(p['nome'])}</a></h3><p>{e(p['chamada'])}</p>
+<h3><a href="/loja/{slug}/">{e(p['nome'])}</a></h3><p>{e(D[slug]['h'])}</p>
 <div class="card-pe">{preco_html(p['preco'], p['de'])}
-<div class="card-acoes"><a class="btn btn-sec" href="/loja/{slug}/">Ver o que tem</a><a class="btn btn-ac" href="/checkout/{slug}/">Comprar</a></div></div></div>
+<div class="card-acoes"><a class="btn btn-sec" href="/loja/{slug}/">Ver por dentro</a><a class="btn btn-ac" href="/checkout/{slug}/">Comprar</a></div></div></div>
 </article>"""
 
 
@@ -160,21 +178,22 @@ def card_kit(slug: str, k: dict) -> str:
     eco = round(100 * (1 - k["preco"] / k["separados"]))
     nomes = ", ".join(L.PRO[i]["nome"] for i in k["itens"]) if slug != "colecao-completa" else "Todos os 17 pacotes e os 2 guias de carreira"
     return f"""<article class="card card-kit">
-<a class="card-img" href="/loja/{slug}/"><img src="/loja/img/{slug}.webp" alt="{e(k['nome'])}" width="1200" height="800" loading="lazy"><span class="eco">-{eco}%</span><span class="tipo">Kit · {len(k['itens'])} produtos</span></a>
+<a class="card-img" href="/loja/{slug}/"><img src="{img(slug)}" alt="{e(k['nome'])}" width="1200" height="800" loading="lazy"><span class="eco">-{eco}%</span><span class="tipo">Kit · {len(k['itens'])} produtos</span></a>
 <div class="card-c"><div class="tags"><span class="tag">{ic('caixa', 'i i-s')}{len(k['itens'])} produtos</span></div>
-<h3><a href="/loja/{slug}/">{e(k['nome'])}</a></h3><p>{e(k['chamada'])}</p><p class="itens-kit">{e(nomes)}</p>
+<h3><a href="/loja/{slug}/">{e(k['nome'])}</a></h3><p>{e(D[slug]['h'])}</p><p class="itens-kit">{e(nomes)}</p>
 <div class="card-pe">{preco_html(k['preco'], k['separados'])}
 <div class="card-acoes"><a class="btn btn-sec" href="/loja/{slug}/">Ver o kit</a><a class="btn btn-ac" href="/checkout/{slug}/">Comprar</a></div></div></div>
 </article>"""
 
 
-def card_simples(href: str, comprar: str, img: str, nome: str, texto: str, preco: str, tag: str) -> str:
+def card_simples(href: str, comprar: str, imagem: str, nome: str, texto: str, preco: str, tag: str, sub: str = "", botao: str = "Comprar") -> str:
+    fora = ' target="_blank" rel="noopener"' if comprar.startswith("http") else ""
     return f"""<article class="card">
-<a class="card-img" href="{href}"><img src="{img}" alt="{e(nome)}" width="1200" height="800" loading="lazy"></a>
+<a class="card-img" href="{href}"><img src="{imagem}" alt="{e(nome)}" width="1200" height="800" loading="lazy"></a>
 <div class="card-c"><div class="tags"><span class="tag">{e(tag)}</span></div>
 <h3><a href="{href}">{e(nome)}</a></h3><p>{e(texto)}</p>
-<div class="card-pe"><div class="preco"><strong>{e(preco)}</strong></div>
-<div class="card-acoes"><a class="btn btn-sec" href="{href}">Ver detalhes</a><a class="btn btn-ac" href="{comprar}">Comprar</a></div></div></div>
+<div class="card-pe"><div class="preco"><strong>{e(preco)}</strong><span>{e(sub)}</span></div>
+<div class="card-acoes"><a class="btn btn-sec" href="{href}">Ver por dentro</a><a class="btn btn-ac" href="{comprar}"{fora}>{e(botao)}</a></div></div></div>
 </article>"""
 
 
@@ -187,6 +206,9 @@ FAQ = [
     ("Tem nota fiscal?", "Sim, a compra é feita com a Rangel Tech (CNPJ 65.505.647/0001-10). Informe CPF ou CNPJ no pagamento."),
     ("Os casos do guia são reais?", "São. Cada guia foi escrito a partir de sistemas que estão no ar e de projetos reais, sem expor dado de cliente. Os números que aparecem foram medidos."),
 ]
+
+
+FAQ_GUIA = [FAQ[0], FAQ[4], FAQ[5]]
 
 
 def faq_html() -> str:
@@ -204,45 +226,49 @@ def loja_index(checkouts: dict, codigo: dict) -> str:
             secoes.append(f'<section class="secao" id="{cat}"><div class="secao-t"><h2>{e(tit)}</h2><p>{e(sub)}</p></div><div class="grade">{"".join(itens)}</div></section>')
     kits = "".join(card_kit(s, k) for s, k in L.KITS.items() if s != "colecao-completa" and s in PRO_CAKTO)
     chips = "".join(f'<a class="chip" href="#{cat}">{e(tit)}</a>' for cat, tit, _ in L.CATS if cat != "fonte")
-    outros = []
-    for slug, img, href, tag in (("claude-code", "/loja/img/claude-code.webp", "/ofertas/claude-code/", "Guia em PDF"),
-                                 ("pack-agentes", "/loja/img/pack-agentes.webp", "/ofertas/agentes-prontos/", "Agentes prontos"),
-                                 ("kit-agentes", "/loja/img/kit-agentes.webp", "/ofertas/agentes-prontos/", "Agentes prontos"),
-                                 ("prompts", "/loja/img/prompts.webp", "/ofertas/prompts/", "Guia em PDF")):
-        c = checkouts.get(slug)
-        if c:
-            outros.append(card_simples(href, f"/checkout/{slug}/", img, c["nome"], "; ".join(c["recebe"][:3]) + ".", c["preco"], tag))
-    sistemas = [card(s, p) for s, p in L.PRO.items() if p["cat"] == "fonte" and s in PRO_CAKTO]
-    if "gesthor-essencial" in checkouts:
-        sistemas.append(card_simples("/produtos/#assinar", "/checkout/gesthor-essencial/", "/loja/img/gesthor-essencial.webp", "Gesthor Essencial",
-                                     "Sistema de gestão e PDV com IA para a sua loja: nota fiscal, estoque, financeiro e delivery. Teste 3 dias.", "R$ 129,90/mês", "Assinatura"))
+    outros = [card_simples(f"/loja/{s}/", f"/checkout/{s}/", img(s), checkouts[s]["nome"], D[s]["h"], checkouts[s]["preco"], tag, f"no Pix, ou até {parcela(checkouts[s]['valor'])} no cartão")
+              for s, tag in (("claude-code", "Guia em PDF"), ("pack-agentes", "Agentes prontos"), ("kit-agentes", "Agentes prontos"), ("prompts", "Guia em PDF"))]
+    sistemas = []
     for slug, p in codigo.items():
         if p.get("servico"):
             continue
-        sistemas.append(card_simples(f"/produtos/{slug}/", f"/checkout/{slug}/", f"/loja/img/fonte-{slug}.webp", f"{p['nome']}: código-fonte",
-                                     p["h1"], f"R$ {p['preco']}", "Código-fonte + instalação"))
-    mosaico = "".join(f'<a href="/loja/{s}/" tabindex="-1"><img src="/loja/img/{s}.webp" alt="" width="600" height="400"></a>'
+        v = checkouts[slug]["valor"]
+        sistemas.append(card_simples(f"/loja/{slug}/", f"/checkout/{slug}/", capa(slug), f"{p['nome']}: {p['categoria']}", D[slug]["h"], f"R$ {p['preco']}",
+                                     "Código-fonte + instalação", f"uma vez só, ou até {parcela(v)} no cartão"))
+    sistemas += [card(s, p) for s, p in L.PRO.items() if p["cat"] == "fonte" and s in PRO_CAKTO]
+    sistemas.append(card_simples("/loja/gesthor-essencial/", "/checkout/gesthor-essencial-teste/", img("gesthor-essencial"), "Gesthor: o sistema da sua loja", D["gesthor-essencial"]["h"],
+                                 "R$ 129,90", "Assinatura, sem código", "por mês, 3 dias grátis", "Testar"))
+    zap_p = WA + "?text=" + urllib.parse.quote("Olá, Lucas! Quero ver uma busca de clientes na minha região. Meu ramo é: ")
+    comigo = "".join((
+        card_simples("/loja/prospeccao-ia/", zap_p, img("prospeccao-ia"), "Agente de prospecção com IA", D["prospeccao-ia"]["h"], "Sob medida", "Implantação na sua empresa", "a primeira busca é por minha conta", "Ver busca"),
+        card_simples("/loja/agentes/", "/checkout/agentes/", capa("agentes"), "Agentes de IA sob medida", D["agentes"]["h"], "R$ 4.900", "Projeto", "projeto base", "Contratar"),
+        card_simples("/loja/mentoria-whatsapp/", "/checkout/mentoria-whatsapp/", img("mentoria-whatsapp"), "Mentoria no WhatsApp comigo", D["mentoria-whatsapp"]["h"], "R$ 997", "Mentoria", f"no Pix, ou até {parcela(997)} no cartão", "Quero"),
+        card_simples("/loja/software-house/", "/checkout/software-house/", img("software-house"), "Software house pronta", D["software-house"]["h"], "R$ 9.900", "Código + marca + mentoria", f"no Pix, ou até {parcela(9900)} no cartão", "Quero")))
+    mosaico = "".join(f'<a href="/loja/{s}/" tabindex="-1"><img src="{img(s)}" alt="" width="600" height="400"></a>'
                       for s in ("emissao-fiscal-ia", "atendimento-omnicanal-ia", "llm-proprio", "visao-cameras"))
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Loja Rangel Tech",
-          "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"https://rangeltech.net/loja/{s}/"} for i, s in enumerate(list(L.PRO) + list(L.KITS))]}
+          "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"https://rangeltech.net/loja/{s}/"} for i, s in enumerate(D)]}
     corpo = f"""
 <section class="heroi"><div class="w heroi-in"><div>
 <div class="assina"><span class="av" aria-hidden="true"></span><span><b>Lucas Rangel</b>12 anos em dados e IA · 61 mentorados em 25 estados</span></div>
 <span class="selo">Rangel Tech Pro · prateleira completa</span>
-<h1>Tudo o que eu uso para colocar IA para trabalhar, <em>em produto pronto.</em></h1>
-<p class="lead">Pacotes de skills para o Claude Code e o Codex, guias com casos reais e código-fonte. Escolha a sua dor, compre e use hoje: o acesso chega na hora no seu e-mail.</p>
-<div class="chips">{chips}<a class="chip" href="#kits">Kits</a><a class="chip" href="#outros">Primeiros passos</a><a class="chip" href="#sistemas">Sistemas e código-fonte</a></div>
+<h1>Qual problema você quer <em>parar de ter?</em></h1>
+<p class="lead">Nota que custa mensalidade, WhatsApp sem resposta, número que não bate, sistema que quebra. Escolha a sua dor: aqui está o que eu uso para resolver cada uma.</p>
+<div class="chips">{chips}<a class="chip" href="#sistemas">Código-fonte para revender</a><a class="chip" href="#comigo">Fazer comigo</a><a class="chip" href="#kits">Kits</a><a class="chip" href="#outros">Primeiros passos</a></div>
 <ul class="garantias"><li>{ic('zap', 'i i-s')}Acesso imediato</li><li>{ic('escudo', 'i i-s')}Garantia de 7 dias</li><li>{ic('check', 'i i-s')}Pix ou até 12x</li><li>{ic('check', 'i i-s')}Funciona no Claude Code e no Codex</li></ul>
 </div><div class="mosaico" aria-hidden="true">{mosaico}</div></div></section>
 <section class="w"><a class="colecao" href="/loja/colecao-completa/">
-<img src="/loja/img/colecao-completa.webp" alt="Coleção Completa Rangel Tech Pro" width="1200" height="800">
+<img src="{img('colecao-completa')}" alt="Coleção Completa Rangel Tech Pro" width="1200" height="800">
 <div class="colecao-c"><span class="selo selo-claro">A prateleira inteira</span><h2>Coleção Completa Rangel Tech Pro</h2>
 <p>Os 19 produtos da linha: 17 pacotes de skills e os 2 guias de carreira. Separados sairiam {brl(col['separados'])}.</p>
 {preco_html(col['preco'], col['separados'], True)}<span class="btn btn-ac btn-g">Ver a coleção {ic('seta', 'i i-s')}</span></div></a></section>
 <div id="pro"></div>{''.join(secoes)}
 <section class="secao" id="kits"><div class="secao-t"><h2>Kits por perfil</h2><p>Os pacotes que andam juntos, com até 46% de desconto.</p></div><div class="grade grade-4">{kits}</div></section>
 <section class="secao" id="outros"><div class="secao-t"><h2>Primeiros passos com IA</h2><p>Para começar hoje, mesmo sem saber programar.</p></div><div class="grade grade-4">{''.join(outros)}</div></section>
-<section class="secao" id="sistemas"><div class="secao-t"><h2>Sistemas e código-fonte</h2><p>Sistemas completos com IA, com o código na sua mão: para usar, implantar no cliente ou revender com a sua marca.</p></div><div class="grade">{''.join(sistemas)}</div></section>
+<section class="secao" id="sistemas"><div class="secao-t"><h2>O sistema inteiro, com o código na sua mão</h2><p>Você compra uma vez. Eu e a minha equipe instalamos no seu servidor, com a sua marca. Depois você usa ou revende, pelo preço que quiser.</p></div>
+<div class="passos3"><div><b>1. Você recebe o código-fonte</b>O sistema completo, sem trava e sem mensalidade para nós.</div><div><b>2. Nós instalamos</b>Com o seu nome e o seu domínio, em até 5 dias úteis.</div><div><b>3. Você usa ou vende</b>Planos e cobrança já vêm prontos nos sistemas de assinatura.</div></div>
+<div class="grade">{''.join(sistemas)}</div></section>
+<section class="secao" id="comigo"><div class="secao-t"><h2>Prefere fazer comigo?</h2><p>Eu entro no seu caso: implanto na empresa, monto o sistema ou te acompanho até ele rodar.</p></div><div class="grade grade-4">{comigo}</div></section>
 <section class="secao w-estreito" id="faq"><div class="secao-t"><h2>Perguntas frequentes</h2></div><div class="faq">{faq_html()}</div></section>
 """
     return doc("Loja Rangel Tech: pacotes de skills, guias e código-fonte de IA",
@@ -266,80 +292,9 @@ def evidencia_cameras() -> str:
 <p class="mini">Vídeos de teste: Intel IoT DevKit, sample-videos (CC BY 4.0), com as marcações do sistema por cima.</p></section>"""
 
 
-def pagina_produto(slug: str, p: dict) -> str:
-    g = L.GUIAS.get(slug, {})
-    caps = "".join(f"<li><span>{i:02d}</span>{e(c)}</li>" for i, c in enumerate(g.get("caps", []), 1))
-    skills = "".join(f'<span class="chip chip-s">{e(s)}</span>' for s in g.get("skills", []))
-    para = "".join(f"<li>{ic('check', 'i i-s')}{e(x)}</li>" for x in p["para"])
-    tem = "".join(f"<li>{ic('check', 'i i-s')}{e(x)}</li>" for x in p["tem"])
-    kit = L.KITS.get(p["kit"]) if p["kit"] else None
-    venda_kit = ""
-    if kit:
-        eco = brl(kit["separados"] - kit["preco"])
-        venda_kit = (f'<section class="w"><a class="colecao colecao-p" href="/loja/{p["kit"]}/"><img src="/loja/img/{p["kit"]}.webp" alt="" width="1200" height="800" loading="lazy">'
-                     f'<div class="colecao-c"><span class="selo selo-claro">Economize {eco}</span><h2>Este pacote também está no {e(kit["nome"])}</h2>'
-                     f'<p>{e(kit["chamada"])}</p>{preco_html(kit["preco"], kit["separados"], True)}<span class="btn btn-ac btn-g">Ver o kit {ic("seta", "i i-s")}</span></div></a></section>')
-    b, bv = p["bump"]
-    bump = (f'<p class="mini">No pagamento, você pode levar junto <b>{e(L.PRO[b]["nome"])}</b> por só {brl(bv)} (de {brl(L.PRO[b]["preco"])}).</p>')
-    previas = "".join(f'<img src="/loja/img/{slug}-p{k}.webp" alt="Página do guia {e(p["nome"])}" loading="lazy">' for k in (1, 2))
-    tipo = TIPO.get(p["cat"], "Pacote de skills + guia")
-    sec = SECAO_FONTE if p["cat"] == "fonte" else (p["cat"], dict((c, t) for c, t, _ in L.CATS)[p["cat"]])
-    ld = {"@context": "https://schema.org", "@type": "Product", "name": p["nome"], "description": p["resumo"], "image": f"https://rangeltech.net/loja/img/{slug}.webp",
-          "brand": {"@type": "Brand", "name": "Rangel Tech"},
-          "offers": {"@type": "Offer", "price": f"{p['preco']:.2f}", "priceCurrency": "BRL", "availability": "https://schema.org/InStock", "url": f"https://rangeltech.net/loja/{slug}/"}}
-    skills_bloco = (f'<section class="secao w-estreito"><div class="secao-t"><h2>As {len(g.get("skills", []))} skills do pacote</h2>'
-                    f'<p>Funcionam no Claude Code e no Codex. Você pede em português; a skill certa entra sozinha.</p></div><div class="chips">{skills}</div></section>') if skills else ""
-    evid = evidencia_cameras() if slug == "visao-cameras" else ""
-    corpo = f"""
-<section class="w migalha"><a href="/loja/">Loja</a> / <a href="/loja/#{sec[0]}">{e(sec[1])}</a></section>
-<section class="w prod">
-<div class="prod-img"><img src="/loja/img/{slug}.webp" alt="{e(p['nome'])}" width="1200" height="800"></div>
-<div class="prod-c"><span class="selo">Rangel Tech Pro · {e(tipo)}</span><h1>{e(p['nome'])}</h1><p class="lead">{e(p['chamada'])}</p>
-<div class="tags">{selos(p)}</div>
-{preco_html(p['preco'], p['de'], True)}
-<a class="btn btn-ac btn-g btn-largo" href="/checkout/{slug}/" data-rt="InitiateCheckout">Comprar agora {ic('seta', 'i i-s')}</a>
-<ul class="garantias"><li>{ic('mail', 'i i-s')}Acesso imediato no e-mail</li><li>{ic('escudo', 'i i-s')}Garantia de 7 dias</li></ul>{bump}
-</div></section>
-{evid}<section class="secao w-estreito"><div class="secao-t"><h2>O que é</h2></div><p class="texto">{e(p['resumo'])}</p>
-<div class="duas"><div class="bloco"><h3>Para quem é</h3><ul class="lista">{para}</ul></div>
-<div class="bloco"><h3>O que vem dentro</h3><ul class="lista">{tem}</ul></div></div>
-<div class="troca">{ic('zap', 'i')}<p>{e(p['troca'])}</p></div></section>
-<section class="secao w-estreito"><div class="secao-t"><h2>Por dentro do guia ({p['paginas']} páginas)</h2><p>{e(g.get('titulo', ''))}</p></div>
-<div class="previas">{previas}</div><ol class="caps">{caps}</ol></section>
-{skills_bloco}
-{venda_kit}
-<section class="secao w-estreito"><div class="final"><h2>{e(p['nome'])}</h2>{preco_html(p['preco'], p['de'], True)}
-<a class="btn btn-ac btn-g btn-largo" href="/checkout/{slug}/">Comprar agora {ic('seta', 'i i-s')}</a><p class="mini">Pix ou até {parcelas(p['preco'])}x no cartão · Garantia de 7 dias</p></div></section>
-<section class="secao w-estreito"><div class="secao-t"><h2>Perguntas frequentes</h2></div><div class="faq">{faq_html()}</div></section>
-"""
-    return doc(f"{p['nome']} | Rangel Tech Pro", p["chamada"], corpo, f"/loja/{slug}/", og=f"/loja/img/{slug}.webp", ld=ld,
-               extra=f"\n<script>addEventListener('load',function(){{window.rt&&rt('ViewContent',{{content_name:'{slug}',value:{p['preco']},currency:'BRL'}})}})</script>")
+def gerar(raiz: Path, checkouts: dict, codigo: dict, faq_codigo: list) -> list[str]:
+    import loja_landing  # usa as peças deste arquivo; importar aqui evita o ciclo
 
-
-def pagina_kit(slug: str, k: dict) -> str:
-    itens = "".join(f"""<a class="item-kit" href="/loja/{i}/"><img src="/loja/img/{i}.webp" alt="" loading="lazy" width="600" height="400">
-<div><h3>{e(L.PRO[i]['nome'])}</h3><p>{e(L.PRO[i]['chamada'])}</p><span class="de-item">Avulso: {brl(L.PRO[i]['preco'])}</span></div></a>""" for i in k["itens"])
-    eco = brl(k["separados"] - k["preco"])
-    ld = {"@context": "https://schema.org", "@type": "Product", "name": k["nome"], "description": k["chamada"], "image": f"https://rangeltech.net/loja/img/{slug}.webp",
-          "brand": {"@type": "Brand", "name": "Rangel Tech"},
-          "offers": {"@type": "Offer", "price": f"{k['preco']:.2f}", "priceCurrency": "BRL", "availability": "https://schema.org/InStock", "url": f"https://rangeltech.net/loja/{slug}/"}}
-    corpo = f"""
-<section class="w migalha"><a href="/loja/">Loja</a> / <a href="/loja/#kits">Kits</a></section>
-<section class="w prod">
-<div class="prod-img"><img src="/loja/img/{slug}.webp" alt="{e(k['nome'])}" width="1200" height="800"></div>
-<div class="prod-c"><span class="selo">Rangel Tech Pro · kit com {len(k['itens'])} produtos</span><h1>{e(k['nome'])}</h1><p class="lead">{e(k['chamada'])}</p>
-{preco_html(k['preco'], k['separados'], True)}<p class="mini">Você economiza <b>{eco}</b> em relação a comprar separado.</p>
-<a class="btn btn-ac btn-g btn-largo" href="/checkout/{slug}/">Comprar o kit {ic('seta', 'i i-s')}</a>
-<ul class="garantias"><li>{ic('mail', 'i i-s')}Acesso imediato no e-mail</li><li>{ic('escudo', 'i i-s')}Garantia de 7 dias</li></ul></div></section>
-<section class="secao w-estreito"><div class="secao-t"><h2>O que vem no kit</h2><p>Cada item tem a sua página com tudo o que vem dentro.</p></div><div class="itens">{itens}</div></section>
-<section class="secao w-estreito"><div class="final"><h2>{e(k['nome'])}</h2>{preco_html(k['preco'], k['separados'], True)}
-<a class="btn btn-ac btn-g btn-largo" href="/checkout/{slug}/">Comprar o kit {ic('seta', 'i i-s')}</a></div></section>
-<section class="secao w-estreito"><div class="secao-t"><h2>Perguntas frequentes</h2></div><div class="faq">{faq_html()}</div></section>
-"""
-    return doc(f"{k['nome']} | Rangel Tech Pro", k["chamada"], corpo, f"/loja/{slug}/", og=f"/loja/img/{slug}.webp", ld=ld)
-
-
-def gerar(raiz: Path, checkouts: dict, codigo: dict) -> list[str]:
     def grava(rota: str, conteudo: str) -> None:
         d = raiz / rota.strip("/")
         d.mkdir(parents=True, exist_ok=True)
@@ -347,12 +302,7 @@ def gerar(raiz: Path, checkouts: dict, codigo: dict) -> list[str]:
 
     rotas = ["/loja/"]
     grava("/loja/", loja_index(checkouts, codigo))
-    for s, p in L.PRO.items():
-        if s in PRO_CAKTO:
-            grava(f"/loja/{s}/", pagina_produto(s, p))
-            rotas.append(f"/loja/{s}/")
-    for s, k in L.KITS.items():
-        if s in PRO_CAKTO:
-            grava(f"/loja/{s}/", pagina_kit(s, k))
-            rotas.append(f"/loja/{s}/")
+    for s, pagina in loja_landing.todas(checkouts, codigo, faq_codigo).items():
+        grava(f"/loja/{s}/", pagina)
+        rotas.append(f"/loja/{s}/")
     return rotas

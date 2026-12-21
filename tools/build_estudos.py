@@ -55,7 +55,7 @@ PRODUTOS = {
     "raiox": ("Raio-X de IA da sua empresa, comigo", "Call de 30 min · de R$ 997 por R$ 0 até domingo", "/diagnostico/"),
     "recep": ("Recepcionista de IA no seu WhatsApp", "Responde e agenda 24 h · a partir de R$ 29,90/mês", "/ofertas/recepcionista/"),
     "gesthor": ("Gesthor: caixa, estoque e nota com IA", "R$ 129,90/mês · teste 3 dias grátis", "/checkout/gesthor-essencial-teste/"),
-    "impl": ("Implantação de IA na empresa em 90 dias", "Feita por mim e pela minha equipe", "/lucas/implantacao/"),
+    "impl": ("Implantação de IA na empresa em 90 dias", "Feita por mim e pela minha equipe", "/diagnostico/"),
     "mentoria": ("Mentoria comigo no WhatsApp", "R$ 997 em até 12x · garantia de 7 dias", "/checkout/mentoria-whatsapp/"),
     "claude": ("Claude Code: do zero ao sistema no ar", "R$ 97 · acesso na hora", "/checkout/claude-code/"),
     "prompts": ("100 prompts que fazem o trabalho da sua equipe", "R$ 27 · acesso na hora", "/checkout/prompts/"),

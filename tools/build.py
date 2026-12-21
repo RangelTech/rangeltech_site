@@ -122,7 +122,7 @@ Contato: WhatsApp +55 62 99967-1998 · comercial@rangeltech.net · CNPJ 65.505.6
 ## Consultoria de IA
 - [Consultoria de IA em Goiânia e Trindade](https://rangeltech.net/consultoria-ia-goiania/): o que a consultoria entrega, onde atende, preços e perguntas frequentes
 - [Raio-X de IA grátis](https://rangeltech.net/diagnostico/): diagnóstico de 2 minutos que calcula quanto a empresa perde sem IA e agenda 30 minutos com o Lucas
-- [Implantação de IA em 90 dias](https://rangeltech.net/lucas/implantacao/): método, casos e investimento
+- [Loja](https://rangeltech.net/loja/): pacotes de skills, guias, sistemas prontos, código-fonte e prospecção de clientes com IA
 
 ## Avaliações
 - [Avaliações do Lucas Rangel e da Rangel Tech](https://avaliacoes.rangeltech.net/): depoimentos de clientes com print, fatos verificáveis (CNPJ, endereço, garantia)
@@ -130,7 +130,8 @@ Contato: WhatsApp +55 62 99967-1998 · comercial@rangeltech.net · CNPJ 65.505.6
 - [Avaliações do Gesthor](https://avaliacoes-gesthor.rangeltech.net/): o que dizem mercadinho, lanchonete e auto center que usam o sistema
 
 ## Aprender IA
-- [Lucas Rangel](https://rangeltech.net/lucas/): quem é, mentoria no WhatsApp e materiais
+- [Mentoria no WhatsApp](https://rangeltech.net/loja/mentoria-whatsapp/): monte a sua IA com o Lucas Rangel
+- [Guia dos 7 processos](https://rangeltech.net/7-processos/): grátis, o que a IA assume na empresa e quanto custa hoje
 - [Produtos de IA](https://rangeltech.net/ofertas/): prompts, agentes prontos e guia de Claude Code
 
 ## Empresa e sistemas
@@ -667,7 +668,7 @@ CODIGO_FONTE = [
         "id": "agentes", "nome": "Agentes de IA sob medida", "selo": "Novo", "img": "agentes/arquitetura",
         "titulo": "A gente monta os agentes de IA para o problema da sua empresa",
         "texto": "Desenhamos e construímos a arquitetura de agentes do seu jeito: quantos agentes precisar, cada um com a sua função, ligados aos seus sistemas e rodando no seu servidor.",
-        "itens": ["Vários agentes trabalhando juntos, com supervisor", "Ligados ao seu ERP, CRM, planilhas e WhatsApp", "Nossa IA obliterada, sem recusa, na sua máquina", "Ou mais de 40 IAs de mercado, com as suas contas", "Nada roda na nossa infraestrutura"],
+        "itens": ["Vários agentes trabalhando juntos, com supervisor", "Ligados ao seu ERP, CRM, planilhas e WhatsApp", "Nossa IA própria, sem recusa, na sua máquina", "Ou mais de 40 IAs de mercado, com as suas contas", "Nada roda na nossa infraestrutura"],
         "preco": "4.900", "parcela": "12x", "oferta": "os9kkng", "rotulo": "Projeto base, a partir de", "ver": "Ver como a gente monta",
     },
     {
@@ -1006,12 +1007,12 @@ def _checkouts() -> dict:
             "tipo": "Projeto base" if servico else "Código-fonte + instalação",
             "preco": f"R$ {p['preco']}", "ciclo": "pagamento único",
             "nota": "Pix ou até 12x no cartão. Problemas maiores são orçados antes de começar." if servico else "Pix ou até 12x no cartão. Instalação no seu servidor inclusa.",
-            "recebe": p["recebe"][:6], "voltar": f"/produtos/{slug}/",
+            "recebe": p["recebe"][:6], "voltar": f"/loja/{slug}/",
             "valor": float(p["preco"].replace(".", "").replace(",", ".")), "metodos": ["pix", "credit_card"], "max_parcelas": 12,
             "depois": "Assim que o pagamento for aprovado, você recebe a confirmação por e-mail e a nossa equipe chama no WhatsApp em até 1 dia útil para marcar o diagnóstico." if servico
             else "Assim que o pagamento for aprovado, você recebe a confirmação por e-mail e a nossa equipe chama no WhatsApp em até 1 dia útil para pegar os acessos do servidor e do domínio.",
         }
-    base = {"nome": "Gesthor Essencial", "img": "/img/produtos/caixai/pdv.webp", "recebe": ESSENCIAL, "voltar": "/produtos/#assinar",
+    base = {"nome": "Gesthor Essencial", "img": "/img/produtos/caixai/pdv.webp", "recebe": ESSENCIAL, "voltar": "/loja/gesthor-essencial/",
             "depois": "Assim que o pagamento for aprovado, você recebe por e-mail o acesso para criar a sua senha e já pode passar a primeira venda."}
     cks["gesthor-essencial"] = {**base, "oferta": "copquj9", "tipo": "Assinatura mensal", "preco": "R$ 129,90", "ciclo": "por mês",
                                "valor": 129.90, "metodos": ["pix", "credit_card"], "max_parcelas": 1,
@@ -1093,7 +1094,7 @@ POS_TXT = {
 POS_TXT.update(loja.pos_txt())
 # §22: quem escolhe o pacote menor vê o maior antes de pagar (troca de página, mesmo checkout)
 UPGRADE = {"kit-agentes": ("pack-agentes", "Por mais R$ 150 você leva os 9 agentes, não só 3: financeiro, contratos, recrutador e mais."),
-           "acompanhamento": ("mentoria-whatsapp", "Em vez de só tirar dúvida, a mentoria te leva até o sistema rodando, comigo revisando. 12x de R$ 99,70."),
+           "acompanhamento": ("mentoria-whatsapp", "Em vez de só tirar dúvida, a mentoria te leva até o sistema rodando, comigo revisando. Até " + loja.parcela(997.0) + " no cartão."),
            "caixai-sem-ia": ("caixai", "A versão com IA tem o Sócio, que lança pedido, cobra cliente e avisa onde o dinheiro escapa."),
            "prompts": ("pack-agentes", "Prompt você copia e cola. Agente faz o trabalho sozinho: 9 agentes prontos por R$ 197.")}
 LEGADO_COMBO = {"claude-code-prompts": "claude-code", "mentoria-whatsapp-agentes": "mentoria-whatsapp", "caixai-agentes": "caixai", "caixai-sem-ia-agentes": "caixai-sem-ia"}
@@ -1149,42 +1150,42 @@ def _checkouts_lucas() -> dict:  # noqa: C901
     lt = dict(metodos=["pix", "credit_card"], tipo="Acesso imediato", ciclo="pagamento único", tema="lucas")
     cks = {
         "claude-code": {**lt, "nome": "Claude Code: do zero ao sistema no ar", "oferta": "38qa97p", "valor": 97.0, "preco": "R$ 97", "max_parcelas": 12,
-                        "img": "/ofertas/img/lt-claude-0.webp", "voltar": "/ofertas/claude-code/", "itens": ["claude"],
+                        "img": "/ofertas/img/lt-claude-0.webp", "voltar": "/loja/claude-code/", "itens": ["claude"],
                         "nota": "Guia completo com 12 capítulos. Pix ou até 12x no cartão. Garantia de 7 dias.",
                         "recebe": ["Instalação em 5 minutos (Windows, Mac ou Linux)", "A fórmula do pedido que a IA acerta de primeira",
                                    "Construir um sistema de verdade, do zero", "Publicar com o seu domínio", "Os 10 erros que todo iniciante comete"],
                         "bump": {"slug": "claude-code-prompts", "nome": "100 prompts que fazem o trabalho da sua equipe", "preco": "R$ 27", "de": "R$ 97",
                                  "texto": "Atendimento, vendas, marketing, financeiro e mais 6 áreas, prontos para copiar."}, "depois": LUCAS_DEPOIS},
         "mentoria-whatsapp": {**lt, "nome": "Mentoria no WhatsApp com o Lucas Rangel", "oferta": "qddg2xq", "valor": 997.0, "preco": "R$ 997", "max_parcelas": 12,
-                              "tipo": "Mentoria", "img": LUCAS_IMG, "voltar": "/lucas/", "itens": [],
-                              "nota": "12x de R$ 99,70 no cartão ou Pix. Garantia de 7 dias.",
+                              "tipo": "Mentoria", "img": LUCAS_IMG, "voltar": "/loja/mentoria-whatsapp/", "itens": [],
+                              "nota": f"Pix ou até {loja.parcela(997.0)} no cartão. Garantia de 7 dias.",
                               "recebe": ["Grupo com o Lucas e a equipe para montar a sua IA", "Plataforma com as aulas gravadas", "Revisão do que você construir",
                                          "Resposta em até 1 dia útil", "Acesso por e-mail logo depois do pagamento"],
                               "bump": {"slug": "mentoria-whatsapp-agentes", **BUMP_AGENTES9},
                               "depois": "Assim que o pagamento for aprovado, você recebe por e-mail o acesso à plataforma e a nossa equipe chama no WhatsApp para entrar no grupo."},
         "acompanhamento": {**lt, "nome": "Acompanhamento no WhatsApp, 60 dias", "oferta": "m8uqa36", "valor": 197.0, "preco": "R$ 197", "max_parcelas": 12,
-                           "tipo": "Grupo privado", "img": LUCAS_IMG, "voltar": "/lucas/", "itens": [],
+                           "tipo": "Grupo privado", "img": LUCAS_IMG, "voltar": "/loja/", "itens": [],
                            "nota": "Grupo só seu com o Lucas e a equipe, por 60 dias. Pix ou até 12x.",
                            "recebe": ["Grupo privado no WhatsApp: você, o Lucas e a equipe", "Dúvidas sobre o que você comprou, sem limite",
                                       "Resposta em até 1 dia útil", "60 dias a partir da criação do grupo"],
                            "depois": "Assim que o pagamento for aprovado, a nossa equipe cria o seu grupo e chama você no WhatsApp em até 1 dia útil."},
         "software-house": {**lt, "nome": "Software house pronta", "oferta": "rbd355n", "valor": 9900.0, "preco": "R$ 9.900", "max_parcelas": 12,
-                           "tipo": "Código + marca + mentoria", "img": "/img/produtos/caixai/pdv.webp", "voltar": "/lucas/", "itens": [],
+                           "tipo": "Código + marca + mentoria", "img": "/img/produtos/caixai/pdv.webp", "voltar": "/loja/software-house/", "itens": [],
                            "nota": "Pix ou até 12x no cartão. Instalação no seu servidor inclusa.",
                            "recebe": ["Código-fonte de sistemas com IA instalados com a sua marca", "Caixaí (ERP com IA) pronto para revender com a sua marca",
                                       "Mentoria para montar a oferta e vender", "Os primeiros contatos para você abordar", "Instalação no seu servidor e domínio"],
                            "pos": "acompanhamento",
                            "depois": "Assim que o pagamento for aprovado, a nossa equipe chama no WhatsApp em até 1 dia útil para pegar os acessos e começar."},
         "kit-agentes": {**lt, "nome": "Kit 3 agentes de IA prontos", "oferta": "qbbutpw", "valor": 47.0, "preco": "R$ 47", "max_parcelas": 3,
-                        "img": "/ofertas/img/lt-agentes-0.webp", "voltar": "/ofertas/agentes-prontos/", "itens": ["agentes3"],
+                        "img": "/ofertas/img/lt-agentes-0.webp", "voltar": "/loja/kit-agentes/", "itens": ["agentes3"],
                         "nota": "Guia com acesso imediato. Garantia de 7 dias.",
                         "recebe": ["Atendente de WhatsApp", "Vendedor de follow-up", "Criador de conteúdo"], "depois": LUCAS_DEPOIS},
         "pack-agentes": {**lt, "nome": "Pack 9 agentes de IA prontos", "oferta": "34dshbp", "valor": 197.0, "preco": "R$ 197", "max_parcelas": 12,
-                         "img": "/ofertas/img/lt-agentes-0.webp", "voltar": "/ofertas/agentes-prontos/", "itens": ["agentes9"],
+                         "img": "/ofertas/img/lt-agentes-0.webp", "voltar": "/loja/pack-agentes/", "itens": ["agentes9"],
                          "nota": "Guia com acesso imediato. Garantia de 7 dias.", "recebe": ["Os 9 agentes que fazem o trabalho do dia a dia", "Instruções para colar no Claude, ChatGPT ou Gemini", "Acesso imediato no e-mail"],
                          "depois": LUCAS_DEPOIS},
         "prompts": {**lt, "nome": "100 prompts que fazem o trabalho da sua equipe", "oferta": "7hs2rmx", "valor": 27.0, "preco": "R$ 27", "max_parcelas": 3,
-                    "img": "/ofertas/img/lt-prompts-0.webp", "voltar": "/ofertas/prompts/", "itens": ["prompts"],
+                    "img": "/ofertas/img/lt-prompts-0.webp", "voltar": "/loja/prompts/", "itens": ["prompts"],
                     "nota": "Guia com acesso imediato. Garantia de 7 dias.", "recebe": ["100 prompts em 10 áreas", "Quando usar cada um", "Funciona na versão grátis do ChatGPT e do Claude"],
                     "depois": LUCAS_DEPOIS},
     }
@@ -1378,8 +1379,8 @@ if __name__ == "__main__":
         if _c.get("oculto"):
             continue
         pagina(f"/checkout/{_slug}/", f"Comprar {_c['nome']} | Rangel Tech", f"Finalize a compra do {_c['nome']}.", checkout(_slug, _c),
-               cabeca='\n<meta name="robots" content="noindex">', scripts='\n<script src="https://cakto-sdk.pages.dev/cakto-sdk.min.js" defer></script>\n<script src="/assets/rastro.js?v=1" defer></script>\n<script src="/assets/checkout.js?v=5" defer></script>\n<script src="/assets/saida.js?v=6" defer></script>')
-    ROTAS_LOJA = loja.gerar(RAIZ, CHECKOUTS, PRODUTOS)
+               cabeca='\n<meta name="robots" content="noindex">', scripts='\n<script src="https://cakto-sdk.pages.dev/cakto-sdk.min.js" defer></script>\n<script src="/assets/rastro.js?v=1" defer></script>\n<script src="/assets/checkout.js?v=5" defer></script>\n<script src="/assets/saida.js?v=7" defer></script>')
+    ROTAS_LOJA = loja.gerar(RAIZ, CHECKOUTS, PRODUTOS, FAQ_COMUM)
     pagina("/segmentos/", "Sistemas com IA por segmento | Rangel Tech", "Sistemas e IA para varejo, restaurante e delivery, serviços, distribuição, educação e saúde: caixa, nota fiscal, atendimento e relatórios no mesmo lugar.", segmentos)
     pagina("/empresa/", "A empresa | Rangel Tech, software e IA em Goiânia", "Missão, valores, liderança e dados institucionais da Rangel Tech, empresa de software, dados e inteligência artificial fundada por Lucas Rangel em Goiânia, GO.", empresa)
     pagina("/contato/", "Contato | Rangel Tech", "Fale com a Rangel Tech pelo WhatsApp ou e-mail: sistemas com IA, implantação de IA na empresa, software sob medida e dados. Resposta no mesmo dia útil.", contato)
@@ -1390,7 +1391,7 @@ if __name__ == "__main__":
     ROTAS = ["/", "/diagnostico/", "/solucoes/", "/produtos/"] + [f"/produtos/{k}/" for k in PRODUTOS] + [ "/servicos/", "/segmentos/", "/empresa/", "/contato/", "/privacidade/"]
     # funis (build_funis.py) que valem busca; checkout e personas de anúncio ficam fora
     ROTAS += ROTAS_LOJA
-    ROTAS += ["/consultoria-ia-goiania/", "/lucas/", "/lucas/implantacao/", "/lucas/7-processos/", "/gesthor/", "/ofertas/", "/ofertas/prompts/", "/ofertas/agentes-prontos/", "/ofertas/claude-code/",
+    ROTAS += ["/consultoria-ia-goiania/", "/7-processos/", "/gesthor/", "/ofertas/", "/ofertas/prompts/", "/ofertas/agentes-prontos/", "/ofertas/claude-code/",
               "/ofertas/foto-pro/", "/ofertas/video-zap/", "/ofertas/nota-zap/", "/ofertas/recepcionista/"]
     hoje = __import__("datetime").date.today().isoformat()
     itens = "".join(f"<url><loc>https://rangeltech.net{r}</loc><lastmod>{hoje}</lastmod><priority>{'1.0' if r in ('/', '/diagnostico/', '/consultoria-ia-goiania/') else '0.8'}</priority></url>" for r in ROTAS)

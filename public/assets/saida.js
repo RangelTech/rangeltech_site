@@ -5,7 +5,7 @@
 (function () {
   if (window.rtSaida) return
   window.rtSaida = true
-  var GUIA = { url: '/lucas/7-processos/7-processos-ia-lucas-rangel.pdf', t: 'Guia dos 7 processos que a IA assume na sua empresa amanhã', sub: '10 páginas com quanto cada processo custa hoje e o pedido pronto para testar' }
+  var GUIA = { url: '/7-processos/7-processos-ia-lucas-rangel.pdf', t: 'Guia dos 7 processos que a IA assume na sua empresa amanhã', sub: '10 páginas com quanto cada processo custa hoje e o pedido pronto para testar' }
   var noCheckout = !!document.querySelector('.ck')
   var aberto = false, bloqueadoAte = 0, liberado = false, armado = false, vezes = 0
   var celular = matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0 || innerWidth < 820

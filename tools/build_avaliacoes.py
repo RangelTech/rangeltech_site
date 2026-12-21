@@ -83,7 +83,7 @@ def pagina(host: str, pasta: str, rota: str, titulo: str, desc: str, selo: str, 
     return host + rota
 
 
-LUCAS = {"@type": "Person", "name": "Lucas Rangel", "url": "https://rangeltech.net/lucas/", "jobTitle": "Especialista em IA e dados, fundador da Rangel Tech"}
+LUCAS = {"@type": "Person", "name": "Lucas Rangel", "url": "https://rangeltech.net/diagnostico/", "jobTitle": "Especialista em IA e dados, fundador da Rangel Tech"}
 RT = {"@type": "ProfessionalService", "name": "Rangel Tech", "url": "https://rangeltech.net", "telephone": "+55-62-99967-1998",
       "address": {"@type": "PostalAddress", "addressLocality": "Trindade", "addressRegion": "GO", "addressCountry": "BR"}}
 GESTHOR = {"@type": "SoftwareApplication", "name": "Gesthor", "applicationCategory": "BusinessApplication", "operatingSystem": "Windows, Android, Web",
@@ -94,7 +94,7 @@ GESTHOR = {"@type": "SoftwareApplication", "name": "Gesthor", "applicationCatego
 def lucas() -> list[str]:
     cta = '<a class="btn btn-ac" href="https://rangeltech.net/diagnostico/?utm_source=avaliacoes">Fazer meu Raio-X grátis →</a>'
     links = [("/", "Avaliações gerais"), ("/consultoria/", "Consultoria de IA"), ("/mentoria-e-cursos/", "Mentoria e cursos"), ("/e-confiavel/", "É confiável?"), (H_GESTHOR + "/", "Avaliações do Gesthor")]
-    m = ("https://rangeltech.net/lucas/", "Lucas Rangel")
+    m = ("https://rangeltech.net/diagnostico/", "Lucas Rangel")
     urls = [
         pagina(H_LUCAS, "/avaliacoes", "/", "Lucas Rangel e Rangel Tech: avaliações e depoimentos de clientes",
                "Avaliações reais de clientes do Lucas Rangel e da Rangel Tech: consultoria de IA em Goiânia e Trindade, Gesthor, mentoria e cursos de IA. Com print das conversas.",

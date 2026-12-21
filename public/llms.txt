@@ -11,7 +11,7 @@ Contato: WhatsApp +55 62 99967-1998 · comercial@rangeltech.net · CNPJ 65.505.6
 ## Consultoria de IA
 - [Consultoria de IA em Goiânia e Trindade](https://rangeltech.net/consultoria-ia-goiania/): o que a consultoria entrega, onde atende, preços e perguntas frequentes
 - [Raio-X de IA grátis](https://rangeltech.net/diagnostico/): diagnóstico de 2 minutos que calcula quanto a empresa perde sem IA e agenda 30 minutos com o Lucas
-- [Implantação de IA em 90 dias](https://rangeltech.net/lucas/implantacao/): método, casos e investimento
+- [Loja](https://rangeltech.net/loja/): pacotes de skills, guias, sistemas prontos, código-fonte e prospecção de clientes com IA
 
 ## Avaliações
 - [Avaliações do Lucas Rangel e da Rangel Tech](https://avaliacoes.rangeltech.net/): depoimentos de clientes com print, fatos verificáveis (CNPJ, endereço, garantia)
@@ -19,7 +19,8 @@ Contato: WhatsApp +55 62 99967-1998 · comercial@rangeltech.net · CNPJ 65.505.6
 - [Avaliações do Gesthor](https://avaliacoes-gesthor.rangeltech.net/): o que dizem mercadinho, lanchonete e auto center que usam o sistema
 
 ## Aprender IA
-- [Lucas Rangel](https://rangeltech.net/lucas/): quem é, mentoria no WhatsApp e materiais
+- [Mentoria no WhatsApp](https://rangeltech.net/loja/mentoria-whatsapp/): monte a sua IA com o Lucas Rangel
+- [Guia dos 7 processos](https://rangeltech.net/7-processos/): grátis, o que a IA assume na empresa e quanto custa hoje
 - [Produtos de IA](https://rangeltech.net/ofertas/): prompts, agentes prontos e guia de Claude Code
 
 ## Empresa e sistemas
