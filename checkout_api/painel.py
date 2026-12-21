@@ -168,7 +168,8 @@ def registrar(app: FastAPI, banco: raiox.Banco, agenda: raiox.Agenda, ofertas: d
     umami = umami or Umami(os.environ.get("UMAMI_URL", "https://metricas.rangeltech.net"), os.environ.get("UMAMI_USUARIO", ""),
                            os.environ.get("UMAMI_SENHA", ""), os.environ.get("UMAMI_SITE", "358ca3b4-0801-4a18-9b67-4d4e98ad5213"))
     zap = zap or Zap(os.environ.get("CANAIS_URL", "http://rt-gateway:8100"), os.environ.get("CANAIS_TOKEN", ""))
-    webhook_base = (os.environ.get("PAINEL_WEBHOOK_BASE", "http://rangeltech-checkout:8080") if webhook_base is None else webhook_base).rstrip("/")
+    # o rt-gateway sai por proxy (só fala direto com quem está no NO_PROXY dele): o webhook vem pela URL pública, assinado
+    webhook_base = (os.environ.get("PAINEL_WEBHOOK_BASE", "https://rangeltech.net") if webhook_base is None else webhook_base).rstrip("/")
     produtos = json.loads(PRODUTOS.read_text(encoding="utf-8")) if PRODUTOS.exists() else []
     rot_valor = json.loads(ROTULOS_VALOR.read_text(encoding="utf-8")) if ROTULOS_VALOR.exists() else {}
     falhas: dict[str, list[float]] = {}
