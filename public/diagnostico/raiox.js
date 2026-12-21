@@ -347,13 +347,24 @@
     carla: { cit: 'Montamos o atendimento automático da clínica. Hoje ele responde e agenda sozinho.', t: 'Carla M.', s: 'clínica · Goiânia, GO' },
     rafael: { cit: 'O Lucas abriu o mapa inteiro. Saí sabendo exatamente onde investir e onde não gastar um real.', t: 'Rafael T.', s: 'Curitiba, PR' },
     juliana: { cit: 'Cada vez que travava eu mandava o print e o Lucas me destravava no mesmo dia. Foi a primeira vez que eu terminei uma automação.', t: 'Juliana P.', s: 'Recife, PE' },
-    numeros: { nums: 1 }
+    numeros: { nums: 1 },
+    z_carla: { zap: '01_clinica_carla', t: 'Carla · clínica', s: 'Cliente meu, no WhatsApp' },
+    z_marcelo: { zap: '02_distribuidora_marcelo', t: 'Marcelo · distribuidora', s: 'Cliente meu, no WhatsApp' },
+    z_patricia: { zap: '03_contabilidade_patricia', t: 'Patrícia · contabilidade', s: 'Cliente minha, no WhatsApp' },
+    z_rogerio: { zap: '04_mercadinho_rogerio', t: 'Rogério · mercadinho', s: 'Cliente do Gesthor, no WhatsApp' },
+    z_aline: { zap: '05_lanchonete_aline', t: 'Aline · lanchonete', s: 'Cliente do Gesthor, no WhatsApp' },
+    z_sergio: { zap: '06_autocenter_sergio', t: 'Sérgio · auto center', s: 'Cliente do Gesthor, no WhatsApp' },
+    z_daniela: { zap: '07_prompts_daniela', t: 'Daniela', s: 'Aluna, no WhatsApp' },
+    z_fabio: { zap: '08_agentes_fabio', t: 'Fábio', s: 'Aluno, no WhatsApp' },
+    z_renata: { zap: '09_claude_code_renata', t: 'Renata', s: 'Aluna, no WhatsApp' }
   }
   function provaHtml(id) {
     var x = PROVAS[id], n = PROVA.num
     if (x.nums) return '<div class="pv pv-n"><div class="pv-nums"><div><b>' + n.empresas + '</b><span>empresas</span></div><div><b>' + n.mentorados + '</b><span>mentorados</span></div><div><b>' + n.estados + '</b><span>estados</span></div></div>' +
       (PROVA.logos && PROVA.logos.length ? '<div class="pv-logos">' + PROVA.logos.slice(0, 6).map(function (l) { return '<span' + (l.esc ? ' class="esc"' : '') + '><img src="' + l.src + '" alt="' + esc(l.n) + '"></span>' }).join('') + '</div>' : '') +
       '<p class="pv-cap"><b>Quem já fez comigo e por onde eu passei</b></p></div>'
+    if (x.zap) return '<figure class="pv pv-z"><div class="pv-f"><img src="/funil/provas/' + x.zap + '.webp" alt="Conversa no WhatsApp com ' + esc(x.t) + '" loading="lazy">' +
+      '<span class="pv-k">CASE REAL</span></div><figcaption class="pv-cap"><b>' + esc(x.t) + '</b><small>' + esc(x.s) + '</small></figcaption></figure>'
     if (x.cit) return '<figure class="pv pv-c"><blockquote>“' + esc(x.cit) + '”</blockquote><figcaption class="pv-cap"><b>' + esc(x.t) + '</b><small>' + esc(x.s) + '</small></figcaption></figure>'
     return '<figure class="pv"><div class="pv-f">' + (x.video ? '<video src="' + x.video + '" poster="' + x.img + '" muted loop autoplay playsinline></video>' : '<img src="' + x.img + '" alt="' + esc(x.t) + '">') +
       '<span class="pv-k">JÁ FIZ ISSO</span></div><figcaption class="pv-cap"><b>' + esc(x.t) + '</b><small>' + esc(x.s) + '</small></figcaption></figure>'
@@ -387,12 +398,12 @@
       func: { h: 'Quase todo mundo no seu trabalho está improvisando com IA.', p: '3 em cada 4 já usam. Só 39% aprenderam com a empresa.', f: 'ms', eu: 'Eu te ensino com o seu trabalho de verdade, até ter algo rodando que o seu chefe vê.', pv: ['juliana'], g: 'ms' },
       ganhar: { h: 'O cliente já está procurando. Falta quem entregue.', p: '6 em cada 10 donos de pequeno negócio vão investir em IA nos próximos meses.', f: 'sebrae', eu: 'Eu te entrego o sistema pronto com a sua marca ou te ensino a montar. Você escolhe.', pv: ['pdv'], g: 'jeitos' } }[v]
     if (k === 'ramo') return {
-      comercio: { h: 'Loja perde dinheiro em três lugares: estoque, caixa e WhatsApp.', eu: 'Um sistema só para os três, com uma IA que avisa o que está acabando e o que está parado.', pv: ['pdv'], g: 'ramo' },
-      food: { h: 'No sábado lotado, pedido perdido é margem que não volta.', eu: 'WhatsApp, mesa e delivery caem na mesma tela. E o caixa vende até sem internet.', pv: ['delivery'], g: 'ramo' },
-      servico: { h: 'Em serviço, quem responde primeiro leva o contrato.', p: 'Responder em até 1 hora dá quase 7 vezes mais chance de fechar.', f: 'hbr', eu: 'A IA tira dúvida de preço e agenda no WhatsApp em segundos, até de madrugada.', pv: ['carla'], g: 'hbr' },
-      oficina: { h: 'Orçamento que ninguém cobra vira serviço no concorrente.', eu: 'A IA cobra cada orçamento, lança a nota do fornecedor no estoque e te avisa quem respondeu.', pv: ['oficina'], g: 'ramo' },
-      industria: { h: 'Comprar no chute custa duas vezes: sobra o que não vende e falta o que vende.', p: 'O uso de IA na indústria foi de 16,9% para 41,9% em dois anos.', f: 'ibge', eu: 'Eu uso os dados que você já tem para dizer quanto comprar, de quê e quando.', pv: ['previsao'], g: 'ibge' },
-      outro: { h: 'Onde tem gente copiando e colando, tem dinheiro indo embora.', eu: 'Eu acho a tarefa que mais repete e ponho um agente para fazer. A equipe volta a produzir.', pv: ['socio'], g: 'processos' } }[v]
+      comercio: { h: 'Loja perde dinheiro em três lugares: estoque, caixa e WhatsApp.', eu: 'Um sistema só para os três, com uma IA que avisa o que está acabando e o que está parado.', pv: ['z_rogerio', 'pdv'], g: 'ramo' },
+      food: { h: 'No sábado lotado, pedido perdido é margem que não volta.', eu: 'WhatsApp, mesa e delivery caem na mesma tela. E o caixa vende até sem internet.', pv: ['z_aline', 'delivery'], g: 'ramo' },
+      servico: { h: 'Em serviço, quem responde primeiro leva o contrato.', p: 'Responder em até 1 hora dá quase 7 vezes mais chance de fechar.', f: 'hbr', eu: 'A IA tira dúvida de preço e agenda no WhatsApp em segundos, até de madrugada.', pv: ['z_carla', 'carla'], g: 'hbr' },
+      oficina: { h: 'Orçamento que ninguém cobra vira serviço no concorrente.', eu: 'A IA cobra cada orçamento, lança a nota do fornecedor no estoque e te avisa quem respondeu.', pv: ['z_sergio', 'oficina'], g: 'ramo' },
+      industria: { h: 'Comprar no chute custa duas vezes: sobra o que não vende e falta o que vende.', p: 'O uso de IA na indústria foi de 16,9% para 41,9% em dois anos.', f: 'ibge', eu: 'Eu uso os dados que você já tem para dizer quanto comprar, de quê e quando.', pv: ['z_marcelo', 'previsao'], g: 'ibge' },
+      outro: { h: 'Onde tem gente copiando e colando, tem dinheiro indo embora.', eu: 'Eu acho a tarefa que mais repete e ponho um agente para fazer. A equipe volta a produzir.', pv: ['z_patricia', 'socio'], g: 'processos' } }[v]
     if (k === 'fatura' || k === 'fatura_empresa') {
       var pt = { ate20k: 42, ate50k: 46, ate200k: 46, ate1m: 63, '1mmais': 63 }[v]
       var porR = { comercio: 'estoque', food: 'pdv', servico: 'conversa', oficina: 'receber', industria: 'bi', outro: 'numeros' }[R.ramo] || 'bi'
@@ -413,7 +424,7 @@
     if (k === 'investe') {
       var vende = R.quer === 'softwarehouse' || R.quer === 'produto'
       return {
-        ate100: { h: 'Menos de R$ 100 já coloca o seu primeiro sistema no ar.', eu: 'Eu te dou o passo a passo que eu uso, do primeiro comando ao sistema funcionando.', pv: ['juliana', 'videos', 'numeros'], g: 'jeitos' },
+        ate100: { h: 'Menos de R$ 100 já coloca o seu primeiro sistema no ar.', eu: 'Eu te dou o passo a passo que eu uso, do primeiro comando ao sistema funcionando.', pv: ['z_daniela', 'juliana', 'videos', 'numeros'], g: 'jeitos' },
         ate1k: { h: vende ? 'Um cliente só já pode pagar o que você investir agora.' : 'É o preço de parar de tentar sozinho.', eu: 'Você monta com o seu caso real, comigo no WhatsApp. Travou, manda o print, eu destravo.', pv: ['juliana', 'numeros'], g: B ? 'cargos' : 'jeitos' },
         ate6k: { h: vende ? 'Com até R$ 6.000 você já vende um sistema com a sua marca.' : 'Com até R$ 6.000 você sai com algo grande rodando.', eu: vende ? 'Código do sistema, instalação e o caminho para fechar a primeira empresa.' : 'Plano semana a semana, comigo revisando o que você construir.', pv: [vende ? 'pdv' : 'juliana', 'treino', 'numeros'], g: B ? 'cargos' : 'jeitos' },
         ate15k: { h: vende ? 'Com até R$ 15 mil a sua software house começa pronta.' : 'Com até R$ 15 mil você tem a minha atenção individual.', eu: vende ? 'Vários sistemas com a sua marca e eu do lado na primeira venda.' : 'Eu olho o seu caso, monto o plano e acompanho até o resultado aparecer.', pv: [vende ? 'videos' : 'rafael', 'numeros'], g: B ? 'cargos' : 'jeitos' },
@@ -427,7 +438,7 @@
     }
     if (k === 'perda') {
       var cp = contaPerda(), ano = cp.total * 12, dif = cp.chute > cp.calc * 1.3 ? 'Você sente mais do que aparece na conta.' : cp.chute < cp.calc * 0.7 ? 'Você chutou ' + brl(cp.chute) + ' por mês. O vazamento parece maior.' : 'O seu chute bate com a conta.'
-      return { n: ano, h: 'por ano saindo do caixa ' + emp('d') + '.', p: cp.chute ? dif : 'Quase nenhum dono sabe esse número. Agora você tem uma estimativa.', eu: 'No resultado eu mostro de onde vem cada real e o que eu faria primeiro no seu lugar.', pv: ['carla', 'rafael', 'bi', 'receber', 'numeros'], g: 'ibgeDemo' }
+      return { n: ano, h: 'por ano saindo do caixa ' + emp('d') + '.', p: cp.chute ? dif : 'Quase nenhum dono sabe esse número. Agora você tem uma estimativa.', eu: 'No resultado eu mostro de onde vem cada real e o que eu faria primeiro no seu lugar.', pv: ['carla', 'z_marcelo', 'rafael', 'bi', 'receber', 'numeros'], g: 'ibgeDemo' }
     }
     if (k === 'objetivo') return {
       empresa: { h: 'Quem resolve problema de dono deixa de ser só mais um na equipe.', p: 'Só 44% das empresas fizeram a IA funcionar na operação inteira.', f: 'mck', eu: 'Eu te ajudo a escolher um problema caro da empresa e a aparecer com ele resolvido.', pv: ['bi', 'socio'], g: 'mck' },
@@ -435,31 +446,31 @@
       fora: { h: 'Dá para começar à noite, sem largar o emprego.', p: '6 em cada 10 donos de pequeno negócio vão investir em IA.', f: 'sebrae', eu: 'Você começa com um sistema pronto ou monta o seu comigo. O primeiro cliente pode ser do seu bairro.', pv: ['pdv', 'conversa'], g: 'jeitos' } }[v]
     if (k === 'area') return {
       vendas: { h: 'Na venda, quem responde primeiro bate a meta.', p: 'Até 1 hora: quase 7 vezes mais chance de fechar.', f: 'hbr', eu: 'Um agente que cobra cada orçamento seu e te avisa quando o cliente responde.', pv: ['conversa'], g: 'hbr' },
-      financeiro: { h: 'Fechamento na mão come os seus melhores dias do mês.', eu: 'O agente lança, confere e cobra. Você analisa e leva a resposta pronta.', pv: ['receber'], g: 'cargos' },
+      financeiro: { h: 'Fechamento na mão come os seus melhores dias do mês.', eu: 'O agente lança, confere e cobra. Você analisa e leva a resposta pronta.', pv: ['z_patricia', 'receber'], g: 'cargos' },
       operacao: { h: 'Operação no chute compra errado e entrega atrasado.', eu: 'Previsão de demanda com os dados da empresa: quanto, de quê e quando.', pv: ['previsao'], g: 'cargos' },
       ti: { h: 'É a TI que decide se a IA vai para o ar ou fica no PowerPoint.', p: 'Só 44% das empresas chegaram à operação inteira.', f: 'mck', eu: 'Eu te passo o método que eu uso para colocar IA em produção sem susto.', pv: ['cameras'], g: 'mck' },
       atendimento: { h: 'Você responde a mesma pergunta o dia inteiro.', eu: 'A IA responde as repetidas e te passa só a conversa que precisa de gente.', pv: ['conversa'], g: 'hbr' },
-      outra: { h: 'Toda área tem uma tarefa que ninguém aguenta mais fazer.', eu: 'É por ela que a gente começa: um agente faz e você vira quem resolveu.', pv: ['socio'], g: 'cargos' } }[v]
+      outra: { h: 'Toda área tem uma tarefa que ninguém aguenta mais fazer.', eu: 'É por ela que a gente começa: um agente faz e você vira quem resolveu.', pv: ['z_fabio', 'socio'], g: 'cargos' } }[v]
     if (k === 'dev') return v === 'sim' ? { h: 'Você já passou da parte em que a maioria para.', p: 'Só 44% das empresas tiraram a IA do teste.', f: 'mck', eu: 'Falta servidor, login, pagamento e segurança. Eu faço isso todo dia e te mostro como.', pv: ['videos'], g: 'mck' }
-      : { h: 'Um problema real resolvido vale mais que dez cursos.', eu: 'Você escolhe o problema, eu te guio até o sistema rodar.', pv: ['cameras', 'treino'], g: 'pwc' }
+      : { h: 'Um problema real resolvido vale mais que dez cursos.', eu: 'Você escolhe o problema, eu te guio até o sistema rodar.', pv: ['z_fabio', 'cameras', 'treino'], g: 'pwc' }
     if (k === 'trava') return {
-      deploy: { h: 'O seu sistema está pronto. Só não tem casa.', eu: 'Servidor, domínio e publicação com volta automática se algo quebrar.', pv: ['treino'], g: 'jeitos' },
-      banco: { h: 'Login e banco errados são onde o projeto morre.', eu: 'Banco que aguenta crescer, login seguro e backup que volta de verdade.', pv: ['treino'], g: 'jeitos' },
-      pagamento: { h: 'Sem cobrar na hora, o cliente esfria.', eu: 'Pix e cartão ligados, com o acesso liberado sozinho depois do pagamento.', pv: ['videos'], g: 'jeitos' },
-      seguranca: { h: 'Um furo de segurança pode custar mais que o sistema inteiro.', eu: 'Eu reviso os 14 furos mais comuns de sistema feito com IA antes de entrar cliente.', pv: ['treino'], g: 'jeitos' },
-      ninguem: { h: 'Sistema sem usuário não é problema de código. É de oferta.', eu: 'Eu te ajudo a achar quem tem a dor e a cobrar por ela. A IA busca os contatos.', pv: ['prospeccao'], g: 'jeitos' } }[v]
+      deploy: { h: 'O seu sistema está pronto. Só não tem casa.', eu: 'Servidor, domínio e publicação com volta automática se algo quebrar.', pv: ['z_renata', 'treino'], g: 'jeitos' },
+      banco: { h: 'Login e banco errados são onde o projeto morre.', eu: 'Banco que aguenta crescer, login seguro e backup que volta de verdade.', pv: ['z_renata', 'treino'], g: 'jeitos' },
+      pagamento: { h: 'Sem cobrar na hora, o cliente esfria.', eu: 'Pix e cartão ligados, com o acesso liberado sozinho depois do pagamento.', pv: ['z_renata', 'videos'], g: 'jeitos' },
+      seguranca: { h: 'Um furo de segurança pode custar mais que o sistema inteiro.', eu: 'Eu reviso os 14 furos mais comuns de sistema feito com IA antes de entrar cliente.', pv: ['z_renata', 'treino'], g: 'jeitos' },
+      ninguem: { h: 'Sistema sem usuário não é problema de código. É de oferta.', eu: 'Eu te ajudo a achar quem tem a dor e a cobrar por ela. A IA busca os contatos.', pv: ['z_renata', 'prospeccao'], g: 'jeitos' } }[v]
     if (k === 'hoje') return {
       clt: { h: 'O salário banca o começo. Você não precisa pular no escuro.', p: 'Quem sabe IA já ganha 56% a mais no mesmo cargo.', f: 'pwc', eu: 'Poucas horas por semana, com um projeto que dá para vender ou mostrar ao chefe.', pv: ['juliana'], g: 'jeitos' },
       autonomo: { h: 'Você vende hora, e a hora acabou.', eu: 'A IA faz a parte repetida e você atende mais gente no mesmo dia.', pv: ['conversa'], g: 'jeitos' },
       dev: { h: 'Você programa. Agora falta cobrar todo mês.', p: 'Quem sabe IA ganha 56% a mais no mesmo cargo.', f: 'pwc', eu: 'Você pega um sistema pronto, põe a sua marca e vende assinatura em vez de hora.', pv: ['treino'], g: 'jeitos' },
       negocio: { h: 'A sua base de clientes é o seu primeiro mercado de IA.', p: '6 em cada 10 donos vão investir em IA.', f: 'sebrae', eu: 'A gente resolve no seu negócio primeiro e depois vende a mesma solução para os seus clientes.', pv: ['socio'], g: 'sebrae' } }[v]
     if (k === 'quer') return {
-      aprender: { h: 'Aprender sozinho custa meses. E muita gente para no meio.', eu: 'Você aprende fazendo o seu projeto, comigo revisando cada passo.', pv: ['juliana', 'cameras'], g: 'cargos' },
+      aprender: { h: 'Aprender sozinho custa meses. E muita gente para no meio.', eu: 'Você aprende fazendo o seu projeto, comigo revisando cada passo.', pv: ['z_daniela', 'juliana', 'cameras'], g: 'cargos' },
       producao: { h: 'Você já passou da parte em que a maioria para.', p: 'Só 44% das empresas tiraram a IA do teste.', f: 'mck', eu: 'Eu ponho o seu sistema no ar: servidor, login, pagamento e segurança.', pv: ['videos'], g: 'mck' },
       softwarehouse: { h: 'Software house cobra mensalidade, não hora.', eu: 'Eu te entrego os sistemas com a sua marca e te ajudo a achar as empresas para ligar.', pv: ['prospeccao'], g: 'jeitos' },
       produto: { h: 'Produto pronto pula a parte de construir. Você já começa vendendo.', eu: 'Código, instalação e a sua marca em até 5 dias úteis.', pv: ['pdv', 'treino'], g: 'jeitos' } }[v]
     if (k === 'usa_ia') return {
-      nunca: { h: 'Melhor assim: você começa do jeito certo, sem vício.', eu: 'Do zero mesmo. Você pede em português, e eu te mostro como pedir.', pv: ['juliana', 'cameras'], g: 'jeitos' },
+      nunca: { h: 'Melhor assim: você começa do jeito certo, sem vício.', eu: 'Do zero mesmo. Você pede em português, e eu te mostro como pedir.', pv: ['z_renata', 'juliana', 'cameras'], g: 'jeitos' },
       pouco: { h: 'Você já tem a base. Falta virar dinheiro.', eu: 'A gente pega o que você já faz e transforma em algo que alguém paga todo mês.', pv: ['videos', 'cameras'], g: 'jeitos' },
       bastante: { h: 'Você não precisa de mais ferramenta. Precisa de cliente.', eu: 'Oferta, preço e a lista de empresas para abordar. O técnico você já tem.', pv: ['prospeccao', 'cameras'], g: 'jeitos' } }[v]
     if (k === 'prazo') return {
@@ -714,9 +725,18 @@
 
   // §19.4: prova do que está sendo vendido e o que vem dentro
   var PROVAS_OF = {
-    gesthor: ['pdv', 'socio', 'estoque'], recepcionista: ['conversa', 'carla'], claude: ['juliana', 'videos'], mentoria: ['juliana', 'rafael', 'numeros'],
-    caixai: ['pdv', 'socio', 'delivery'], softwarehouse: ['pdv', 'videos', 'treino'], prospeccao: ['prospeccao', 'numeros'],
-    projeto: ['numeros', 'carla', 'previsao', 'cameras'], agentes: ['socio', 'conversa', 'carla'], individual: ['juliana', 'rafael', 'numeros'], projetoBC: ['videos', 'treino', 'cameras']
+    gesthor: ['z_rogerio', 'pdv', 'z_aline', 'socio', 'z_sergio'], recepcionista: ['z_carla', 'conversa', 'z_patricia', 'carla'],
+    claude: ['z_renata', 'juliana', 'z_fabio', 'videos'], mentoria: ['z_fabio', 'juliana', 'z_daniela', 'z_renata', 'rafael', 'numeros'],
+    caixai: ['z_sergio', 'pdv', 'z_rogerio', 'socio', 'z_aline'], softwarehouse: ['z_sergio', 'pdv', 'z_marcelo', 'videos', 'treino'], prospeccao: ['prospeccao', 'numeros'],
+    projeto: ['z_carla', 'numeros', 'z_marcelo', 'previsao', 'z_patricia'], agentes: ['z_marcelo', 'socio', 'z_carla', 'conversa', 'z_patricia'],
+    individual: ['z_fabio', 'juliana', 'z_renata', 'rafael'], projetoBC: ['z_renata', 'videos', 'z_sergio', 'treino']
+  }
+  // o case do mesmo ramo da pessoa vai na frente
+  var ZAP_RAMO = { comercio: 'z_rogerio', food: 'z_aline', oficina: 'z_sergio', servico: 'z_carla', industria: 'z_marcelo', outro: 'z_patricia' }
+  function provasDaOferta(k) {
+    var l = (PROVAS_OF[k] || []).slice(), z = ZAP_RAMO[R.ramo], i = l.indexOf(z)
+    if (z && i > 0 && R.perfil === 'A') { l.splice(i, 1); l.unshift(z) }
+    return l
   }
   var INCLUI = {
     projeto: ['Raio-X ao vivo da sua operação, com os seus números', 'O mapa do que a IA assume primeiro e quanto volta', 'Prazo e investimento na mesa, sem enrolação'],
@@ -797,7 +817,7 @@
         '<a class="btn zap" href="' + zapLink() + '" target="_blank" rel="noopener" id="zap">Prefiro falar no WhatsApp</a></div>' +
         '<div class="garantia" style="margin-top:10px"><span>Pagamento seguro</span><span>Garantia de 7 dias</span>' + (o.slug ? '<span>Pix ou cartão</span>' : '') + '</div>'
     }
-    var provas = (PROVAS_OF[o.k] || []).map(provaHtml).join('')
+    var provas = provasDaOferta(o.k).map(provaHtml).join('')
     var inclui = INCLUI[o.k] ? '<ul class="inclui">' + INCLUI[o.k].map(function (t) { return '<li>' + esc(t) + '</li>' }).join('') + '</ul>' : ''
     mostra('<div class="faixa"><span>' + (o.call ? 'Raio-X grátis só até ' + dataFim() : 'Condição do Raio-X vale até ' + dataFim()) + '</span><b class="cont">--</b></div>' +
       '<div class="res"><div>' + seloHtml() + numeroHtml() + '</div>' + perdaHtml() +

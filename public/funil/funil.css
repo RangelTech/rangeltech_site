@@ -363,3 +363,5 @@ h1.mega{font-size:clamp(40px,6.4vw,80px);line-height:1.02;letter-spacing:-.045em
   .bento{grid-template-columns:1fr}
   .tile,.tile.t-lg{grid-column:auto;padding:24px}
 }
+
+.rodape .lj{display:inline-block;vertical-align:-1px;opacity:.28;line-height:0;color:inherit}.rodape .lj:hover{opacity:.6}
