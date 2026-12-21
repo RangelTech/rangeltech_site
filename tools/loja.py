@@ -14,12 +14,13 @@ from pathlib import Path
 
 import loja_dados as L
 from loja_dores import D
+from loja_pare import PARE
 
 PRO_CAKTO = json.loads((Path(__file__).resolve().parent / "dados" / "pro_cakto.json").read_text(encoding="utf-8"))
 WA = "https://wa.me/5562999671998"
 DEPOIS = "Assim que o pagamento for aprovado, o acesso chega no seu e-mail e aparece aqui nesta tela."
 TIPO = {"carreira": "Guia em PDF", "fonte": "Código-fonte + guia"}
-CSS_V = "7"
+CSS_V = "8"
 IMG_V = "3"  # troca quando as fotos mudam (o navegador guarda a imagem antiga)
 JUROS = {12: 23.94, 3: 10.99}  # % que a Cakto soma no cartão (GET /api/checkout/<slug>, 21/12/2026): a parcela da loja é a que o cliente paga
 TIPO_CURTO = {"carreira": "Guia", "fonte": "Código-fonte"}
@@ -160,11 +161,16 @@ def selos(p: dict) -> str:
     return "".join(out)
 
 
+def chamada(slug: str) -> str:
+    """Frase do card: o \"pare de pagar\" do produto (loja_pare), ou a manchete."""
+    return PARE[slug][0] if slug in PARE else D[slug]["h"]
+
+
 def card(slug: str, p: dict) -> str:
     return f"""<article class="card" data-cat="{p['cat']}">
 <a class="card-img" href="/loja/{slug}/"><img src="{capa(slug) if p['cat'] == 'fonte' else img(slug)}" alt="{e(p['nome'])}" width="1200" height="800" loading="lazy">{'' if p['cat'] == 'fonte' else f'<span class="tipo">{TIPO_CURTO.get(p["cat"], "Pacote de skills")}</span>'}</a>
 <div class="card-c"><div class="tags">{selos(p)}</div>
-<h3><a href="/loja/{slug}/">{e(p['nome'])}</a></h3><p>{e(D[slug]['h'])}</p>
+<h3><a href="/loja/{slug}/">{e(p['nome'])}</a></h3><p>{e(chamada(slug))}</p>
 <div class="card-pe">{preco_html(p['preco'], p['de'])}
 <div class="card-acoes"><a class="btn btn-sec" href="/loja/{slug}/">Ver por dentro</a><a class="btn btn-ac" href="/checkout/{slug}/">Comprar</a></div></div></div>
 </article>"""
@@ -176,7 +182,7 @@ def card_kit(slug: str, k: dict) -> str:
     return f"""<article class="card card-kit">
 <a class="card-img" href="/loja/{slug}/"><img src="{img(slug)}" alt="{e(k['nome'])}" width="1200" height="800" loading="lazy"><span class="eco">-{eco}%</span><span class="tipo">Kit · {len(k['itens'])} produtos</span></a>
 <div class="card-c"><div class="tags"><span class="tag">{ic('caixa', 'i i-s')}{len(k['itens'])} produtos</span></div>
-<h3><a href="/loja/{slug}/">{e(k['nome'])}</a></h3><p>{e(D[slug]['h'])}</p><p class="itens-kit">{e(nomes)}</p>
+<h3><a href="/loja/{slug}/">{e(k['nome'])}</a></h3><p>{e(chamada(slug))}</p><p class="itens-kit">{e(nomes)}</p>
 <div class="card-pe">{preco_html(k['preco'], k['separados'])}
 <div class="card-acoes"><a class="btn btn-sec" href="/loja/{slug}/">Ver o kit</a><a class="btn btn-ac" href="/checkout/{slug}/">Comprar</a></div></div></div>
 </article>"""
@@ -222,23 +228,23 @@ def loja_index(checkouts: dict, codigo: dict) -> str:
             secoes.append(f'<section class="secao" id="{cat}"><div class="secao-t"><h2>{e(tit)}</h2><p>{e(sub)}</p></div><div class="grade">{"".join(itens)}</div></section>')
     kits = "".join(card_kit(s, k) for s, k in L.KITS.items() if s != "colecao-completa" and s in PRO_CAKTO)
     chips = "".join(f'<a class="chip" href="#{cat}">{e(tit)}</a>' for cat, tit, _ in L.CATS if cat != "fonte")
-    outros = [card_simples(f"/loja/{s}/", f"/checkout/{s}/", img(s), checkouts[s]["nome"], D[s]["h"], checkouts[s]["preco"], tag, f"no Pix, ou até {parcela(checkouts[s]['valor'])} no cartão")
+    outros = [card_simples(f"/loja/{s}/", f"/checkout/{s}/", img(s), checkouts[s]["nome"], chamada(s), checkouts[s]["preco"], tag, f"no Pix, ou até {parcela(checkouts[s]['valor'])} no cartão")
               for s, tag in (("claude-code", "Guia em PDF"), ("pack-agentes", "Agentes prontos"), ("kit-agentes", "Agentes prontos"), ("prompts", "Guia em PDF"))]
     sistemas = []
     for slug, p in codigo.items():
         if p.get("servico"):
             continue
         v = checkouts[slug]["valor"]
-        sistemas.append(card_simples(f"/loja/{slug}/", f"/checkout/{slug}/", capa(slug), f"{p['nome']}: {p['categoria']}", D[slug]["h"], f"R$ {p['preco']}",
+        sistemas.append(card_simples(f"/loja/{slug}/", f"/checkout/{slug}/", capa(slug), f"{p['nome']}: {p['categoria']}", chamada(slug), f"R$ {p['preco']}",
                                      "Código-fonte + instalação", f"uma vez só, ou até {parcela(v)} no cartão"))
     sistemas += [card(s, p) for s, p in L.PRO.items() if p["cat"] == "fonte" and s in PRO_CAKTO]
-    sistemas.append(card_simples("/loja/gesthor-essencial/", "/checkout/gesthor-essencial-teste/", img("gesthor-essencial"), "Gesthor: o sistema da sua loja", D["gesthor-essencial"]["h"],
+    sistemas.append(card_simples("/loja/gesthor-essencial/", "/checkout/gesthor-essencial-teste/", img("gesthor-essencial"), "Gesthor: o sistema da sua loja", chamada("gesthor-essencial"),
                                  "R$ 129,90", "Assinatura, sem código", "por mês, 3 dias grátis", "Testar"))
     comigo = "".join((
-        card_simples("/loja/prospeccao-ia/", "/checkout/prospeccao-ia/", img("prospeccao-ia"), "Agente de prospecção com IA", D["prospeccao-ia"]["h"], "R$ 1.997", "Implantação na sua empresa", f"uma vez só, sem mensalidade, ou até {parcela(1997)} no cartão", "Quero"),
-        card_simples("/loja/agentes/", "/checkout/agentes/", capa("agentes"), "Agentes de IA sob medida", D["agentes"]["h"], "R$ 4.900", "Projeto", "projeto base", "Contratar"),
-        card_simples("/loja/mentoria-whatsapp/", "/checkout/mentoria-whatsapp/", img("mentoria-whatsapp"), "Mentoria no WhatsApp comigo", D["mentoria-whatsapp"]["h"], "R$ 997", "Mentoria", f"no Pix, ou até {parcela(997)} no cartão", "Quero"),
-        card_simples("/loja/software-house/", "/checkout/software-house/", img("software-house"), "Software house pronta", D["software-house"]["h"], "R$ 9.900", "Código + marca + mentoria", f"no Pix, ou até {parcela(9900)} no cartão", "Quero")))
+        card_simples("/loja/prospeccao-ia/", "/checkout/prospeccao-ia/", img("prospeccao-ia"), "Agente de prospecção com IA", chamada("prospeccao-ia"), "R$ 1.997", "Implantação na sua empresa", f"uma vez só, sem mensalidade, ou até {parcela(1997)} no cartão", "Quero"),
+        card_simples("/loja/agentes/", "/checkout/agentes/", capa("agentes"), "Agentes de IA sob medida", chamada("agentes"), "R$ 4.900", "Projeto", "projeto base", "Contratar"),
+        card_simples("/loja/mentoria-whatsapp/", "/checkout/mentoria-whatsapp/", img("mentoria-whatsapp"), "Mentoria no WhatsApp comigo", chamada("mentoria-whatsapp"), "R$ 997", "Mentoria", f"no Pix, ou até {parcela(997)} no cartão", "Quero"),
+        card_simples("/loja/software-house/", "/checkout/software-house/", img("software-house"), "Software house pronta", chamada("software-house"), "R$ 9.900", "Código + marca + mentoria", f"no Pix, ou até {parcela(9900)} no cartão", "Quero")))
     mosaico = "".join(f'<a href="/loja/{s}/" tabindex="-1"><img src="{img(s)}" alt="" width="600" height="400"></a>'
                       for s in ("emissao-fiscal-ia", "atendimento-omnicanal-ia", "llm-proprio", "visao-cameras"))
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Loja Rangel Tech",

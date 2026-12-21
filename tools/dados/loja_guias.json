@@ -107,7 +107,8 @@
    "office-automacao",
    "pdf-documentos",
    "powerpoint-apresentacoes",
-   "word-documentos"
+   "word-documentos",
+   "humanize"
   ],
   "titulo": "Documentos Corporativos com IA: Word, Excel, PowerPoint e PDF que saem certos"
  },
@@ -183,7 +184,8 @@
    "lakehouse-camadas",
    "mlops-previsao",
    "pipelines-orquestracao",
-   "qualidade-contratos"
+   "qualidade-contratos",
+   "nuvem-e-on-premises"
   ],
   "titulo": "Engenharia de Dados com IA: do arquivo solto ao número em que a diretoria confia"
  },
@@ -206,7 +208,8 @@
    "engenharia-ia",
    "guardrails-seguranca",
    "observabilidade-ia",
-   "rag-producao"
+   "rag-producao",
+   "nuvem-e-on-premises"
   ],
   "titulo": "Engenharia de IA: do protótipo ao produto com LLM em produção"
  },
@@ -235,7 +238,9 @@
    "revisao-de-codigo",
    "seguranca-de-app",
    "spec-primeiro",
-   "testes-que-pegam-bug"
+   "testes-que-pegam-bug",
+   "humanize",
+   "nuvem-e-on-premises"
   ],
   "titulo": "Engenharia de Software com IA: do spec ao deploy, do jeito sênior"
  },

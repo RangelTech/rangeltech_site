@@ -12,6 +12,7 @@ import loja as J
 import loja_bumps as B
 import loja_dados as L
 from loja_dores import D, PROVAS
+from loja_pare import DOR, JA_ESTA_AQUI, PARE
 
 e, ic, brl = J.e, J.ic, J.brl
 GARANTIA = "Leu, testou e não era para você? Peça em até 7 dias e o dinheiro volta, sem pergunta."
@@ -128,6 +129,14 @@ FAZ = {
 
 
 # ------------------------------------------------------------------------------------------------ molde
+
+def pare_html(slug: str) -> str:
+    """Bloco de tom agressivo logo depois do topo: a dor sem rodeio, o "pare de pagar" e, no pacote, o conhecimento que já está aqui."""
+    c, comp, ia = PARE[slug]
+    ja = f'<p class="pare-ja">{e(JA_ESTA_AQUI)}</p>' if ia else ""
+    return (f'<section class="secao w-medio"><div class="pare"><span>A verdade que ninguém te conta</span><h2>{e(DOR[slug])}</h2>'
+            f'<p class="pare-c"><b>{e(c)}</b> {e(comp)}</p>{ja}</div></section>')
+
 def landing(slug: str, nome: str, tipo: str, img: str, preco: float | None, bloco_o_que_e: str, meio: str = "", depois: str = "", de: float = 0,
             preco_txt: str = "", preco_sub: str = "", cta: str = "Quero resolver isso", href: str = "", cta2: tuple | None = None, garantia: bool = True,
             selo_garantia: str = "", faq: list | None = None, faq_geral: list | None = None, volta: tuple = ("", "Loja"), extra_preco: str = "", desc: str = "", prova_extra: str = "",
@@ -148,9 +157,10 @@ def landing(slug: str, nome: str, tipo: str, img: str, preco: float | None, bloc
     selos = f'<ul class="garantias">{selos}</ul>' if selos else ""
     corpo = f"""
 <section class="w migalha"><a href="/loja/">Loja</a> / <a href="/loja/{volta[0]}">{e(volta[1])}</a></section>
-<section class="w lp"><div class="lp-c"><span class="selo">{e(tipo)}</span><p class="lp-n">{e(nome)}</p><h1>{e(d['h'])}</h1><p class="lead">{e(d['sub'])}</p>
+<section class="w lp"><div class="lp-c"><span class="selo">{e(tipo)}</span><p class="lp-n">{e(nome)}</p><p class="lp-pare">{e(PARE[slug][0]) if slug in PARE else ''}</p><h1>{e(d['h'])}</h1><p class="lead">{e(d['sub'])}</p>
 {ph}{extra_preco}<div class="lp-b">{bt}{bt2}</div>{selos}</div>
 <div class="lp-i"><img src="{img}" alt="{e(nome)}" width="1200" height="800" fetchpriority="high"></div></section>
+{pare_html(slug) if slug in DOR else ''}
 {antes_depois(d['dores'])}
 {prova_extra}{provas_secao(d['prova']) if d['prova'] else ''}
 {bloco_o_que_e}

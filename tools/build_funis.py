@@ -118,9 +118,25 @@ def bumps_json() -> str:
     return json.dumps(d, ensure_ascii=False).replace("</", "<\\/")
 
 
+def loja_json() -> str:
+    """Produtos prontos que o resultado do Raio-X oferece como alternativa sem call (nome, preço, imagem, chamada "pare de pagar")."""
+    import build as corp
+    import loja as J
+    from loja_pare import PARE
+    codigo = {"caixai", "caixai-sem-ia", "cortai", "atende", "shape", "agentes", "visao-cameras"}
+    d = {}
+    for s, (c, _, _) in PARE.items():
+        ck = corp.CHECKOUTS.get(s)
+        if not ck or s in ("mentoria-whatsapp", "software-house", "agentes"):
+            continue
+        d[s] = {"n": ck["nome"], "v": ck["valor"], "c": c, "i": J.capa(s) if s in codigo else J.img(s)}
+    return json.dumps(d, ensure_ascii=False).replace("</", "<\\/")
+
+
 def pagina_diagnostico() -> None:
     st_dados = stories.gera(CNPJ)
     rx_bumps = bumps_json()
+    rx_loja = loja_json()
     titulo = "Quanto dinheiro você perde sem IA? Raio-X grátis · Lucas Rangel"
     desc = "7 perguntas, 2 minutos: veja em reais quanto você perde e deixa de ganhar sem IA. Empresa, CLT ou dev. De R$ 997 por R$ 0 até domingo."
     html = f"""<!DOCTYPE html>
@@ -143,7 +159,7 @@ def pagina_diagnostico() -> None:
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/lucas/img/hero.webp">
-<link rel="stylesheet" href="/diagnostico/raiox.css?v=17">
+<link rel="stylesheet" href="/diagnostico/raiox.css?v=18">
 <link rel="stylesheet" href="/diagnostico/stories.css?v=10">
 <script type="application/ld+json">{json.dumps(LUCAS_LD, ensure_ascii=False)}</script>
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Service","name":"Raio-X de IA","provider":{{"@type":"Organization","name":"Rangel Tech","url":"https://rangeltech.net"}},"areaServed":"BR","description":"{desc}","offers":{{"@type":"Offer","price":"0","priceCurrency":"BRL"}},"url":"https://rangeltech.net/diagnostico/","brand":{{"@type":"Person","name":"Lucas Rangel","url":"https://rangeltech.net/diagnostico/"}}}}</script>
@@ -158,9 +174,10 @@ def pagina_diagnostico() -> None:
 <div class="st" id="st" hidden role="dialog" aria-modal="true" aria-label="Quem é o Lucas Rangel"></div>
 <script type="application/json" id="st-dados">{st_dados}</script>
 <script type="application/json" id="rx-bumps">{rx_bumps}</script>
+<script type="application/json" id="rx-loja">{rx_loja}</script>
 <script src="/assets/rastro.js?v=1" defer></script>
 <script src="/diagnostico/stories.js?v=9" defer></script>
-<script src="/diagnostico/raiox.js?v=19" defer></script>
+<script src="/diagnostico/raiox.js?v=20" defer></script>
 <script src="/assets/saida.js?v=7" defer></script>
 </body>
 </html>

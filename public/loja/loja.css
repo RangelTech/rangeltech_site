@@ -242,3 +242,10 @@ h3{font-size:18px;line-height:1.35;letter-spacing:-.015em;margin:0 0 8px;font-we
 .cmp-eu{border-color:rgba(224,168,74,.55);background:radial-gradient(500px 200px at 0 0,rgba(224,168,74,.14),transparent 70%),var(--s1)}
 .cmp-eu strong{color:#F2D27A}
 @media(max-width:560px){.cmp-l{grid-template-columns:1fr}.cmp-l strong{grid-column:1;grid-row:auto;text-align:left;margin-top:4px}}
+.lp-pare{margin:6px 0 10px;font:700 15px/1.4 Geist,system-ui,sans-serif;color:#F2D27A}
+.pare{border-radius:24px;padding:36px 28px;border:1px solid rgba(229,103,90,.45);background:radial-gradient(700px 300px at 50% 0,rgba(229,103,90,.22),transparent 70%),#140c0c}
+.pare>span{display:inline-block;font:700 12px 'Geist Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:#C8443A;padding:5px 9px;border-radius:6px}
+.pare h2{margin:16px 0 14px;font-size:clamp(24px,4.4vw,34px);line-height:1.18;color:#fff;text-wrap:balance}
+.pare-c{font-size:17px;line-height:1.5;color:#e6e2dc;margin:0}.pare-c b{color:#F2D27A}
+.pare-ja{margin:14px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);font-size:15px;color:var(--tx2)}
+@media(max-width:560px){.pare{padding:28px 20px}}

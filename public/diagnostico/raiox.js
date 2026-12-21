@@ -841,6 +841,48 @@
     caixai: ['Código-fonte do sistema com IA, com a sua marca', 'Instalação no seu servidor', 'O passo a passo para vender para a primeira loja'],
     softwarehouse: ['Código dos sistemas com a sua marca', 'Mentoria comigo para montar a oferta', 'Os primeiros contatos para abordar', 'Instalação no seu servidor']
   }
+  // produtos prontos para quem prefere fazer sozinho (downsell sem call / cross-sell): escolhidos pelo perfil e pela dor
+  var LOJA = {}
+  try { LOJA = JSON.parse(($('#rx-loja') || {}).textContent || '{}') } catch (e) {}
+  function prontos(k) {
+    var l = [], ds = R.dores || [], add = function () { for (var i = 0; i < arguments.length; i++) l.push(arguments[i]) }
+    if (R.perfil === 'A') {
+      var DOR = { atendimento: 'atendimento-omnicanal-ia', vendas: 'kit-agentes', prospeccao: 'prospeccao-ia', compras: 'business-intelligence-ia', caixa: 'pix-boleto-api-bancaria', manual: 'automacao-de-navegador-ia', dados: 'business-intelligence-ia' }
+      var pk = ds.map(function (d) { return DOR[d] }).filter(Boolean)
+      if (['comercio', 'food', 'oficina', 'servico'].indexOf(R.ramo) >= 0) pk.push('emissao-fiscal-ia')
+      if (pk.length >= 2) add('kit-dono-de-negocio')
+      l = l.concat(pk); add('ia-no-seu-negocio', 'pack-agentes', 'prompts')
+    } else if (R.perfil === 'B') {
+      if (R.objetivo === 'cargo') add('carreira-ia')
+      if (R.dev === 'sim') add('engenharia-software-ia')
+      add.apply(null, { financeiro: ['documentos-corporativos', 'business-intelligence-ia'], ti: ['engenharia-de-ia', 'kit-dados'], vendas: ['pack-agentes', 'prompts'],
+        atendimento: ['atendimento-omnicanal-ia', 'prompts'], operacao: ['business-intelligence-ia', 'automacao-de-navegador-ia'] }[R.area] || ['prompts', 'automacao-de-navegador-ia'])
+      if (R.objetivo === 'fora') add('claude-code')
+      add('carreira-ia', 'documentos-corporativos', 'claude-code')
+    } else {
+      if (R.hoje === 'dev') add('kit-dev-profissional', 'engenharia-de-ia')
+      add.apply(null, { produto: ['caixai-sem-ia', 'atende', 'cortai'], softwarehouse: ['kit-dev-profissional', 'caixai-sem-ia'], producao: ['engenharia-software-ia', 'publicacao-apps-lojas'],
+        aprender: ['claude-code', 'carreira-ia'] }[R.quer] || ['claude-code'])
+      if (R.usa_ia === 'nunca') add('prompts')
+      add('pack-agentes', 'carreira-ia')
+    }
+    add('claude-code', 'kit-agentes', 'prompts') // fim da fila: sempre sobra uma porta de entrada barata
+    var barato = R.investe === 'ate100' || R.investe === 'ate1k', fora = { prospeccao: 'prospeccao-ia', gesthor: 'gesthor-essencial', claude: 'claude-code', caixai: 'caixai' }[k], vistos = {}
+    return l.filter(function (s) {
+      if (!LOJA[s] || vistos[s] || s === fora || s === (oferta && oferta.slug)) return false
+      if (barato && LOJA[s].v > (R.investe === 'ate100' ? 100 : 1000)) return false
+      vistos[s] = 1; return true
+    }).slice(0, 3)
+  }
+  function prontosHtml(k) {
+    var l = prontos(k)
+    if (!l.length) return ''
+    return '<div class="card prontos"><h3>' + (oferta.call ? 'Prefere fazer você mesmo? Comece hoje, sem call' : 'Quem está no seu caso também leva') + '</h3>' +
+      '<div class="pr-l">' + l.map(function (s) {
+        var x = LOJA[s]
+        return '<a class="pr" href="/loja/' + s + '/?utm_source=raiox&amp;utm_medium=resultado" data-s="' + s + '"><img src="' + x.i + '" alt="" loading="lazy" width="120" height="80">' +
+          '<span><b>' + esc(x.n) + '</b><small>' + esc(x.c) + '</small><em>' + brl(x.v) + '</em></span></a>' }).join('') + '</div></div>'
+  }
   var BUMPS = {}
   try { BUMPS = JSON.parse(($('#rx-bumps') || {}).textContent || '{}') } catch (e) {}
 
@@ -915,6 +957,7 @@
       '<p class="vira">Dá para parar de perder isso. É assim que eu faço:</p>' +
       '<div class="card oferta"><div class="of-tipo">' + esc(o.tipo) + '</div><h2>' + esc(o.h) + '</h2><p>' + esc(o.p) + '</p>' + inclui +
       (provas ? '<div class="provas-of"><span>O que eu já fiz</span><div>' + provas + '</div></div>' : '') + corpoOferta + '</div>' +
+      prontosHtml(o.k) +
       '<a class="pdf" href="' + pdf.url + '" target="_blank" rel="noopener" id="pdf"><span class="cap"></span><span><b>Presente: ' + esc(pdf.t) + '</b>Guia prático com exemplos reais, liberado para você</span></a>' +
       '</div>')
     tic(); tickHoje()
@@ -922,6 +965,7 @@
     ;(function f(t) { var k = Math.min(1, (t - ini) / 1600), e = 1 - Math.pow(1 - k, 3); el.textContent = brl(alvo * e); if (k < 1) requestAnimationFrame(f) })(ini)
     setTimeout(function () { el.textContent = brl(alvo) }, 1700) // aba em segundo plano não roda requestAnimationFrame
     $('#pdf').onclick = function () { rt('RaioXPdf', { ramo: R.perfil }) }
+    ;[].slice.call(document.querySelectorAll('.prontos .pr')).forEach(function (a) { a.onclick = function () { rt('RaioXPronto', { oferta: o.k, produto: a.getAttribute('data-s') }) } })
     $('#zap').onclick = function () { rt('Contact', { oferta: o.k }, { servidor: true }) }
     if (o.call) $('#agendar').onclick = agenda
     var comprar = $('#comprar'), alt = $('#comprar-alt')
