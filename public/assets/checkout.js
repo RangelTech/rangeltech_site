@@ -205,42 +205,69 @@
     }).then(function () { b.disabled = false; if (b.textContent === 'Processando…') atualizarTotal() })
   })
 
-  // §22: cadeia depois da compra: upsell (1 clique) → "Não, obrigado" → downsell → convite high ticket. Usa os mesmos dados;
-  // cartão é tokenizado de novo com o que está no formulário; Pix gera um QR novo.
+  // spec 114: depois da compra: 1 upsell → (recusou) 1 downsell → recorrência → fim. Quem vê o quê vem do Raio-X (?pos=a,b&rec=c) ou de
+  // regras.js (compra direta). Nada que a pessoa acabou de levar aparece de novo. Preço dessa tela é oferta própria da Cakto (<slug>-pos).
   var pos = $('ck-pos')
   if (pos) {
-    var levou = caixas.filter(function (c) { return c.checked }).map(function (c) { return c.getAttribute('data-k') })
-    var passos = [].slice.call(pos.querySelectorAll('.ck-pos-passo'))
-    var atualP = -1
-    var fim = function () { passos.forEach(function (p) { p.hidden = true }); $('ck-pos-pix').hidden = true; $('ck-pos-fim').hidden = false; rastro('pos_convite', { de: base }) }
-    var proximo = function () {
-      if (atualP >= 0) passos[atualP].hidden = true
-      levou = caixas.filter(function (c) { return c.checked }).map(function (c) { return c.getAttribute('data-k') })
-      for (var i = atualP + 1; i < passos.length; i++) {
-        var k = passos[i].getAttribute('data-k')
-        if (k && levou.indexOf(k) >= 0) continue  // já levou no bump
-        atualP = i; passos[i].hidden = false; rastro('pos_viu', { oferta: passos[i].getAttribute('data-slug'), passo: i + 1 })
-        var v = +passos[i].getAttribute('data-valor'), mx = +passos[i].getAttribute('data-max'), bt = passos[i].querySelector('.ck-pos-sim')
-        if (metodo === 'credit_card' && v >= 500 && mx > 1) carregar(passos[i].getAttribute('data-slug')).then(function (j) {
-          var op = (j.parcelas || []).filter(function (p) { return p.n === mx })[0]
-          if (op && bt.textContent.indexOf('Processando') < 0) { bt.textContent = 'Quero em ' + mx + 'x de ' + brl(op.valor_parcela || op.parcela || (op.total / mx)) + ' com 1 clique'; bt.setAttribute('data-parc', mx) }
-        }).catch(function () {})
-        return
-      }
-      atualP = passos.length; fim()
+    var CAT = null
+    fetch('/assets/pos.json').then(function (r) { return r.json() }).then(function (j) { CAT = j }).catch(function () {})
+    var caixaPos = $('ck-pos-passo'), doRaiox = q.get('utm_source') === 'raiox', RG = window.RX_REGRAS
+    var h = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] }) }
+    var real = function (v) { return 'R$ ' + Number(v).toLocaleString('pt-BR') }
+    var mostraPasso = function (html) {
+      $('ck-pos-pix').hidden = true; $('ck-pos-msg').hidden = true
+      caixaPos.innerHTML = html; pos.hidden = false
+      if (mostraPasso.n) pos.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      mostraPasso.n = 1
     }
-    window.rtPosInicia = proximo
-    passos.forEach(function (p) {
-      p.querySelector('.ck-pos-nao').addEventListener('click', function () { rastro('pos_recusou', { oferta: p.getAttribute('data-slug') }); proximo() })
-      p.querySelector('.ck-pos-sim').addEventListener('click', function () {
-        var slug = p.getAttribute('data-slug'), b = p.querySelector('.ck-pos-sim'), pm = $('ck-pos-msg'), t0 = b.textContent
+    var principal = base.replace(/-pos$/, '')
+    var levou = function () {
+      return [principal].concat(caixas.filter(function (c) { return c.checked }).map(function (c) { return CAT.k[c.getAttribute('data-k')] || c.getAttribute('data-k') }))
+    }
+    var fim = function () {
+      rastro('pos_convite', { de: base })
+      mostraPasso(doRaiox ? '<span class="ck-tipo">Tudo certo</span><h3>Agora é comigo.</h3><p>O acesso já está no seu e-mail. Qualquer dúvida, me chama.</p><a class="botao botao-primario ck-botao" target="_blank" rel="noopener" href="https://wa.me/5562999671998?text=' + encodeURIComponent('Oi Lucas! Acabei de comprar no site e quero tirar uma dúvida.') + '">Falar no WhatsApp</a>'
+        : '<span class="ck-tipo">Um convite</span><h3>Quer saber onde a IA devolve mais dinheiro para você?</h3><p>Em 2 minutos o Raio-X mostra quanto está escapando e o que eu faria primeiro. Sem custo.</p><a class="botao botao-primario ck-botao" href="/diagnostico/?utm_source=checkout&amp;utm_medium=pos">Fazer o Raio-X grátis</a>')
+    }
+    var recorrencia = function () {
+      var id = q.get('rec')
+      if (id === null) id = /^(mentoria-whatsapp|software-house|acompanhamento|gesthor)/.test(principal) ? '' : 'acompanhamento-mensal'
+      var r = CAT.rec[id]
+      if (!r || (id === 'acompanhamento-mensal' && comprados.some(function (x) { return x === 'acompanhamento' || x === 'mentoria-whatsapp' }))) return fim()
+      var u = new URLSearchParams(), c = ultimoCliente || {}
+      if (r.l.indexOf('http') === 0) { u.set('name', c.nome || ''); u.set('email', c.email || ''); u.set('phone', dig(c.whatsapp)) }
+      u.set('utm_source', 'checkout'); u.set('utm_medium', 'recorrencia')
+      rastro('pos_viu', { oferta: id, passo: 3 })
+      mostraPasso('<span class="ck-tipo">Para usar todo dia</span><h3>' + h(r.h) + '</h3><p>' + h(r.t) + '</p><p class="ck-pos-preco"><b>' + h(r.p) + '</b> ' + h(r.u) + '</p>' +
+        '<a class="botao botao-primario ck-botao" id="ck-rec" target="_blank" rel="noopener" href="' + h(r.l + '?' + u.toString()) + '">' + h(r.c) + '</a><button class="ck-pos-nao" type="button">Agora não</button>')
+      $('ck-rec').addEventListener('click', function () { rastro('pos_aceitou', { oferta: id }); setTimeout(fim, 1500) })
+      caixaPos.querySelector('.ck-pos-nao').addEventListener('click', function () { rastro('pos_recusou', { oferta: id }); fim() })
+    }
+    var comprados = []
+    var oferta = function (fila, i) {
+      var s = fila[i], o = s && CAT.pos[s]
+      if (!o) return recorrencia()
+      var slug = s + '-pos', cartao = metodo === 'credit_card' && sdk
+      rastro('pos_viu', { oferta: slug, passo: i + 1 })
+      mostraPasso('<span class="ck-tipo">' + (i ? 'Última condição desta tela' : 'Preço só desta tela') + '</span><h3>' + h(o.h) + '</h3><p>' + h(o.t) + '</p>' +
+        '<p class="ck-pos-preco">' + h(o.n) + '<br><s>' + real(o.de) + '</s> <b>' + real(o.v) + '</b></p>' +
+        '<button class="botao botao-primario ck-botao ck-pos-sim" type="button">' + (cartao ? 'Quero por ' + real(o.v) + ' com 1 clique' : 'Quero por ' + real(o.v) + ' no Pix') + '</button>' +
+        '<button class="ck-pos-nao" type="button">Não, obrigado</button><p class="ck-pos-fecha">Saindo desta tela, volta a ' + real(o.de) + '.</p>')
+      var b = caixaPos.querySelector('.ck-pos-sim'), vivo = true
+      if (cartao && o.v >= 300 && o.x > 1) carregar(slug).then(function (j) {
+        var op = (j.parcelas || []).filter(function (p) { return p.n === o.x })[0]
+        if (op && vivo && !b.disabled) { b.textContent = 'Quero em ' + o.x + 'x de ' + brl(op.parcela) + ' com 1 clique'; b.setAttribute('data-parc', o.x) }
+      }).catch(function () {})
+      caixaPos.querySelector('.ck-pos-nao').addEventListener('click', function () { vivo = false; rastro('pos_recusou', { oferta: slug }); oferta(fila, i + 1) })
+      b.addEventListener('click', function () {
+        var pm = $('ck-pos-msg'), t0 = b.textContent
         var erro = function (t) { pm.textContent = t; pm.hidden = false; b.disabled = false; b.textContent = t0 }
         if (!ultimoCliente) return erro('Recarregue a página e tente de novo.')
         b.disabled = true; b.textContent = 'Processando…'; pm.hidden = true
         rastro('pos_aceitou', { oferta: slug })
         var corpo = { metodo: metodo, cliente: ultimoCliente, fingerprint: fp, parcelas: +(b.getAttribute('data-parc') || 1) }
         var antes = Promise.resolve()
-        if (metodo === 'credit_card' && sdk) {
+        if (cartao) {
           var val = $('ck-cval').value.split('/')
           antes = sdk.createToken({ holderName: $('ck-cnome').value.trim() || ultimoCliente.nome, cardNumber: dig($('ck-cnum').value), cvv: dig($('ck-ccvv').value),
             expMonth: (val[0] || '').padStart(2, '0'), expYear: val[1] || '' })
@@ -253,24 +280,38 @@
           var j = r.j
           if (!r.ok) return erro(typeof j.detail === 'string' ? j.detail : 'Não deu certo. Tente de novo.')
           var feito = function () {
-            p.innerHTML = '<h3>Pronto, está incluído!</h3><p>A confirmação chega no seu e-mail e a equipe chama você no WhatsApp.</p>'
-            rastro('Purchase', { oferta: slug })
-            $('ck-pos-pix').hidden = true
-            setTimeout(function () { p.hidden = true; atualP = passos.length; fim() }, 2200)  // aceitou: pula o downsell, vai pro convite
+            if (!vivo) return
+            vivo = false; comprados.push(s); rastro('Purchase', { oferta: slug, value: o.v, currency: 'BRL' })
+            mostraPasso('<h3>Pronto, está incluído!</h3><p>A confirmação chega no seu e-mail.</p>')
+            setTimeout(recorrencia, 2200)  // aceitou o upsell: pula o downsell
           }
           if (j.status === 'paid' || j.status === 'authorized') return feito()
           if (j.pix) {
             $('ck-pos-qr').innerHTML = j.pix.qr_svg; $('ck-pos-copia').value = j.pix.copia_e_cola; $('ck-pos-pix').hidden = false
             b.hidden = true
             var olha = function () {
-              fetch('/api/checkout/status/' + j.id).then(function (x) { return x.json() }).then(function (s) { s.pago ? feito() : setTimeout(olha, 4000) })
+              if (!vivo) return
+              fetch('/api/checkout/status/' + j.id).then(function (x) { return x.json() }).then(function (st) { st.pago ? feito() : setTimeout(olha, 4000) })
                 .catch(function () { setTimeout(olha, 6000) })
             }
             return olha()
           }
-          erro('O banco não aprovou. Tente pelo Pix.')
+          erro('O banco não aprovou. Toque em "Não, obrigado" para seguir.')
         }).catch(function () { erro('Não deu certo. Tente de novo.') })
       })
+    }
+    $('ck-pos-copiar').addEventListener('click', function () {
+      var c = $('ck-pos-copia')
+      if (navigator.clipboard) navigator.clipboard.writeText(c.value).then(function () { $('ck-pos-copiar').textContent = 'Copiado!' }, function () { c.select() })
+      else c.select()
     })
+    window.rtPosInicia = function (vez) {
+      if (!CAT || !RG) { if ((vez || 0) < 20) setTimeout(function () { window.rtPosInicia((vez || 0) + 1) }, 250); return }
+      comprados = levou()
+      var preco = {}; Object.keys(CAT.pos).forEach(function (s) { preco[s] = CAT.pos[s].de })
+      var pref = (q.get('pos') || '').split(',').filter(function (s) { return CAT.pos[s] })
+      if (pref.length < 2) pref = RG.posLoja(principal, CAT.preco)
+      oferta(RG.cadeia(comprados, pref, preco), 0)
+    }
   }
 })()

@@ -10,11 +10,6 @@
   "max_parcelas": 12,
   "itens": [],
   "extras": [],
-  "pos": "acompanhamento",
-  "pos_cadeia": [
-   "acompanhamento",
-   "pack-agentes"
-  ],
   "bump": "caixai-agentes"
  },
  "caixai-sem-ia": {
@@ -28,11 +23,6 @@
   "max_parcelas": 12,
   "itens": [],
   "extras": [],
-  "pos": "acompanhamento",
-  "pos_cadeia": [
-   "acompanhamento",
-   "pack-agentes"
-  ],
   "bump": "caixai-sem-ia-agentes"
  },
  "cortai": {
@@ -46,8 +36,6 @@
   "max_parcelas": 12,
   "itens": [],
   "extras": [],
-  "pos": "",
-  "pos_cadeia": [],
   "bump": ""
  },
  "atende": {
@@ -61,8 +49,6 @@
   "max_parcelas": 12,
   "itens": [],
   "extras": [],
-  "pos": "",
-  "pos_cadeia": [],
   "bump": ""
  },
  "shape": {
@@ -76,8 +62,6 @@
   "max_parcelas": 12,
   "itens": [],
   "extras": [],
-  "pos": "",
-  "pos_cadeia": [],
   "bump": ""
  },
  "agentes": {
@@ -91,43 +75,66 @@
   "max_parcelas": 12,
   "itens": [],
   "extras": [],
-  "pos": "",
-  "pos_cadeia": [],
-  "bump": ""
- },
- "gesthor-essencial": {
-  "nome": "Gesthor Essencial",
-  "oferta": "copquj9",
-  "valor": 129.9,
-  "metodos": [
-   "pix",
-   "credit_card"
-  ],
-  "max_parcelas": 1,
-  "itens": [],
-  "extras": [],
-  "pos": "kit-agentes",
-  "pos_cadeia": [
-   "kit-agentes",
-   "prompts"
-  ],
   "bump": ""
  },
  "gesthor-essencial-teste": {
   "nome": "Gesthor Essencial",
   "oferta": "6fk89bo",
   "valor": 129.9,
-  "metodos": [
-   "credit_card"
-  ],
+  "metodos": [],
   "max_parcelas": 1,
   "itens": [],
   "extras": [],
-  "pos": "kit-agentes",
-  "pos_cadeia": [
-   "kit-agentes",
-   "prompts"
-  ],
+  "bump": ""
+ },
+ "gesthor-pro-teste": {
+  "nome": "Gesthor Pro",
+  "oferta": "6cthk3k",
+  "valor": 349.9,
+  "metodos": [],
+  "max_parcelas": 1,
+  "itens": [],
+  "extras": [],
+  "bump": ""
+ },
+ "gesthor-avancado-teste": {
+  "nome": "Gesthor Avançado",
+  "oferta": "33qwjia",
+  "valor": 849.9,
+  "metodos": [],
+  "max_parcelas": 1,
+  "itens": [],
+  "extras": [],
+  "bump": ""
+ },
+ "gesthor-empresa-teste": {
+  "nome": "Gesthor Empresa",
+  "oferta": "nzyxyxj",
+  "valor": 1299.9,
+  "metodos": [],
+  "max_parcelas": 1,
+  "itens": [],
+  "extras": [],
+  "bump": ""
+ },
+ "gesthor-essencial": {
+  "nome": "Gesthor Essencial",
+  "oferta": "copquj9",
+  "valor": 129.9,
+  "metodos": [],
+  "max_parcelas": 1,
+  "itens": [],
+  "extras": [],
+  "bump": ""
+ },
+ "acompanhamento-mensal": {
+  "nome": "Acompanhamento individual, mês a mês",
+  "oferta": "i4m95vs",
+  "valor": 97.0,
+  "metodos": [],
+  "max_parcelas": 1,
+  "itens": [],
+  "extras": [],
   "bump": ""
  },
  "claude-code": {
@@ -143,11 +150,6 @@
    "claude"
   ],
   "extras": [],
-  "pos": "engenharia-software-ia",
-  "pos_cadeia": [
-   "engenharia-software-ia",
-   "pack-agentes"
-  ],
   "bump": "claude-code-prompts"
  },
  "mentoria-whatsapp": {
@@ -161,15 +163,10 @@
   "max_parcelas": 12,
   "itens": [],
   "extras": [],
-  "pos": "software-house",
-  "pos_cadeia": [
-   "software-house",
-   "pack-agentes"
-  ],
   "bump": "mentoria-whatsapp-agentes"
  },
  "acompanhamento": {
-  "nome": "Acompanhamento no WhatsApp, 60 dias",
+  "nome": "Acompanhamento no WhatsApp, 3 meses",
   "oferta": "m8uqa36",
   "valor": 197.0,
   "metodos": [
@@ -179,11 +176,6 @@
   "max_parcelas": 12,
   "itens": [],
   "extras": [],
-  "pos": "mentoria-whatsapp",
-  "pos_cadeia": [
-   "mentoria-whatsapp",
-   "pack-agentes"
-  ],
   "bump": ""
  },
  "software-house": {
@@ -197,10 +189,6 @@
   "max_parcelas": 12,
   "itens": [],
   "extras": [],
-  "pos": "acompanhamento",
-  "pos_cadeia": [
-   "acompanhamento"
-  ],
   "bump": ""
  },
  "prospeccao-ia": {
@@ -214,8 +202,6 @@
   "max_parcelas": 12,
   "itens": [],
   "extras": [],
-  "pos": "",
-  "pos_cadeia": [],
   "bump": ""
  },
  "kit-agentes": {
@@ -231,11 +217,6 @@
    "agentes3"
   ],
   "extras": [],
-  "pos": "pack-agentes",
-  "pos_cadeia": [
-   "pack-agentes",
-   "prompts"
-  ],
   "bump": ""
  },
  "pack-agentes": {
@@ -251,11 +232,6 @@
    "agentes9"
   ],
   "extras": [],
-  "pos": "ia-no-seu-negocio",
-  "pos_cadeia": [
-   "ia-no-seu-negocio",
-   "acompanhamento"
-  ],
   "bump": ""
  },
  "prompts": {
@@ -271,11 +247,6 @@
    "prompts"
   ],
   "extras": [],
-  "pos": "claude-code",
-  "pos_cadeia": [
-   "claude-code",
-   "kit-agentes"
-  ],
   "bump": ""
  },
  "claude-code-prompts": {
@@ -294,11 +265,6 @@
   "extras": [
    "prompts"
   ],
-  "pos": "engenharia-software-ia",
-  "pos_cadeia": [
-   "engenharia-software-ia",
-   "pack-agentes"
-  ],
   "bump": "claude-code-prompts"
  },
  "mentoria-whatsapp-agentes": {
@@ -316,11 +282,6 @@
   "extras": [
    "agentes9"
   ],
-  "pos": "software-house",
-  "pos_cadeia": [
-   "software-house",
-   "pack-agentes"
-  ],
   "bump": "mentoria-whatsapp-agentes"
  },
  "ia-no-seu-negocio": {
@@ -336,11 +297,6 @@
    "ia-no-seu-negocio"
   ],
   "extras": [],
-  "pos": "kit-dono-de-negocio",
-  "pos_cadeia": [
-   "kit-dono-de-negocio",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "emissao-fiscal-ia": {
@@ -356,11 +312,6 @@
    "emissao-fiscal-ia"
   ],
   "extras": [],
-  "pos": "kit-dono-de-negocio",
-  "pos_cadeia": [
-   "kit-dono-de-negocio",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "pix-boleto-api-bancaria": {
@@ -376,11 +327,6 @@
    "pix-boleto-api-bancaria"
   ],
   "extras": [],
-  "pos": "kit-dono-de-negocio",
-  "pos_cadeia": [
-   "kit-dono-de-negocio",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "atendimento-omnicanal-ia": {
@@ -396,11 +342,6 @@
    "atendimento-omnicanal-ia"
   ],
   "extras": [],
-  "pos": "kit-dono-de-negocio",
-  "pos_cadeia": [
-   "kit-dono-de-negocio",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "engenharia-de-ia": {
@@ -416,11 +357,6 @@
    "engenharia-de-ia"
   ],
   "extras": [],
-  "pos": "kit-dev-profissional",
-  "pos_cadeia": [
-   "kit-dev-profissional",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "engenharia-de-dados": {
@@ -436,11 +372,6 @@
    "engenharia-de-dados"
   ],
   "extras": [],
-  "pos": "kit-dados",
-  "pos_cadeia": [
-   "kit-dados",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "engenharia-software-ia": {
@@ -456,11 +387,6 @@
    "engenharia-software-ia"
   ],
   "extras": [],
-  "pos": "kit-dev-profissional",
-  "pos_cadeia": [
-   "kit-dev-profissional",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "publicacao-apps-lojas": {
@@ -476,11 +402,6 @@
    "publicacao-apps-lojas"
   ],
   "extras": [],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "llm-proprio": {
@@ -496,11 +417,6 @@
    "llm-proprio"
   ],
   "extras": [],
-  "pos": "kit-dev-profissional",
-  "pos_cadeia": [
-   "kit-dev-profissional",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "edicao-de-video-ia": {
@@ -516,11 +432,6 @@
    "edicao-de-video-ia"
   ],
   "extras": [],
-  "pos": "kit-criador",
-  "pos_cadeia": [
-   "kit-criador",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "business-intelligence-ia": {
@@ -536,11 +447,6 @@
    "business-intelligence-ia"
   ],
   "extras": [],
-  "pos": "kit-dados",
-  "pos_cadeia": [
-   "kit-dados",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "gateway-de-ia": {
@@ -556,11 +462,6 @@
    "gateway-de-ia"
   ],
   "extras": [],
-  "pos": "kit-dev-profissional",
-  "pos_cadeia": [
-   "kit-dev-profissional",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "automacao-de-navegador-ia": {
@@ -576,11 +477,6 @@
    "automacao-de-navegador-ia"
   ],
   "extras": [],
-  "pos": "kit-dev-profissional",
-  "pos_cadeia": [
-   "kit-dev-profissional",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "bancos-de-dados-rag": {
@@ -596,11 +492,6 @@
    "bancos-de-dados-rag"
   ],
   "extras": [],
-  "pos": "kit-dados",
-  "pos_cadeia": [
-   "kit-dados",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "ia-sem-restricoes": {
@@ -616,11 +507,6 @@
    "ia-sem-restricoes"
   ],
   "extras": [],
-  "pos": "kit-criador",
-  "pos_cadeia": [
-   "kit-criador",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "producao-de-midia-ia": {
@@ -636,11 +522,6 @@
    "producao-de-midia-ia"
   ],
   "extras": [],
-  "pos": "kit-criador",
-  "pos_cadeia": [
-   "kit-criador",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "documentos-corporativos": {
@@ -656,11 +537,6 @@
    "documentos-corporativos"
   ],
   "extras": [],
-  "pos": "carreira-ia",
-  "pos_cadeia": [
-   "carreira-ia",
-   "colecao-completa"
-  ],
   "bump": ""
  },
  "carreira-ia": {
@@ -676,11 +552,6 @@
    "carreira-ia"
   ],
   "extras": [],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "carreira-dados": {
@@ -696,11 +567,6 @@
    "carreira-dados"
   ],
   "extras": [],
-  "pos": "kit-dados",
-  "pos_cadeia": [
-   "kit-dados",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "visao-cameras": {
@@ -716,11 +582,6 @@
    "visao-cameras"
   ],
   "extras": [],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "kit-dono-de-negocio": {
@@ -736,10 +597,6 @@
    "kit-dono-de-negocio"
   ],
   "extras": [],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa"
-  ],
   "bump": ""
  },
  "kit-dev-profissional": {
@@ -755,10 +612,6 @@
    "kit-dev-profissional"
   ],
   "extras": [],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa"
-  ],
   "bump": ""
  },
  "kit-dados": {
@@ -774,10 +627,6 @@
    "kit-dados"
   ],
   "extras": [],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa"
-  ],
   "bump": ""
  },
  "kit-criador": {
@@ -793,10 +642,6 @@
    "kit-criador"
   ],
   "extras": [],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa"
-  ],
   "bump": ""
  },
  "colecao-completa": {
@@ -812,8 +657,6 @@
    "colecao-completa"
   ],
   "extras": [],
-  "pos": "",
-  "pos_cadeia": [],
   "bump": ""
  },
  "caixai-agentes": {
@@ -831,11 +674,6 @@
   "extras": [
    "agentes9"
   ],
-  "pos": "acompanhamento",
-  "pos_cadeia": [
-   "acompanhamento",
-   "pack-agentes"
-  ],
   "bump": "caixai-agentes"
  },
  "caixai-sem-ia-agentes": {
@@ -852,11 +690,6 @@
   ],
   "extras": [
    "agentes9"
-  ],
-  "pos": "acompanhamento",
-  "pos_cadeia": [
-   "acompanhamento",
-   "pack-agentes"
   ],
   "bump": "caixai-sem-ia-agentes"
  },
@@ -876,11 +709,6 @@
   "extras": [
    "agentes3"
   ],
-  "pos": "claude-code",
-  "pos_cadeia": [
-   "claude-code",
-   "kit-agentes"
-  ],
   "bump": ""
  },
  "prompts--claude": {
@@ -899,15 +727,10 @@
   "extras": [
    "claude"
   ],
-  "pos": "claude-code",
-  "pos_cadeia": [
-   "claude-code",
-   "kit-agentes"
-  ],
   "bump": ""
  },
  "prompts--acompanhamento": {
-  "nome": "100 prompts que fazem o trabalho da sua equipe + Acompanhamento comigo no WhatsApp por 60 dias",
+  "nome": "100 prompts que fazem o trabalho da sua equipe + Acompanhamento comigo no WhatsApp por 3 meses",
   "oferta": "hargc3t",
   "valor": 224.0,
   "metodos": [
@@ -919,11 +742,6 @@
    "prompts"
   ],
   "extras": [],
-  "pos": "claude-code",
-  "pos_cadeia": [
-   "claude-code",
-   "kit-agentes"
-  ],
   "bump": ""
  },
  "prompts--agentes3-claude": {
@@ -944,15 +762,10 @@
    "agentes3",
    "claude"
   ],
-  "pos": "claude-code",
-  "pos_cadeia": [
-   "claude-code",
-   "kit-agentes"
-  ],
   "bump": ""
  },
  "prompts--agentes3-acompanhamento": {
-  "nome": "100 prompts que fazem o trabalho da sua equipe + Kit 3 agentes de IA prontos + Acompanhamento comigo no WhatsApp por 60 dias",
+  "nome": "100 prompts que fazem o trabalho da sua equipe + Kit 3 agentes de IA prontos + Acompanhamento comigo no WhatsApp por 3 meses",
   "oferta": "3cm9pnq",
   "valor": 271.0,
   "metodos": [
@@ -967,15 +780,10 @@
   "extras": [
    "agentes3"
   ],
-  "pos": "claude-code",
-  "pos_cadeia": [
-   "claude-code",
-   "kit-agentes"
-  ],
   "bump": ""
  },
  "prompts--claude-acompanhamento": {
-  "nome": "100 prompts que fazem o trabalho da sua equipe + Guia Claude Code: do zero ao sistema no ar + Acompanhamento comigo no WhatsApp por 60 dias",
+  "nome": "100 prompts que fazem o trabalho da sua equipe + Guia Claude Code: do zero ao sistema no ar + Acompanhamento comigo no WhatsApp por 3 meses",
   "oferta": "354fn68",
   "valor": 321.0,
   "metodos": [
@@ -990,15 +798,10 @@
   "extras": [
    "claude"
   ],
-  "pos": "claude-code",
-  "pos_cadeia": [
-   "claude-code",
-   "kit-agentes"
-  ],
   "bump": ""
  },
  "prompts--agentes3-claude-acompanhamento": {
-  "nome": "100 prompts que fazem o trabalho da sua equipe + Kit 3 agentes de IA prontos + Guia Claude Code: do zero ao sistema no ar + Acompanhamento comigo no WhatsApp por 60 dias",
+  "nome": "100 prompts que fazem o trabalho da sua equipe + Kit 3 agentes de IA prontos + Guia Claude Code: do zero ao sistema no ar + Acompanhamento comigo no WhatsApp por 3 meses",
   "oferta": "pdcwuzb",
   "valor": 368.0,
   "metodos": [
@@ -1015,15 +818,10 @@
    "agentes3",
    "claude"
   ],
-  "pos": "claude-code",
-  "pos_cadeia": [
-   "claude-code",
-   "kit-agentes"
-  ],
   "bump": ""
  },
  "prompts--tudo": {
-  "nome": "100 prompts que fazem o trabalho da sua equipe + Kit 3 agentes de IA prontos + Guia Claude Code: do zero ao sistema no ar + Acompanhamento comigo no WhatsApp por 60 dias (leve os 3)",
+  "nome": "100 prompts que fazem o trabalho da sua equipe + Kit 3 agentes de IA prontos + Guia Claude Code: do zero ao sistema no ar + Acompanhamento comigo no WhatsApp por 3 meses (leve os 3)",
   "oferta": "3je5dj8",
   "valor": 257.0,
   "metodos": [
@@ -1040,10 +838,143 @@
    "agentes3",
    "claude"
   ],
-  "pos": "claude-code",
-  "pos_cadeia": [
-   "claude-code",
-   "kit-agentes"
+  "bump": ""
+ },
+ "agentes--acompanhamento": {
+  "nome": "Agentes de IA sob medida + Acompanhamento comigo no WhatsApp por 3 meses",
+  "oferta": "we8ftcf",
+  "valor": 5097.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [],
+  "extras": [],
+  "bump": ""
+ },
+ "agentes--claude": {
+  "nome": "Agentes de IA sob medida + Guia Claude Code: do zero ao sistema no ar",
+  "oferta": "362oy2s",
+  "valor": 4997.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "claude"
+  ],
+  "extras": [
+   "claude"
+  ],
+  "bump": ""
+ },
+ "agentes--prompts": {
+  "nome": "Agentes de IA sob medida + 100 prompts que fazem o trabalho da sua equipe",
+  "oferta": "h5f5nfi",
+  "valor": 4927.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "prompts"
+  ],
+  "extras": [
+   "prompts"
+  ],
+  "bump": ""
+ },
+ "agentes--acompanhamento-claude": {
+  "nome": "Agentes de IA sob medida + Acompanhamento comigo no WhatsApp por 3 meses + Guia Claude Code: do zero ao sistema no ar",
+  "oferta": "c8v923y",
+  "valor": 5194.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "claude"
+  ],
+  "extras": [
+   "claude"
+  ],
+  "bump": ""
+ },
+ "agentes--acompanhamento-prompts": {
+  "nome": "Agentes de IA sob medida + Acompanhamento comigo no WhatsApp por 3 meses + 100 prompts que fazem o trabalho da sua equipe",
+  "oferta": "zq4ookc",
+  "valor": 5124.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "prompts"
+  ],
+  "extras": [
+   "prompts"
+  ],
+  "bump": ""
+ },
+ "agentes--claude-prompts": {
+  "nome": "Agentes de IA sob medida + Guia Claude Code: do zero ao sistema no ar + 100 prompts que fazem o trabalho da sua equipe",
+  "oferta": "d68grab",
+  "valor": 5024.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "claude",
+   "prompts"
+  ],
+  "extras": [
+   "claude",
+   "prompts"
+  ],
+  "bump": ""
+ },
+ "agentes--acompanhamento-claude-prompts": {
+  "nome": "Agentes de IA sob medida + Acompanhamento comigo no WhatsApp por 3 meses + Guia Claude Code: do zero ao sistema no ar + 100 prompts que fazem o trabalho da sua equipe",
+  "oferta": "h8dww6k",
+  "valor": 5221.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "claude",
+   "prompts"
+  ],
+  "extras": [
+   "claude",
+   "prompts"
+  ],
+  "bump": ""
+ },
+ "agentes--tudo": {
+  "nome": "Agentes de IA sob medida + Acompanhamento comigo no WhatsApp por 3 meses + Guia Claude Code: do zero ao sistema no ar + 100 prompts que fazem o trabalho da sua equipe (leve os 3)",
+  "oferta": "wxh3ams",
+  "valor": 5117.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "claude",
+   "prompts"
+  ],
+  "extras": [
+   "claude",
+   "prompts"
   ],
   "bump": ""
  },
@@ -1061,11 +992,6 @@
    "prompts"
   ],
   "extras": [
-   "prompts"
-  ],
-  "pos": "pack-agentes",
-  "pos_cadeia": [
-   "pack-agentes",
    "prompts"
   ],
   "bump": ""
@@ -1086,15 +1012,10 @@
   "extras": [
    "claude"
   ],
-  "pos": "pack-agentes",
-  "pos_cadeia": [
-   "pack-agentes",
-   "prompts"
-  ],
   "bump": ""
  },
  "kit-agentes--acompanhamento": {
-  "nome": "Kit 3 agentes de IA prontos + Acompanhamento comigo no WhatsApp por 60 dias",
+  "nome": "Kit 3 agentes de IA prontos + Acompanhamento comigo no WhatsApp por 3 meses",
   "oferta": "vijij3i",
   "valor": 244.0,
   "metodos": [
@@ -1106,11 +1027,6 @@
    "agentes3"
   ],
   "extras": [],
-  "pos": "pack-agentes",
-  "pos_cadeia": [
-   "pack-agentes",
-   "prompts"
-  ],
   "bump": ""
  },
  "kit-agentes--prompts-claude": {
@@ -1131,15 +1047,10 @@
    "prompts",
    "claude"
   ],
-  "pos": "pack-agentes",
-  "pos_cadeia": [
-   "pack-agentes",
-   "prompts"
-  ],
   "bump": ""
  },
  "kit-agentes--prompts-acompanhamento": {
-  "nome": "Kit 3 agentes de IA prontos + 100 prompts que fazem o trabalho da sua equipe + Acompanhamento comigo no WhatsApp por 60 dias",
+  "nome": "Kit 3 agentes de IA prontos + 100 prompts que fazem o trabalho da sua equipe + Acompanhamento comigo no WhatsApp por 3 meses",
   "oferta": "38xvv38",
   "valor": 271.0,
   "metodos": [
@@ -1154,15 +1065,10 @@
   "extras": [
    "prompts"
   ],
-  "pos": "pack-agentes",
-  "pos_cadeia": [
-   "pack-agentes",
-   "prompts"
-  ],
   "bump": ""
  },
  "kit-agentes--claude-acompanhamento": {
-  "nome": "Kit 3 agentes de IA prontos + Guia Claude Code: do zero ao sistema no ar + Acompanhamento comigo no WhatsApp por 60 dias",
+  "nome": "Kit 3 agentes de IA prontos + Guia Claude Code: do zero ao sistema no ar + Acompanhamento comigo no WhatsApp por 3 meses",
   "oferta": "5pibjx9",
   "valor": 341.0,
   "metodos": [
@@ -1177,15 +1083,10 @@
   "extras": [
    "claude"
   ],
-  "pos": "pack-agentes",
-  "pos_cadeia": [
-   "pack-agentes",
-   "prompts"
-  ],
   "bump": ""
  },
  "kit-agentes--prompts-claude-acompanhamento": {
-  "nome": "Kit 3 agentes de IA prontos + 100 prompts que fazem o trabalho da sua equipe + Guia Claude Code: do zero ao sistema no ar + Acompanhamento comigo no WhatsApp por 60 dias",
+  "nome": "Kit 3 agentes de IA prontos + 100 prompts que fazem o trabalho da sua equipe + Guia Claude Code: do zero ao sistema no ar + Acompanhamento comigo no WhatsApp por 3 meses",
   "oferta": "uq7s9yy",
   "valor": 368.0,
   "metodos": [
@@ -1202,15 +1103,10 @@
    "prompts",
    "claude"
   ],
-  "pos": "pack-agentes",
-  "pos_cadeia": [
-   "pack-agentes",
-   "prompts"
-  ],
   "bump": ""
  },
  "kit-agentes--tudo": {
-  "nome": "Kit 3 agentes de IA prontos + 100 prompts que fazem o trabalho da sua equipe + Guia Claude Code: do zero ao sistema no ar + Acompanhamento comigo no WhatsApp por 60 dias (leve os 3)",
+  "nome": "Kit 3 agentes de IA prontos + 100 prompts que fazem o trabalho da sua equipe + Guia Claude Code: do zero ao sistema no ar + Acompanhamento comigo no WhatsApp por 3 meses (leve os 3)",
   "oferta": "qu92w5p",
   "valor": 267.0,
   "metodos": [
@@ -1226,11 +1122,6 @@
   "extras": [
    "prompts",
    "claude"
-  ],
-  "pos": "pack-agentes",
-  "pos_cadeia": [
-   "pack-agentes",
-   "prompts"
   ],
   "bump": ""
  },
@@ -1250,11 +1141,6 @@
   "extras": [
    "prompts"
   ],
-  "pos": "ia-no-seu-negocio",
-  "pos_cadeia": [
-   "ia-no-seu-negocio",
-   "acompanhamento"
-  ],
   "bump": ""
  },
  "pack-agentes--claude": {
@@ -1273,15 +1159,10 @@
   "extras": [
    "claude"
   ],
-  "pos": "ia-no-seu-negocio",
-  "pos_cadeia": [
-   "ia-no-seu-negocio",
-   "acompanhamento"
-  ],
   "bump": ""
  },
  "pack-agentes--acompanhamento": {
-  "nome": "Pack 9 agentes de IA prontos + Acompanhamento comigo no WhatsApp por 60 dias",
+  "nome": "Pack 9 agentes de IA prontos + Acompanhamento comigo no WhatsApp por 3 meses",
   "oferta": "37t3b6g",
   "valor": 394.0,
   "metodos": [
@@ -1293,11 +1174,6 @@
    "agentes9"
   ],
   "extras": [],
-  "pos": "ia-no-seu-negocio",
-  "pos_cadeia": [
-   "ia-no-seu-negocio",
-   "acompanhamento"
-  ],
   "bump": ""
  },
  "pack-agentes--prompts-claude": {
@@ -1318,15 +1194,10 @@
    "prompts",
    "claude"
   ],
-  "pos": "ia-no-seu-negocio",
-  "pos_cadeia": [
-   "ia-no-seu-negocio",
-   "acompanhamento"
-  ],
   "bump": ""
  },
  "pack-agentes--prompts-acompanhamento": {
-  "nome": "Pack 9 agentes de IA prontos + 100 prompts que fazem o trabalho da sua equipe + Acompanhamento comigo no WhatsApp por 60 dias",
+  "nome": "Pack 9 agentes de IA prontos + 100 prompts que fazem o trabalho da sua equipe + Acompanhamento comigo no WhatsApp por 3 meses",
   "oferta": "a8yc2c8",
   "valor": 421.0,
   "metodos": [
@@ -1341,15 +1212,10 @@
   "extras": [
    "prompts"
   ],
-  "pos": "ia-no-seu-negocio",
-  "pos_cadeia": [
-   "ia-no-seu-negocio",
-   "acompanhamento"
-  ],
   "bump": ""
  },
  "pack-agentes--claude-acompanhamento": {
-  "nome": "Pack 9 agentes de IA prontos + Guia Claude Code: do zero ao sistema no ar + Acompanhamento comigo no WhatsApp por 60 dias",
+  "nome": "Pack 9 agentes de IA prontos + Guia Claude Code: do zero ao sistema no ar + Acompanhamento comigo no WhatsApp por 3 meses",
   "oferta": "e87upir",
   "valor": 491.0,
   "metodos": [
@@ -1364,15 +1230,10 @@
   "extras": [
    "claude"
   ],
-  "pos": "ia-no-seu-negocio",
-  "pos_cadeia": [
-   "ia-no-seu-negocio",
-   "acompanhamento"
-  ],
   "bump": ""
  },
  "pack-agentes--prompts-claude-acompanhamento": {
-  "nome": "Pack 9 agentes de IA prontos + 100 prompts que fazem o trabalho da sua equipe + Guia Claude Code: do zero ao sistema no ar + Acompanhamento comigo no WhatsApp por 60 dias",
+  "nome": "Pack 9 agentes de IA prontos + 100 prompts que fazem o trabalho da sua equipe + Guia Claude Code: do zero ao sistema no ar + Acompanhamento comigo no WhatsApp por 3 meses",
   "oferta": "3axst65",
   "valor": 518.0,
   "metodos": [
@@ -1389,15 +1250,10 @@
    "prompts",
    "claude"
   ],
-  "pos": "ia-no-seu-negocio",
-  "pos_cadeia": [
-   "ia-no-seu-negocio",
-   "acompanhamento"
-  ],
   "bump": ""
  },
  "pack-agentes--tudo": {
-  "nome": "Pack 9 agentes de IA prontos + 100 prompts que fazem o trabalho da sua equipe + Guia Claude Code: do zero ao sistema no ar + Acompanhamento comigo no WhatsApp por 60 dias (leve os 3)",
+  "nome": "Pack 9 agentes de IA prontos + 100 prompts que fazem o trabalho da sua equipe + Guia Claude Code: do zero ao sistema no ar + Acompanhamento comigo no WhatsApp por 3 meses (leve os 3)",
   "oferta": "a9cfz45",
   "valor": 417.0,
   "metodos": [
@@ -1413,11 +1269,6 @@
   "extras": [
    "prompts",
    "claude"
-  ],
-  "pos": "ia-no-seu-negocio",
-  "pos_cadeia": [
-   "ia-no-seu-negocio",
-   "acompanhamento"
   ],
   "bump": ""
  },
@@ -1437,11 +1288,6 @@
   "extras": [
    "prompts"
   ],
-  "pos": "engenharia-software-ia",
-  "pos_cadeia": [
-   "engenharia-software-ia",
-   "pack-agentes"
-  ],
   "bump": "claude-code-prompts"
  },
  "claude-code--agentes9": {
@@ -1460,15 +1306,10 @@
   "extras": [
    "agentes9"
   ],
-  "pos": "engenharia-software-ia",
-  "pos_cadeia": [
-   "engenharia-software-ia",
-   "pack-agentes"
-  ],
   "bump": "claude-code-prompts"
  },
  "claude-code--acompanhamento": {
-  "nome": "Claude Code: do zero ao sistema no ar + Acompanhamento comigo no WhatsApp por 60 dias",
+  "nome": "Claude Code: do zero ao sistema no ar + Acompanhamento comigo no WhatsApp por 3 meses",
   "oferta": "y8nzz6d",
   "valor": 294.0,
   "metodos": [
@@ -1480,11 +1321,6 @@
    "claude"
   ],
   "extras": [],
-  "pos": "engenharia-software-ia",
-  "pos_cadeia": [
-   "engenharia-software-ia",
-   "pack-agentes"
-  ],
   "bump": "claude-code-prompts"
  },
  "claude-code--prompts-agentes9": {
@@ -1505,15 +1341,10 @@
    "prompts",
    "agentes9"
   ],
-  "pos": "engenharia-software-ia",
-  "pos_cadeia": [
-   "engenharia-software-ia",
-   "pack-agentes"
-  ],
   "bump": "claude-code-prompts"
  },
  "claude-code--prompts-acompanhamento": {
-  "nome": "Claude Code: do zero ao sistema no ar + 100 prompts que fazem o trabalho da sua equipe + Acompanhamento comigo no WhatsApp por 60 dias",
+  "nome": "Claude Code: do zero ao sistema no ar + 100 prompts que fazem o trabalho da sua equipe + Acompanhamento comigo no WhatsApp por 3 meses",
   "oferta": "35x2xzy",
   "valor": 321.0,
   "metodos": [
@@ -1528,15 +1359,10 @@
   "extras": [
    "prompts"
   ],
-  "pos": "engenharia-software-ia",
-  "pos_cadeia": [
-   "engenharia-software-ia",
-   "pack-agentes"
-  ],
   "bump": "claude-code-prompts"
  },
  "claude-code--agentes9-acompanhamento": {
-  "nome": "Claude Code: do zero ao sistema no ar + Pack 9 agentes de IA prontos + Acompanhamento comigo no WhatsApp por 60 dias",
+  "nome": "Claude Code: do zero ao sistema no ar + Pack 9 agentes de IA prontos + Acompanhamento comigo no WhatsApp por 3 meses",
   "oferta": "5khcrma",
   "valor": 491.0,
   "metodos": [
@@ -1551,15 +1377,10 @@
   "extras": [
    "agentes9"
   ],
-  "pos": "engenharia-software-ia",
-  "pos_cadeia": [
-   "engenharia-software-ia",
-   "pack-agentes"
-  ],
   "bump": "claude-code-prompts"
  },
  "claude-code--prompts-agentes9-acompanhamento": {
-  "nome": "Claude Code: do zero ao sistema no ar + 100 prompts que fazem o trabalho da sua equipe + Pack 9 agentes de IA prontos + Acompanhamento comigo no WhatsApp por 60 dias",
+  "nome": "Claude Code: do zero ao sistema no ar + 100 prompts que fazem o trabalho da sua equipe + Pack 9 agentes de IA prontos + Acompanhamento comigo no WhatsApp por 3 meses",
   "oferta": "dxqgp67",
   "valor": 518.0,
   "metodos": [
@@ -1576,15 +1397,10 @@
    "prompts",
    "agentes9"
   ],
-  "pos": "engenharia-software-ia",
-  "pos_cadeia": [
-   "engenharia-software-ia",
-   "pack-agentes"
-  ],
   "bump": "claude-code-prompts"
  },
  "claude-code--tudo": {
-  "nome": "Claude Code: do zero ao sistema no ar + 100 prompts que fazem o trabalho da sua equipe + Pack 9 agentes de IA prontos + Acompanhamento comigo no WhatsApp por 60 dias (leve os 3)",
+  "nome": "Claude Code: do zero ao sistema no ar + 100 prompts que fazem o trabalho da sua equipe + Pack 9 agentes de IA prontos + Acompanhamento comigo no WhatsApp por 3 meses (leve os 3)",
   "oferta": "336yogf",
   "valor": 387.0,
   "metodos": [
@@ -1600,11 +1416,6 @@
   "extras": [
    "prompts",
    "agentes9"
-  ],
-  "pos": "engenharia-software-ia",
-  "pos_cadeia": [
-   "engenharia-software-ia",
-   "pack-agentes"
   ],
   "bump": "claude-code-prompts"
  },
@@ -1623,11 +1434,6 @@
   "extras": [
    "agentes9"
   ],
-  "pos": "software-house",
-  "pos_cadeia": [
-   "software-house",
-   "pack-agentes"
-  ],
   "bump": "mentoria-whatsapp-agentes"
  },
  "mentoria-whatsapp--claude": {
@@ -1645,11 +1451,6 @@
   "extras": [
    "claude"
   ],
-  "pos": "software-house",
-  "pos_cadeia": [
-   "software-house",
-   "pack-agentes"
-  ],
   "bump": "mentoria-whatsapp-agentes"
  },
  "mentoria-whatsapp--prompts": {
@@ -1666,11 +1467,6 @@
   ],
   "extras": [
    "prompts"
-  ],
-  "pos": "software-house",
-  "pos_cadeia": [
-   "software-house",
-   "pack-agentes"
   ],
   "bump": "mentoria-whatsapp-agentes"
  },
@@ -1691,11 +1487,6 @@
    "agentes9",
    "claude"
   ],
-  "pos": "software-house",
-  "pos_cadeia": [
-   "software-house",
-   "pack-agentes"
-  ],
   "bump": "mentoria-whatsapp-agentes"
  },
  "mentoria-whatsapp--agentes9-prompts": {
@@ -1715,11 +1506,6 @@
    "agentes9",
    "prompts"
   ],
-  "pos": "software-house",
-  "pos_cadeia": [
-   "software-house",
-   "pack-agentes"
-  ],
   "bump": "mentoria-whatsapp-agentes"
  },
  "mentoria-whatsapp--claude-prompts": {
@@ -1738,11 +1524,6 @@
   "extras": [
    "claude",
    "prompts"
-  ],
-  "pos": "software-house",
-  "pos_cadeia": [
-   "software-house",
-   "pack-agentes"
   ],
   "bump": "mentoria-whatsapp-agentes"
  },
@@ -1765,11 +1546,6 @@
    "claude",
    "prompts"
   ],
-  "pos": "software-house",
-  "pos_cadeia": [
-   "software-house",
-   "pack-agentes"
-  ],
   "bump": "mentoria-whatsapp-agentes"
  },
  "mentoria-whatsapp--tudo": {
@@ -1791,15 +1567,10 @@
    "claude",
    "prompts"
   ],
-  "pos": "software-house",
-  "pos_cadeia": [
-   "software-house",
-   "pack-agentes"
-  ],
   "bump": "mentoria-whatsapp-agentes"
  },
  "acompanhamento--prompts": {
-  "nome": "Acompanhamento no WhatsApp, 60 dias + 100 prompts que fazem o trabalho da sua equipe",
+  "nome": "Acompanhamento no WhatsApp, 3 meses + 100 prompts que fazem o trabalho da sua equipe",
   "oferta": "79aoph3",
   "valor": 224.0,
   "metodos": [
@@ -1813,15 +1584,10 @@
   "extras": [
    "prompts"
   ],
-  "pos": "mentoria-whatsapp",
-  "pos_cadeia": [
-   "mentoria-whatsapp",
-   "pack-agentes"
-  ],
   "bump": ""
  },
  "acompanhamento--agentes3": {
-  "nome": "Acompanhamento no WhatsApp, 60 dias + Kit 3 agentes de IA prontos",
+  "nome": "Acompanhamento no WhatsApp, 3 meses + Kit 3 agentes de IA prontos",
   "oferta": "unki3qm",
   "valor": 244.0,
   "metodos": [
@@ -1835,15 +1601,10 @@
   "extras": [
    "agentes3"
   ],
-  "pos": "mentoria-whatsapp",
-  "pos_cadeia": [
-   "mentoria-whatsapp",
-   "pack-agentes"
-  ],
   "bump": ""
  },
  "acompanhamento--claude": {
-  "nome": "Acompanhamento no WhatsApp, 60 dias + Guia Claude Code: do zero ao sistema no ar",
+  "nome": "Acompanhamento no WhatsApp, 3 meses + Guia Claude Code: do zero ao sistema no ar",
   "oferta": "rd766gj",
   "valor": 294.0,
   "metodos": [
@@ -1857,15 +1618,10 @@
   "extras": [
    "claude"
   ],
-  "pos": "mentoria-whatsapp",
-  "pos_cadeia": [
-   "mentoria-whatsapp",
-   "pack-agentes"
-  ],
   "bump": ""
  },
  "acompanhamento--prompts-agentes3": {
-  "nome": "Acompanhamento no WhatsApp, 60 dias + 100 prompts que fazem o trabalho da sua equipe + Kit 3 agentes de IA prontos",
+  "nome": "Acompanhamento no WhatsApp, 3 meses + 100 prompts que fazem o trabalho da sua equipe + Kit 3 agentes de IA prontos",
   "oferta": "efhhtqf",
   "valor": 271.0,
   "metodos": [
@@ -1881,15 +1637,10 @@
    "prompts",
    "agentes3"
   ],
-  "pos": "mentoria-whatsapp",
-  "pos_cadeia": [
-   "mentoria-whatsapp",
-   "pack-agentes"
-  ],
   "bump": ""
  },
  "acompanhamento--prompts-claude": {
-  "nome": "Acompanhamento no WhatsApp, 60 dias + 100 prompts que fazem o trabalho da sua equipe + Guia Claude Code: do zero ao sistema no ar",
+  "nome": "Acompanhamento no WhatsApp, 3 meses + 100 prompts que fazem o trabalho da sua equipe + Guia Claude Code: do zero ao sistema no ar",
   "oferta": "b3kq4d5",
   "valor": 321.0,
   "metodos": [
@@ -1905,15 +1656,10 @@
    "prompts",
    "claude"
   ],
-  "pos": "mentoria-whatsapp",
-  "pos_cadeia": [
-   "mentoria-whatsapp",
-   "pack-agentes"
-  ],
   "bump": ""
  },
  "acompanhamento--agentes3-claude": {
-  "nome": "Acompanhamento no WhatsApp, 60 dias + Kit 3 agentes de IA prontos + Guia Claude Code: do zero ao sistema no ar",
+  "nome": "Acompanhamento no WhatsApp, 3 meses + Kit 3 agentes de IA prontos + Guia Claude Code: do zero ao sistema no ar",
   "oferta": "7ctou4h",
   "valor": 341.0,
   "metodos": [
@@ -1929,15 +1675,10 @@
    "agentes3",
    "claude"
   ],
-  "pos": "mentoria-whatsapp",
-  "pos_cadeia": [
-   "mentoria-whatsapp",
-   "pack-agentes"
-  ],
   "bump": ""
  },
  "acompanhamento--prompts-agentes3-claude": {
-  "nome": "Acompanhamento no WhatsApp, 60 dias + 100 prompts que fazem o trabalho da sua equipe + Kit 3 agentes de IA prontos + Guia Claude Code: do zero ao sistema no ar",
+  "nome": "Acompanhamento no WhatsApp, 3 meses + 100 prompts que fazem o trabalho da sua equipe + Kit 3 agentes de IA prontos + Guia Claude Code: do zero ao sistema no ar",
   "oferta": "sjwkesx",
   "valor": 368.0,
   "metodos": [
@@ -1955,15 +1696,10 @@
    "agentes3",
    "claude"
   ],
-  "pos": "mentoria-whatsapp",
-  "pos_cadeia": [
-   "mentoria-whatsapp",
-   "pack-agentes"
-  ],
   "bump": ""
  },
  "acompanhamento--tudo": {
-  "nome": "Acompanhamento no WhatsApp, 60 dias + 100 prompts que fazem o trabalho da sua equipe + Kit 3 agentes de IA prontos + Guia Claude Code: do zero ao sistema no ar (leve os 3)",
+  "nome": "Acompanhamento no WhatsApp, 3 meses + 100 prompts que fazem o trabalho da sua equipe + Kit 3 agentes de IA prontos + Guia Claude Code: do zero ao sistema no ar (leve os 3)",
   "oferta": "8q8c73i",
   "valor": 307.0,
   "metodos": [
@@ -1980,11 +1716,6 @@
    "prompts",
    "agentes3",
    "claude"
-  ],
-  "pos": "mentoria-whatsapp",
-  "pos_cadeia": [
-   "mentoria-whatsapp",
-   "pack-agentes"
   ],
   "bump": ""
  },
@@ -2003,10 +1734,6 @@
   "extras": [
    "agentes9"
   ],
-  "pos": "acompanhamento",
-  "pos_cadeia": [
-   "acompanhamento"
-  ],
   "bump": ""
  },
  "software-house--claude": {
@@ -2024,10 +1751,6 @@
   "extras": [
    "claude"
   ],
-  "pos": "acompanhamento",
-  "pos_cadeia": [
-   "acompanhamento"
-  ],
   "bump": ""
  },
  "software-house--prompts": {
@@ -2044,10 +1767,6 @@
   ],
   "extras": [
    "prompts"
-  ],
-  "pos": "acompanhamento",
-  "pos_cadeia": [
-   "acompanhamento"
   ],
   "bump": ""
  },
@@ -2068,10 +1787,6 @@
    "agentes9",
    "claude"
   ],
-  "pos": "acompanhamento",
-  "pos_cadeia": [
-   "acompanhamento"
-  ],
   "bump": ""
  },
  "software-house--agentes9-prompts": {
@@ -2091,10 +1806,6 @@
    "agentes9",
    "prompts"
   ],
-  "pos": "acompanhamento",
-  "pos_cadeia": [
-   "acompanhamento"
-  ],
   "bump": ""
  },
  "software-house--claude-prompts": {
@@ -2113,10 +1824,6 @@
   "extras": [
    "claude",
    "prompts"
-  ],
-  "pos": "acompanhamento",
-  "pos_cadeia": [
-   "acompanhamento"
   ],
   "bump": ""
  },
@@ -2139,10 +1846,6 @@
    "claude",
    "prompts"
   ],
-  "pos": "acompanhamento",
-  "pos_cadeia": [
-   "acompanhamento"
-  ],
   "bump": ""
  },
  "software-house--tudo": {
@@ -2164,10 +1867,6 @@
    "claude",
    "prompts"
   ],
-  "pos": "acompanhamento",
-  "pos_cadeia": [
-   "acompanhamento"
-  ],
   "bump": ""
  },
  "caixai--agentes9": {
@@ -2185,15 +1884,10 @@
   "extras": [
    "agentes9"
   ],
-  "pos": "acompanhamento",
-  "pos_cadeia": [
-   "acompanhamento",
-   "pack-agentes"
-  ],
   "bump": "caixai-agentes"
  },
  "caixai--acompanhamento": {
-  "nome": "Caixaí + Acompanhamento comigo no WhatsApp por 60 dias",
+  "nome": "Caixaí + Acompanhamento comigo no WhatsApp por 3 meses",
   "oferta": "9t3zz52",
   "valor": 6187.0,
   "metodos": [
@@ -2203,11 +1897,6 @@
   "max_parcelas": 12,
   "itens": [],
   "extras": [],
-  "pos": "acompanhamento",
-  "pos_cadeia": [
-   "acompanhamento",
-   "pack-agentes"
-  ],
   "bump": "caixai-agentes"
  },
  "caixai--claude": {
@@ -2225,15 +1914,10 @@
   "extras": [
    "claude"
   ],
-  "pos": "acompanhamento",
-  "pos_cadeia": [
-   "acompanhamento",
-   "pack-agentes"
-  ],
   "bump": "caixai-agentes"
  },
  "caixai--agentes9-acompanhamento": {
-  "nome": "Caixaí + Pack 9 agentes de IA prontos + Acompanhamento comigo no WhatsApp por 60 dias",
+  "nome": "Caixaí + Pack 9 agentes de IA prontos + Acompanhamento comigo no WhatsApp por 3 meses",
   "oferta": "bx6nhgn",
   "valor": 6384.0,
   "metodos": [
@@ -2246,11 +1930,6 @@
   ],
   "extras": [
    "agentes9"
-  ],
-  "pos": "acompanhamento",
-  "pos_cadeia": [
-   "acompanhamento",
-   "pack-agentes"
   ],
   "bump": "caixai-agentes"
  },
@@ -2271,15 +1950,10 @@
    "agentes9",
    "claude"
   ],
-  "pos": "acompanhamento",
-  "pos_cadeia": [
-   "acompanhamento",
-   "pack-agentes"
-  ],
   "bump": "caixai-agentes"
  },
  "caixai--acompanhamento-claude": {
-  "nome": "Caixaí + Acompanhamento comigo no WhatsApp por 60 dias + Guia Claude Code: do zero ao sistema no ar",
+  "nome": "Caixaí + Acompanhamento comigo no WhatsApp por 3 meses + Guia Claude Code: do zero ao sistema no ar",
   "oferta": "k73x4dc",
   "valor": 6284.0,
   "metodos": [
@@ -2293,15 +1967,10 @@
   "extras": [
    "claude"
   ],
-  "pos": "acompanhamento",
-  "pos_cadeia": [
-   "acompanhamento",
-   "pack-agentes"
-  ],
   "bump": "caixai-agentes"
  },
  "caixai--agentes9-acompanhamento-claude": {
-  "nome": "Caixaí + Pack 9 agentes de IA prontos + Acompanhamento comigo no WhatsApp por 60 dias + Guia Claude Code: do zero ao sistema no ar",
+  "nome": "Caixaí + Pack 9 agentes de IA prontos + Acompanhamento comigo no WhatsApp por 3 meses + Guia Claude Code: do zero ao sistema no ar",
   "oferta": "a6y22hp",
   "valor": 6481.0,
   "metodos": [
@@ -2317,15 +1986,10 @@
    "agentes9",
    "claude"
   ],
-  "pos": "acompanhamento",
-  "pos_cadeia": [
-   "acompanhamento",
-   "pack-agentes"
-  ],
   "bump": "caixai-agentes"
  },
  "caixai--tudo": {
-  "nome": "Caixaí + Pack 9 agentes de IA prontos + Acompanhamento comigo no WhatsApp por 60 dias + Guia Claude Code: do zero ao sistema no ar (leve os 3)",
+  "nome": "Caixaí + Pack 9 agentes de IA prontos + Acompanhamento comigo no WhatsApp por 3 meses + Guia Claude Code: do zero ao sistema no ar (leve os 3)",
   "oferta": "3cpjx99",
   "valor": 6327.0,
   "metodos": [
@@ -2340,11 +2004,6 @@
   "extras": [
    "agentes9",
    "claude"
-  ],
-  "pos": "acompanhamento",
-  "pos_cadeia": [
-   "acompanhamento",
-   "pack-agentes"
   ],
   "bump": "caixai-agentes"
  },
@@ -2363,15 +2022,10 @@
   "extras": [
    "agentes9"
   ],
-  "pos": "acompanhamento",
-  "pos_cadeia": [
-   "acompanhamento",
-   "pack-agentes"
-  ],
   "bump": "caixai-sem-ia-agentes"
  },
  "caixai-sem-ia--acompanhamento": {
-  "nome": "Caixaí sem IA + Acompanhamento comigo no WhatsApp por 60 dias",
+  "nome": "Caixaí sem IA + Acompanhamento comigo no WhatsApp por 3 meses",
   "oferta": "38oh89z",
   "valor": 2687.0,
   "metodos": [
@@ -2381,11 +2035,6 @@
   "max_parcelas": 12,
   "itens": [],
   "extras": [],
-  "pos": "acompanhamento",
-  "pos_cadeia": [
-   "acompanhamento",
-   "pack-agentes"
-  ],
   "bump": "caixai-sem-ia-agentes"
  },
  "caixai-sem-ia--claude": {
@@ -2403,15 +2052,10 @@
   "extras": [
    "claude"
   ],
-  "pos": "acompanhamento",
-  "pos_cadeia": [
-   "acompanhamento",
-   "pack-agentes"
-  ],
   "bump": "caixai-sem-ia-agentes"
  },
  "caixai-sem-ia--agentes9-acompanhamento": {
-  "nome": "Caixaí sem IA + Pack 9 agentes de IA prontos + Acompanhamento comigo no WhatsApp por 60 dias",
+  "nome": "Caixaí sem IA + Pack 9 agentes de IA prontos + Acompanhamento comigo no WhatsApp por 3 meses",
   "oferta": "3e6onet",
   "valor": 2884.0,
   "metodos": [
@@ -2424,11 +2068,6 @@
   ],
   "extras": [
    "agentes9"
-  ],
-  "pos": "acompanhamento",
-  "pos_cadeia": [
-   "acompanhamento",
-   "pack-agentes"
   ],
   "bump": "caixai-sem-ia-agentes"
  },
@@ -2449,15 +2088,10 @@
    "agentes9",
    "claude"
   ],
-  "pos": "acompanhamento",
-  "pos_cadeia": [
-   "acompanhamento",
-   "pack-agentes"
-  ],
   "bump": "caixai-sem-ia-agentes"
  },
  "caixai-sem-ia--acompanhamento-claude": {
-  "nome": "Caixaí sem IA + Acompanhamento comigo no WhatsApp por 60 dias + Guia Claude Code: do zero ao sistema no ar",
+  "nome": "Caixaí sem IA + Acompanhamento comigo no WhatsApp por 3 meses + Guia Claude Code: do zero ao sistema no ar",
   "oferta": "33wtmxe",
   "valor": 2784.0,
   "metodos": [
@@ -2471,15 +2105,10 @@
   "extras": [
    "claude"
   ],
-  "pos": "acompanhamento",
-  "pos_cadeia": [
-   "acompanhamento",
-   "pack-agentes"
-  ],
   "bump": "caixai-sem-ia-agentes"
  },
  "caixai-sem-ia--agentes9-acompanhamento-claude": {
-  "nome": "Caixaí sem IA + Pack 9 agentes de IA prontos + Acompanhamento comigo no WhatsApp por 60 dias + Guia Claude Code: do zero ao sistema no ar",
+  "nome": "Caixaí sem IA + Pack 9 agentes de IA prontos + Acompanhamento comigo no WhatsApp por 3 meses + Guia Claude Code: do zero ao sistema no ar",
   "oferta": "9qnd69c",
   "valor": 2981.0,
   "metodos": [
@@ -2495,15 +2124,10 @@
    "agentes9",
    "claude"
   ],
-  "pos": "acompanhamento",
-  "pos_cadeia": [
-   "acompanhamento",
-   "pack-agentes"
-  ],
   "bump": "caixai-sem-ia-agentes"
  },
  "caixai-sem-ia--tudo": {
-  "nome": "Caixaí sem IA + Pack 9 agentes de IA prontos + Acompanhamento comigo no WhatsApp por 60 dias + Guia Claude Code: do zero ao sistema no ar (leve os 3)",
+  "nome": "Caixaí sem IA + Pack 9 agentes de IA prontos + Acompanhamento comigo no WhatsApp por 3 meses + Guia Claude Code: do zero ao sistema no ar (leve os 3)",
   "oferta": "38gtbs3",
   "valor": 2827.0,
   "metodos": [
@@ -2519,12 +2143,571 @@
    "agentes9",
    "claude"
   ],
-  "pos": "acompanhamento",
-  "pos_cadeia": [
-   "acompanhamento",
-   "pack-agentes"
-  ],
   "bump": "caixai-sem-ia-agentes"
+ },
+ "prospeccao-ia--agentes9": {
+  "nome": "Agente de prospecção com IA + Pack 9 agentes de IA prontos",
+  "oferta": "y5un6k4",
+  "valor": 2194.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "agentes9"
+  ],
+  "extras": [
+   "agentes9"
+  ],
+  "bump": ""
+ },
+ "prospeccao-ia--atendimento-omnicanal-ia": {
+  "nome": "Agente de prospecção com IA + Atendimento Omnicanal com IA",
+  "oferta": "35ybc35",
+  "valor": 2144.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "atendimento-omnicanal-ia"
+  ],
+  "extras": [
+   "atendimento-omnicanal-ia"
+  ],
+  "bump": ""
+ },
+ "prospeccao-ia--acompanhamento": {
+  "nome": "Agente de prospecção com IA + Acompanhamento comigo no WhatsApp por 3 meses",
+  "oferta": "37n4tuo",
+  "valor": 2194.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [],
+  "extras": [],
+  "bump": ""
+ },
+ "prospeccao-ia--agentes9-atendimento-omnicanal-ia": {
+  "nome": "Agente de prospecção com IA + Pack 9 agentes de IA prontos + Atendimento Omnicanal com IA",
+  "oferta": "3ezrn4g",
+  "valor": 2341.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "agentes9",
+   "atendimento-omnicanal-ia"
+  ],
+  "extras": [
+   "agentes9",
+   "atendimento-omnicanal-ia"
+  ],
+  "bump": ""
+ },
+ "prospeccao-ia--agentes9-acompanhamento": {
+  "nome": "Agente de prospecção com IA + Pack 9 agentes de IA prontos + Acompanhamento comigo no WhatsApp por 3 meses",
+  "oferta": "sapmq3e",
+  "valor": 2391.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "agentes9"
+  ],
+  "extras": [
+   "agentes9"
+  ],
+  "bump": ""
+ },
+ "prospeccao-ia--atendimento-omnicanal-ia-acompanhamento": {
+  "nome": "Agente de prospecção com IA + Atendimento Omnicanal com IA + Acompanhamento comigo no WhatsApp por 3 meses",
+  "oferta": "gqwarba",
+  "valor": 2341.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "atendimento-omnicanal-ia"
+  ],
+  "extras": [
+   "atendimento-omnicanal-ia"
+  ],
+  "bump": ""
+ },
+ "prospeccao-ia--agentes9-atendimento-omnicanal-ia-acompanhamento": {
+  "nome": "Agente de prospecção com IA + Pack 9 agentes de IA prontos + Atendimento Omnicanal com IA + Acompanhamento comigo no WhatsApp por 3 meses",
+  "oferta": "rnzh6gk",
+  "valor": 2538.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "agentes9",
+   "atendimento-omnicanal-ia"
+  ],
+  "extras": [
+   "agentes9",
+   "atendimento-omnicanal-ia"
+  ],
+  "bump": ""
+ },
+ "prospeccao-ia--tudo": {
+  "nome": "Agente de prospecção com IA + Pack 9 agentes de IA prontos + Atendimento Omnicanal com IA + Acompanhamento comigo no WhatsApp por 3 meses (leve os 3)",
+  "oferta": "3ckvgdz",
+  "valor": 2367.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "agentes9",
+   "atendimento-omnicanal-ia"
+  ],
+  "extras": [
+   "agentes9",
+   "atendimento-omnicanal-ia"
+  ],
+  "bump": ""
+ },
+ "atende--atendimento-omnicanal-ia": {
+  "nome": "Atende AI + Atendimento Omnicanal com IA",
+  "oferta": "ct9d2in",
+  "valor": 1237.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "atendimento-omnicanal-ia"
+  ],
+  "extras": [
+   "atendimento-omnicanal-ia"
+  ],
+  "bump": ""
+ },
+ "atende--agentes9": {
+  "nome": "Atende AI + Pack 9 agentes de IA prontos",
+  "oferta": "5kqi64z",
+  "valor": 1287.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "agentes9"
+  ],
+  "extras": [
+   "agentes9"
+  ],
+  "bump": ""
+ },
+ "atende--acompanhamento": {
+  "nome": "Atende AI + Acompanhamento comigo no WhatsApp por 3 meses",
+  "oferta": "34hanqz",
+  "valor": 1287.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [],
+  "extras": [],
+  "bump": ""
+ },
+ "atende--atendimento-omnicanal-ia-agentes9": {
+  "nome": "Atende AI + Atendimento Omnicanal com IA + Pack 9 agentes de IA prontos",
+  "oferta": "ogtpdhu",
+  "valor": 1434.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "atendimento-omnicanal-ia",
+   "agentes9"
+  ],
+  "extras": [
+   "atendimento-omnicanal-ia",
+   "agentes9"
+  ],
+  "bump": ""
+ },
+ "atende--atendimento-omnicanal-ia-acompanhamento": {
+  "nome": "Atende AI + Atendimento Omnicanal com IA + Acompanhamento comigo no WhatsApp por 3 meses",
+  "oferta": "37nq9ix",
+  "valor": 1434.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "atendimento-omnicanal-ia"
+  ],
+  "extras": [
+   "atendimento-omnicanal-ia"
+  ],
+  "bump": ""
+ },
+ "atende--agentes9-acompanhamento": {
+  "nome": "Atende AI + Pack 9 agentes de IA prontos + Acompanhamento comigo no WhatsApp por 3 meses",
+  "oferta": "a7y3u3t",
+  "valor": 1484.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "agentes9"
+  ],
+  "extras": [
+   "agentes9"
+  ],
+  "bump": ""
+ },
+ "atende--atendimento-omnicanal-ia-agentes9-acompanhamento": {
+  "nome": "Atende AI + Atendimento Omnicanal com IA + Pack 9 agentes de IA prontos + Acompanhamento comigo no WhatsApp por 3 meses",
+  "oferta": "96qmte6",
+  "valor": 1631.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "atendimento-omnicanal-ia",
+   "agentes9"
+  ],
+  "extras": [
+   "atendimento-omnicanal-ia",
+   "agentes9"
+  ],
+  "bump": ""
+ },
+ "atende--tudo": {
+  "nome": "Atende AI + Atendimento Omnicanal com IA + Pack 9 agentes de IA prontos + Acompanhamento comigo no WhatsApp por 3 meses (leve os 3)",
+  "oferta": "vq8ceox",
+  "valor": 1457.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "atendimento-omnicanal-ia",
+   "agentes9"
+  ],
+  "extras": [
+   "atendimento-omnicanal-ia",
+   "agentes9"
+  ],
+  "bump": ""
+ },
+ "cortai--edicao-de-video-ia": {
+  "nome": "Cortaí + Edição de Vídeo e Motion com IA",
+  "oferta": "3bs7xyg",
+  "valor": 1367.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "edicao-de-video-ia"
+  ],
+  "extras": [
+   "edicao-de-video-ia"
+  ],
+  "bump": ""
+ },
+ "cortai--producao-de-midia-ia": {
+  "nome": "Cortaí + Produção de Imagem e Vídeo com IA",
+  "oferta": "vugbm5i",
+  "valor": 1327.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "producao-de-midia-ia"
+  ],
+  "extras": [
+   "producao-de-midia-ia"
+  ],
+  "bump": ""
+ },
+ "cortai--agentes9": {
+  "nome": "Cortaí + Pack 9 agentes de IA prontos",
+  "oferta": "gak2eik",
+  "valor": 1487.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "agentes9"
+  ],
+  "extras": [
+   "agentes9"
+  ],
+  "bump": ""
+ },
+ "cortai--edicao-de-video-ia-producao-de-midia-ia": {
+  "nome": "Cortaí + Edição de Vídeo e Motion com IA + Produção de Imagem e Vídeo com IA",
+  "oferta": "azpnnmr",
+  "valor": 1404.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "edicao-de-video-ia",
+   "producao-de-midia-ia"
+  ],
+  "extras": [
+   "edicao-de-video-ia",
+   "producao-de-midia-ia"
+  ],
+  "bump": ""
+ },
+ "cortai--edicao-de-video-ia-agentes9": {
+  "nome": "Cortaí + Edição de Vídeo e Motion com IA + Pack 9 agentes de IA prontos",
+  "oferta": "6u2fp4u",
+  "valor": 1564.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "edicao-de-video-ia",
+   "agentes9"
+  ],
+  "extras": [
+   "edicao-de-video-ia",
+   "agentes9"
+  ],
+  "bump": ""
+ },
+ "cortai--producao-de-midia-ia-agentes9": {
+  "nome": "Cortaí + Produção de Imagem e Vídeo com IA + Pack 9 agentes de IA prontos",
+  "oferta": "3c6wun3",
+  "valor": 1524.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "producao-de-midia-ia",
+   "agentes9"
+  ],
+  "extras": [
+   "producao-de-midia-ia",
+   "agentes9"
+  ],
+  "bump": ""
+ },
+ "cortai--edicao-de-video-ia-producao-de-midia-ia-agentes9": {
+  "nome": "Cortaí + Edição de Vídeo e Motion com IA + Produção de Imagem e Vídeo com IA + Pack 9 agentes de IA prontos",
+  "oferta": "bbc6p4x",
+  "valor": 1601.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "edicao-de-video-ia",
+   "producao-de-midia-ia",
+   "agentes9"
+  ],
+  "extras": [
+   "edicao-de-video-ia",
+   "producao-de-midia-ia",
+   "agentes9"
+  ],
+  "bump": ""
+ },
+ "cortai--tudo": {
+  "nome": "Cortaí + Edição de Vídeo e Motion com IA + Produção de Imagem e Vídeo com IA + Pack 9 agentes de IA prontos (leve os 3)",
+  "oferta": "3buqp4b",
+  "valor": 1497.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "edicao-de-video-ia",
+   "producao-de-midia-ia",
+   "agentes9"
+  ],
+  "extras": [
+   "edicao-de-video-ia",
+   "producao-de-midia-ia",
+   "agentes9"
+  ],
+  "bump": ""
+ },
+ "shape--agentes9": {
+  "nome": "Shape AI + Pack 9 agentes de IA prontos",
+  "oferta": "36uvg6g",
+  "valor": 1487.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "agentes9"
+  ],
+  "extras": [
+   "agentes9"
+  ],
+  "bump": ""
+ },
+ "shape--claude": {
+  "nome": "Shape AI + Guia Claude Code: do zero ao sistema no ar",
+  "oferta": "7xzff8r",
+  "valor": 1387.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "claude"
+  ],
+  "extras": [
+   "claude"
+  ],
+  "bump": ""
+ },
+ "shape--acompanhamento": {
+  "nome": "Shape AI + Acompanhamento comigo no WhatsApp por 3 meses",
+  "oferta": "38bazxe",
+  "valor": 1487.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [],
+  "extras": [],
+  "bump": ""
+ },
+ "shape--agentes9-claude": {
+  "nome": "Shape AI + Pack 9 agentes de IA prontos + Guia Claude Code: do zero ao sistema no ar",
+  "oferta": "33t4ua9",
+  "valor": 1584.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "agentes9",
+   "claude"
+  ],
+  "extras": [
+   "agentes9",
+   "claude"
+  ],
+  "bump": ""
+ },
+ "shape--agentes9-acompanhamento": {
+  "nome": "Shape AI + Pack 9 agentes de IA prontos + Acompanhamento comigo no WhatsApp por 3 meses",
+  "oferta": "3agzpcm",
+  "valor": 1684.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "agentes9"
+  ],
+  "extras": [
+   "agentes9"
+  ],
+  "bump": ""
+ },
+ "shape--claude-acompanhamento": {
+  "nome": "Shape AI + Guia Claude Code: do zero ao sistema no ar + Acompanhamento comigo no WhatsApp por 3 meses",
+  "oferta": "39f9cgj",
+  "valor": 1584.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "claude"
+  ],
+  "extras": [
+   "claude"
+  ],
+  "bump": ""
+ },
+ "shape--agentes9-claude-acompanhamento": {
+  "nome": "Shape AI + Pack 9 agentes de IA prontos + Guia Claude Code: do zero ao sistema no ar + Acompanhamento comigo no WhatsApp por 3 meses",
+  "oferta": "tkxgsdh",
+  "valor": 1781.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "agentes9",
+   "claude"
+  ],
+  "extras": [
+   "agentes9",
+   "claude"
+  ],
+  "bump": ""
+ },
+ "shape--tudo": {
+  "nome": "Shape AI + Pack 9 agentes de IA prontos + Guia Claude Code: do zero ao sistema no ar + Acompanhamento comigo no WhatsApp por 3 meses (leve os 3)",
+  "oferta": "mftixuh",
+  "valor": 1627.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "agentes9",
+   "claude"
+  ],
+  "extras": [
+   "agentes9",
+   "claude"
+  ],
+  "bump": ""
  },
  "ia-no-seu-negocio--atendimento-omnicanal-ia": {
   "nome": "IA no seu Negócio + Atendimento Omnicanal com IA",
@@ -2541,11 +2724,6 @@
   ],
   "extras": [
    "atendimento-omnicanal-ia"
-  ],
-  "pos": "kit-dono-de-negocio",
-  "pos_cadeia": [
-   "kit-dono-de-negocio",
-   "documentos-corporativos"
   ],
   "bump": ""
  },
@@ -2565,11 +2743,6 @@
   "extras": [
    "pix-boleto-api-bancaria"
   ],
-  "pos": "kit-dono-de-negocio",
-  "pos_cadeia": [
-   "kit-dono-de-negocio",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "ia-no-seu-negocio--documentos-corporativos": {
@@ -2586,11 +2759,6 @@
    "documentos-corporativos"
   ],
   "extras": [
-   "documentos-corporativos"
-  ],
-  "pos": "kit-dono-de-negocio",
-  "pos_cadeia": [
-   "kit-dono-de-negocio",
    "documentos-corporativos"
   ],
   "bump": ""
@@ -2613,11 +2781,6 @@
    "atendimento-omnicanal-ia",
    "pix-boleto-api-bancaria"
   ],
-  "pos": "kit-dono-de-negocio",
-  "pos_cadeia": [
-   "kit-dono-de-negocio",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "ia-no-seu-negocio--atendimento-omnicanal-ia-documentos-corporativos": {
@@ -2638,11 +2801,6 @@
    "atendimento-omnicanal-ia",
    "documentos-corporativos"
   ],
-  "pos": "kit-dono-de-negocio",
-  "pos_cadeia": [
-   "kit-dono-de-negocio",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "ia-no-seu-negocio--pix-boleto-api-bancaria-documentos-corporativos": {
@@ -2661,11 +2819,6 @@
   ],
   "extras": [
    "pix-boleto-api-bancaria",
-   "documentos-corporativos"
-  ],
-  "pos": "kit-dono-de-negocio",
-  "pos_cadeia": [
-   "kit-dono-de-negocio",
    "documentos-corporativos"
   ],
   "bump": ""
@@ -2690,11 +2843,6 @@
    "pix-boleto-api-bancaria",
    "documentos-corporativos"
   ],
-  "pos": "kit-dono-de-negocio",
-  "pos_cadeia": [
-   "kit-dono-de-negocio",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "ia-no-seu-negocio--tudo": {
@@ -2717,11 +2865,6 @@
    "pix-boleto-api-bancaria",
    "documentos-corporativos"
   ],
-  "pos": "kit-dono-de-negocio",
-  "pos_cadeia": [
-   "kit-dono-de-negocio",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "emissao-fiscal-ia--pix-boleto-api-bancaria": {
@@ -2739,11 +2882,6 @@
   ],
   "extras": [
    "pix-boleto-api-bancaria"
-  ],
-  "pos": "kit-dono-de-negocio",
-  "pos_cadeia": [
-   "kit-dono-de-negocio",
-   "documentos-corporativos"
   ],
   "bump": ""
  },
@@ -2763,11 +2901,6 @@
   "extras": [
    "engenharia-software-ia"
   ],
-  "pos": "kit-dono-de-negocio",
-  "pos_cadeia": [
-   "kit-dono-de-negocio",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "emissao-fiscal-ia--documentos-corporativos": {
@@ -2784,11 +2917,6 @@
    "documentos-corporativos"
   ],
   "extras": [
-   "documentos-corporativos"
-  ],
-  "pos": "kit-dono-de-negocio",
-  "pos_cadeia": [
-   "kit-dono-de-negocio",
    "documentos-corporativos"
   ],
   "bump": ""
@@ -2811,11 +2939,6 @@
    "pix-boleto-api-bancaria",
    "engenharia-software-ia"
   ],
-  "pos": "kit-dono-de-negocio",
-  "pos_cadeia": [
-   "kit-dono-de-negocio",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "emissao-fiscal-ia--pix-boleto-api-bancaria-documentos-corporativos": {
@@ -2836,11 +2959,6 @@
    "pix-boleto-api-bancaria",
    "documentos-corporativos"
   ],
-  "pos": "kit-dono-de-negocio",
-  "pos_cadeia": [
-   "kit-dono-de-negocio",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "emissao-fiscal-ia--engenharia-software-ia-documentos-corporativos": {
@@ -2859,11 +2977,6 @@
   ],
   "extras": [
    "engenharia-software-ia",
-   "documentos-corporativos"
-  ],
-  "pos": "kit-dono-de-negocio",
-  "pos_cadeia": [
-   "kit-dono-de-negocio",
    "documentos-corporativos"
   ],
   "bump": ""
@@ -2888,11 +3001,6 @@
    "engenharia-software-ia",
    "documentos-corporativos"
   ],
-  "pos": "kit-dono-de-negocio",
-  "pos_cadeia": [
-   "kit-dono-de-negocio",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "emissao-fiscal-ia--tudo": {
@@ -2915,11 +3023,6 @@
    "engenharia-software-ia",
    "documentos-corporativos"
   ],
-  "pos": "kit-dono-de-negocio",
-  "pos_cadeia": [
-   "kit-dono-de-negocio",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "pix-boleto-api-bancaria--emissao-fiscal-ia": {
@@ -2937,11 +3040,6 @@
   ],
   "extras": [
    "emissao-fiscal-ia"
-  ],
-  "pos": "kit-dono-de-negocio",
-  "pos_cadeia": [
-   "kit-dono-de-negocio",
-   "documentos-corporativos"
   ],
   "bump": ""
  },
@@ -2961,11 +3059,6 @@
   "extras": [
    "atendimento-omnicanal-ia"
   ],
-  "pos": "kit-dono-de-negocio",
-  "pos_cadeia": [
-   "kit-dono-de-negocio",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "pix-boleto-api-bancaria--documentos-corporativos": {
@@ -2982,11 +3075,6 @@
    "documentos-corporativos"
   ],
   "extras": [
-   "documentos-corporativos"
-  ],
-  "pos": "kit-dono-de-negocio",
-  "pos_cadeia": [
-   "kit-dono-de-negocio",
    "documentos-corporativos"
   ],
   "bump": ""
@@ -3009,11 +3097,6 @@
    "emissao-fiscal-ia",
    "atendimento-omnicanal-ia"
   ],
-  "pos": "kit-dono-de-negocio",
-  "pos_cadeia": [
-   "kit-dono-de-negocio",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "pix-boleto-api-bancaria--emissao-fiscal-ia-documentos-corporativos": {
@@ -3034,11 +3117,6 @@
    "emissao-fiscal-ia",
    "documentos-corporativos"
   ],
-  "pos": "kit-dono-de-negocio",
-  "pos_cadeia": [
-   "kit-dono-de-negocio",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "pix-boleto-api-bancaria--atendimento-omnicanal-ia-documentos-corporativos": {
@@ -3057,11 +3135,6 @@
   ],
   "extras": [
    "atendimento-omnicanal-ia",
-   "documentos-corporativos"
-  ],
-  "pos": "kit-dono-de-negocio",
-  "pos_cadeia": [
-   "kit-dono-de-negocio",
    "documentos-corporativos"
   ],
   "bump": ""
@@ -3086,11 +3159,6 @@
    "atendimento-omnicanal-ia",
    "documentos-corporativos"
   ],
-  "pos": "kit-dono-de-negocio",
-  "pos_cadeia": [
-   "kit-dono-de-negocio",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "pix-boleto-api-bancaria--tudo": {
@@ -3113,11 +3181,6 @@
    "atendimento-omnicanal-ia",
    "documentos-corporativos"
   ],
-  "pos": "kit-dono-de-negocio",
-  "pos_cadeia": [
-   "kit-dono-de-negocio",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "atendimento-omnicanal-ia--ia-no-seu-negocio": {
@@ -3135,11 +3198,6 @@
   ],
   "extras": [
    "ia-no-seu-negocio"
-  ],
-  "pos": "kit-dono-de-negocio",
-  "pos_cadeia": [
-   "kit-dono-de-negocio",
-   "documentos-corporativos"
   ],
   "bump": ""
  },
@@ -3159,11 +3217,6 @@
   "extras": [
    "gateway-de-ia"
   ],
-  "pos": "kit-dono-de-negocio",
-  "pos_cadeia": [
-   "kit-dono-de-negocio",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "atendimento-omnicanal-ia--documentos-corporativos": {
@@ -3180,11 +3233,6 @@
    "documentos-corporativos"
   ],
   "extras": [
-   "documentos-corporativos"
-  ],
-  "pos": "kit-dono-de-negocio",
-  "pos_cadeia": [
-   "kit-dono-de-negocio",
    "documentos-corporativos"
   ],
   "bump": ""
@@ -3207,11 +3255,6 @@
    "ia-no-seu-negocio",
    "gateway-de-ia"
   ],
-  "pos": "kit-dono-de-negocio",
-  "pos_cadeia": [
-   "kit-dono-de-negocio",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "atendimento-omnicanal-ia--ia-no-seu-negocio-documentos-corporativos": {
@@ -3232,11 +3275,6 @@
    "ia-no-seu-negocio",
    "documentos-corporativos"
   ],
-  "pos": "kit-dono-de-negocio",
-  "pos_cadeia": [
-   "kit-dono-de-negocio",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "atendimento-omnicanal-ia--gateway-de-ia-documentos-corporativos": {
@@ -3255,11 +3293,6 @@
   ],
   "extras": [
    "gateway-de-ia",
-   "documentos-corporativos"
-  ],
-  "pos": "kit-dono-de-negocio",
-  "pos_cadeia": [
-   "kit-dono-de-negocio",
    "documentos-corporativos"
   ],
   "bump": ""
@@ -3284,11 +3317,6 @@
    "gateway-de-ia",
    "documentos-corporativos"
   ],
-  "pos": "kit-dono-de-negocio",
-  "pos_cadeia": [
-   "kit-dono-de-negocio",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "atendimento-omnicanal-ia--tudo": {
@@ -3311,11 +3339,6 @@
    "gateway-de-ia",
    "documentos-corporativos"
   ],
-  "pos": "kit-dono-de-negocio",
-  "pos_cadeia": [
-   "kit-dono-de-negocio",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "engenharia-de-ia--llm-proprio": {
@@ -3333,11 +3356,6 @@
   ],
   "extras": [
    "llm-proprio"
-  ],
-  "pos": "kit-dev-profissional",
-  "pos_cadeia": [
-   "kit-dev-profissional",
-   "documentos-corporativos"
   ],
   "bump": ""
  },
@@ -3357,11 +3375,6 @@
   "extras": [
    "gateway-de-ia"
   ],
-  "pos": "kit-dev-profissional",
-  "pos_cadeia": [
-   "kit-dev-profissional",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "engenharia-de-ia--bancos-de-dados-rag": {
@@ -3379,11 +3392,6 @@
   ],
   "extras": [
    "bancos-de-dados-rag"
-  ],
-  "pos": "kit-dev-profissional",
-  "pos_cadeia": [
-   "kit-dev-profissional",
-   "documentos-corporativos"
   ],
   "bump": ""
  },
@@ -3405,11 +3413,6 @@
    "llm-proprio",
    "gateway-de-ia"
   ],
-  "pos": "kit-dev-profissional",
-  "pos_cadeia": [
-   "kit-dev-profissional",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "engenharia-de-ia--llm-proprio-bancos-de-dados-rag": {
@@ -3430,11 +3433,6 @@
    "llm-proprio",
    "bancos-de-dados-rag"
   ],
-  "pos": "kit-dev-profissional",
-  "pos_cadeia": [
-   "kit-dev-profissional",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "engenharia-de-ia--gateway-de-ia-bancos-de-dados-rag": {
@@ -3454,11 +3452,6 @@
   "extras": [
    "gateway-de-ia",
    "bancos-de-dados-rag"
-  ],
-  "pos": "kit-dev-profissional",
-  "pos_cadeia": [
-   "kit-dev-profissional",
-   "documentos-corporativos"
   ],
   "bump": ""
  },
@@ -3482,11 +3475,6 @@
    "gateway-de-ia",
    "bancos-de-dados-rag"
   ],
-  "pos": "kit-dev-profissional",
-  "pos_cadeia": [
-   "kit-dev-profissional",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "engenharia-de-ia--tudo": {
@@ -3509,11 +3497,6 @@
    "gateway-de-ia",
    "bancos-de-dados-rag"
   ],
-  "pos": "kit-dev-profissional",
-  "pos_cadeia": [
-   "kit-dev-profissional",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "engenharia-de-dados--business-intelligence-ia": {
@@ -3531,11 +3514,6 @@
   ],
   "extras": [
    "business-intelligence-ia"
-  ],
-  "pos": "kit-dados",
-  "pos_cadeia": [
-   "kit-dados",
-   "documentos-corporativos"
   ],
   "bump": ""
  },
@@ -3555,11 +3533,6 @@
   "extras": [
    "bancos-de-dados-rag"
   ],
-  "pos": "kit-dados",
-  "pos_cadeia": [
-   "kit-dados",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "engenharia-de-dados--carreira-dados": {
@@ -3577,11 +3550,6 @@
   ],
   "extras": [
    "carreira-dados"
-  ],
-  "pos": "kit-dados",
-  "pos_cadeia": [
-   "kit-dados",
-   "documentos-corporativos"
   ],
   "bump": ""
  },
@@ -3603,11 +3571,6 @@
    "business-intelligence-ia",
    "bancos-de-dados-rag"
   ],
-  "pos": "kit-dados",
-  "pos_cadeia": [
-   "kit-dados",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "engenharia-de-dados--business-intelligence-ia-carreira-dados": {
@@ -3628,11 +3591,6 @@
    "business-intelligence-ia",
    "carreira-dados"
   ],
-  "pos": "kit-dados",
-  "pos_cadeia": [
-   "kit-dados",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "engenharia-de-dados--bancos-de-dados-rag-carreira-dados": {
@@ -3652,11 +3610,6 @@
   "extras": [
    "bancos-de-dados-rag",
    "carreira-dados"
-  ],
-  "pos": "kit-dados",
-  "pos_cadeia": [
-   "kit-dados",
-   "documentos-corporativos"
   ],
   "bump": ""
  },
@@ -3680,11 +3633,6 @@
    "bancos-de-dados-rag",
    "carreira-dados"
   ],
-  "pos": "kit-dados",
-  "pos_cadeia": [
-   "kit-dados",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "engenharia-de-dados--tudo": {
@@ -3707,11 +3655,6 @@
    "bancos-de-dados-rag",
    "carreira-dados"
   ],
-  "pos": "kit-dados",
-  "pos_cadeia": [
-   "kit-dados",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "engenharia-software-ia--publicacao-apps-lojas": {
@@ -3729,11 +3672,6 @@
   ],
   "extras": [
    "publicacao-apps-lojas"
-  ],
-  "pos": "kit-dev-profissional",
-  "pos_cadeia": [
-   "kit-dev-profissional",
-   "documentos-corporativos"
   ],
   "bump": ""
  },
@@ -3753,11 +3691,6 @@
   "extras": [
    "automacao-de-navegador-ia"
   ],
-  "pos": "kit-dev-profissional",
-  "pos_cadeia": [
-   "kit-dev-profissional",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "engenharia-software-ia--gateway-de-ia": {
@@ -3775,11 +3708,6 @@
   ],
   "extras": [
    "gateway-de-ia"
-  ],
-  "pos": "kit-dev-profissional",
-  "pos_cadeia": [
-   "kit-dev-profissional",
-   "documentos-corporativos"
   ],
   "bump": ""
  },
@@ -3801,11 +3729,6 @@
    "publicacao-apps-lojas",
    "automacao-de-navegador-ia"
   ],
-  "pos": "kit-dev-profissional",
-  "pos_cadeia": [
-   "kit-dev-profissional",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "engenharia-software-ia--publicacao-apps-lojas-gateway-de-ia": {
@@ -3826,11 +3749,6 @@
    "publicacao-apps-lojas",
    "gateway-de-ia"
   ],
-  "pos": "kit-dev-profissional",
-  "pos_cadeia": [
-   "kit-dev-profissional",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "engenharia-software-ia--automacao-de-navegador-ia-gateway-de-ia": {
@@ -3850,11 +3768,6 @@
   "extras": [
    "automacao-de-navegador-ia",
    "gateway-de-ia"
-  ],
-  "pos": "kit-dev-profissional",
-  "pos_cadeia": [
-   "kit-dev-profissional",
-   "documentos-corporativos"
   ],
   "bump": ""
  },
@@ -3878,11 +3791,6 @@
    "automacao-de-navegador-ia",
    "gateway-de-ia"
   ],
-  "pos": "kit-dev-profissional",
-  "pos_cadeia": [
-   "kit-dev-profissional",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "engenharia-software-ia--tudo": {
@@ -3905,11 +3813,6 @@
    "automacao-de-navegador-ia",
    "gateway-de-ia"
   ],
-  "pos": "kit-dev-profissional",
-  "pos_cadeia": [
-   "kit-dev-profissional",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "publicacao-apps-lojas--pix-boleto-api-bancaria": {
@@ -3927,11 +3830,6 @@
   ],
   "extras": [
    "pix-boleto-api-bancaria"
-  ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa",
-   "documentos-corporativos"
   ],
   "bump": ""
  },
@@ -3951,11 +3849,6 @@
   "extras": [
    "engenharia-software-ia"
   ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "publicacao-apps-lojas--automacao-de-navegador-ia": {
@@ -3973,11 +3866,6 @@
   ],
   "extras": [
    "automacao-de-navegador-ia"
-  ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa",
-   "documentos-corporativos"
   ],
   "bump": ""
  },
@@ -3999,11 +3887,6 @@
    "pix-boleto-api-bancaria",
    "engenharia-software-ia"
   ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "publicacao-apps-lojas--pix-boleto-api-bancaria-automacao-de-navegador-ia": {
@@ -4024,11 +3907,6 @@
    "pix-boleto-api-bancaria",
    "automacao-de-navegador-ia"
   ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "publicacao-apps-lojas--engenharia-software-ia-automacao-de-navegador-ia": {
@@ -4048,11 +3926,6 @@
   "extras": [
    "engenharia-software-ia",
    "automacao-de-navegador-ia"
-  ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa",
-   "documentos-corporativos"
   ],
   "bump": ""
  },
@@ -4076,11 +3949,6 @@
    "engenharia-software-ia",
    "automacao-de-navegador-ia"
   ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "publicacao-apps-lojas--tudo": {
@@ -4103,11 +3971,6 @@
    "engenharia-software-ia",
    "automacao-de-navegador-ia"
   ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "llm-proprio--gateway-de-ia": {
@@ -4125,11 +3988,6 @@
   ],
   "extras": [
    "gateway-de-ia"
-  ],
-  "pos": "kit-dev-profissional",
-  "pos_cadeia": [
-   "kit-dev-profissional",
-   "documentos-corporativos"
   ],
   "bump": ""
  },
@@ -4149,11 +4007,6 @@
   "extras": [
    "engenharia-de-ia"
   ],
-  "pos": "kit-dev-profissional",
-  "pos_cadeia": [
-   "kit-dev-profissional",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "llm-proprio--ia-sem-restricoes": {
@@ -4171,11 +4024,6 @@
   ],
   "extras": [
    "ia-sem-restricoes"
-  ],
-  "pos": "kit-dev-profissional",
-  "pos_cadeia": [
-   "kit-dev-profissional",
-   "documentos-corporativos"
   ],
   "bump": ""
  },
@@ -4197,11 +4045,6 @@
    "gateway-de-ia",
    "engenharia-de-ia"
   ],
-  "pos": "kit-dev-profissional",
-  "pos_cadeia": [
-   "kit-dev-profissional",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "llm-proprio--gateway-de-ia-ia-sem-restricoes": {
@@ -4222,11 +4065,6 @@
    "gateway-de-ia",
    "ia-sem-restricoes"
   ],
-  "pos": "kit-dev-profissional",
-  "pos_cadeia": [
-   "kit-dev-profissional",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "llm-proprio--engenharia-de-ia-ia-sem-restricoes": {
@@ -4246,11 +4084,6 @@
   "extras": [
    "engenharia-de-ia",
    "ia-sem-restricoes"
-  ],
-  "pos": "kit-dev-profissional",
-  "pos_cadeia": [
-   "kit-dev-profissional",
-   "documentos-corporativos"
   ],
   "bump": ""
  },
@@ -4274,11 +4107,6 @@
    "engenharia-de-ia",
    "ia-sem-restricoes"
   ],
-  "pos": "kit-dev-profissional",
-  "pos_cadeia": [
-   "kit-dev-profissional",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "llm-proprio--tudo": {
@@ -4301,11 +4129,6 @@
    "engenharia-de-ia",
    "ia-sem-restricoes"
   ],
-  "pos": "kit-dev-profissional",
-  "pos_cadeia": [
-   "kit-dev-profissional",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "edicao-de-video-ia--producao-de-midia-ia": {
@@ -4323,11 +4146,6 @@
   ],
   "extras": [
    "producao-de-midia-ia"
-  ],
-  "pos": "kit-criador",
-  "pos_cadeia": [
-   "kit-criador",
-   "documentos-corporativos"
   ],
   "bump": ""
  },
@@ -4347,11 +4165,6 @@
   "extras": [
    "ia-sem-restricoes"
   ],
-  "pos": "kit-criador",
-  "pos_cadeia": [
-   "kit-criador",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "edicao-de-video-ia--automacao-de-navegador-ia": {
@@ -4369,11 +4182,6 @@
   ],
   "extras": [
    "automacao-de-navegador-ia"
-  ],
-  "pos": "kit-criador",
-  "pos_cadeia": [
-   "kit-criador",
-   "documentos-corporativos"
   ],
   "bump": ""
  },
@@ -4395,11 +4203,6 @@
    "producao-de-midia-ia",
    "ia-sem-restricoes"
   ],
-  "pos": "kit-criador",
-  "pos_cadeia": [
-   "kit-criador",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "edicao-de-video-ia--producao-de-midia-ia-automacao-de-navegador-ia": {
@@ -4420,11 +4223,6 @@
    "producao-de-midia-ia",
    "automacao-de-navegador-ia"
   ],
-  "pos": "kit-criador",
-  "pos_cadeia": [
-   "kit-criador",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "edicao-de-video-ia--ia-sem-restricoes-automacao-de-navegador-ia": {
@@ -4444,11 +4242,6 @@
   "extras": [
    "ia-sem-restricoes",
    "automacao-de-navegador-ia"
-  ],
-  "pos": "kit-criador",
-  "pos_cadeia": [
-   "kit-criador",
-   "documentos-corporativos"
   ],
   "bump": ""
  },
@@ -4472,11 +4265,6 @@
    "ia-sem-restricoes",
    "automacao-de-navegador-ia"
   ],
-  "pos": "kit-criador",
-  "pos_cadeia": [
-   "kit-criador",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "edicao-de-video-ia--tudo": {
@@ -4499,11 +4287,6 @@
    "ia-sem-restricoes",
    "automacao-de-navegador-ia"
   ],
-  "pos": "kit-criador",
-  "pos_cadeia": [
-   "kit-criador",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "business-intelligence-ia--engenharia-de-dados": {
@@ -4521,11 +4304,6 @@
   ],
   "extras": [
    "engenharia-de-dados"
-  ],
-  "pos": "kit-dados",
-  "pos_cadeia": [
-   "kit-dados",
-   "documentos-corporativos"
   ],
   "bump": ""
  },
@@ -4545,11 +4323,6 @@
   "extras": [
    "bancos-de-dados-rag"
   ],
-  "pos": "kit-dados",
-  "pos_cadeia": [
-   "kit-dados",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "business-intelligence-ia--carreira-dados": {
@@ -4567,11 +4340,6 @@
   ],
   "extras": [
    "carreira-dados"
-  ],
-  "pos": "kit-dados",
-  "pos_cadeia": [
-   "kit-dados",
-   "documentos-corporativos"
   ],
   "bump": ""
  },
@@ -4593,11 +4361,6 @@
    "engenharia-de-dados",
    "bancos-de-dados-rag"
   ],
-  "pos": "kit-dados",
-  "pos_cadeia": [
-   "kit-dados",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "business-intelligence-ia--engenharia-de-dados-carreira-dados": {
@@ -4618,11 +4381,6 @@
    "engenharia-de-dados",
    "carreira-dados"
   ],
-  "pos": "kit-dados",
-  "pos_cadeia": [
-   "kit-dados",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "business-intelligence-ia--bancos-de-dados-rag-carreira-dados": {
@@ -4642,11 +4400,6 @@
   "extras": [
    "bancos-de-dados-rag",
    "carreira-dados"
-  ],
-  "pos": "kit-dados",
-  "pos_cadeia": [
-   "kit-dados",
-   "documentos-corporativos"
   ],
   "bump": ""
  },
@@ -4670,11 +4423,6 @@
    "bancos-de-dados-rag",
    "carreira-dados"
   ],
-  "pos": "kit-dados",
-  "pos_cadeia": [
-   "kit-dados",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "business-intelligence-ia--tudo": {
@@ -4697,11 +4445,6 @@
    "bancos-de-dados-rag",
    "carreira-dados"
   ],
-  "pos": "kit-dados",
-  "pos_cadeia": [
-   "kit-dados",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "gateway-de-ia--llm-proprio": {
@@ -4719,11 +4462,6 @@
   ],
   "extras": [
    "llm-proprio"
-  ],
-  "pos": "kit-dev-profissional",
-  "pos_cadeia": [
-   "kit-dev-profissional",
-   "documentos-corporativos"
   ],
   "bump": ""
  },
@@ -4743,11 +4481,6 @@
   "extras": [
    "engenharia-de-ia"
   ],
-  "pos": "kit-dev-profissional",
-  "pos_cadeia": [
-   "kit-dev-profissional",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "gateway-de-ia--automacao-de-navegador-ia": {
@@ -4765,11 +4498,6 @@
   ],
   "extras": [
    "automacao-de-navegador-ia"
-  ],
-  "pos": "kit-dev-profissional",
-  "pos_cadeia": [
-   "kit-dev-profissional",
-   "documentos-corporativos"
   ],
   "bump": ""
  },
@@ -4791,11 +4519,6 @@
    "llm-proprio",
    "engenharia-de-ia"
   ],
-  "pos": "kit-dev-profissional",
-  "pos_cadeia": [
-   "kit-dev-profissional",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "gateway-de-ia--llm-proprio-automacao-de-navegador-ia": {
@@ -4816,11 +4539,6 @@
    "llm-proprio",
    "automacao-de-navegador-ia"
   ],
-  "pos": "kit-dev-profissional",
-  "pos_cadeia": [
-   "kit-dev-profissional",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "gateway-de-ia--engenharia-de-ia-automacao-de-navegador-ia": {
@@ -4840,11 +4558,6 @@
   "extras": [
    "engenharia-de-ia",
    "automacao-de-navegador-ia"
-  ],
-  "pos": "kit-dev-profissional",
-  "pos_cadeia": [
-   "kit-dev-profissional",
-   "documentos-corporativos"
   ],
   "bump": ""
  },
@@ -4868,11 +4581,6 @@
    "engenharia-de-ia",
    "automacao-de-navegador-ia"
   ],
-  "pos": "kit-dev-profissional",
-  "pos_cadeia": [
-   "kit-dev-profissional",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "gateway-de-ia--tudo": {
@@ -4895,11 +4603,6 @@
    "engenharia-de-ia",
    "automacao-de-navegador-ia"
   ],
-  "pos": "kit-dev-profissional",
-  "pos_cadeia": [
-   "kit-dev-profissional",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "automacao-de-navegador-ia--engenharia-software-ia": {
@@ -4917,11 +4620,6 @@
   ],
   "extras": [
    "engenharia-software-ia"
-  ],
-  "pos": "kit-dev-profissional",
-  "pos_cadeia": [
-   "kit-dev-profissional",
-   "documentos-corporativos"
   ],
   "bump": ""
  },
@@ -4941,11 +4639,6 @@
   "extras": [
    "gateway-de-ia"
   ],
-  "pos": "kit-dev-profissional",
-  "pos_cadeia": [
-   "kit-dev-profissional",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "automacao-de-navegador-ia--documentos-corporativos": {
@@ -4962,11 +4655,6 @@
    "documentos-corporativos"
   ],
   "extras": [
-   "documentos-corporativos"
-  ],
-  "pos": "kit-dev-profissional",
-  "pos_cadeia": [
-   "kit-dev-profissional",
    "documentos-corporativos"
   ],
   "bump": ""
@@ -4989,11 +4677,6 @@
    "engenharia-software-ia",
    "gateway-de-ia"
   ],
-  "pos": "kit-dev-profissional",
-  "pos_cadeia": [
-   "kit-dev-profissional",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "automacao-de-navegador-ia--engenharia-software-ia-documentos-corporativos": {
@@ -5014,11 +4697,6 @@
    "engenharia-software-ia",
    "documentos-corporativos"
   ],
-  "pos": "kit-dev-profissional",
-  "pos_cadeia": [
-   "kit-dev-profissional",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "automacao-de-navegador-ia--gateway-de-ia-documentos-corporativos": {
@@ -5037,11 +4715,6 @@
   ],
   "extras": [
    "gateway-de-ia",
-   "documentos-corporativos"
-  ],
-  "pos": "kit-dev-profissional",
-  "pos_cadeia": [
-   "kit-dev-profissional",
    "documentos-corporativos"
   ],
   "bump": ""
@@ -5066,11 +4739,6 @@
    "gateway-de-ia",
    "documentos-corporativos"
   ],
-  "pos": "kit-dev-profissional",
-  "pos_cadeia": [
-   "kit-dev-profissional",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "automacao-de-navegador-ia--tudo": {
@@ -5093,11 +4761,6 @@
    "gateway-de-ia",
    "documentos-corporativos"
   ],
-  "pos": "kit-dev-profissional",
-  "pos_cadeia": [
-   "kit-dev-profissional",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "bancos-de-dados-rag--engenharia-de-ia": {
@@ -5115,11 +4778,6 @@
   ],
   "extras": [
    "engenharia-de-ia"
-  ],
-  "pos": "kit-dados",
-  "pos_cadeia": [
-   "kit-dados",
-   "documentos-corporativos"
   ],
   "bump": ""
  },
@@ -5139,11 +4797,6 @@
   "extras": [
    "business-intelligence-ia"
   ],
-  "pos": "kit-dados",
-  "pos_cadeia": [
-   "kit-dados",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "bancos-de-dados-rag--engenharia-de-dados": {
@@ -5161,11 +4814,6 @@
   ],
   "extras": [
    "engenharia-de-dados"
-  ],
-  "pos": "kit-dados",
-  "pos_cadeia": [
-   "kit-dados",
-   "documentos-corporativos"
   ],
   "bump": ""
  },
@@ -5187,11 +4835,6 @@
    "engenharia-de-ia",
    "business-intelligence-ia"
   ],
-  "pos": "kit-dados",
-  "pos_cadeia": [
-   "kit-dados",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "bancos-de-dados-rag--engenharia-de-ia-engenharia-de-dados": {
@@ -5212,11 +4855,6 @@
    "engenharia-de-ia",
    "engenharia-de-dados"
   ],
-  "pos": "kit-dados",
-  "pos_cadeia": [
-   "kit-dados",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "bancos-de-dados-rag--business-intelligence-ia-engenharia-de-dados": {
@@ -5236,11 +4874,6 @@
   "extras": [
    "business-intelligence-ia",
    "engenharia-de-dados"
-  ],
-  "pos": "kit-dados",
-  "pos_cadeia": [
-   "kit-dados",
-   "documentos-corporativos"
   ],
   "bump": ""
  },
@@ -5264,11 +4897,6 @@
    "business-intelligence-ia",
    "engenharia-de-dados"
   ],
-  "pos": "kit-dados",
-  "pos_cadeia": [
-   "kit-dados",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "bancos-de-dados-rag--tudo": {
@@ -5291,11 +4919,6 @@
    "business-intelligence-ia",
    "engenharia-de-dados"
   ],
-  "pos": "kit-dados",
-  "pos_cadeia": [
-   "kit-dados",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "ia-sem-restricoes--llm-proprio": {
@@ -5313,11 +4936,6 @@
   ],
   "extras": [
    "llm-proprio"
-  ],
-  "pos": "kit-criador",
-  "pos_cadeia": [
-   "kit-criador",
-   "documentos-corporativos"
   ],
   "bump": ""
  },
@@ -5337,11 +4955,6 @@
   "extras": [
    "producao-de-midia-ia"
   ],
-  "pos": "kit-criador",
-  "pos_cadeia": [
-   "kit-criador",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "ia-sem-restricoes--gateway-de-ia": {
@@ -5359,11 +4972,6 @@
   ],
   "extras": [
    "gateway-de-ia"
-  ],
-  "pos": "kit-criador",
-  "pos_cadeia": [
-   "kit-criador",
-   "documentos-corporativos"
   ],
   "bump": ""
  },
@@ -5385,11 +4993,6 @@
    "llm-proprio",
    "producao-de-midia-ia"
   ],
-  "pos": "kit-criador",
-  "pos_cadeia": [
-   "kit-criador",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "ia-sem-restricoes--llm-proprio-gateway-de-ia": {
@@ -5410,11 +5013,6 @@
    "llm-proprio",
    "gateway-de-ia"
   ],
-  "pos": "kit-criador",
-  "pos_cadeia": [
-   "kit-criador",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "ia-sem-restricoes--producao-de-midia-ia-gateway-de-ia": {
@@ -5434,11 +5032,6 @@
   "extras": [
    "producao-de-midia-ia",
    "gateway-de-ia"
-  ],
-  "pos": "kit-criador",
-  "pos_cadeia": [
-   "kit-criador",
-   "documentos-corporativos"
   ],
   "bump": ""
  },
@@ -5462,11 +5055,6 @@
    "producao-de-midia-ia",
    "gateway-de-ia"
   ],
-  "pos": "kit-criador",
-  "pos_cadeia": [
-   "kit-criador",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "ia-sem-restricoes--tudo": {
@@ -5489,11 +5077,6 @@
    "producao-de-midia-ia",
    "gateway-de-ia"
   ],
-  "pos": "kit-criador",
-  "pos_cadeia": [
-   "kit-criador",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "producao-de-midia-ia--edicao-de-video-ia": {
@@ -5511,11 +5094,6 @@
   ],
   "extras": [
    "edicao-de-video-ia"
-  ],
-  "pos": "kit-criador",
-  "pos_cadeia": [
-   "kit-criador",
-   "documentos-corporativos"
   ],
   "bump": ""
  },
@@ -5535,11 +5113,6 @@
   "extras": [
    "ia-sem-restricoes"
   ],
-  "pos": "kit-criador",
-  "pos_cadeia": [
-   "kit-criador",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "producao-de-midia-ia--gateway-de-ia": {
@@ -5557,11 +5130,6 @@
   ],
   "extras": [
    "gateway-de-ia"
-  ],
-  "pos": "kit-criador",
-  "pos_cadeia": [
-   "kit-criador",
-   "documentos-corporativos"
   ],
   "bump": ""
  },
@@ -5583,11 +5151,6 @@
    "edicao-de-video-ia",
    "ia-sem-restricoes"
   ],
-  "pos": "kit-criador",
-  "pos_cadeia": [
-   "kit-criador",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "producao-de-midia-ia--edicao-de-video-ia-gateway-de-ia": {
@@ -5608,11 +5171,6 @@
    "edicao-de-video-ia",
    "gateway-de-ia"
   ],
-  "pos": "kit-criador",
-  "pos_cadeia": [
-   "kit-criador",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "producao-de-midia-ia--ia-sem-restricoes-gateway-de-ia": {
@@ -5632,11 +5190,6 @@
   "extras": [
    "ia-sem-restricoes",
    "gateway-de-ia"
-  ],
-  "pos": "kit-criador",
-  "pos_cadeia": [
-   "kit-criador",
-   "documentos-corporativos"
   ],
   "bump": ""
  },
@@ -5660,11 +5213,6 @@
    "ia-sem-restricoes",
    "gateway-de-ia"
   ],
-  "pos": "kit-criador",
-  "pos_cadeia": [
-   "kit-criador",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "producao-de-midia-ia--tudo": {
@@ -5687,11 +5235,6 @@
    "ia-sem-restricoes",
    "gateway-de-ia"
   ],
-  "pos": "kit-criador",
-  "pos_cadeia": [
-   "kit-criador",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "documentos-corporativos--ia-no-seu-negocio": {
@@ -5709,11 +5252,6 @@
   ],
   "extras": [
    "ia-no-seu-negocio"
-  ],
-  "pos": "carreira-ia",
-  "pos_cadeia": [
-   "carreira-ia",
-   "colecao-completa"
   ],
   "bump": ""
  },
@@ -5733,11 +5271,6 @@
   "extras": [
    "business-intelligence-ia"
   ],
-  "pos": "carreira-ia",
-  "pos_cadeia": [
-   "carreira-ia",
-   "colecao-completa"
-  ],
   "bump": ""
  },
  "documentos-corporativos--automacao-de-navegador-ia": {
@@ -5755,11 +5288,6 @@
   ],
   "extras": [
    "automacao-de-navegador-ia"
-  ],
-  "pos": "carreira-ia",
-  "pos_cadeia": [
-   "carreira-ia",
-   "colecao-completa"
   ],
   "bump": ""
  },
@@ -5781,11 +5309,6 @@
    "ia-no-seu-negocio",
    "business-intelligence-ia"
   ],
-  "pos": "carreira-ia",
-  "pos_cadeia": [
-   "carreira-ia",
-   "colecao-completa"
-  ],
   "bump": ""
  },
  "documentos-corporativos--ia-no-seu-negocio-automacao-de-navegador-ia": {
@@ -5806,11 +5329,6 @@
    "ia-no-seu-negocio",
    "automacao-de-navegador-ia"
   ],
-  "pos": "carreira-ia",
-  "pos_cadeia": [
-   "carreira-ia",
-   "colecao-completa"
-  ],
   "bump": ""
  },
  "documentos-corporativos--business-intelligence-ia-automacao-de-navegador-ia": {
@@ -5830,11 +5348,6 @@
   "extras": [
    "business-intelligence-ia",
    "automacao-de-navegador-ia"
-  ],
-  "pos": "carreira-ia",
-  "pos_cadeia": [
-   "carreira-ia",
-   "colecao-completa"
   ],
   "bump": ""
  },
@@ -5858,11 +5371,6 @@
    "business-intelligence-ia",
    "automacao-de-navegador-ia"
   ],
-  "pos": "carreira-ia",
-  "pos_cadeia": [
-   "carreira-ia",
-   "colecao-completa"
-  ],
   "bump": ""
  },
  "documentos-corporativos--tudo": {
@@ -5885,11 +5393,6 @@
    "business-intelligence-ia",
    "automacao-de-navegador-ia"
   ],
-  "pos": "carreira-ia",
-  "pos_cadeia": [
-   "carreira-ia",
-   "colecao-completa"
-  ],
   "bump": ""
  },
  "carreira-ia--engenharia-de-ia": {
@@ -5907,11 +5410,6 @@
   ],
   "extras": [
    "engenharia-de-ia"
-  ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa",
-   "documentos-corporativos"
   ],
   "bump": ""
  },
@@ -5931,11 +5429,6 @@
   "extras": [
    "engenharia-software-ia"
   ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "carreira-ia--llm-proprio": {
@@ -5953,11 +5446,6 @@
   ],
   "extras": [
    "llm-proprio"
-  ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa",
-   "documentos-corporativos"
   ],
   "bump": ""
  },
@@ -5979,11 +5467,6 @@
    "engenharia-de-ia",
    "engenharia-software-ia"
   ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "carreira-ia--engenharia-de-ia-llm-proprio": {
@@ -6004,11 +5487,6 @@
    "engenharia-de-ia",
    "llm-proprio"
   ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "carreira-ia--engenharia-software-ia-llm-proprio": {
@@ -6028,11 +5506,6 @@
   "extras": [
    "engenharia-software-ia",
    "llm-proprio"
-  ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa",
-   "documentos-corporativos"
   ],
   "bump": ""
  },
@@ -6056,11 +5529,6 @@
    "engenharia-software-ia",
    "llm-proprio"
   ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "carreira-ia--tudo": {
@@ -6083,11 +5551,6 @@
    "engenharia-software-ia",
    "llm-proprio"
   ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "carreira-dados--engenharia-de-dados": {
@@ -6105,11 +5568,6 @@
   ],
   "extras": [
    "engenharia-de-dados"
-  ],
-  "pos": "kit-dados",
-  "pos_cadeia": [
-   "kit-dados",
-   "documentos-corporativos"
   ],
   "bump": ""
  },
@@ -6129,11 +5587,6 @@
   "extras": [
    "business-intelligence-ia"
   ],
-  "pos": "kit-dados",
-  "pos_cadeia": [
-   "kit-dados",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "carreira-dados--bancos-de-dados-rag": {
@@ -6151,11 +5604,6 @@
   ],
   "extras": [
    "bancos-de-dados-rag"
-  ],
-  "pos": "kit-dados",
-  "pos_cadeia": [
-   "kit-dados",
-   "documentos-corporativos"
   ],
   "bump": ""
  },
@@ -6177,11 +5625,6 @@
    "engenharia-de-dados",
    "business-intelligence-ia"
   ],
-  "pos": "kit-dados",
-  "pos_cadeia": [
-   "kit-dados",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "carreira-dados--engenharia-de-dados-bancos-de-dados-rag": {
@@ -6202,11 +5645,6 @@
    "engenharia-de-dados",
    "bancos-de-dados-rag"
   ],
-  "pos": "kit-dados",
-  "pos_cadeia": [
-   "kit-dados",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "carreira-dados--business-intelligence-ia-bancos-de-dados-rag": {
@@ -6226,11 +5664,6 @@
   "extras": [
    "business-intelligence-ia",
    "bancos-de-dados-rag"
-  ],
-  "pos": "kit-dados",
-  "pos_cadeia": [
-   "kit-dados",
-   "documentos-corporativos"
   ],
   "bump": ""
  },
@@ -6254,11 +5687,6 @@
    "business-intelligence-ia",
    "bancos-de-dados-rag"
   ],
-  "pos": "kit-dados",
-  "pos_cadeia": [
-   "kit-dados",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "carreira-dados--tudo": {
@@ -6281,11 +5709,6 @@
    "business-intelligence-ia",
    "bancos-de-dados-rag"
   ],
-  "pos": "kit-dados",
-  "pos_cadeia": [
-   "kit-dados",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "visao-cameras--atendimento-omnicanal-ia": {
@@ -6303,11 +5726,6 @@
   ],
   "extras": [
    "atendimento-omnicanal-ia"
-  ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa",
-   "documentos-corporativos"
   ],
   "bump": ""
  },
@@ -6327,11 +5745,6 @@
   "extras": [
    "llm-proprio"
   ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "visao-cameras--engenharia-de-ia": {
@@ -6349,11 +5762,6 @@
   ],
   "extras": [
    "engenharia-de-ia"
-  ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa",
-   "documentos-corporativos"
   ],
   "bump": ""
  },
@@ -6375,11 +5783,6 @@
    "atendimento-omnicanal-ia",
    "llm-proprio"
   ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "visao-cameras--atendimento-omnicanal-ia-engenharia-de-ia": {
@@ -6400,11 +5803,6 @@
    "atendimento-omnicanal-ia",
    "engenharia-de-ia"
   ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "visao-cameras--llm-proprio-engenharia-de-ia": {
@@ -6424,11 +5822,6 @@
   "extras": [
    "llm-proprio",
    "engenharia-de-ia"
-  ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa",
-   "documentos-corporativos"
   ],
   "bump": ""
  },
@@ -6452,11 +5845,6 @@
    "llm-proprio",
    "engenharia-de-ia"
   ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "visao-cameras--tudo": {
@@ -6479,11 +5867,6 @@
    "llm-proprio",
    "engenharia-de-ia"
   ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa",
-   "documentos-corporativos"
-  ],
   "bump": ""
  },
  "kit-dono-de-negocio--documentos-corporativos": {
@@ -6501,10 +5884,6 @@
   ],
   "extras": [
    "documentos-corporativos"
-  ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa"
   ],
   "bump": ""
  },
@@ -6524,10 +5903,6 @@
   "extras": [
    "automacao-de-navegador-ia"
   ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa"
-  ],
   "bump": ""
  },
  "kit-dono-de-negocio--business-intelligence-ia": {
@@ -6545,10 +5920,6 @@
   ],
   "extras": [
    "business-intelligence-ia"
-  ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa"
   ],
   "bump": ""
  },
@@ -6570,10 +5941,6 @@
    "documentos-corporativos",
    "automacao-de-navegador-ia"
   ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa"
-  ],
   "bump": ""
  },
  "kit-dono-de-negocio--documentos-corporativos-business-intelligence-ia": {
@@ -6594,10 +5961,6 @@
    "documentos-corporativos",
    "business-intelligence-ia"
   ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa"
-  ],
   "bump": ""
  },
  "kit-dono-de-negocio--automacao-de-navegador-ia-business-intelligence-ia": {
@@ -6617,10 +5980,6 @@
   "extras": [
    "automacao-de-navegador-ia",
    "business-intelligence-ia"
-  ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa"
   ],
   "bump": ""
  },
@@ -6644,10 +6003,6 @@
    "automacao-de-navegador-ia",
    "business-intelligence-ia"
   ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa"
-  ],
   "bump": ""
  },
  "kit-dono-de-negocio--tudo": {
@@ -6670,10 +6025,6 @@
    "automacao-de-navegador-ia",
    "business-intelligence-ia"
   ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa"
-  ],
   "bump": ""
  },
  "kit-dev-profissional--bancos-de-dados-rag": {
@@ -6691,10 +6042,6 @@
   ],
   "extras": [
    "bancos-de-dados-rag"
-  ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa"
   ],
   "bump": ""
  },
@@ -6714,10 +6061,6 @@
   "extras": [
    "publicacao-apps-lojas"
   ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa"
-  ],
   "bump": ""
  },
  "kit-dev-profissional--carreira-ia": {
@@ -6735,10 +6078,6 @@
   ],
   "extras": [
    "carreira-ia"
-  ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa"
   ],
   "bump": ""
  },
@@ -6760,10 +6099,6 @@
    "bancos-de-dados-rag",
    "publicacao-apps-lojas"
   ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa"
-  ],
   "bump": ""
  },
  "kit-dev-profissional--bancos-de-dados-rag-carreira-ia": {
@@ -6784,10 +6119,6 @@
    "bancos-de-dados-rag",
    "carreira-ia"
   ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa"
-  ],
   "bump": ""
  },
  "kit-dev-profissional--publicacao-apps-lojas-carreira-ia": {
@@ -6807,10 +6138,6 @@
   "extras": [
    "publicacao-apps-lojas",
    "carreira-ia"
-  ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa"
   ],
   "bump": ""
  },
@@ -6834,10 +6161,6 @@
    "publicacao-apps-lojas",
    "carreira-ia"
   ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa"
-  ],
   "bump": ""
  },
  "kit-dev-profissional--tudo": {
@@ -6860,10 +6183,6 @@
    "publicacao-apps-lojas",
    "carreira-ia"
   ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa"
-  ],
   "bump": ""
  },
  "kit-dados--engenharia-de-ia": {
@@ -6881,10 +6200,6 @@
   ],
   "extras": [
    "engenharia-de-ia"
-  ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa"
   ],
   "bump": ""
  },
@@ -6904,10 +6219,6 @@
   "extras": [
    "automacao-de-navegador-ia"
   ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa"
-  ],
   "bump": ""
  },
  "kit-dados--documentos-corporativos": {
@@ -6925,10 +6236,6 @@
   ],
   "extras": [
    "documentos-corporativos"
-  ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa"
   ],
   "bump": ""
  },
@@ -6950,10 +6257,6 @@
    "engenharia-de-ia",
    "automacao-de-navegador-ia"
   ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa"
-  ],
   "bump": ""
  },
  "kit-dados--engenharia-de-ia-documentos-corporativos": {
@@ -6974,10 +6277,6 @@
    "engenharia-de-ia",
    "documentos-corporativos"
   ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa"
-  ],
   "bump": ""
  },
  "kit-dados--automacao-de-navegador-ia-documentos-corporativos": {
@@ -6997,10 +6296,6 @@
   "extras": [
    "automacao-de-navegador-ia",
    "documentos-corporativos"
-  ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa"
   ],
   "bump": ""
  },
@@ -7024,10 +6319,6 @@
    "automacao-de-navegador-ia",
    "documentos-corporativos"
   ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa"
-  ],
   "bump": ""
  },
  "kit-dados--tudo": {
@@ -7050,10 +6341,6 @@
    "automacao-de-navegador-ia",
    "documentos-corporativos"
   ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa"
-  ],
   "bump": ""
  },
  "kit-criador--gateway-de-ia": {
@@ -7071,10 +6358,6 @@
   ],
   "extras": [
    "gateway-de-ia"
-  ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa"
   ],
   "bump": ""
  },
@@ -7094,10 +6377,6 @@
   "extras": [
    "llm-proprio"
   ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa"
-  ],
   "bump": ""
  },
  "kit-criador--automacao-de-navegador-ia": {
@@ -7115,10 +6394,6 @@
   ],
   "extras": [
    "automacao-de-navegador-ia"
-  ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa"
   ],
   "bump": ""
  },
@@ -7140,10 +6415,6 @@
    "gateway-de-ia",
    "llm-proprio"
   ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa"
-  ],
   "bump": ""
  },
  "kit-criador--gateway-de-ia-automacao-de-navegador-ia": {
@@ -7164,10 +6435,6 @@
    "gateway-de-ia",
    "automacao-de-navegador-ia"
   ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa"
-  ],
   "bump": ""
  },
  "kit-criador--llm-proprio-automacao-de-navegador-ia": {
@@ -7187,10 +6454,6 @@
   "extras": [
    "llm-proprio",
    "automacao-de-navegador-ia"
-  ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa"
   ],
   "bump": ""
  },
@@ -7214,10 +6477,6 @@
    "llm-proprio",
    "automacao-de-navegador-ia"
   ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa"
-  ],
   "bump": ""
  },
  "kit-criador--tudo": {
@@ -7240,10 +6499,6 @@
    "llm-proprio",
    "automacao-de-navegador-ia"
   ],
-  "pos": "colecao-completa",
-  "pos_cadeia": [
-   "colecao-completa"
-  ],
   "bump": ""
  },
  "colecao-completa--agentes9": {
@@ -7262,8 +6517,6 @@
   "extras": [
    "agentes9"
   ],
-  "pos": "",
-  "pos_cadeia": [],
   "bump": ""
  },
  "colecao-completa--claude": {
@@ -7282,12 +6535,10 @@
   "extras": [
    "claude"
   ],
-  "pos": "",
-  "pos_cadeia": [],
   "bump": ""
  },
  "colecao-completa--acompanhamento": {
-  "nome": "Coleção Completa Rangel Tech Pro + Acompanhamento comigo no WhatsApp por 60 dias",
+  "nome": "Coleção Completa Rangel Tech Pro + Acompanhamento comigo no WhatsApp por 3 meses",
   "oferta": "ktgd3ry",
   "valor": 1694.0,
   "metodos": [
@@ -7299,8 +6550,6 @@
    "colecao-completa"
   ],
   "extras": [],
-  "pos": "",
-  "pos_cadeia": [],
   "bump": ""
  },
  "colecao-completa--agentes9-claude": {
@@ -7321,12 +6570,10 @@
    "agentes9",
    "claude"
   ],
-  "pos": "",
-  "pos_cadeia": [],
   "bump": ""
  },
  "colecao-completa--agentes9-acompanhamento": {
-  "nome": "Coleção Completa Rangel Tech Pro + Pack 9 agentes de IA prontos + Acompanhamento comigo no WhatsApp por 60 dias",
+  "nome": "Coleção Completa Rangel Tech Pro + Pack 9 agentes de IA prontos + Acompanhamento comigo no WhatsApp por 3 meses",
   "oferta": "t8v7stc",
   "valor": 1891.0,
   "metodos": [
@@ -7341,12 +6588,10 @@
   "extras": [
    "agentes9"
   ],
-  "pos": "",
-  "pos_cadeia": [],
   "bump": ""
  },
  "colecao-completa--claude-acompanhamento": {
-  "nome": "Coleção Completa Rangel Tech Pro + Guia Claude Code: do zero ao sistema no ar + Acompanhamento comigo no WhatsApp por 60 dias",
+  "nome": "Coleção Completa Rangel Tech Pro + Guia Claude Code: do zero ao sistema no ar + Acompanhamento comigo no WhatsApp por 3 meses",
   "oferta": "rmgwt7s",
   "valor": 1791.0,
   "metodos": [
@@ -7361,12 +6606,10 @@
   "extras": [
    "claude"
   ],
-  "pos": "",
-  "pos_cadeia": [],
   "bump": ""
  },
  "colecao-completa--agentes9-claude-acompanhamento": {
-  "nome": "Coleção Completa Rangel Tech Pro + Pack 9 agentes de IA prontos + Guia Claude Code: do zero ao sistema no ar + Acompanhamento comigo no WhatsApp por 60 dias",
+  "nome": "Coleção Completa Rangel Tech Pro + Pack 9 agentes de IA prontos + Guia Claude Code: do zero ao sistema no ar + Acompanhamento comigo no WhatsApp por 3 meses",
   "oferta": "gaxw2a6",
   "valor": 1988.0,
   "metodos": [
@@ -7383,12 +6626,10 @@
    "agentes9",
    "claude"
   ],
-  "pos": "",
-  "pos_cadeia": [],
   "bump": ""
  },
  "colecao-completa--tudo": {
-  "nome": "Coleção Completa Rangel Tech Pro + Pack 9 agentes de IA prontos + Guia Claude Code: do zero ao sistema no ar + Acompanhamento comigo no WhatsApp por 60 dias (leve os 3)",
+  "nome": "Coleção Completa Rangel Tech Pro + Pack 9 agentes de IA prontos + Guia Claude Code: do zero ao sistema no ar + Acompanhamento comigo no WhatsApp por 3 meses (leve os 3)",
   "oferta": "j8eo48r",
   "valor": 1837.0,
   "metodos": [
@@ -7405,8 +6646,311 @@
    "agentes9",
    "claude"
   ],
-  "pos": "",
-  "pos_cadeia": [],
+  "bump": ""
+ },
+ "mentoria-whatsapp-pos": {
+  "nome": "Mentoria no WhatsApp com o Lucas Rangel",
+  "oferta": "337cs3v",
+  "valor": 787.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [],
+  "extras": [],
+  "bump": ""
+ },
+ "prospeccao-ia-pos": {
+  "nome": "Agente de prospecção com IA",
+  "oferta": "3etdsnn",
+  "valor": 1587.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [],
+  "extras": [],
+  "bump": ""
+ },
+ "kit-dono-de-negocio-pos": {
+  "nome": "Kit Dono de Negócio",
+  "oferta": "36qtush",
+  "valor": 547.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "kit-dono-de-negocio"
+  ],
+  "extras": [],
+  "bump": ""
+ },
+ "kit-dev-profissional-pos": {
+  "nome": "Kit Dev Profissional",
+  "oferta": "tzffhxf",
+  "valor": 467.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "kit-dev-profissional"
+  ],
+  "extras": [],
+  "bump": ""
+ },
+ "kit-dados-pos": {
+  "nome": "Kit Dados",
+  "oferta": "73wf3de",
+  "valor": 307.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "kit-dados"
+  ],
+  "extras": [],
+  "bump": ""
+ },
+ "kit-criador-pos": {
+  "nome": "Kit Criador",
+  "oferta": "tzdpnz4",
+  "valor": 147.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "kit-criador"
+  ],
+  "extras": [],
+  "bump": ""
+ },
+ "colecao-completa-pos": {
+  "nome": "Coleção Completa Rangel Tech Pro",
+  "oferta": "3637vqa",
+  "valor": 1187.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "colecao-completa"
+  ],
+  "extras": [],
+  "bump": ""
+ },
+ "ia-no-seu-negocio-pos": {
+  "nome": "IA no seu Negócio",
+  "oferta": "fmxtszk",
+  "valor": 307.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "ia-no-seu-negocio"
+  ],
+  "extras": [],
+  "bump": ""
+ },
+ "atendimento-omnicanal-ia-pos": {
+  "nome": "Atendimento Omnicanal com IA",
+  "oferta": "o5twptn",
+  "valor": 227.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "atendimento-omnicanal-ia"
+  ],
+  "extras": [],
+  "bump": ""
+ },
+ "edicao-de-video-ia-pos": {
+  "nome": "Edição de Vídeo e Motion com IA",
+  "oferta": "gw9ip9u",
+  "valor": 107.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "edicao-de-video-ia"
+  ],
+  "extras": [],
+  "bump": ""
+ },
+ "ia-sem-restricoes-pos": {
+  "nome": "IA Sem Restrições",
+  "oferta": "77axodz",
+  "valor": 77.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "ia-sem-restricoes"
+  ],
+  "extras": [],
+  "bump": ""
+ },
+ "engenharia-software-ia-pos": {
+  "nome": "Engenharia de Software com IA",
+  "oferta": "sh34nqe",
+  "valor": 147.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "engenharia-software-ia"
+  ],
+  "extras": [],
+  "bump": ""
+ },
+ "publicacao-apps-lojas-pos": {
+  "nome": "Publicação de Apps nas Lojas",
+  "oferta": "5sheppm",
+  "valor": 147.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "publicacao-apps-lojas"
+  ],
+  "extras": [],
+  "bump": ""
+ },
+ "pack-agentes-pos": {
+  "nome": "Pack 9 agentes de IA prontos",
+  "oferta": "87tg7oa",
+  "valor": 147.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "agentes9"
+  ],
+  "extras": [],
+  "bump": ""
+ },
+ "claude-code-pos": {
+  "nome": "Claude Code: do zero ao sistema no ar",
+  "oferta": "8hko824",
+  "valor": 77.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "claude"
+  ],
+  "extras": [],
+  "bump": ""
+ },
+ "documentos-corporativos-pos": {
+  "nome": "Documentos Corporativos com IA",
+  "oferta": "38y9m95",
+  "valor": 37.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 3,
+  "itens": [
+   "documentos-corporativos"
+  ],
+  "extras": [],
+  "bump": ""
+ },
+ "prompts-pos": {
+  "nome": "100 prompts que fazem o trabalho da sua equipe",
+  "oferta": "h4dmumn",
+  "valor": 17.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 3,
+  "itens": [
+   "prompts"
+  ],
+  "extras": [],
+  "bump": ""
+ },
+ "kit-agentes-pos": {
+  "nome": "Kit 3 agentes de IA prontos",
+  "oferta": "3ffzx2e",
+  "valor": 37.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 3,
+  "itens": [
+   "agentes3"
+  ],
+  "extras": [],
+  "bump": ""
+ },
+ "caixai-sem-ia-pos": {
+  "nome": "Caixaí sem IA",
+  "oferta": "td5ev6c",
+  "valor": 2237.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [],
+  "extras": [],
+  "bump": ""
+ },
+ "atende-pos": {
+  "nome": "Atende AI",
+  "oferta": "oksc468",
+  "valor": 867.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [],
+  "extras": [],
+  "bump": ""
+ },
+ "cortai-pos": {
+  "nome": "Cortaí",
+  "oferta": "39fseft",
+  "valor": 1027.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [],
+  "extras": [],
   "bump": ""
  }
 }

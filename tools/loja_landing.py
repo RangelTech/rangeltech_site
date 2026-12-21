@@ -288,7 +288,7 @@ def prospeccao() -> str:
 
 def mentoria(c: dict) -> str:
     slug = "mentoria-whatsapp"
-    oque = o_que_e("É acompanhamento, não é curso: você entra num grupo no WhatsApp comigo e com a minha equipe, traz o seu caso e constrói com a gente revisando.", c["recebe"],
+    oque = o_que_e("É acompanhamento, não é curso: você entra num grupo no WhatsApp comigo e com a minha equipe por 3 meses, traz o seu caso e constrói com a gente revisando.", c["recebe"],
                    ["Não é aula gravada e tchau", "Não é promessa de ficar rico", "Não precisa saber programar"],
                    [("Você entra", "O acesso às aulas chega no e-mail e a equipe te chama no WhatsApp."), ("A gente escolhe o projeto", "O que mais resolve para você agora."), ("Você constrói, eu reviso", "Travou, manda o print. Resposta em até 1 dia útil.")])
     return landing(slug, "Mentoria no WhatsApp com o Lucas", "Mentoria", "/lucas/img/lucas.webp", c["valor"], oque, de=1997, cta="Quero a mentoria", cta2=("Tirar uma dúvida antes", zap("Olá, Lucas! Tenho uma dúvida sobre a mentoria no WhatsApp.")),

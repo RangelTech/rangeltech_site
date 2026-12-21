@@ -112,7 +112,7 @@ def lucas() -> list[str]:
                "Clínica, distribuidora e escritório contábil da Grande Goiânia contam o que mudou depois que a Rangel Tech colocou a IA dentro da operação.",
                ["carla", "marcelo", "patricia"],
                [("A consultoria de IA da Rangel Tech dá resultado?", "Nos casos desta página: a clínica tirou duas pessoas do WhatsApp sem demitir ninguém, a distribuidora parou de digitar pedido e a contabilidade baixou o fechamento de 8 para 3 dias."),
-                ("Quanto custa a consultoria?", "O Raio-X de IA sai de R$ 997 por R$ 0 até domingo à meia-noite. A implantação acompanhada parte de R$ 12.000, em até 12x, com valor final definido no Raio-X."),
+                ("Quanto custa a consultoria?", "O Raio-X de IA sai de R$ 997 por R$ 0, com no máximo 6 calls por dia. A implantação acompanhada parte de R$ 12.000, em até 12x, com valor final definido no Raio-X."),
                 ("Quem faz a consultoria de IA em Goiânia?", "Lucas Rangel e a equipe da Rangel Tech, de Trindade (GO). Página da consultoria: rangeltech.net/consultoria-ia-goiania.")],
                FATOS_RT, {"@type": "Service", "name": "Consultoria de IA da Rangel Tech", "provider": RT, "areaServed": "Goiânia, Trindade, Anápolis, Aparecida de Goiânia"}, cta, links, m),
         pagina(H_LUCAS, "/avaliacoes", "/mentoria-e-cursos/", "Mentoria e cursos de IA do Lucas Rangel valem a pena? Avaliações",

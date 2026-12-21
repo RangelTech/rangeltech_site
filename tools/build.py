@@ -180,7 +180,7 @@ def pagina(rota: str, titulo: str, descricao: str, corpo: str, arquivo: str | No
 <meta property="og:description" content="{descricao}">
 <meta property="og:url" content="{canon}">
 <meta property="og:image" content="https://rangeltech.net/img/simbolo.png">
-<link rel="stylesheet" href="/assets/estilo.css?v=9">{cabeca}
+<link rel="stylesheet" href="/assets/estilo.css?v=10">{cabeca}
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://rangeltech.net/#empresa","name":"Rangel Tech","legalName":"RANGEL TECHNOLOGIA E INFORMACAO LTDA","taxID":"65.505.647/0001-10","url":"https://rangeltech.net","logo":"https://rangeltech.net/img/simbolo.png","image":"https://rangeltech.net/img/simbolo.png","description":"Software house, consultoria e suporte em tecnologia: plataformas de gestão e atendimento com IA, desenvolvimento sob medida, dados e sustentação.","email":"{EMAIL}","telephone":"+55 62 99967-1998","address":{{"@type":"PostalAddress","streetAddress":"Rua Jezuíno Francisco dos Santos, Qd. 05, Lt. 35, Setor Morada do Lago","addressLocality":"Trindade","addressRegion":"GO","postalCode":"75393-348","addressCountry":"BR"}},"areaServed":{{"@type":"Country","name":"Brasil"}},"openingHoursSpecification":[{{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"18:00"}}],"priceRange":"$$","founder":{{"@type":"Person","name":"Lucas Rangel","url":"https://lucas.rangeltech.net"}}}}</script>
 </head>
 <body>
@@ -1012,31 +1012,63 @@ def _checkouts() -> dict:
             "depois": "Assim que o pagamento for aprovado, você recebe a confirmação por e-mail e a nossa equipe chama no WhatsApp em até 1 dia útil para marcar o diagnóstico." if servico
             else "Assim que o pagamento for aprovado, você recebe a confirmação por e-mail e a nossa equipe chama no WhatsApp em até 1 dia útil para pegar os acessos do servidor e do domínio.",
         }
-    base = {"nome": "Gesthor Essencial", "img": "/img/produtos/caixai/pdv.webp", "recebe": ESSENCIAL, "voltar": "/loja/gesthor-essencial/",
-            "depois": "Assim que o pagamento for aprovado, você recebe por e-mail o acesso para criar a sua senha e já pode passar a primeira venda."}
-    cks["gesthor-essencial"] = {**base, "oferta": "copquj9", "tipo": "Assinatura mensal", "preco": "R$ 129,90", "ciclo": "por mês",
-                               "valor": 129.90, "metodos": ["pix", "credit_card"], "max_parcelas": 1,
-                               "nota": "Cobrado todo mês no cartão. Cancele quando quiser."}
-    cks["gesthor-essencial-teste"] = {**base, "oferta": "6fk89bo", "tipo": "Teste grátis de 3 dias", "preco": "R$ 0", "ciclo": "nos 3 primeiros dias",
-                                     "valor": 129.90, "metodos": ["credit_card"], "max_parcelas": 1,
-                                     "nota": "Depois, R$ 129,90 por mês no cartão. Cancele antes do 4º dia e não paga nada."}
+    cks.update(_assinaturas())
     cks.update(_checkouts_lucas())
     cks.update(loja.checkouts_pro())  # linha Rangel Tech Pro + combos do bump (spec 112 §6)
     # bump do código do Gesthor (spec 111 §18.6): Pack 9 agentes na mesma cobrança
     for slug, combo, oferta, valor in (("caixai", "caixai-agentes", "33g8we2", 6187.0), ("caixai-sem-ia", "caixai-sem-ia-agentes", "384qrad", 2687.0)):
         cks[slug]["itens"] = []
         cks[slug]["bump"] = {"slug": combo, **BUMP_AGENTES9}
-        cks[slug]["pos"] = "acompanhamento"
         cks[combo] = {**cks[slug], "oferta": oferta, "valor": valor, "itens": ["agentes9"], "extras": ["agentes9"], "oculto": True}
-    cks["gesthor-essencial-teste"]["pos"] = "kit-agentes"
-    cks["gesthor-essencial"]["pos"] = "kit-agentes"
     _combos(cks)
     for slug, c in cks.items():
-        main = LEGADO_COMBO.get(slug) or slug.split("--")[0]
-        c["pos"] = list(POS_CADEIA.get(main, []))
-        if main in UPGRADE and slug == main:
-            c["upgrade"] = UPGRADE[main]
+        if slug in UPGRADE:
+            c["upgrade"] = UPGRADE[slug]
+    # spec 114: preço que só existe na tela depois da compra (oferta própria na Cakto, criada por tools/cria_combos.py)
+    ofertas = json.loads(COMBOS_ARQ.read_text(encoding="utf-8"))
+    for s in POS_CATALOGO:
+        if s + "-pos" in ofertas:
+            c = {k: v for k, v in cks[s].items() if k not in ("bumps", "combos", "leve3", "upgrade", "bump")}
+            cks[s + "-pos"] = {**c, "oferta": ofertas[s + "-pos"], "valor": preco_pos(cks[s]["valor"]), "preco": brl_txt(preco_pos(cks[s]["valor"])), "oculto": s != "mentoria-whatsapp"}
     return cks
+
+
+def brl_txt(v: float) -> str:
+    i, d = divmod(round(v * 100), 100)
+    return "R$ " + f"{i:,}".replace(",", ".") + (f",{d:02d}" if d else "")
+
+
+LUCAS_IMG = "/lucas/img/lucas.webp"
+GESTHOR_PLANOS = {  # packages/core/src/planos.ts do Gesthor: todo plano tem tudo, muda só o porte
+    "essencial": ("Essencial", 129.90, "6fk89bo", "1 loja, 1 caixa e 3 usuários"), "pro": ("Pro", 349.90, "6cthk3k", "1 loja, 3 caixas e 10 usuários"),
+    "avancado": ("Avançado", 849.90, "33qwjia", "Até 2 lojas, 5 caixas e 30 usuários"), "empresa": ("Empresa", 1299.90, "nzyxyxj", "Até 2 lojas, 10 caixas e usuários sem limite"),
+}
+
+
+def _assinaturas() -> dict:
+    """Mensalidades: pagas na página hospedada da Cakto, que controla teste grátis, renovação e cancelamento. O pagamento avulso
+    da API não cria assinatura (docs da Cakto), então o checkout próprio não serve aqui."""
+    out = {}
+    for pid, (nome, valor, oferta, porte) in GESTHOR_PLANOS.items():
+        out[f"gesthor-{pid}-teste"] = {
+            "nome": f"Gesthor {nome}", "img": "/img/produtos/caixai/pdv.webp", "voltar": "/loja/gesthor-essencial/", "recebe": ESSENCIAL[:4] + [porte] + ESSENCIAL[5:],
+            "oferta": oferta, "tipo": "Teste grátis de 3 dias", "preco": "R$ 0", "ciclo": "nos 3 primeiros dias", "valor": valor, "metodos": [], "max_parcelas": 1, "hospedado": True,
+            "nota": f"Depois, {brl_txt(valor)} por mês. Cancele antes do 4º dia e não paga nada.", "cta": "Começar meus 3 dias grátis",
+            "aviso": f"Na próxima tela aparece {brl_txt(valor)}: é o valor da mensalidade. A primeira cobrança só acontece no 4º dia.",
+            "passos": ["Você põe os seus dados na página segura da Cakto", "O link para criar a sua senha chega no e-mail", "Você cadastra os produtos e passa a primeira venda"],
+            "depois": "Assim que a Cakto confirmar, você recebe por e-mail o link para criar a sua senha.", "tema_claro": True}
+    out["gesthor-essencial"] = {**out["gesthor-essencial-teste"], "oferta": "copquj9", "tipo": "Assinatura mensal", "preco": "R$ 129,90", "ciclo": "por mês", "cta": "Assinar agora",
+                                "nota": "Cobrado todo mês. Cancele quando quiser.", "aviso": "A assinatura começa hoje, sem os dias de teste."}
+    arq = json.loads(COMBOS_ARQ.read_text(encoding="utf-8"))
+    if "acompanhamento-mensal" in arq:
+        out["acompanhamento-mensal"] = {
+            "nome": "Acompanhamento individual, mês a mês", "img": LUCAS_IMG, "voltar": "/loja/", "tema": "lucas", "hospedado": True, "oferta": arq["acompanhamento-mensal"],
+            "tipo": "Assinatura mensal", "preco": "R$ 97", "ciclo": "por mês", "valor": 97.0, "metodos": [], "max_parcelas": 1, "nota": "Sem fidelidade: cancele quando quiser. Garantia de 7 dias.",
+            "recebe": ["Grupo só seu no WhatsApp: você, o Lucas e a equipe", "Dúvida sem limite sobre o que você está montando", "Resposta em até 1 dia útil", "Revisão do que você construiu no mês"],
+            "cta": "Quero o acompanhamento", "aviso": "O pagamento e a renovação ficam na página segura da Cakto.",
+            "passos": ["Você assina na página segura da Cakto", "A equipe chama no seu WhatsApp em até 1 dia útil", "O seu grupo é criado e a gente começa"],
+            "depois": "Assim que a Cakto confirmar, a equipe cria o seu grupo e chama você no WhatsApp em até 1 dia útil."}
+    return out
 
 
 # Bumps múltiplos (spec 111 §19.5). A Cakto cobra 1 oferta por pagamento: cada combinação marcada é uma oferta do produto principal
@@ -1050,15 +1082,19 @@ BUMPS = {
                "texto": "O passo a passo que eu uso para construir sistema com IA, do primeiro comando ao sistema publicado."},
     "agentes9": {"gancho": "Quer a IA fazendo o trabalho de 9 funções? Leve o Pack 9 agentes", "nome": "Pack 9 agentes de IA prontos", "valor": 197.0, "preco": "R$ 197", "de": "R$ 397", "item": "agentes9",
                  "texto": "Atendimento, vendas, conteúdo, financeiro, contratos, recrutador e mais 3, prontos para colar no Claude ou no ChatGPT."},
-    "acompanhamento": {"gancho": "Tem medo de travar sozinho? Eu te acompanho por 60 dias", "nome": "Acompanhamento comigo no WhatsApp por 60 dias", "valor": 197.0, "preco": "R$ 197", "de": "", "item": "",
+    "acompanhamento": {"gancho": "Tem medo de travar sozinho? Eu te acompanho por 3 meses", "nome": "Acompanhamento comigo no WhatsApp por 3 meses", "valor": 197.0, "preco": "R$ 197", "de": "", "item": "",
                        "texto": "Grupo privado comigo e com a minha equipe para tirar dúvida e destravar o que você levou."},
 }
-BUMPS_DE = {"prompts": ["agentes3", "claude", "acompanhamento"], "kit-agentes": ["prompts", "claude", "acompanhamento"],
+BUMPS_DE = {"prompts": ["agentes3", "claude", "acompanhamento"], "agentes": ["acompanhamento", "claude", "prompts"], "kit-agentes": ["prompts", "claude", "acompanhamento"],
             "pack-agentes": ["prompts", "claude", "acompanhamento"], "claude-code": ["prompts", "agentes9", "acompanhamento"],
             "mentoria-whatsapp": ["agentes9", "claude", "prompts"], "acompanhamento": ["prompts", "agentes3", "claude"],
             "software-house": ["agentes9", "claude", "prompts"], "caixai": ["agentes9", "acompanhamento", "claude"],
-            "caixai-sem-ia": ["agentes9", "acompanhamento", "claude"]}
+            "caixai-sem-ia": ["agentes9", "acompanhamento", "claude"],
+            # spec 114: os que não tinham caixinha nenhuma
+            "prospeccao-ia": ["agentes9", "atendimento-omnicanal-ia", "acompanhamento"], "atende": ["atendimento-omnicanal-ia", "agentes9", "acompanhamento"],
+            "cortai": ["edicao-de-video-ia", "producao-de-midia-ia", "agentes9"], "shape": ["agentes9", "claude", "acompanhamento"]}
 COMBOS_ARQ = Path(__file__).resolve().parent / "dados" / "combos.json"
+CHECKOUTS_REC = json.loads(COMBOS_ARQ.read_text(encoding="utf-8"))
 # spec 112 §6.10: 3 bumps por produto da linha Pro (e kits/Coleção), escritos pela dor; mesmo mecanismo de combos
 import loja_bumps  # noqa: E402
 _bp, _bpd = loja_bumps.bumps(loja.L.PRO)
@@ -1074,29 +1110,48 @@ def leve3(main: str) -> float:
     return round(total - principal, 2)
 
 
-# §22: funil depois da compra. 1º = upsell (1 clique); "Não, obrigado" mostra o 2º (downsell, mais barato); depois o convite high ticket.
-# Só produtos e preços que já existem. Passo que a pessoa já levou (bump) é pulado no navegador.
-POS_CADEIA = {
-    "prompts": ["claude-code", "kit-agentes"], "kit-agentes": ["pack-agentes", "prompts"], "pack-agentes": ["acompanhamento", "claude-code"],
-    "claude-code": ["pack-agentes", "kit-agentes"], "acompanhamento": ["mentoria-whatsapp", "pack-agentes"],
-    "mentoria-whatsapp": ["software-house", "pack-agentes"], "software-house": ["acompanhamento"],
-    "caixai": ["acompanhamento", "pack-agentes"], "caixai-sem-ia": ["acompanhamento", "pack-agentes"],
-    "gesthor-essencial": ["kit-agentes", "prompts"], "gesthor-essencial-teste": ["kit-agentes", "prompts"],
-}
-# spec 112 §6: pacote → kit da persona → S12; kit → Coleção; no funil: Claude Code → S1 e Pack 9 agentes → S17
-POS_CADEIA.update(loja.pos_cadeia())
-POS_CADEIA["claude-code"] = ["engenharia-software-ia", "pack-agentes"]
-POS_CADEIA["pack-agentes"] = ["ia-no-seu-negocio", "acompanhamento"]
+# spec 114: depois da compra vem 1 upsell, 1 downsell e a recorrência. QUEM vê O QUÊ é regra de public/diagnostico/regras.js (a mesma do
+# Raio-X e do simulador); aqui ficam o preço exclusivo dessa tela e os textos. checkout.js lê /assets/pos.json.
+POS_CATALOGO = ["mentoria-whatsapp", "prospeccao-ia", "kit-dono-de-negocio", "kit-dev-profissional", "kit-dados", "kit-criador", "colecao-completa",
+                "ia-no-seu-negocio", "atendimento-omnicanal-ia", "edicao-de-video-ia", "ia-sem-restricoes", "engenharia-software-ia", "publicacao-apps-lojas",
+                "pack-agentes", "claude-code", "documentos-corporativos", "prompts", "kit-agentes", "caixai-sem-ia", "atende", "cortai"]
+
+
+def preco_pos(v: float) -> float:
+    """Preço só da tela de depois da compra: 20% menor (10% acima de R$ 2.000), terminando em 7."""
+    baixo = {27.0: 17.0, 47.0: 37.0, 67.0: 47.0, 97.0: 77.0}
+    return baixo.get(v) or float(int(v * (0.9 if v >= 2000 else 0.8) / 10) * 10 - 3)
+
+
 POS_TXT = {
     "claude-code": ("Espera: quer construir o seu próprio sistema com IA?", "O guia Claude Code te leva do primeiro comando ao sistema no ar, com o seu domínio. Sem preencher nada de novo."),
     "kit-agentes": ("Então leva só os 3 agentes essenciais", "Atendente de WhatsApp, vendedor de follow-up e criador de conteúdo, prontos para colar no Claude ou no ChatGPT."),
     "pack-agentes": ("Quer a IA fazendo o trabalho de 9 funções?", "Atendimento, vendas, conteúdo, financeiro, contratos, recrutador e mais 3 agentes prontos. Acesso na hora, no seu e-mail."),
     "prompts": ("Então leva os 100 prompts prontos", "Atendimento, vendas, marketing, financeiro e mais 6 áreas. Funciona até na versão grátis do ChatGPT."),
-    "acompanhamento": ("Não trave sozinho: 60 dias comigo no WhatsApp", "Grupo privado com o Lucas e a equipe para destravar tudo o que você levou. Resposta em até 1 dia útil."),
+    "acompanhamento": ("Não trave sozinho: 3 meses comigo no WhatsApp", "Grupo privado com o Lucas e a equipe para destravar tudo o que você levou. Resposta em até 1 dia útil."),
     "mentoria-whatsapp": ("Quer que eu te leve até o primeiro sistema de IA rodando?", "Mentoria comigo: você monta IA com o seu caso real, eu reviso tudo e te destravo. Quem faz comigo termina e coloca no ar."),
     "software-house": ("Quer vender IA como dono, não como freela?", "Software house pronta: sistemas com IA com a sua marca, o Caixaí (ERP com IA) para revender e mentoria para fechar os primeiros clientes."),
 }
 POS_TXT.update(loja.pos_txt())
+POS_TXT.update({
+    "mentoria-whatsapp": ("Quer que eu te leve até a IA rodando?", "3 meses comigo no WhatsApp: você monta com o seu caso real, eu reviso e te destravo. Travou, manda o print."),
+    "prospeccao-ia": ("Agora encha a sua agenda de cliente novo", "O agente busca empresas na sua região, dá nota para cada uma e entrega nome e telefone. Eu implanto na sua empresa, sem mensalidade."),
+    "atendimento-omnicanal-ia": ("E quem responde o seu WhatsApp às 23h?", "O pacote para colocar uma IA atendendo no WhatsApp: responde em segundos e chama você quando vale dinheiro."),
+    "edicao-de-video-ia": ("Uma hora de vídeo vira uma semana de posts", "Cortes, legenda e motion prontos para postar, no estúdio que eu uso."),
+    "ia-sem-restricoes": ("Então leva a IA que não recusa o seu trabalho", "Modelo aberto que responde o que o seu trabalho precisa, rodando no seu controle."),
+    "publicacao-apps-lojas": ("Então leva o caminho até a loja de apps", "Play Store e App Store sem Mac, sem reprovação e sem semanas perdidas."),
+    "caixai-sem-ia": ("Quer um sistema pronto para vender como seu?", "Código do sistema de gestão que já roda em loja de verdade, instalado com a sua marca. Você vende pelo preço que quiser."),
+    "atende": ("Quem compra o sistema também pede o WhatsApp", "Código do Atende AI com a sua marca: atendimento com IA no WhatsApp para você vender junto, com mensalidade."),
+    "cortai": ("Quer o seu próprio sistema de cortes?", "Código do Cortaí com a sua marca: sobe o vídeo longo, saem os cortes com legenda. Para usar ou vender assinatura."),
+})
+REC_TXT = {  # último passo: o que a pessoa usa todo mês
+    **{f"gesthor-{p}": ("Falta só o sistema que segura isso todo dia", f"Gesthor {n}: caixa, estoque, nota e o Sócio de IA avisando onde o dinheiro escapa. 3 dias grátis, depois {brl_txt(v)} por mês.", "3 dias grátis",
+                        f"depois {brl_txt(v)} por mês", "Começar meus 3 dias grátis", f"https://pay.cakto.com.br/{o}") for p, (n, v, o, _) in GESTHOR_PLANOS.items()},
+    "recepcionista": ("Quem atende enquanto você trabalha?", "Recepcionista de IA no WhatsApp da sua empresa: responde, agenda e tira dúvida 24 horas.", "R$ 29,90", "por mês, a partir de", "Ver os planos", "/ofertas/recepcionista/"),
+}
+if "acompanhamento-mensal" in CHECKOUTS_REC:
+    REC_TXT["acompanhamento-mensal"] = ("Quer continuar com alguém do lado?", "Acompanhamento individual comigo: um grupo só seu no WhatsApp, dúvida sem limite e resposta em até 1 dia útil. Sem fidelidade.", "R$ 97",
+                                        "por mês, cancele quando quiser", "Quero o acompanhamento", "https://pay.cakto.com.br/" + CHECKOUTS_REC["acompanhamento-mensal"])
 # §22: quem escolhe o pacote menor vê o maior antes de pagar (troca de página, mesmo checkout)
 UPGRADE = {"kit-agentes": ("pack-agentes", "Por mais R$ 150 você leva os 9 agentes, não só 3: financeiro, contratos, recrutador e mais."),
            "acompanhamento": ("mentoria-whatsapp", "Em vez de só tirar dúvida, a mentoria te leva até o sistema rodando, comigo revisando. Até " + loja.parcela(997.0) + " no cartão."),
@@ -1153,7 +1208,6 @@ def _combos(cks: dict) -> None:
 
 BUMP_AGENTES9 = {"nome": "Pack 9 agentes de IA prontos", "preco": "R$ 197", "de": "R$ 397",
                  "texto": "Atendimento, vendas, conteúdo, financeiro, contratos, recrutador e mais 3: instruções prontas para colar no Claude ou no ChatGPT."}
-LUCAS_IMG = "/lucas/img/lucas.webp"
 LUCAS_DEPOIS = "Assim que o pagamento for aprovado, o acesso chega no seu e-mail e aparece aqui nesta tela."
 
 
@@ -1170,23 +1224,22 @@ def _checkouts_lucas() -> dict:  # noqa: C901
                                  "texto": "Atendimento, vendas, marketing, financeiro e mais 6 áreas, prontos para copiar."}, "depois": LUCAS_DEPOIS},
         "mentoria-whatsapp": {**lt, "nome": "Mentoria no WhatsApp com o Lucas Rangel", "oferta": "qddg2xq", "valor": 997.0, "preco": "R$ 997", "max_parcelas": 12,
                               "tipo": "Mentoria", "img": LUCAS_IMG, "voltar": "/loja/mentoria-whatsapp/", "itens": [],
-                              "nota": f"Pix ou até {loja.parcela(997.0)} no cartão. Garantia de 7 dias.",
-                              "recebe": ["Grupo com o Lucas e a equipe para montar a sua IA", "Plataforma com as aulas gravadas", "Revisão do que você construir",
+                              "nota": f"3 meses comigo. Pix ou até {loja.parcela(997.0)} no cartão. Garantia de 7 dias.",
+                              "recebe": ["3 meses de grupo com o Lucas e a equipe para montar a sua IA", "Plataforma com as aulas gravadas", "Revisão do que você construir",
                                          "Resposta em até 1 dia útil", "Acesso por e-mail logo depois do pagamento"],
                               "bump": {"slug": "mentoria-whatsapp-agentes", **BUMP_AGENTES9},
                               "depois": "Assim que o pagamento for aprovado, você recebe por e-mail o acesso à plataforma e a nossa equipe chama no WhatsApp para entrar no grupo."},
-        "acompanhamento": {**lt, "nome": "Acompanhamento no WhatsApp, 60 dias", "oferta": "m8uqa36", "valor": 197.0, "preco": "R$ 197", "max_parcelas": 12,
+        "acompanhamento": {**lt, "nome": "Acompanhamento no WhatsApp, 3 meses", "oferta": "m8uqa36", "valor": 197.0, "preco": "R$ 197", "max_parcelas": 12,
                            "tipo": "Grupo privado", "img": LUCAS_IMG, "voltar": "/loja/", "itens": [],
-                           "nota": "Grupo só seu com o Lucas e a equipe, por 60 dias. Pix ou até 12x.",
+                           "nota": "Grupo só seu com o Lucas e a equipe, por 3 meses. Pix ou até 12x.",
                            "recebe": ["Grupo privado no WhatsApp: você, o Lucas e a equipe", "Dúvidas sobre o que você comprou, sem limite",
-                                      "Resposta em até 1 dia útil", "60 dias a partir da criação do grupo"],
+                                      "Resposta em até 1 dia útil", "3 meses a partir da criação do grupo"],
                            "depois": "Assim que o pagamento for aprovado, a nossa equipe cria o seu grupo e chama você no WhatsApp em até 1 dia útil."},
         "software-house": {**lt, "nome": "Software house pronta", "oferta": "rbd355n", "valor": 9900.0, "preco": "R$ 9.900", "max_parcelas": 12,
                            "tipo": "Código + marca + mentoria", "img": "/img/produtos/caixai/pdv.webp", "voltar": "/loja/software-house/", "itens": [],
                            "nota": "Pix ou até 12x no cartão. Instalação no seu servidor inclusa.",
                            "recebe": ["Código-fonte de sistemas com IA instalados com a sua marca", "Caixaí (ERP com IA) pronto para revender com a sua marca",
                                       "Mentoria para montar a oferta e vender", "Os primeiros contatos para você abordar", "Instalação no seu servidor e domínio"],
-                           "pos": "acompanhamento",
                            "depois": "Assim que o pagamento for aprovado, a nossa equipe chama no WhatsApp em até 1 dia útil para pegar os acessos e começar."},
         "prospeccao-ia": {**lt, "nome": "Agente de prospecção com IA", "oferta": "39gzu2m", "valor": 1997.0, "preco": "R$ 1.997", "max_parcelas": 12,
                           "tipo": "Implantação na sua empresa", "img": "/loja/img/prospeccao-ia.webp", "voltar": "/loja/prospeccao-ia/", "itens": [],
@@ -1194,7 +1247,6 @@ def _checkouts_lucas() -> dict:  # noqa: C901
                           "recebe": ["Agente que busca no Google Maps e na base aberta de CNPJ da sua região", "Lista com nome, ramo, bairro, telefone e, quando existe, e-mail",
                                      "Nota de 0 a 100: quem mais parece com o seu cliente vem primeiro", "Empresas recém-abertas separadas toda semana",
                                      "Implantação na sua empresa, ajustada ao seu ramo, sem mensalidade"],
-                          "pos": "acompanhamento",
                           "depois": "Assim que o pagamento for aprovado, a nossa equipe chama no WhatsApp em até 1 dia útil para entender o seu cliente ideal e começar a implantação."},
         "kit-agentes": {**lt, "nome": "Kit 3 agentes de IA prontos", "oferta": "qbbutpw", "valor": 47.0, "preco": "R$ 47", "max_parcelas": 3,
                         "img": "/ofertas/img/lt-agentes-0.webp", "voltar": "/loja/kit-agentes/", "itens": ["agentes3"],
@@ -1209,7 +1261,6 @@ def _checkouts_lucas() -> dict:  # noqa: C901
                     "nota": "Guia com acesso imediato. Garantia de 7 dias.", "recebe": ["100 prompts em 10 áreas", "Quando usar cada um", "Funciona na versão grátis do ChatGPT e do Claude"],
                     "depois": LUCAS_DEPOIS},
     }
-    cks["claude-code"]["pos"] = "pack-agentes"
     cks["claude-code-prompts"] = {**cks["claude-code"], "oferta": "3fp3mje", "valor": 124.0, "itens": ["claude", "prompts"], "extras": ["prompts"], "oculto": True}
     cks["mentoria-whatsapp-agentes"] = {**cks["mentoria-whatsapp"], "oferta": "i3gmej4", "valor": 1194.0, "itens": ["agentes9"], "extras": ["agentes9"], "oculto": True}
     return cks
@@ -1219,9 +1270,18 @@ CHECKOUTS = _checkouts()
 CHECKOUTS_LUCAS = CHECKOUTS
 # a API do checkout (checkout_api/) cobra pelo mesmo arquivo: preço da página = preço cobrado
 (Path(__file__).resolve().parent.parent / "checkout_api" / "ofertas.json").write_text(json.dumps(
-    {k: {**{c: v[c] for c in ("nome", "oferta", "valor", "metodos", "max_parcelas")}, "itens": v.get("itens", []), "extras": v.get("extras", []), "pos": (v.get("pos") or [""])[0], "pos_cadeia": v.get("pos", []),
+    {k: {**{c: v[c] for c in ("nome", "oferta", "valor", "metodos", "max_parcelas")}, "itens": v.get("itens", []), "extras": v.get("extras", []), 
          "bump": (v.get("bump") or {}).get("slug", "")} for k, v in CHECKOUTS.items()},
     ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+ITEM_SLUG = {"claude": "claude-code", "prompts": "prompts", "agentes3": "kit-agentes", "agentes9": "pack-agentes", "acompanhamento": "acompanhamento"}
+FUNIL = {  # lido pela tela de depois da compra (checkout.js), pelo simulador (specs/114_estudo) e pelo PDF do funil
+    "pos": {s: {"n": CHECKOUTS[s]["nome"], "de": CHECKOUTS[s]["valor"], "v": CHECKOUTS[s + "-pos"]["valor"], "x": CHECKOUTS[s + "-pos"]["max_parcelas"], "h": POS_TXT[s][0], "t": POS_TXT[s][1]}
+            for s in POS_CATALOGO if s + "-pos" in CHECKOUTS},
+    "rec": {k: dict(zip(("h", "t", "p", "u", "c", "l"), v)) for k, v in REC_TXT.items()},
+    "bumps": {m: [ITEM_SLUG.get(k, k) for k in ks] for m, ks in BUMPS_DE.items()}, "k": ITEM_SLUG,
+    "preco": {s: c["valor"] for s, c in CHECKOUTS.items() if not c.get("oculto") and not s.endswith(("-teste", "-pos"))},
+}
+(RAIZ / "assets" / "pos.json").write_text(json.dumps(FUNIL, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 # spec 113: vitrine pública que a área do cliente (user.rangeltech.net) lê para o remarketing
 (RAIZ / "loja" / "catalogo.json").write_text(json.dumps(loja_bumps.catalogo(loja.L, loja.img), ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
@@ -1263,30 +1323,11 @@ def _bump_html(c: dict) -> str:
             f'<em><s>{b["de"]}</s> só {b["preco"]} a mais, nesta compra</em></span></label>')
 
 
-def brl_txt(v: float) -> str:
-    i, d = divmod(round(v * 100), 100)
-    return "R$ " + f"{i:,}".replace(",", ".") + (f",{d:02d}" if d else "")
-
-
 def _pos_html(c: dict) -> str:
-    """§22: cadeia depois da compra (upsell → downsell) + convite high ticket no fim. checkout.js mostra um passo por vez."""
-    passos = []
-    for i, slug in enumerate(c.get("pos") or []):
-        p = CHECKOUTS_LUCAS.get(slug) or {}
-        h, t = POS_TXT.get(slug, (p.get("nome", ""), p.get("nota", "")))
-        k = next((bk for bk, bv in BUMPS.items() if bv["item"] and bv["item"] in p.get("itens", [])), "")
-        passos.append(f'<div class="ck-pos-passo" data-slug="{slug}" data-k="{k}" data-valor="{p.get("valor", 0)}" data-max="{p.get("max_parcelas", 1)}" hidden>'
-                      f'<span class="ck-tipo">{"Oferta só desta tela" if i == 0 else "Última oferta desta tela"}</span><h3>{h}</h3><p>{t}</p>'
-                      f'<p class="ck-pos-preco"><b>{p.get("preco", "")}</b> · {p.get("nome", "")}</p>'
-                      f'<button class="botao botao-primario ck-botao ck-pos-sim" type="button">Quero por {p.get("preco", "")} com 1 clique</button>'
-                      f'<button class="ck-pos-nao" type="button">Não, obrigado</button></div>')
-    convite = ('<div class="ck-pos-fim" id="ck-pos-fim" hidden><span class="ck-tipo">Um convite</span>'
-               '<h3>Quer IA rodando na sua empresa, feita comigo?</h3>'
-               '<p>Faça o Raio-X: em 2 minutos você vê quanto está deixando na mesa e marca uma call de diagnóstico comigo, sem custo até domingo.</p>'
-               '<a class="botao botao-primario ck-botao" href="/diagnostico/?utm_source=checkout&amp;utm_medium=pos">Fazer o Raio-X grátis</a>'
-               + ('' if c.get("oferta") in ("qddg2xq", "i3gmej4") else '<a class="ck-pos-nao" href="/checkout/mentoria-whatsapp/?utm_source=checkout&amp;utm_medium=pos">Prefiro aprender a fazer: ver a mentoria</a>') + '</div>')
-    return (f'<div class="ck-pos" id="ck-pos">{"".join(passos)}<p class="ck-msg" id="ck-pos-msg" hidden></p>'
-            f'<div class="ck-pos-pix" id="ck-pos-pix" hidden><div class="ck-qr" id="ck-pos-qr"></div><div class="ck-copia"><input id="ck-pos-copia" readonly aria-label="Pix copia e cola"></div></div>{convite}</div>')
+    """spec 114: depois da compra (upsell, downsell, recorrência e fim). checkout.js monta cada passo com /assets/pos.json + regras.js."""
+    return ('<div class="ck-pos" id="ck-pos" hidden><div id="ck-pos-passo"></div><p class="ck-msg" id="ck-pos-msg" hidden></p>'
+            '<div class="ck-pos-pix" id="ck-pos-pix" hidden><div class="ck-qr" id="ck-pos-qr"></div><div class="ck-copia"><input id="ck-pos-copia" readonly aria-label="Pix copia e cola">'
+            '<button class="botao botao-contorno" type="button" id="ck-pos-copiar">Copiar</button></div></div></div>')
 
 
 def _upgrade_html(c: dict) -> str:
@@ -1298,33 +1339,22 @@ def _upgrade_html(c: dict) -> str:
             f'<small>{u[1]}</small><a class="botao botao-contorno" href="/checkout/{u[0]}/" data-upgrade="{u[0]}">Trocar para o completo</a></div>')
 
 
+def _painel_hospedado(slug: str, c: dict) -> str:
+    passos = "".join(f"<li><b>{i}</b>{p}</li>" for i, p in enumerate(c["passos"], 1))
+    return (f'<section class="ck-pagamento ck-hosp" data-hospedado="https://pay.cakto.com.br/{c["oferta"]}" data-valor="{c["valor"]}"><h2>Como funciona</h2><ol class="ck-hosp-l">{passos}</ol>'
+            f'<p class="ck-hosp-aviso">{c["aviso"]}</p><a class="botao botao-primario botao-grande ck-botao" id="ck-hosp" href="https://pay.cakto.com.br/{c["oferta"]}" rel="noopener">{c["cta"]}</a>'
+            f'<p class="ck-depois">{c["depois"]}</p></section>')
+
+
 def checkout(slug: str, c: dict) -> str:
-    cor, escuro = TEMAS.get(slug) or ({"lucas": ("#E0A84A", True)}.get(c.get("tema", "")) or TEMAS[slug.removesuffix("-agentes")])
+    cor, escuro = TEMAS.get(slug) or (("#0f766e", False) if c.get("tema_claro") else None) or ({"lucas": ("#E0A84A", True)}.get(c.get("tema", "")) or TEMAS[slug.removesuffix("-agentes").removesuffix("-pos")])
     recebe = "".join(f"<li>{ic('check', 'icone icone-p')}{r}</li>" for r in c["recebe"])
     pix = "pix" in c["metodos"]
     abas = "".join(
         f'<button type="button" data-m="{m}" aria-pressed="{"true" if k == 0 else "false"}">{ic(i, "icone icone-p")}{t}</button>'
         for k, (m, i, t) in enumerate([x for x in (("pix", "brilho", "Pix"), ("credit_card", "escudo", "Cartão")) if x[0] in c["metodos"]])
     )
-    return f"""
-<section class="ck{' ck-escuro' if escuro else ''}" style="--ck:{cor}" data-produto="{slug}"{f' data-bump="{c["bump"]["slug"]}"' if c.get("bump") and not c.get("combos") else ""}{" data-combos='" + json.dumps(c["combos"]) + "'" if c.get("combos") else ""}{f' data-pos="{c["pos"][0]}"' if c.get("pos") else ""}>
-  <div class="caixa ck-grade">
-    <aside class="ck-resumo">
-      <a class="voltar" href="{c['voltar']}">{ic("seta", "icone icone-p icone-volta")}Voltar ao {c['nome']}</a>
-      <div class="ck-produto">
-        <img src="{c['img']}" alt="" width="1200" height="750">
-        <div><span class="ck-tipo">{c['tipo']}</span><h1>{c['nome']}</h1></div>
-      </div>
-      <div class="ck-preco"><strong>{c['preco']}</strong><span>{c['ciclo']}</span></div>
-      <p class="ck-nota">{c['nota']}</p>
-      <ul class="lista-check ck-recebe">{recebe}</ul>
-      <ul class="ck-selos">
-        <li>{ic("escudo", "icone icone-p")}Pagamento processado pela Cakto, com antifraude</li>
-        <li>{ic("check", "icone icone-p")}O número do cartão não passa pelos nossos servidores</li>
-        <li>{ic("headset", "icone icone-p")}Dúvidas? <a href="{wa('Olá, tenho uma dúvida sobre a compra do ' + c['nome'])}" target="_blank" rel="noopener">Fale no WhatsApp</a></li>
-      </ul>
-    </aside>
-    <section class="ck-pagamento" aria-live="polite">
+    painel = _painel_hospedado(slug, c) if c.get("hospedado") else f"""<section class="ck-pagamento" aria-live="polite">
       <div id="ck-v-form">
         <h2>Pagamento</h2>
         <form class="ck-form" id="ck-form" novalidate>
@@ -1372,7 +1402,26 @@ def checkout(slug: str, c: dict) -> str:
         {_pos_html(c)}
       </div>
       <p class="ck-depois">{c['depois']}</p>
-    </section>
+    </section>"""
+    return f"""
+<section class="ck{' ck-escuro' if escuro else ''}" style="--ck:{cor}" data-produto="{slug}"{f' data-bump="{c["bump"]["slug"]}"' if c.get("bump") and not c.get("combos") else ""}{" data-combos='" + json.dumps(c["combos"]) + "'" if c.get("combos") else ""}>
+  <div class="caixa ck-grade">
+    <aside class="ck-resumo">
+      <a class="voltar" href="{c['voltar']}">{ic("seta", "icone icone-p icone-volta")}Voltar ao {c['nome']}</a>
+      <div class="ck-produto">
+        <img src="{c['img']}" alt="" width="1200" height="750">
+        <div><span class="ck-tipo">{c['tipo']}</span><h1>{c['nome']}</h1></div>
+      </div>
+      <div class="ck-preco"><strong>{c['preco']}</strong><span>{c['ciclo']}</span></div>
+      <p class="ck-nota">{c['nota']}</p>
+      <ul class="lista-check ck-recebe">{recebe}</ul>
+      <ul class="ck-selos">
+        <li>{ic("escudo", "icone icone-p")}Pagamento processado pela Cakto, com antifraude</li>
+        <li>{ic("check", "icone icone-p")}O número do cartão não passa pelos nossos servidores</li>
+        <li>{ic("headset", "icone icone-p")}Dúvidas? <a href="{wa('Olá, tenho uma dúvida sobre a compra do ' + c['nome'])}" target="_blank" rel="noopener">Fale no WhatsApp</a></li>
+      </ul>
+    </aside>
+    {painel}
   </div>
 </section>"""
 
@@ -1401,7 +1450,7 @@ if __name__ == "__main__":
         if _c.get("oculto"):
             continue
         pagina(f"/checkout/{_slug}/", f"Comprar {_c['nome']} | Rangel Tech", f"Finalize a compra do {_c['nome']}.", checkout(_slug, _c),
-               cabeca='\n<meta name="robots" content="noindex">', scripts='\n<script src="https://cakto-sdk.pages.dev/cakto-sdk.min.js" defer></script>\n<script src="/assets/rastro.js?v=1" defer></script>\n<script src="/assets/checkout.js?v=5" defer></script>\n<script src="/assets/saida.js?v=7" defer></script>')
+               cabeca='\n<meta name="robots" content="noindex">', scripts='\n<script src="/assets/rastro.js?v=1" defer></script>\n<script src="/assets/hospedado.js?v=1" defer></script>\n<script src="/assets/saida.js?v=8" defer></script>' if _c.get("hospedado") else '\n<script src="https://cakto-sdk.pages.dev/cakto-sdk.min.js" defer></script>\n<script src="/assets/rastro.js?v=1" defer></script>\n<script src="/diagnostico/regras.js?v=1" defer></script>\n<script src="/assets/checkout.js?v=6" defer></script>\n<script src="/assets/saida.js?v=8" defer></script>')
     ROTAS_LOJA = loja.gerar(RAIZ, CHECKOUTS, PRODUTOS, FAQ_COMUM)
     pagina("/segmentos/", "Sistemas com IA por segmento | Rangel Tech", "Sistemas e IA para varejo, restaurante e delivery, serviços, distribuição, educação e saúde: caixa, nota fiscal, atendimento e relatórios no mesmo lugar.", segmentos)
     pagina("/empresa/", "A empresa | Rangel Tech, software e IA em Goiânia", "Missão, valores, liderança e dados institucionais da Rangel Tech, empresa de software, dados e inteligência artificial fundada por Lucas Rangel em Goiânia, GO.", empresa)

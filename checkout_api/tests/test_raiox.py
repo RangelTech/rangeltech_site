@@ -210,7 +210,7 @@ def test_ofertas_tem_bumps_e_pos_compra():
     for base, combo in (("claude-code", "claude-code-prompts"), ("mentoria-whatsapp", "mentoria-whatsapp-agentes"), ("caixai", "caixai-agentes")):
         assert o[base]["bump"] == combo and o[combo]["valor"] > o[base]["valor"]
     assert o["caixai"]["valor"] == 5990.0 and o["caixai-sem-ia"]["valor"] == 2490.0
-    assert o["acompanhamento"]["valor"] == 197.0 and o["caixai"]["pos"] == "acompanhamento"
+    assert o["acompanhamento"]["valor"] == 197.0 and o["acompanhamento-mensal"]["valor"] == 97.0
 
 
 def test_resultado_alterna_modelos_e_tenta_o_outro_se_falhar():
@@ -285,20 +285,68 @@ def _utc(ano, mes, dia, hora_brt):
     return datetime(ano, mes, dia, hora_brt, 0, tzinfo=raiox.BRT)
 
 
-def test_etapa_regua_24h_72h_e_domingo():
-    qua = _utc(2026, 12, 16, 11)  # quarta
-    assert raiox.etapa_regua(qua, [], qua + timedelta(hours=10)) == ("", [])
-    assert raiox.etapa_regua(qua, [], qua + timedelta(hours=24))[0] == "24h"
-    assert raiox.etapa_regua(qua, ["24h"], qua + timedelta(hours=30)) == ("", [])
-    assert raiox.etapa_regua(qua, ["24h"], qua + timedelta(hours=73))[0] == "72h"
-    dom = _utc(2026, 12, 20, 12)
-    e, marca = raiox.etapa_regua(qua, ["24h", "72h"], dom)
-    assert e == "domingo" and "domingo-20261220" in marca
-    assert raiox.etapa_regua(qua, marca, dom + timedelta(hours=2)) == ("", [])
-    # domingo engole os anteriores de quem fez no sábado
-    sab = _utc(2026, 12, 19, 9)
-    e, marca = raiox.etapa_regua(sab, [], dom)
-    assert e == "domingo" and "24h" in marca and "72h" in marca
+def test_etapa_regua_24h_72h_e_6_dias():
+    qua = _utc(2026, 12, 16, 11)
+    em = lambda h, feitas: raiox.etapa_regua(qua, feitas, qua + timedelta(hours=h))  # noqa: E731
+    assert em(10, []) == ("", []) and em(24, [])[0] == "24h" and em(30, ["24h"]) == ("", [])
+    assert em(73, ["24h"])[0] == "72h" and em(100, ["24h", "72h"]) == ("", [])
+    e, marca = em(145, [])
+    assert e == "6d" and {"24h", "72h", "6d"} == set(marca) and em(150, marca) == ("", []) and em(200, []) == ("", [])
+
+
+def test_regua_fala_do_produto_indicado_e_nunca_inventa_prazo():
+    """spec 114: quem recebeu indicação de produto não é chamado para call; ninguém recebe prazo falso."""
+    for etapa in ("24h", "72h", "6d"):
+        call, prod = raiox.msg_regua(etapa, "ana", "individual · Mentoria individual comigo"), raiox.msg_regua(etapa, "ana", "claude-code · Claude Code: do zero ao sistema no ar")
+        assert "horário" in call and "horário" not in prod and prod != call
+        assert "domingo" not in call + prod + "".join(raiox.email_lead_regua(etapa, "ana")) and "R$ 997" not in call + prod
+    assert "Claude Code" in raiox.msg_regua("24h", "ana", "claude-code · Claude Code: do zero ao sistema no ar")
+
+
+class BancoCalls(raiox.Banco):
+    def __init__(self, dias):
+        super().__init__("")
+        self.dias = dias
+
+    def calls_por_dia(self):
+        return self.dias
+
+
+def _app_agenda(f, banco):
+    return TestClient(api.criar_app("cid", "sec", httpx.MockTransport(f.cakto), ia=raiox.IA("", ""), meta=raiox.Meta("", ""),
+                                    correio=raiox.Correio("", 465, "", "", "c@x"), entregas={}, segredo_webhook="wh",
+                                    agenda=raiox.Agenda("https://agenda", "seg", httpx.MockTransport(f.agenda)), banco=banco))
+
+
+def test_escassez_e_verdadeira_no_maximo_6_calls_por_dia():
+    f = Fakes()
+    livre = _app_agenda(f, BancoCalls({})).get("/api/raiox/horarios").json()
+    assert livre["por_dia"] == 6 and livre["vagas"] == sum(min(6, len(d["horarios"])) for d in livre["dias"])
+    cheio, quase = livre["dias"][-1]["data"], livre["dias"][-2]["data"]
+    c = _app_agenda(f, BancoCalls({cheio: 6, quase: 5}))
+    j = c.get("/api/raiox/horarios").json()
+    assert cheio not in [d["data"] for d in j["dias"]] and j["vagas"] == livre["vagas"] - 11
+    # nem forçando a API dá para passar do limite do dia
+    r = c.post("/api/raiox/agendar", json={"nome": "Ana Souza", "whatsapp": "62999999999", "email": "a@b.com", "inicio": livre["dias"][-1]["horarios"][-1]["inicio"]})
+    assert r.status_code == 409 and not f.marcados
+
+
+def test_webhook_de_assinatura_avisa_o_lucas_uma_vez(rx):
+    c, _, correio = rx
+    corpo = {"secret": "wh", "event": "subscription_created", "data": {"id": "s1", "offer": {"id": api.OFERTAS["acompanhamento-mensal"]["oferta"]},
+                                                                        "customer": {"name": "Ana Souza", "email": "ana@ex.com", "phone": "62999999999"}}}
+    assert c.post("/api/checkout/webhook", json=corpo).json() == {"ok": True, "assinatura": True}
+    c.post("/api/checkout/webhook", json=corpo)
+    avisos = [m["Subject"] for m in correio.enviados if m["Subject"].startswith("[Assinatura")]
+    assert len(avisos) == 1 and "Acompanhamento" in avisos[0]
+    assert c.post("/api/checkout/webhook", json={**corpo, "data": {**corpo["data"], "id": "s2", "offer": {"id": "outra"}}}).json()["assinatura"] is False
+
+
+def test_assinatura_nao_passa_pela_nossa_cobranca(rx):
+    c, _, _ = rx
+    for slug in ("acompanhamento-mensal", "gesthor-essencial-teste", "gesthor-pro-teste", "gesthor-avancado-teste", "gesthor-empresa-teste"):
+        r = c.post(f"/api/checkout/{slug}/pagar", json={"metodo": "pix", "cliente": {"nome": "Ana Souza", "email": "a@b.com", "cpf": "52998224725", "telefone": "62999999999"}})
+        assert r.status_code == 400, slug
 
 
 def test_regua_rodada_manda_resumo_com_wa_me_e_email_ao_lead():
@@ -329,9 +377,12 @@ def test_regua_nao_roda_de_madrugada():
 def test_ofertas_leve3_e_cadeia_pos():
     o = json.loads((Path(__file__).resolve().parent.parent / "ofertas.json").read_text(encoding="utf-8"))
     assert o["kit-agentes--tudo"]["valor"] == 267.0 and o["kit-agentes--tudo"]["extras"] == ["prompts", "claude"]
-    assert o["kit-agentes"]["pos_cadeia"] == ["pack-agentes", "prompts"] and o["acompanhamento"]["pos_cadeia"][0] == "mentoria-whatsapp"
-    for k, v in o.items():
-        assert all(p in o for p in v["pos_cadeia"]), k
+    # preço exclusivo da tela depois da compra: oferta própria, sempre abaixo da loja, com a mesma entrega
+    pos = [k for k in o if k.endswith("-pos")]
+    assert len(pos) == 21
+    for k in pos:
+        base = o[k[:-4]]
+        assert 0 < o[k]["valor"] < base["valor"] and o[k]["oferta"] != base["oferta"] and o[k]["itens"] == base["itens"], k
 
 
 def test_produto_da_loja_entrega_principal_e_bump_com_nome(rx):

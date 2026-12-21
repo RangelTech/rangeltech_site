@@ -70,7 +70,7 @@ def capa(selo: str, h1: str, lead: str) -> str:
 
 
 def cta(tit: str, txt: str, preco: bool = True) -> str:
-    p = '<div class="preco"><s>R$ 997</s> &nbsp;<b>R$ 0</b> só até domingo</div>' if preco else ""
+    p = '<div class="preco"><s>R$ 997</s> &nbsp;<b>R$ 0</b> · no máximo 6 calls por dia</div>' if preco else ""
     return (f'<div class="cta"><div class="tag">Próximo passo</div><h2>{tit}</h2><p class="lead">{txt}</p>{p}'
             f'<span class="botao">{LINK}</span><p class="escuro">Ou me chama no WhatsApp: {ZAP}. Quem responde sou eu.</p></div>')
 

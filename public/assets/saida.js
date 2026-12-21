@@ -34,7 +34,7 @@
       cta: 'Liberar meu resultado', sair: 'Prefiro continuar perdendo dinheiro' }
     if (rx.fase === 'resultado') return { pre: 'ANTES DE SAIR',
       h: 'Você já sabe quanto está perdendo. Vai deixar continuar?',
-      p: 'O seu ' + gp + ' está liberado. E o Raio-X de R$ 997 sai <b>por R$ 0 só até domingo à meia-noite</b>.',
+      p: 'O seu ' + gp + ' está liberado. E a call de diagnóstico comigo sai <b>de R$ 997 por R$ 0</b>, com no máximo 6 por dia.',
       cta: 'Voltar para o meu resultado', sair: 'Prefiro continuar perdendo dinheiro', guia: true }
     return { pre: 'ESPERA',
       h: 'Em 2 minutos você descobre quanto dinheiro está perdendo.',

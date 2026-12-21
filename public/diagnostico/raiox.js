@@ -25,9 +25,19 @@
   // ------------------------------------------------------------------ util
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] }) }
   function brl(v) { return 'R$\u00a0' + Math.round(v).toLocaleString('pt-BR') }
-  // escassez semanal: vale até domingo 23:59:59 e reinicia toda semana
-  function fimMes() { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate() + (7 - d.getDay()) % 7, 23, 59, 59) }
-  function dataFim() { var f = fimMes(); return 'domingo, ' + String(f.getDate()).padStart(2, '0') + '/' + String(f.getMonth() + 1).padStart(2, '0') + ', à meia-noite' }
+  // escassez verdadeira (spec 114): eu atendo poucas calls por dia e o servidor recusa a partir daí. O número vem da agenda.
+  var RX = window.RX_REGRAS, vagas = null, porDia = 6, agendaPronta = null
+  function buscaAgenda() {
+    if (!agendaPronta) agendaPronta = fetch('/api/raiox/horarios').then(function (r) { if (!r.ok) throw new Error(); return r.json() }).then(function (j) {
+      porDia = j.por_dia || porDia; vagas = j.vagas == null ? null : j.vagas; poeVagas(); return j
+    }).catch(function (e) { agendaPronta = null; throw e })
+    return agendaPronta
+  }
+  function txVagas() {
+    if (!vagas) return 'No máximo ' + porDia + ' calls por dia, todas comigo'
+    return (vagas === 1 ? 'Resta 1 horário' : 'Restam ' + vagas + ' horários') + ' nos próximos dias'
+  }
+  function poeVagas() { document.querySelectorAll('.vagas').forEach(function (e) { e.textContent = txVagas() }) }
   function espera(ms) { return new Promise(function (r) { setTimeout(r, ms) }) }
   function post(url, corpo, ms) {
     var ctl = window.AbortController ? new AbortController() : null
@@ -37,15 +47,6 @@
   }
   function ctx() { return { nome: lead.nome.split(' ')[0], perfil: ramoNome(), ramo: ROT.ramo || ROT.area || '', objetivo: ROT.objetivo || ROT.quer || '', respostas: ROT } }
   function ramoNome() { return { A: 'dono ou gestor de empresa', B: 'trabalha numa empresa', C: 'quer ganhar dinheiro com IA' }[R.perfil] || '' }
-
-  // contador até domingo à meia-noite
-  function tic() {
-    var s = Math.max(0, (fimMes() - new Date()) / 1000 | 0), D = s / 86400 | 0; s %= 86400
-    var h = s / 3600 | 0; s %= 3600; var m = s / 60 | 0; s %= 60
-    var t = D + 'd ' + String(h).padStart(2, '0') + 'h ' + String(m).padStart(2, '0') + 'm ' + String(s).padStart(2, '0') + 's'
-    document.querySelectorAll('.cont').forEach(function (e) { e.textContent = t })
-  }
-  setInterval(tic, 1000)
 
   // ------------------------------------------------------------------ perguntas e falas prontas (§18.3 e §18.5)
   var INVESTE_A = [
@@ -132,7 +133,8 @@
       { v: 'aprender', t: 'Aprender a fazer', fb: 'Aprender do jeito certo economiza <b>meses de tentativa e erro</b>.' },
       { v: 'producao', t: 'Já fiz um sistema com IA e quero pôr no ar', fb: 'A maior parte dos projetos de IA <b>para no teste</b> e nunca vai para o ar. Você já passou da parte mais difícil.', selo: 'Construtor', chip: 'PARTE DIFÍCIL FEITA' },
       { v: 'softwarehouse', t: 'Ter minha software house', fb: 'Você pensa como empresário. Quem vende software com IA hoje <b>cobra recorrência, não hora</b>.', selo: 'Dono de software house' },
-      { v: 'produto', t: 'Ter um produto pronto para vender já', fb: 'Produto pronto é o atalho: você <b>pula a parte de construir</b> e vai direto para a venda.', selo: 'Empreendedor de IA' }] },
+      { v: 'produto', t: 'Ter um produto pronto para vender já', fb: 'Produto pronto é o atalho: você <b>pula a parte de construir</b> e vai direto para a venda.', selo: 'Empreendedor de IA' },
+      { v: 'conteudo', t: 'Criar vídeo e conteúdo com IA', fb: 'Quem posta todo dia ganha. <b>A IA tira de você a parte chata</b>: cortar, legendar e editar.', selo: 'Criador com IA' }] },
     usa_ia: { q: 'Já programa ou usa IA no dia a dia?', ops: [
       { v: 'nunca', t: 'Nunca', fb: 'Melhor assim: você <b>aprende do jeito certo</b>, sem vício.' },
       { v: 'pouco', t: 'Um pouco', fb: 'Já tem a base. Agora é <b>transformar isso em dinheiro</b>.' },
@@ -166,7 +168,13 @@
     var c = R.perfil ? contagem() : { feitas: 0, resta: 7 }
     return { fase: fase, feitas: c.feitas, resta: Math.max(0, c.resta) }
   }
-  function contagem() { var s = seq(), n = 0; s.forEach(function (id) { if (respondida(id)) n++ }); return { feitas: n, total: Math.max(7, n + 1), resta: s.length - n } }
+  function contagem() { 
+    var s = seq(), n = 0; s.forEach(function (id) { if (respondida(id)) n++ })
+    // enquanto o caminho não está definido, conta o mais longo
+    var aberto = !R.perfil || (R.perfil === 'B' && (!R.objetivo || (R.objetivo !== 'fora' && (!R.area || (R.area === 'ti' && !R.dev)))))
+    var tot = aberto ? 7 : s.length
+    return { feitas: n, total: tot, resta: tot - n }
+  }
 
   // ------------------------------------------------------------------ telas
   function mostra(html) { tela.innerHTML = html; tela.classList.remove('aparece'); void tela.offsetWidth; tela.classList.add('aparece'); window.scrollTo(0, 0) }
@@ -189,19 +197,19 @@
     },
     marcou: function () { clearTimeout(this.tm); try { localStorage.removeItem(this.K); localStorage.setItem('rx_marcou', String(Date.now())) } catch (e) {} },
     le: function () {
-      try { var d = JSON.parse(localStorage.getItem(this.K) || 'null'); if (d && Date.now() - d.t < 8 * 864e5 && OFERTAS[d.k]) return d } catch (e) {}
+      try { var d = JSON.parse(localStorage.getItem(this.K) || 'null'); if (d && d.R && d.R.investe && Date.now() - d.t < 8 * 864e5) { d.k = RX.principal(d.R); if (RX.CALL[d.k]) return d } } catch (e) {}
       return null
     },
     faixa: function () {
       var d = this.le(); if (!d) return ''
       var n = ((d.lead && d.lead.nome) || '').split(' ')[0]
-      return '<div class="rx-volta" id="rx-volta"><b>' + (n ? esc(n) + ', o' : 'O') + ' seu horário grátis ainda está livre.</b><span>A call de diagnóstico volta para R$ 997 em ' + dataFim() + '.</span>' +
+      return '<div class="rx-volta" id="rx-volta"><b>' + (n ? esc(n) + ', o' : 'O') + ' seu resultado ainda está aqui.</b><span>A call de diagnóstico comigo é grátis. <em class="vagas">' + txVagas() + '</em>.</span>' +
         '<button class="btn ouro" type="button" id="rx-volta-b">Ver meu resultado e marcar</button></div>'
     },
     restaura: function () {
       var d = this.le(); if (!d) return
       R = d.R || {}; ROT = d.ROT || {}; lead = d.lead || lead; numero = d.numero; selo = d.selo || selo
-      oferta = OFERTAS[d.k]; oferta.k = d.k; passosIA = d.passos || passosPadrao(d.k)
+      oferta = montaOferta(d.k); passosIA = d.passos || passosPadrao(d.k)
       rt('RaioXVoltou', { oferta: d.k, dias: Math.round((Date.now() - d.t) / 864e5) }, { servidor: true })
       resultado()
     }
@@ -213,12 +221,12 @@
       '<p class="ab-sub">Cliente indo pro concorrente. Hora jogada no lixo. Salário parado. <b>Em 2 minutos eu te mostro, em reais, quanto isso já te custou.</b></p></div>' +
       '<div class="oferta"><span class="of-k">Raio-X + call de diagnóstico comigo</span>' +
       '<div class="of-preco"><s>R$ 997</s><b>R$ 0</b></div>' +
-      '<div class="of-fim">Só até ' + dataFim() + '. Depois volta pra R$ 997. <span>Acaba em <b class="cont">--</b></span></div></div>' +
-      '<div class="ab-acao"><button class="btn ouro grande" id="comecar" type="button">Quero saber quanto eu perco &#8594;</button><p class="mini">7 perguntas · sem cadastro · resultado na hora</p></div>' +
+      '<div class="of-fim">Eu mesmo atendo, no máximo ' + porDia + ' por dia. <span class="vagas">' + txVagas() + '</span></div></div>' +
+      '<div class="ab-acao"><button class="btn ouro grande" id="comecar" type="button">Quero saber quanto eu perco &#8594;</button><p class="mini">7 perguntas · 2 minutos · de graça</p></div>' +
       '<div class="ab-aut"><p>12 anos com dados e IA. Já passou por:</p><div class="ab-lg">' + LG.map(function (f) { return '<span><img src="/lucas/logos/' + f + '" alt=""></span>' }).join('') + '</div>' +
       '<p><b>61 mentorados</b> em 25 estados.</p></div>' +
       '<div class="fala"><button class="av p" type="button" data-gaveta aria-label="Quem é o Lucas"></button><p><b>Essa conversa é com a minha IA.</b> Treinei ela pra falar igual eu. Se ela te convence em 2 minutos, imagina o que faz na sua empresa.</p></div>')
-    tic()
+    buscaAgenda().catch(function () {})
     var vb = $('#rx-volta-b'); if (vb) vb.onclick = function () { volta.restaura() }
     $('#comecar').onclick = function () { rt('StartQuiz', { origem: origem.utm_source || origem.ref || 'direto' }, { servidor: true }); pergunta('perfil') }
   }
@@ -228,7 +236,7 @@
     atual = P[id]
     var marcado = pre !== undefined ? pre : R[atual.chave]
     var c = contagem(), pct = Math.round(c.feitas / c.total * 100)
-    var fraseTopo = c.feitas === 0 ? 'Bora lá. Primeiro, me conta:' : (R.perfil && c.resta === 1 && (R.perfil !== 'B' || R.area !== 'ti' || R.dev) ? 'Última antes do resultado:' : ['Agora me fala uma coisa:', 'Boa. Próxima:', 'Continua comigo:', 'Isso me ajuda muito. Agora:'][c.feitas % 4])
+    var fraseTopo = c.feitas === 0 ? 'Bora lá. Primeiro, me conta:' : (R.perfil && c.resta === 1 ? 'Última antes do resultado:' : ['Agora me fala uma coisa:', 'Boa. Próxima:', 'Continua comigo:', 'Isso me ajuda muito. Agora:'][c.feitas % 4])
     var opsHtml = atual.ops.map(function (o) {
       var sel = atual.multi ? (marcado || []).indexOf(o.v) >= 0 : marcado === o.v
       return '<button type="button" class="op' + (sel ? ' sel' : '') + '" data-v="' + o.v + '">' + esc(o.t) + '</button>'
@@ -307,6 +315,9 @@
     hbr: { n: 'Harvard Business Review, The Short Life of Online Sales Leads', d: 'março de 2011', u: 'https://hbr.org/2011/03/the-short-life-of-online-sales-leads' },
     mck: { n: 'McKinsey, The State of AI in 2026', d: 'agosto de 2026', u: 'https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai' },
     pwc: { n: 'PwC, Global AI Jobs Barometer', d: 'junho de 2025', u: 'https://www.pwc.com/gx/en/news-room/press-releases/2025/ai-linked-to-a-fourfold-increase-in-productivity-growth.html' },
+    abrappe: { n: 'KPMG e Abrappe, Pesquisa de Perdas no Varejo Brasileiro', d: 'janeiro de 2026', u: 'https://kpmg.com/br/pt/insights/2026/01/pesquisa-abrappe.html' },
+    smart: { n: 'Smartsheet, Automation in the Workplace', d: '2017', u: 'https://www.smartsheet.com/content-center/product-news/automation/workers-waste-quarter-work-week-manual-repetitive-tasks' },
+    gs: { n: 'Goldman Sachs Research, The creator economy', d: 'abril de 2023', u: 'https://www.goldmansachs.com/insights/articles/the-creator-economy-could-approach-half-a-trillion-dollars-by-2027' },
     ms: { n: 'Microsoft e LinkedIn, Work Trend Index', d: '08/05/2024', u: 'https://blogs.microsoft.com/blog/2024/05/08/microsoft-and-linkedin-release-the-2024-work-trend-index-on-the-state-of-ai-at-work/' }
   }
   // o que os dados mostram (mesmo peso de tela que o "como eu resolvo"): gráfico, explicação e fonte clara
@@ -335,6 +346,15 @@
     pwc: { k: 'O QUE OS DADOS MOSTRAM', h: 'Quem sabe usar IA ganha 56% a mais no mesmo cargo.', f: 'pwc',
       vis: { t: 'barras', tit: 'Diferença de salário para quem tem habilidade com IA', itens: [['Um ano antes', 25], ['Agora', 56, 1]], pct: '+' },
       p: 'A PwC analisou quase <b>1 bilhão de vagas</b> em seis continentes. Em todos os setores a empresa paga mais para quem sabe usar IA, e <b>a diferença está subindo rápido</b>.' },
+    perdas: { k: 'O QUE OS DADOS MOSTRAM', h: 'O varejo brasileiro perdeu R$ 36,5 bilhões em um ano em mercadoria.', f: 'abrappe',
+      vis: { t: 'contador', v: 'R$ 36,5 bi', rot: 'em quebra, furto e erro de estoque' },
+      p: 'São <b>1,51% do faturamento</b>, e 95% das empresas ouvidas já têm gente cuidando disso. Loja que compra no chute <b>não tem quem veja o furo</b>.' },
+    horas: { k: 'O QUE OS DADOS MOSTRAM', h: '4 em cada 10 pessoas gastam um quarto da semana em tarefa repetida.', f: 'smart',
+      vis: { t: 'medidor', v: 40, rot: 'perdem pelo menos 1/4 da semana com e-mail, coleta de dado e digitação' },
+      p: 'É <b>mais de um dia por semana</b> para copiar e colar. A pesquisa ouviu cerca de mil profissionais nos Estados Unidos.' },
+    criador: { k: 'O MERCADO ESTÁ CRESCENDO', h: 'O mercado de quem cria conteúdo pode quase dobrar até 2027.', f: 'gs',
+      vis: { t: 'barras', un: ' bi', tit: 'Mercado mundial de criadores, em bilhões de dólares', itens: [['2023', 250], ['2027 (previsão)', 480, 1]] },
+      p: 'O Goldman Sachs prevê que publicidade em <b>vídeo curto</b> puxe esse crescimento. Quem consegue publicar toda semana <b>entra nessa conta</b>.' },
     fecha: { k: 'NOTÍCIA', h: '6 em cada 10 empresas fecham antes de completar 5 anos.', f: 'ibgeDemo',
       vis: { t: 'manchete', veic: 'Agência IBGE Notícias', tit: 'Seis em cada dez empresas abertas em 2012 encerraram atividades em cinco anos', barras: [['Fecharam', 60, 1], ['Continuaram', 40]] },
       p: 'A empresa que fica é a que <b>enxerga o próprio dinheiro</b>: sabe o que vende, o que sobra e onde vaza. A IA mostra o vazamento <b>antes de virar prejuízo</b>.' }
@@ -350,7 +370,9 @@
   }
   var dadoVistos = {}
   function escolheDado(x) {
-    var l = (x.d || []).concat(['mck', 'pwc', 'demanda', 'br_eua', 'ms', 'fecha', 'hbr60', 'hbr', 'ind'])
+    // o que serve para quem está do outro lado: dono não vê salário de empregado, empregado não vê conta de dono
+    var p = RX.perfil(R)
+    var l = (x.d || []).concat(p === 'A' ? ['mck', 'horas', 'hbr', 'fecha', 'br_eua', 'hbr60'] : p === 'B' ? ['pwc', 'ms', 'mck', 'horas', 'br_eua', 'fecha', 'hbr'] : ['demanda', 'pwc', 'br_eua', 'ms', 'horas', 'mck'])
     for (var i = 0; i < l.length; i++) {
       var d = typeof l[i] === 'string' ? DADO[l[i]] : l[i], id = typeof l[i] === 'string' ? l[i] : l[i].id
       if (d && !dadoVistos[id]) { dadoVistos[id] = 1; return d }
@@ -361,7 +383,7 @@
     if (!v) return ''
     if (v.t === 'barras') {
       return '<div class="vis barras"><p class="vis-t">' + esc(v.tit) + '</p>' + v.itens.map(function (it, i) {
-        return '<div class="bar' + (it[2] ? ' eu' : '') + '"><span>' + esc(it[0]) + '</span><div class="trilho"><i style="width:' + Math.min(100, it[1]) + '%;animation-delay:' + (150 + i * 180) + 'ms"></i></div><b>' + (v.pct || '') + String(it[1]).replace('.', ',') + '%</b></div>' }).join('') + '</div>' }
+        return '<div class="bar' + (it[2] ? ' eu' : '') + '"><span>' + esc(it[0]) + '</span><div class="trilho"><i style="width:' + Math.min(100, v.un ? it[1] / 5 : it[1]) + '%;animation-delay:' + (150 + i * 180) + 'ms"></i></div><b>' + (v.pct || '') + String(it[1]).replace('.', ',') + (v.un || '%') + '</b></div>' }).join('') + '</div>' }
     if (v.t === 'medidor') { var c = 2 * Math.PI * 52, off = c * (1 - v.v / 100)
       return '<div class="vis medidor"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="m-fundo"/><circle cx="60" cy="60" r="52" class="m-arco" style="stroke-dasharray:' + c.toFixed(1) + ';--c:' + c.toFixed(1) + ';stroke-dashoffset:' + off.toFixed(1) + '"/></svg><div class="m-num"><b>' + v.v + '%</b></div><p>' + esc(v.rot) + '</p></div>' }
     if (v.t === 'contador') return '<div class="vis contador"><b>' + esc(v.v) + '</b><p>' + esc(v.rot) + '</p></div>'
@@ -399,11 +421,12 @@
   var PROVAS = {
     pdv: { img: PV + 'pdv2.webp', t: 'Gesthor: o caixa que eu criei', s: 'Vende até sem internet e emite nota nos 27 estados' },
     estoque: { img: PV + 'estoque.webp', t: 'Estoque que avisa antes de faltar', s: 'Tela do Gesthor, o meu sistema para loja' },
-    delivery: { img: PV + 'delivery.webp', t: 'Pedido, cozinha e entrega na mesma tela', s: 'Tela do Gesthor, o meu sistema para loja' },
+    cozinha: { img: PV + 'cozinha.webp', t: 'O pedido cai na cozinha na hora', s: 'Gesthor em loja de demonstração: chapa, bar e fritadeira' },
+    relatorio: { img: PV + 'relatorio.webp', t: 'O mês numa tela: quanto entrou e de onde', s: 'Relatório do Gesthor em loja de demonstração' },
     receber: { img: PV + 'receber.webp', t: 'Lembra o cliente de pagar, sozinho', s: '3 dias antes, no dia e depois, por WhatsApp e e-mail' },
     socio: { img: PV + 'socio.webp', t: 'Você escreve, a IA lança', s: 'O Sócio: a IA que eu coloquei dentro do Gesthor' },
     oficina: { img: PV + 'socio.webp', t: 'Já emite nota num auto center de Goiânia', s: 'Gesthor com o Sócio, a IA que lança por você' },
-    conversa: { img: PV + 'conversa.webp', t: 'A minha IA atendendo às 23h54', s: 'Atende AI: responde no WhatsApp e chama o dono' },
+    conversa: { img: PV + 'conversa2.webp', nat: 1, t: 'A minha IA atendendo às 23h54', s: 'Não inventa o que não sabe e chama o dono' },
     previsao: { img: PV + 'previsao.webp', t: 'Erro da previsão: de 64% para 28%', s: 'Projeto meu, contra repetir a venda do ano passado' },
     bi: { img: PV + 'bi.webp', t: '189 mil estabelecimentos num painel só', s: 'Projeto meu com dados públicos do agro de São Paulo' },
     risco: { img: PV + 'risco.webp', t: 'Motor que diz até onde dá para aprovar crédito', s: 'Projeto meu de risco, medido em lucro' },
@@ -430,10 +453,10 @@
     if (x.nums) return '<div class="pv pv-n"><div class="pv-nums"><div><b>' + n.empresas + '</b><span>empresas</span></div><div><b>' + n.mentorados + '</b><span>mentorados</span></div><div><b>' + n.estados + '</b><span>estados</span></div></div>' +
       (PROVA.logos && PROVA.logos.length ? '<div class="pv-logos">' + PROVA.logos.slice(0, 6).map(function (l) { return '<span' + (l.esc ? ' class="esc"' : '') + '><img src="' + l.src + '" alt="' + esc(l.n) + '"></span>' }).join('') + '</div>' : '') +
       '<p class="pv-cap"><b>Quem já fez comigo e por onde eu passei</b></p></div>'
-    if (x.zap) return '<figure class="pv pv-z"><div class="pv-f"><img src="/funil/provas/' + x.zap + '.webp" alt="Conversa no WhatsApp com ' + esc(x.t) + '" loading="lazy">' +
+    if (x.zap) return '<figure class="pv pv-z"><div class="pv-f"><img src="/funil/provas/' + x.zap + '.webp" alt="Conversa no WhatsApp com ' + esc(x.t) + '">' +
       '<span class="pv-k">CASE REAL</span></div><figcaption class="pv-cap"><b>' + esc(x.t) + '</b><small>' + esc(x.s) + '</small></figcaption></figure>'
     if (x.cit) return '<figure class="pv pv-c"><blockquote>“' + esc(x.cit) + '”</blockquote><figcaption class="pv-cap"><b>' + esc(x.t) + '</b><small>' + esc(x.s) + '</small></figcaption></figure>'
-    return '<figure class="pv"><div class="pv-f">' + (x.video ? '<video src="' + x.video + '" poster="' + x.img + '" muted loop autoplay playsinline></video>' : '<img src="' + x.img + '" alt="' + esc(x.t) + '">') +
+    return '<figure class="pv"><div class="pv-f' + (x.nat ? ' nat' : '') + '">' + (x.video ? '<video src="' + x.video + '" poster="' + x.img + '" muted loop autoplay playsinline></video>' : '<img src="' + x.img + '" alt="' + esc(x.t) + '">') +
       '<span class="pv-k">JÁ FIZ ISSO</span></div><figcaption class="pv-cap"><b>' + esc(x.t) + '</b><small>' + esc(x.s) + '</small></figcaption></figure>'
   }
 
@@ -449,8 +472,8 @@
     prospeccao: ['Agente acha empresas na região e traz o contato', 'prospeccao'],
     atendimento: ['IA responde em segundos, até de madrugada', 'conversa'],
     vendas: ['Agente cobra cada orçamento no mesmo dia', 'receber'],
-    compras: ['Previsão diz quanto comprar e quando', 'previsao'],
-    caixa: ['Você vê o mês antes de ele acabar', 'bi'],
+    compras: ['O sistema avisa o que falta e o que está parado', 'estoque'],
+    caixa: ['Você vê o mês antes de ele acabar', 'relatorio'],
     manual: ['Agente digita, confere e lança sozinho', 'socio'],
     dados: ['Você pergunta em português e a IA responde', 'bi']
   }
@@ -466,14 +489,14 @@
       ganhar: { h: 'O cliente já está procurando. Falta quem entregue.', p: '6 em cada 10 donos de pequeno negócio vão investir em IA nos próximos meses.', f: 'sebrae', eu: 'Eu te entrego o sistema pronto com a sua marca ou te ensino a montar. Você escolhe.', pv: ['pdv'], g: 'jeitos' } }[v]
     if (k === 'ramo') return {
       comercio: { h: 'Loja perde dinheiro em três lugares: estoque, caixa e WhatsApp.', eu: 'Um sistema só para os três, com uma IA que avisa o que está acabando e o que está parado.', pv: ['z_rogerio', 'pdv'], g: 'ramo' },
-      food: { h: 'No sábado lotado, pedido perdido é margem que não volta.', eu: 'WhatsApp, mesa e delivery caem na mesma tela. E o caixa vende até sem internet.', pv: ['z_aline', 'delivery'], g: 'ramo' },
-      servico: { h: 'Em serviço, quem responde primeiro leva o contrato.', p: 'Responder em até 1 hora dá quase 7 vezes mais chance de fechar.', f: 'hbr', eu: 'A IA tira dúvida de preço e agenda no WhatsApp em segundos, até de madrugada.', pv: ['z_carla', 'carla'], g: 'hbr' },
+      food: { h: 'No sábado lotado, pedido perdido é margem que não volta.', eu: 'WhatsApp, mesa e delivery caem na mesma tela. E o caixa vende até sem internet.', pv: ['z_aline', 'cozinha'], g: 'ramo' },
+      servico: { h: 'Em serviço, quem responde primeiro leva o contrato.', p: 'Responder em até 1 hora dá quase 7 vezes mais chance de fechar.', f: 'hbr', eu: 'A IA tira dúvida de preço e agenda no WhatsApp em segundos, até de madrugada.', pv: ['z_carla', 'conversa'], g: 'hbr' },
       oficina: { h: 'Orçamento que ninguém cobra vira serviço no concorrente.', eu: 'A IA cobra cada orçamento, lança a nota do fornecedor no estoque e te avisa quem respondeu.', pv: ['z_sergio', 'oficina'], g: 'ramo' },
       industria: { h: 'Comprar no chute custa duas vezes: sobra o que não vende e falta o que vende.', p: 'O uso de IA na indústria foi de 16,9% para 41,9% em dois anos.', f: 'ibge', eu: 'Eu uso os dados que você já tem para dizer quanto comprar, de quê e quando.', pv: ['z_marcelo', 'previsao'], g: 'ibge' },
       outro: { h: 'Onde tem gente copiando e colando, tem dinheiro indo embora.', eu: 'Eu acho a tarefa que mais repete e ponho um agente para fazer. A equipe volta a produzir.', pv: ['z_patricia', 'socio'], g: 'processos' } }[v]
     if (k === 'fatura' || k === 'fatura_empresa') {
       var pt = { ate20k: 42, ate50k: 46, ate200k: 46, ate1m: 63, '1mmais': 63 }[v]
-      var porR = { comercio: 'estoque', food: 'pdv', servico: 'conversa', oficina: 'receber', industria: 'bi', outro: 'numeros' }[R.ramo] || 'bi'
+      var porR = { comercio: 'pdv', food: 'relatorio', servico: 'conversa', oficina: 'receber', industria: 'relatorio', outro: 'numeros' }[R.ramo] || 'numeros'
       return { n: fatMes() * 0.05, h: 'por mês: é o que 5% de venda perdida tira ' + emp('d') + '.', p: pt ? pt + '% das empresas desse porte já usam IA.' : 'Usei um porte médio, porque você não sabe o número.', f: pt ? 'fgv' : '',
         eu: B ? 'Eu te ajudo a achar esse dinheiro e a levar a conta pronta para quem decide.' : 'Eu ataco primeiro o ponto que devolve mais rápido e meço em reais toda semana.', pv: [porR, 'numeros', 'rafael'], g: v === 'ate20k' || v === 'ate50k' ? 'sebrae' : 'mck' }
     }
@@ -481,7 +504,7 @@
       var c = contaPerda(), so = v === 'so'
       return { n: c.folha * 0.25, h: so ? 'por mês do seu tempo indo em tarefa que a IA já faz.' : 'por mês pagos para gente digitar, copiar e conferir.',
         p: 'Estimativa: 1 de cada 4 horas ' + (so ? 'suas' : 'da equipe') + ' em tarefa repetida.' + (v === 'naosei' ? ' Folha média do seu porte.' : ''),
-        eu: so ? 'O agente digita, responde e lança. Você fica com o que só você faz.' : 'O agente digita, confere e lança. A sua equipe só aprova e volta a produzir.', pv: ['socio', 'receber', 'estoque'], g: 'processos' }
+        eu: so ? 'O agente digita, responde e lança. Você fica com o que só você faz.' : 'O agente digita, confere e lança. A sua equipe só aprova e volta a produzir.', pv: ['socio', 'z_patricia', 'receber'], g: 'processos' }
     }
     if (k === 'investe' && dono) return {
       ate1k: { h: 'Até R$ 1.000 já fecha um vazamento ainda este mês.', p: 'Só 5% de venda perdida somam ' + brl(fatMes() * 0.05) + ' por mês ' + emp('n') + '.', eu: 'A gente começa pelo que paga o resto. O primeiro ponto banca o segundo.', pv: ['rafael', 'numeros'], g: 'sebrae' },
@@ -489,11 +512,13 @@
       ate15k: { h: 'Com até R$ 15 mil, a IA é feita do jeito ' + emp('d') + '.', p: 'Só 5% de venda perdida somam ' + brl(fatMes() * 0.6) + ' por ano.', eu: 'Agentes sob medida, ligados ao seu WhatsApp e ao sistema que você já usa.', pv: ['rafael', 'numeros'], g: 'mck' },
       '15kmais': { h: 'Você trata IA como investimento. É assim que ela rende.', p: 'Só 5% de venda perdida somam ' + brl(fatMes() * 0.6) + ' por ano.', eu: 'Projeto completo, comigo e com a minha equipe dentro da operação. A conta vem antes.', pv: ['numeros', 'rafael'], g: 'mck' } }[v]
     if (k === 'investe') {
-      var vende = R.quer === 'softwarehouse' || R.quer === 'produto'
+      var vende = R.quer === 'softwarehouse' || R.quer === 'produto', C = R.quer === 'conteudo'
       return {
-        ate100: { h: 'Menos de R$ 100 já coloca o seu primeiro sistema no ar.', eu: 'Eu te dou o passo a passo que eu uso, do primeiro comando ao sistema funcionando.', pv: ['z_daniela', 'juliana', 'videos', 'numeros'], g: 'jeitos' },
+        ate100: C ? { h: 'Menos de R$ 100 já tira a edição das suas costas.', eu: 'Eu te dou o passo a passo que eu uso para fazer vídeo e imagem com IA.', pv: ['videos', 'juliana'], g: 'jeitos' }
+          : RX.perfil(R) === 'B' && R.area !== 'ti' ? { h: 'Menos de R$ 100 já tira a tarefa mais chata da sua semana.', eu: 'Eu te dou o robô e o passo a passo. Ele faz, e o tempo volta para você.', pv: R.area === 'vendas' || R.area === 'atendimento' ? ['z_fabio', 'juliana'] : ['z_daniela', 'juliana'], g: 'cargos' }
+          : { h: 'Menos de R$ 100 já coloca o seu primeiro sistema no ar.', eu: 'Eu te dou o passo a passo que eu uso, do primeiro comando ao sistema funcionando.', pv: ['z_renata', 'juliana', 'videos', 'numeros'], g: 'jeitos' },
         ate1k: { h: vende ? 'Um cliente só já pode pagar o que você investir agora.' : 'É o preço de parar de tentar sozinho.', eu: 'Você monta com o seu caso real, comigo no WhatsApp. Travou, manda o print, eu destravo.', pv: ['juliana', 'numeros'], g: B ? 'cargos' : 'jeitos' },
-        ate6k: { h: vende ? 'Com até R$ 6.000 você já vende um sistema com a sua marca.' : 'Com até R$ 6.000 você sai com algo grande rodando.', eu: vende ? 'Código do sistema, instalação e o caminho para fechar a primeira empresa.' : 'Plano semana a semana, comigo revisando o que você construir.', pv: [vende ? 'pdv' : 'juliana', 'treino', 'numeros'], g: B ? 'cargos' : 'jeitos' },
+        ate6k: { h: vende ? 'Com até R$ 6.000 você já vende um sistema com a sua marca.' : 'Com até R$ 6.000 você sai com algo grande rodando.', eu: vende ? 'Código do sistema, instalação e o caminho para fechar a primeira empresa.' : 'Plano semana a semana, comigo revisando o que você construir.', pv: [vende ? 'pdv' : C ? 'videos' : 'juliana', 'treino', 'numeros'], g: B ? 'cargos' : 'jeitos' },
         ate15k: { h: vende ? 'Com até R$ 15 mil a sua software house começa pronta.' : 'Com até R$ 15 mil você tem a minha atenção individual.', eu: vende ? 'Vários sistemas com a sua marca e eu do lado na primeira venda.' : 'Eu olho o seu caso, monto o plano e acompanho até o resultado aparecer.', pv: [vende ? 'videos' : 'rafael', 'numeros'], g: B ? 'cargos' : 'jeitos' },
         '15kmais': { h: 'Isso é orçamento de quem quer produto, não teste.', eu: 'Eu e a minha equipe construímos o seu sistema sob medida e colocamos no ar.', pv: ['numeros', 'treino'], g: B ? 'mck' : 'jeitos' } }[v]
     }
@@ -505,7 +530,7 @@
     }
     if (k === 'perda') {
       var cp = contaPerda(), ano = cp.total * 12, dif = cp.chute > cp.calc * 1.3 ? 'Você sente mais do que aparece na conta.' : cp.chute < cp.calc * 0.7 ? 'Você chutou ' + brl(cp.chute) + ' por mês. O vazamento parece maior.' : 'O seu chute bate com a conta.'
-      return { n: ano, h: 'por ano saindo do caixa ' + emp('d') + '.', p: cp.chute ? dif : 'Quase nenhum dono sabe esse número. Agora você tem uma estimativa.', eu: 'No resultado eu mostro de onde vem cada real e o que eu faria primeiro no seu lugar.', pv: ['carla', 'z_marcelo', 'rafael', 'bi', 'receber', 'numeros'], g: 'ibgeDemo' }
+      return { n: ano, h: 'por ano saindo do caixa ' + emp('d') + '.', p: cp.chute ? dif : 'Quase nenhum dono sabe esse número. Agora você tem uma estimativa.', eu: 'No resultado eu mostro de onde vem cada real e o que eu faria primeiro no seu lugar.', pv: ['rafael', 'z_marcelo', 'z_patricia', 'numeros'], g: 'ibgeDemo' }
     }
     if (k === 'objetivo') return {
       empresa: { h: 'Quem resolve problema de dono deixa de ser só mais um na equipe.', p: 'Só 44% das empresas fizeram a IA funcionar na operação inteira.', f: 'mck', eu: 'Eu te ajudo a escolher um problema caro da empresa e a aparecer com ele resolvido.', pv: ['bi', 'socio'], g: 'mck' },
@@ -523,22 +548,23 @@
     if (k === 'trava') return {
       deploy: { h: 'O seu sistema está pronto. Só não tem casa.', eu: 'Servidor, domínio e publicação com volta automática se algo quebrar.', pv: ['z_renata', 'treino'], g: 'jeitos' },
       banco: { h: 'Login e banco errados são onde o projeto morre.', eu: 'Banco que aguenta crescer, login seguro e backup que volta de verdade.', pv: ['z_renata', 'treino'], g: 'jeitos' },
-      pagamento: { h: 'Sem cobrar na hora, o cliente esfria.', eu: 'Pix e cartão ligados, com o acesso liberado sozinho depois do pagamento.', pv: ['z_renata', 'videos'], g: 'jeitos' },
-      seguranca: { h: 'Um furo de segurança pode custar mais que o sistema inteiro.', eu: 'Eu reviso os 14 furos mais comuns de sistema feito com IA antes de entrar cliente.', pv: ['z_renata', 'treino'], g: 'jeitos' },
-      ninguem: { h: 'Sistema sem usuário não é problema de código. É de oferta.', eu: 'Eu te ajudo a achar quem tem a dor e a cobrar por ela. A IA busca os contatos.', pv: ['z_renata', 'prospeccao'], g: 'jeitos' } }[v]
+      pagamento: { h: 'Sem cobrar na hora, o cliente esfria.', eu: 'Pix e cartão ligados, com o acesso liberado sozinho depois do pagamento.', pv: ['videos', 'treino'], g: 'jeitos' },
+      seguranca: { h: 'Um furo de segurança pode custar mais que o sistema inteiro.', eu: 'Eu reviso os 14 furos mais comuns de sistema feito com IA antes de entrar cliente.', pv: ['treino', 'videos'], g: 'jeitos' },
+      ninguem: { h: 'Sistema sem usuário não é problema de código. É de oferta.', eu: 'Eu te ajudo a achar quem tem a dor e a cobrar por ela. A IA busca os contatos.', pv: ['prospeccao', 'numeros'], g: 'jeitos' } }[v]
     if (k === 'hoje') return {
       clt: { h: 'O salário banca o começo. Você não precisa pular no escuro.', p: 'Quem sabe IA já ganha 56% a mais no mesmo cargo.', f: 'pwc', eu: 'Poucas horas por semana, com um projeto que dá para vender ou mostrar ao chefe.', pv: ['juliana'], g: 'jeitos' },
       autonomo: { h: 'Você vende hora, e a hora acabou.', eu: 'A IA faz a parte repetida e você atende mais gente no mesmo dia.', pv: ['conversa'], g: 'jeitos' },
       dev: { h: 'Você programa. Agora falta cobrar todo mês.', p: 'Quem sabe IA ganha 56% a mais no mesmo cargo.', f: 'pwc', eu: 'Você pega um sistema pronto, põe a sua marca e vende assinatura em vez de hora.', pv: ['treino'], g: 'jeitos' },
       negocio: { h: 'A sua base de clientes é o seu primeiro mercado de IA.', p: '6 em cada 10 donos vão investir em IA.', f: 'sebrae', eu: 'A gente resolve no seu negócio primeiro e depois vende a mesma solução para os seus clientes.', pv: ['socio'], g: 'sebrae' } }[v]
     if (k === 'quer') return {
-      aprender: { h: 'Aprender sozinho custa meses. E muita gente para no meio.', eu: 'Você aprende fazendo o seu projeto, comigo revisando cada passo.', pv: ['z_daniela', 'juliana', 'cameras'], g: 'cargos' },
+      aprender: { h: 'Aprender sozinho custa meses. E muita gente para no meio.', eu: 'Você aprende fazendo o seu projeto, comigo revisando cada passo.', pv: ['juliana', 'z_renata', 'cameras'], g: 'cargos' },
       producao: { h: 'Você já passou da parte em que a maioria para.', p: 'Só 44% das empresas tiraram a IA do teste.', f: 'mck', eu: 'Eu ponho o seu sistema no ar: servidor, login, pagamento e segurança.', pv: ['videos'], g: 'mck' },
       softwarehouse: { h: 'Software house cobra mensalidade, não hora.', eu: 'Eu te entrego os sistemas com a sua marca e te ajudo a achar as empresas para ligar.', pv: ['prospeccao'], g: 'jeitos' },
-      produto: { h: 'Produto pronto pula a parte de construir. Você já começa vendendo.', eu: 'Código, instalação e a sua marca em até 5 dias úteis.', pv: ['pdv', 'treino'], g: 'jeitos' } }[v]
+      produto: { h: 'Produto pronto pula a parte de construir. Você já começa vendendo.', eu: 'Código, instalação e a sua marca em até 5 dias úteis.', pv: ['pdv', 'treino'], g: 'jeitos' },
+      conteudo: { h: 'Quem posta todo dia ganha. E ninguém aguenta editar todo dia.', eu: 'A IA corta, legenda e monta o vídeo. Você só escolhe e posta.', pv: ['videos'], g: 'jeitos' } }[v]
     if (k === 'usa_ia') return {
       nunca: { h: 'Melhor assim: você começa do jeito certo, sem vício.', eu: 'Do zero mesmo. Você pede em português, e eu te mostro como pedir.', pv: ['z_renata', 'juliana', 'cameras'], g: 'jeitos' },
-      pouco: { h: 'Você já tem a base. Falta virar dinheiro.', eu: 'A gente pega o que você já faz e transforma em algo que alguém paga todo mês.', pv: ['videos', 'cameras'], g: 'jeitos' },
+      pouco: { h: 'Você já tem a base. Falta virar dinheiro.', eu: 'A gente pega o que você já faz e transforma em algo que alguém paga todo mês.', pv: ['z_fabio', 'cameras'], g: 'jeitos' },
       bastante: { h: 'Você não precisa de mais ferramenta. Precisa de cliente.', eu: 'Oferta, preço e a lista de empresas para abordar. O técnico você já tem.', pv: ['prospeccao', 'cameras'], g: 'jeitos' } }[v]
     if (k === 'prazo') return {
       '30d': { h: 'Em 30 dias, só dá tempo de vender o que já está pronto.', eu: 'Então a gente começa por produto pronto e por uma lista de empresas da sua região.', pv: ['prospeccao', 'conversa'], g: 'jeitos' },
@@ -551,18 +577,18 @@
   function dadoDe(p, vals) {
     var v = vals[0], k = p.chave, has = function (x) { return vals.indexOf(x) >= 0 }
     if (k === 'perfil') return [{ dono: 'br_eua', gestor: 'mck', func: 'ms', ganhar: 'demanda' }[v]]
-    if (k === 'ramo') return { comercio: ['br_eua'], food: ['hbr'], servico: ['hbr'], oficina: ['hbr60', 'hbr'], industria: ['ind'], outro: ['mck'] }[v]
+    if (k === 'ramo') return { comercio: ['perdas'], food: ['hbr'], servico: ['hbr'], oficina: ['hbr60', 'hbr'], industria: ['ind'], outro: ['horas'] }[v]
     if (k === 'fatura' || k === 'fatura_empresa') return [dadoPorte(v) || 'mck', 'mck']
-    if (k === 'folha') return ['mck', 'ms']
-    if (k === 'investe') return R.perfil === 'A' ? ['fecha', 'mck', 'br_eua'] : ['pwc', 'demanda', 'ms']
-    if (k === 'dores') return has('atendimento') || has('vendas') || has('prospeccao') ? ['hbr', 'hbr60', 'fecha'] : ['fecha', 'mck']
+    if (k === 'folha') return ['horas', 'mck']
+    if (k === 'investe') return R.perfil === 'A' ? ['fecha', 'mck', 'br_eua'] : RX.perfil(R) === 'B' ? ['pwc', 'ms', 'br_eua'] : ['pwc', 'demanda', 'horas']
+    if (k === 'dores') return has('atendimento') || has('vendas') || has('prospeccao') ? ['hbr', 'hbr60', 'mck'] : has('compras') && /comercio|food|oficina|industria/.test(R.ramo || '') ? ['perdas', 'mck'] : has('manual') || has('dados') ? ['horas', 'mck'] : ['mck', 'hbr60']
     if (k === 'perda') return ['fecha', 'hbr60', 'mck']
     if (k === 'objetivo') return [{ empresa: 'mck', cargo: 'pwc', fora: 'demanda' }[v], 'ms']
-    if (k === 'area') return v === 'vendas' || v === 'atendimento' ? ['hbr', 'hbr60'] : v === 'ti' ? ['mck', 'pwc'] : ['pwc', 'ms']
+    if (k === 'area') return v === 'vendas' || v === 'atendimento' ? ['hbr', 'hbr60'] : v === 'ti' ? ['mck', 'pwc'] : ['horas', 'pwc']
     if (k === 'dev') return v === 'sim' ? ['mck', 'pwc'] : ['pwc', 'ms']
     if (k === 'trava') return ['mck', 'pwc', 'demanda']
     if (k === 'hoje') return [{ clt: 'pwc', autonomo: 'demanda', dev: 'pwc', negocio: 'br_eua' }[v], 'demanda']
-    if (k === 'quer') return [{ aprender: 'ms', producao: 'mck', softwarehouse: 'demanda', produto: 'demanda' }[v], 'br_eua']
+    if (k === 'quer') return [{ aprender: 'ms', producao: 'mck', softwarehouse: 'demanda', produto: 'demanda', conteudo: 'criador' }[v], 'br_eua']
     if (k === 'usa_ia') return ['ms', 'pwc']
     if (k === 'prazo') return ['demanda', 'pwc', 'br_eua']
     return []
@@ -589,7 +615,7 @@
     if (ROT.hoje) t.push(ROT.hoje)
     if (ROT.area) t.push(ROT.area)
     if (fx && fx !== 'Não sei') t.push(fx + '/mês')
-    if (R.quer) t.push({ aprender: 'Aprender', producao: 'Pôr no ar', softwarehouse: 'Software house', produto: 'Vender pronto' }[R.quer])
+    if (R.quer) t.push({ aprender: 'Aprender', producao: 'Pôr no ar', softwarehouse: 'Software house', produto: 'Vender pronto', conteudo: 'Conteúdo' }[R.quer])
     return t.length > 1 ? '<p class="imp-perfil">' + t.map(esc).join(' · ') + '</p>' : ''
   }
   function feedback(base, f, daIA, vals) {
@@ -646,42 +672,42 @@
     })
   }
 
-  // ------------------------------------------------------------------ roteador (§18.4)
-  var OFERTAS = {
-    projeto: { tipo: 'Raio-X grátis + projeto sob medida', h: 'Eu construo a IA da sua empresa', p: 'Na call de 30 minutos eu faço o Raio-X ao vivo e te mostro o projeto: o que a IA assume, em quanto tempo e quanto volta. Feito por mim e pela minha equipe.', call: true, pdf: 'A' },
-    agentes: { tipo: 'Raio-X grátis + agentes sob medida', h: 'Agentes de IA feitos para a sua operação', p: 'Na call eu faço o Raio-X ao vivo e te mostro quais agentes resolvem primeiro onde o dinheiro escapa, com prazo e retorno.', call: true },
-    prospeccao: { tipo: 'Raio-X grátis + agente de prospecção', h: 'Um agente de IA que acha cliente novo na sua região', p: 'Ele varre o Google Maps e a base aberta de CNPJ, separa quem tem cara de cliente seu e traz telefone e, quando existe, e-mail. Eu implanto dentro da sua empresa.', call: true },
-    individual: { tipo: 'Mentoria individual', h: 'Mentoria individual comigo', p: 'Vaga com atenção individual. Eu converso com você antes para ver se faz sentido, e na call já faço o Raio-X da sua situação.', call: true },
-    projetoBC: { tipo: 'Projeto sob medida', h: 'Eu construo o seu sistema sob medida', p: 'Na call eu entendo o que você quer construir e te mostro o projeto: escopo, prazo e como ele começa a dar dinheiro.', call: true },
-    gesthor: { tipo: 'Sistema com IA para a sua empresa', h: 'Gesthor: caixa, estoque, nota e WhatsApp com IA', p: 'O sistema que eu criei para comércio: vende, controla o estoque, emite nota e a IA te avisa onde o dinheiro está escapando.', preco: 'R$ 129,90', de: '', unid: 'por mês · teste 3 dias grátis', slug: 'gesthor-essencial-teste', cta: 'Começar meu teste de 3 dias', pos: 'Depois da assinatura, o Kit 3 agentes de IA sai por R$ 47 com 1 clique.' },
-    recepcionista: { tipo: 'Atendimento com IA', h: 'Recepcionista de IA no seu WhatsApp', p: 'Responde, agenda e tira dúvida do seu cliente 24 horas, com o jeito da sua empresa. Você só entra quando precisa.', preco: 'R$ 29,90', unid: 'por mês · a partir de', link: '/ofertas/recepcionista/', cta: 'Ver os planos' },
-    claude: { tipo: 'Comece hoje', h: 'Claude Code: do zero ao sistema no ar', p: 'O passo a passo que eu uso para construir sistema com IA, do primeiro comando até o sistema funcionando.', preco: 'R$ 97', de: 'R$ 297', unid: 'acesso na hora', slug: 'claude-code', cta: 'Quero o Claude Code', bump: { t: 'Leve junto: 100 prompts que fazem o trabalho da equipe', v: '+ R$ 27' } },
-    mentoria: { tipo: 'Mentoria no WhatsApp', h: 'Mentoria comigo no WhatsApp', p: 'Você monta a sua IA comigo, tirando dúvida direto no WhatsApp. Travou, manda o print, eu destravo.', preco: 'R$ 997', de: 'R$ 1.997', unid: 'ou 12x de R$ 102,98', slug: 'mentoria-whatsapp', cta: 'Quero a mentoria', bump: { t: 'Leve junto: Pack 9 agentes de IA prontos', v: '+ R$ 197' } },
-    caixai: { tipo: 'Produto pronto para vender', h: 'Código do Caixaí com a sua marca', p: 'O sistema de gestão com IA que já roda em loja de verdade, com o código-fonte e a instalação, para você vender como seu.', preco: 'R$ 5.990', unid: 'ou R$ 2.490 sem a IA', slug: 'caixai', cta: 'Quero o código', bump: { t: 'Leve junto: Pack 9 agentes de IA prontos', v: '+ R$ 197' }, alt: { t: 'Prefiro a versão sem IA (R$ 2.490)', slug: 'caixai-sem-ia' } },
-    softwarehouse: { tipo: 'Software house pronta', h: 'Sua software house pronta para vender', p: 'Código dos sistemas, a sua marca, mentoria comigo e os primeiros contatos para você começar a vender.', preco: 'R$ 9.900', unid: 'em até 12x', slug: 'software-house', cta: 'Quero minha software house', pos: 'Depois da compra, o acompanhamento de 60 dias no WhatsApp sai por R$ 197 com 1 clique.' }
+  // ------------------------------------------------------------------ ofertas (spec 114). Quem vê o quê está em regras.js; aqui só o texto.
+  // Principal e segunda opção nunca passam do orçamento marcado. Só o upsell, depois da compra, pode passar.
+  var LOJA = {}
+  try { LOJA = JSON.parse(($('#rx-loja') || {}).textContent || '{}') } catch (e) {}
+  var PLANOS = { 'gesthor-essencial': ['Essencial', '1 loja, 1 caixa e 3 usuários'], 'gesthor-pro': ['Pro', '1 loja, 3 caixas e 10 usuários'], 'gesthor-avancado': ['Avançado', '2 lojas, 5 caixas e 30 usuários'], 'gesthor-empresa': ['Empresa', '2 lojas, 10 caixas e usuários sem limite'] }
+  var OF = {
+    projeto: { tipo: 'Projeto sob medida', h: 'Eu construo a IA da sua empresa', p: 'Na call de 30 minutos eu faço o Raio-X ao vivo e te mostro o projeto: o que a IA assume, em quanto tempo e quanto volta.', inv: 'Projetos a partir de R$ 12.000, em até 12x. Você decide depois da call.' },
+    agentes: { tipo: 'Agentes sob medida', h: 'Agentes de IA feitos para a sua operação', p: 'Na call eu te mostro quais agentes resolvem primeiro onde o dinheiro escapa, com prazo e retorno.', inv: 'Projetos a partir de R$ 4.900, em até 12x. Você decide depois da call.' },
+    individual: { tipo: 'Mentoria individual', h: 'Mentoria individual comigo', p: 'Eu e você, no seu caso. Antes eu converso com você para ver se faz sentido, e a call já é o Raio-X da sua situação.', inv: 'A mentoria individual custa R$ 5.000, em até 12x. Você decide depois da call.' },
+    projetoBC: { tipo: 'Projeto sob medida', h: 'Eu construo o seu sistema sob medida', p: 'Na call eu entendo o que você quer construir e te mostro o projeto: escopo, prazo e como ele começa a dar dinheiro.', inv: 'Projetos a partir de R$ 12.000, em até 12x. Você decide depois da call.' },
+    gesthor: { tipo: 'Sistema com IA para a sua empresa', p: 'O sistema que eu criei para comércio: vende, controla o estoque, emite nota e a IA te avisa onde o dinheiro escapa.', cta: 'Começar meus 3 dias grátis' },
+    'mentoria-whatsapp': { tipo: 'Mentoria no WhatsApp', h: 'Mentoria comigo no WhatsApp, por 3 meses', p: 'Você monta a sua IA comigo, no seu caso real. Travou, manda o print, eu destravo.', de: 1997, cta: 'Quero a mentoria' },
+    'claude-code': { tipo: 'Comece hoje', h: 'Claude Code: do zero ao sistema no ar', p: 'O passo a passo que eu uso para construir sistema com IA, do primeiro comando até o sistema funcionando.', de: 297, cta: 'Quero o Claude Code' },
+    'kit-agentes': { tipo: 'Comece hoje', h: '3 agentes de IA prontos para o seu trabalho', p: 'Você cola, troca os dados da empresa e a IA já trabalha no tom certo.', cta: 'Quero os 3 agentes' },
+    'automacao-de-navegador-ia': { tipo: 'Comece hoje', h: 'A IA usa os seus sistemas por você', p: 'Ela abre o site, preenche, copia, baixa e confere, como uma pessoa faria. A tarefa mais chata da sua semana sai da sua mão.', cta: 'Quero automatizar' },
+    'producao-de-midia-ia': { tipo: 'Comece hoje', h: 'Produção de imagem e vídeo com IA', p: 'O passo a passo para criar imagem, vídeo e voz com IA e postar todo dia sem passar a noite editando.', cta: 'Quero produzir com IA' },
+    caixai: { tipo: 'Produto pronto para vender', h: 'Um sistema de gestão com a sua marca', p: 'O código do sistema com IA que já roda em loja de verdade, instalado, para você vender como seu.', cta: 'Quero o código' },
+    'software-house': { tipo: 'Software house pronta', h: 'Sua software house pronta para vender', p: 'Código dos sistemas, a sua marca, mentoria comigo e os primeiros contatos para você começar a vender.', cta: 'Quero minha software house' }
   }
-  var GRANDES = ['compras', 'caixa', 'manual', 'dados']
-  function rotear() {
-    var inv = R.investe
-    if (R.perfil === 'A') {
-      if (inv === '15kmais') return 'projeto'
-      var ds = R.dores || []
-      if (ds.indexOf('prospeccao') >= 0 && inv !== 'ate1k' && (ds.length <= 2 || contaPerda().linhas[0].d === 'prospeccao')) return 'prospeccao'
-      var grande = (R.dores || []).some(function (d) { return GRANDES.indexOf(d) >= 0 })
-      if (inv === 'ate15k' || (['ate200k', 'ate1m', '1mmais'].indexOf(R.fatura) >= 0 && grande)) return 'agentes'
-      if ((R.dores || []).length === 1 && R.dores[0] === 'atendimento') return 'recepcionista'
-      if (['comercio', 'food', 'oficina'].indexOf(R.ramo) >= 0) return 'gesthor'
-      if ((R.dores || []).indexOf('atendimento') >= 0 && R.ramo === 'servico') return 'recepcionista'
-      return 'mentoria'
-    }
-    if (inv === '15kmais') return 'projetoBC'
-    if (inv === 'ate100') return 'claude'
-    if (inv === 'ate1k') return 'mentoria'
-    var c = R.perfil === 'C' || R.objetivo === 'fora'
-    if (c && R.quer === 'produto') return 'caixai'
-    if (c && R.quer === 'softwarehouse') return inv === 'ate15k' ? 'softwarehouse' : 'caixai'
-    return 'individual'
+  // por que a segunda opção faz sentido para esta pessoa
+  var POR_QUE = {
+    'mentoria-whatsapp': 'Você faz, eu te guio no WhatsApp por 3 meses.', 'kit-dono-de-negocio': 'Tudo pronto para você mesmo colocar a IA para rodar na empresa.', 'prospeccao-ia': 'O agente que acha empresa na sua região e traz o contato.',
+    'colecao-completa': 'As 19 áreas de uma vez, para você aprender no seu ritmo.', 'caixai-sem-ia': 'O mesmo sistema, sem a IA, para começar a vender gastando menos.', cortai: 'O sistema de cortes de vídeo com a sua marca, para usar ou vender.'
   }
+  function precos() { var p = {}, k; for (k in LOJA) p[k] = LOJA[k].v; for (k in RX.PRECO) p[k] = RX.PRECO[k]; return p }
+  function reais(v) { return 'R$\u00a0' + v.toLocaleString('pt-BR', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 }) }
+  function montaOferta(k) {
+    var g = PLANOS[k], l = LOJA[k] || {}, o = Object.assign({}, g ? OF.gesthor : OF[k] || {}), v = precos()[k]
+    o.k = k; o.call = !!RX.CALL[k]; o.gesthor = !!g; o.valor = v; o.slug = g ? k + '-teste' : k
+    if (g) { o.h = 'Gesthor ' + g[0] + ': caixa, estoque, nota e IA'; o.preco = '3 dias grátis'; o.unid = 'depois ' + reais(v) + ' por mês · ' + g[1] }
+    o.tipo = o.tipo || 'Produto pronto'; o.h = o.h || l.n; o.p = o.p || l.c || ''; o.preco = o.preco || reais(v); o.de = o.de ? reais(o.de) : ''
+    o.unid = o.unid || (v >= 100 ? 'ou 12x de ' + reais(Math.round(v * 10.329) / 100) : 'pagamento único')
+    o.cta = o.cta || 'Quero este'
+    return o
+  }
+  function rotear() { return RX.principal(R) }
 
   // número do resultado (§18.7): A/B perda por ano; C quanto pode faturar por mês
   var MEIO_FAT = { ate20k: 15000, ate50k: 35000, ate200k: 110000, ate1m: 450000, '1mmais': 1500000, naosei: 80000 }
@@ -723,30 +749,31 @@
       var c = contaPerda()
       return { tipo: 'perda', v: c.total * 12, conta: c }
     }
-    var base = { aprender: 4000, producao: 6000, softwarehouse: 15000, produto: 8000 }[R.quer] || 5000
+    var base = { aprender: 4000, producao: 6000, softwarehouse: 15000, produto: 8000, conteudo: 4000 }[R.quer] || 5000
     base *= { nunca: 0.6, pouco: 1, bastante: 1.4 }[R.usa_ia] || 1.1
     base *= { ate100: 0.5, ate1k: 0.8, ate6k: 1, ate15k: 1.3, '15kmais': 2 }[R.investe] || 1
     return { tipo: 'ganho', v: Math.max(2500, Math.round(base / 100) * 100) }
   }
   function passosPadrao(k) {
+    var g = ['Colocar caixa, estoque e nota num lugar só', 'Deixar a IA avisar o que está parado e o que está faltando', 'Usar os números do sistema para comprar e vender melhor']
     var d = {
       projeto: ['Mapear onde o dinheiro escapa, com os números da sua operação', 'Colocar a IA no processo que mais perde, medindo o ganho toda semana', 'Expandir para as outras áreas com o que já se pagou'],
       agentes: ['Escolher o processo que mais perde dinheiro hoje', 'Colocar um agente nele, ligado aos seus sistemas e ao WhatsApp', 'Medir o ganho no primeiro mês e só então ampliar'],
-      prospeccao: ['Desenhar quem é o seu cliente ideal: ramo, bairro, tamanho e tempo de empresa', 'Colocar o agente para buscar na sua região e montar a lista de contatos', 'Abordar os melhores primeiro e medir quantos viram cliente'],
-      gesthor: ['Colocar caixa, estoque e nota num lugar só', 'Deixar a IA avisar o que está parado e o que está faltando', 'Usar a previsão de vendas para comprar certo'],
-      recepcionista: ['Ligar a IA no WhatsApp da empresa com as suas respostas', 'Deixar ela agendar e responder 24 horas', 'Entrar só nas conversas que valem dinheiro'],
-      claude: ['Instalar o Claude Code e fazer o primeiro sistema simples', 'Resolver um problema real seu ou da empresa com ele', 'Mostrar o resultado e cobrar por isso'],
-      mentoria: ['Escolher um problema real para resolver com IA', 'Montar a solução comigo, passo a passo, no WhatsApp', 'Colocar para rodar e mostrar o resultado'],
       individual: ['Entender exatamente onde você está e aonde quer chegar', 'Montar um plano individual, com o que fazer em cada semana', 'Executar com acompanhamento direto comigo'],
       projetoBC: ['Desenhar o sistema e o que ele precisa fazer para dar dinheiro', 'Construir com a minha equipe, com entregas semanais', 'Colocar no ar e te ensinar a operar e vender'],
+      'mentoria-whatsapp': ['Escolher um problema real para resolver com IA', 'Montar a solução comigo, passo a passo, no WhatsApp', 'Colocar para rodar e mostrar o resultado'],
+      'claude-code': ['Instalar o Claude Code e fazer o primeiro sistema simples', 'Resolver um problema real seu ou da empresa com ele', 'Mostrar o resultado e cobrar por isso'],
+      'kit-agentes': ['Colar o agente de atendimento e trocar os dados da empresa', 'Deixar ele responder as perguntas que se repetem', 'Ligar o vendedor de follow-up e mostrar o resultado'],
+      'automacao-de-navegador-ia': ['Escolher a tarefa que mais se repete na sua semana', 'Ensinar a IA a fazer essa tarefa no sistema que você já usa', 'Mostrar o tempo que voltou e partir para a próxima'],
+      'producao-de-midia-ia': ['Escolher um formato de vídeo que funciona no seu nicho', 'Montar a produção com IA: roteiro, imagem, voz e corte', 'Publicar todo dia e repetir o que deu resultado'],
       caixai: ['Pegar o sistema pronto, com a sua marca', 'Instalar no primeiro cliente com o meu passo a passo', 'Vender para a próxima loja com a mesma receita'],
-      softwarehouse: ['Começar com a software house montada e a sua marca', 'Fechar os primeiros clientes com os contatos que vêm junto', 'Crescer com recorrência mensal, não com hora']
+      'software-house': ['Começar com a software house montada e a sua marca', 'Fechar os primeiros clientes com os contatos que vêm junto', 'Crescer com recorrência mensal, não com hora']
     }
-    return d[k] || d.mentoria
+    return PLANOS[k] ? g : d[k] || d['mentoria-whatsapp']
   }
 
   function analisando() {
-    var k = rotear(); oferta = OFERTAS[k]; oferta.k = k
+    var k = rotear(); oferta = montaOferta(k)
     var n = calcula(); numero = n
     rt('RaioXAnalise', { ramo: R.perfil, oferta: k })
     post('/api/raiox/progresso', { sessao: sessao, passo: 99, perfil: R.perfil, respostas: R, oferta: k, origem: origem, concluiu: true }, 6000).catch(function () {})
@@ -774,7 +801,7 @@
   function numeroHtml() {
     var n = lead.nome ? esc(lead.nome.split(' ')[0]) + ', ' : ''
     return numero.tipo === 'perda'
-      ? '<p class="ola">' + n + (n ? 'v' : 'V') + 'ocê está deixando de ganhar</p><div class="num perda" id="num">R$ 0</div><p class="num-sub">por ano, pelo que você me contou. Todo mês sem IA, <b>' + brl(numero.v / 12) + '</b> vão embora da sua empresa.</p>'
+      ? '<p class="ola">' + n + (n ? 'v' : 'V') + 'ocê está deixando de ganhar</p><div class="num perda" id="num">R$ 0</div><p class="num-sub">por ano, pelo que você me contou. Todo mês sem IA, <b>' + brl(numero.v / 12) + '</b> vão embora ' + emp('d') + '.</p>'
       : '<p class="ola">' + n + (n ? 'v' : 'V') + 'ocê está deixando na mesa</p><div class="num perda" id="num">R$ 0</div><p class="num-sub">por mês, pelo que você me contou. Esse dinheiro já está sendo faturado por quem começou antes de você.</p>'
   }
 
@@ -787,14 +814,12 @@
     return [['Cliente que quer IA e ninguém atende', m * 0.45], ['Projeto que você não sabe cobrar', m * 0.35], ['Mês aprendendo sozinho, sem faturar', m * 0.2]]
   }
   function perdaHtml() {
-    var m = porMes(), dia = m / 30, vz = vazamentos(), maior = vz[0][1]
-    return '<div class="card perda-viva"><h3>Enquanto você lê isso</h3>' +
-      '<div class="pv-tiles"><div><span>por mês</span><b>' + brl(m) + '</b></div><div><span>por semana</span><b>' + brl(m * 12 / 52) + '</b></div><div><span>por dia</span><b>' + brl(dia) + '</b></div></div>' +
-      '<p class="pv-hoje">Só hoje, até agora, já foram <b id="pv-hoje">R$ 0,00</b></p></div>' +
-      '<div class="card"><h3>De onde vem esse número</h3><div class="vaza">' + vz.map(function (v) {
-        return '<div><p><span>' + esc(v[0]) + '</span><b>' + brl(v[1]) + '/mês</b></p><i style="--w:' + Math.max(8, Math.round(v[1] / maior * 100)) + '%"></i>' + (v[2] ? '<small>' + esc(v[2]) + '</small>' : '') + '</div>' }).join('') + '</div>' +
-      comoHtml() +
-      '<p class="vaza-fim">Se nada mudar: <b>' + brl(m * 12) + '</b> em 1 ano e <b>' + brl(m * 36) + '</b> em 3 anos.</p></div>'
+    var m = porMes(), vz = vazamentos(), maior = vz[0][1]
+    return '<div class="card perda-viva"><div class="pv-tiles"><div><span>por mês</span><b>' + brl(m) + '</b></div><div><span>por semana</span><b>' + brl(m * 12 / 52) + '</b></div><div><span>por dia</span><b>' + brl(m / 30) + '</b></div></div>' +
+      '<p class="pv-hoje">Só hoje, até agora: <b id="pv-hoje">R$ 0,00</b></p>' +
+      '<details class="como"><summary>De onde vem esse número</summary><div class="vaza">' + vz.map(function (v) {
+        return '<div><p><span>' + esc(v[0]) + '</span><b>' + brl(v[1]) + '/mês</b></p><i style="--w:' + Math.max(8, Math.round(v[1] / maior * 100)) + '%"></i>' + (v[2] ? '<small>' + esc(v[2]) + '</small>' : '') + '</div>' }).join('') + '</div>' + comoHtml() +
+      '<p class="vaza-fim">Se nada mudar: <b>' + brl(m * 12) + '</b> em 1 ano e <b>' + brl(m * 36) + '</b> em 3 anos.</p></details></div>'
   }
   function comoHtml() {
     var c = numero.conta; if (!c) return ''
@@ -803,7 +828,7 @@
       'Soma dos pontos que você marcou, com as premissas acima: <b>' + brl(c.calc) + '/mês</b>, limitada a 30% do faturamento']
     if (c.chute && c.total > c.calc) it.push('Seu chute: <b>' + brl(c.chute) + '/mês</b>. Entra com peso 1/3, a conta com peso 2/3: <b>' + brl(c.total) + '/mês</b>')
     else if (c.chute) it.push('Seu chute: <b>' + brl(c.chute) + '/mês</b>, abaixo da conta. Fico com a conta: quase todo dono erra para menos')
-    return '<details class="como"><summary>Como eu calculei</summary><ul>' + it.map(function (t) { return '<li>' + t + '</li>' }).join('') + '</ul><p>Estimativa com premissas de mercado, não promessa. Na call eu refaço com os números reais da sua operação.</p></details>'
+    return '<h4>Como eu calculei</h4><ul>' + it.map(function (t) { return '<li>' + t + '</li>' }).join('') + '</ul><p>Estimativa com premissas de mercado, não promessa. Na call eu refaço com os números reais da sua operação.</p>'
   }
   function tickHoje() {
     var el = $('#pv-hoje'); if (!el) return
@@ -813,78 +838,56 @@
     f()
   }
 
-  // §19.4: prova do que está sendo vendido e o que vem dentro
+  // prova do que está sendo vendido: cada lista só tem o que combina com a oferta (nada de prova de um produto vendendo outro)
   var PROVAS_OF = {
-    gesthor: ['z_rogerio', 'pdv', 'z_aline', 'socio', 'z_sergio'], recepcionista: ['z_carla', 'conversa', 'z_patricia', 'carla'],
-    claude: ['z_renata', 'juliana', 'z_fabio', 'videos'], mentoria: ['z_fabio', 'juliana', 'z_daniela', 'z_renata', 'rafael', 'numeros'],
-    caixai: ['z_sergio', 'pdv', 'z_rogerio', 'socio', 'z_aline'], softwarehouse: ['z_sergio', 'pdv', 'z_marcelo', 'videos', 'treino'], prospeccao: ['prospeccao', 'numeros'],
-    projeto: ['z_carla', 'numeros', 'z_marcelo', 'previsao', 'z_patricia'], agentes: ['z_marcelo', 'socio', 'z_carla', 'conversa', 'z_patricia'],
-    individual: ['z_fabio', 'juliana', 'z_renata', 'rafael'], projetoBC: ['z_renata', 'videos', 'z_sergio', 'treino']
+    gesthor: ['pdv', 'socio', 'estoque'], 'mentoria-whatsapp': ['rafael', 'juliana', 'numeros'], individual: ['rafael', 'juliana', 'numeros'],
+    agentes: ['socio', 'conversa', 'z_patricia', 'numeros'], projeto: ['z_marcelo', 'z_patricia', 'numeros'], projetoBC: ['videos', 'treino', 'pdv', 'numeros'],
+    'claude-code': ['z_renata', 'juliana', 'treino'], 'kit-agentes': ['z_fabio', 'conversa'], 'automacao-de-navegador-ia': ['juliana', 'numeros'], 'producao-de-midia-ia': ['videos', 'numeros'],
+    caixai: ['pdv', 'z_sergio', 'z_rogerio', 'socio'], 'software-house': ['pdv', 'videos', 'treino', 'z_sergio']
   }
-  // o case do mesmo ramo da pessoa vai na frente
-  var ZAP_RAMO = { comercio: 'z_rogerio', food: 'z_aline', oficina: 'z_sergio', servico: 'z_carla', industria: 'z_marcelo', outro: 'z_patricia' }
-  function provasDaOferta(k) {
-    var l = (PROVAS_OF[k] || []).slice(), z = ZAP_RAMO[R.ramo], i = l.indexOf(z)
-    if (z && i > 0 && R.perfil === 'A') { l.splice(i, 1); l.unshift(z) }
-    return l
+  // dono: o caso do mesmo ramo vai na frente, se for do mesmo tipo de oferta (sistema para loja ou IA feita por mim)
+  var CASO = { comercio: 'z_rogerio', food: 'z_aline', oficina: 'z_sergio', servico: 'z_carla', industria: 'z_marcelo', outro: 'z_patricia' }
+  function provasDaOferta(o) {
+    var l = (PROVAS_OF[o.gesthor ? 'gesthor' : o.k] || ['numeros']).slice(), z = CASO[R.ramo]
+    if (R.perfil === 'A' && z) {
+      if (o.gesthor === /z_rogerio|z_aline|z_sergio/.test(z)) l.unshift(z)
+      if (o.gesthor && R.ramo === 'food') l.splice(2, 0, 'cozinha')
+    }
+    if (R.perfil !== 'A' && /mentoria|individual/.test(o.k)) {
+      if (R.quer === 'conteudo') l.unshift('videos')
+      else if (R.quer === 'aprender' || R.trava === 'deploy') l.unshift('z_renata')
+    }
+    return l.filter(function (x, i) { return l.indexOf(x) === i }).slice(0, 3)
   }
   var INCLUI = {
-    projeto: ['Raio-X ao vivo da sua operação, com os seus números', 'O mapa do que a IA assume primeiro e quanto volta', 'Prazo e investimento na mesa, sem enrolação'],
-    agentes: ['Raio-X ao vivo de onde o dinheiro escapa', 'Quais agentes resolvem primeiro, ligados ao seu WhatsApp e sistemas', 'Prazo e retorno esperado de cada um'],
-    prospeccao: ['Busca na sua região, com o seu tipo de cliente', 'Lista com nome, telefone e, quando existe, e-mail', 'O agente fica instalado dentro da sua empresa', 'Só dado público de empresa'],
-    individual: ['Conversa comigo antes, para ver se faz sentido', 'Raio-X da sua situação na própria call', 'Plano de semana a semana'],
+    projeto: ['Raio-X ao vivo, com os números da sua operação', 'O mapa do que a IA assume primeiro e quanto volta', 'Prazo e investimento na mesa'],
+    agentes: ['Quais agentes resolvem primeiro onde o dinheiro escapa', 'Ligados ao seu WhatsApp e aos sistemas que você já usa', 'Prazo e retorno esperado de cada um'],
+    individual: ['Plano semana a semana, feito para o seu caso', 'Eu reviso o que você construir', 'Você sai da call com o próximo passo, feche ou não'],
     projetoBC: ['Escopo do sistema que você quer construir', 'Prazo e como ele começa a dar dinheiro', 'Projeto feito por mim e pela minha equipe'],
-    gesthor: ['Caixa, estoque, Pix e nota fiscal nos 27 estados', 'O Sócio de IA avisando onde o dinheiro escapa', 'Funciona até sem internet', '3 dias grátis para testar'],
-    recepcionista: ['Responde e agenda no seu WhatsApp 24 horas', 'Fala do jeito da sua empresa', 'Te chama só quando vale dinheiro'],
-    claude: ['Instalação em 5 minutos', 'A fórmula do pedido que a IA acerta de primeira', 'Construir e publicar um sistema de verdade', 'Os 10 erros que todo iniciante comete'],
-    mentoria: ['Grupo comigo e com a equipe para montar a sua IA', 'Aulas gravadas na plataforma', 'Revisão do que você construir', 'Resposta em até 1 dia útil'],
-    caixai: ['Código-fonte do sistema com IA, com a sua marca', 'Instalação no seu servidor', 'O passo a passo para vender para a primeira loja'],
-    softwarehouse: ['Código dos sistemas com a sua marca', 'Mentoria comigo para montar a oferta', 'Os primeiros contatos para abordar', 'Instalação no seu servidor']
+    gesthor: ['Caixa, estoque, Pix e nota fiscal nos 27 estados', 'O Sócio de IA avisando onde o dinheiro escapa', 'Vende até sem internet'],
+    'claude-code': ['Instalação em 5 minutos', 'A fórmula do pedido que a IA acerta de primeira', 'Do primeiro sistema até publicar de verdade'],
+    'mentoria-whatsapp': ['Grupo comigo e com a equipe, por 3 meses', 'Aulas gravadas na plataforma', 'Resposta em até 1 dia útil'],
+    'kit-agentes': ['Atendente de WhatsApp, vendedor de follow-up e criador de conteúdo', 'Texto pronto: você só troca o que está entre colchetes'],
+    'automacao-de-navegador-ia': ['Passo a passo para a IA usar site e sistema', 'Funciona no sistema que a empresa já tem'],
+    'producao-de-midia-ia': ['Imagem, vídeo e voz com IA', 'O passo a passo que eu uso'],
+    caixai: ['Código-fonte com IA e com a sua marca', 'Instalação no seu servidor', 'O passo a passo para vender para a primeira loja'],
+    'software-house': ['Código dos sistemas com a sua marca', 'Mentoria comigo para montar a oferta', 'Os primeiros contatos para abordar']
   }
-  // produtos prontos para quem prefere fazer sozinho (downsell sem call / cross-sell): escolhidos pelo perfil e pela dor
-  var LOJA = {}
-  try { LOJA = JSON.parse(($('#rx-loja') || {}).textContent || '{}') } catch (e) {}
-  function prontos(k) {
-    var l = [], ds = R.dores || [], add = function () { for (var i = 0; i < arguments.length; i++) l.push(arguments[i]) }
-    if (R.perfil === 'A') {
-      var DOR = { atendimento: 'atendimento-omnicanal-ia', vendas: 'kit-agentes', prospeccao: 'prospeccao-ia', compras: 'business-intelligence-ia', caixa: 'pix-boleto-api-bancaria', manual: 'automacao-de-navegador-ia', dados: 'business-intelligence-ia' }
-      var pk = ds.map(function (d) { return DOR[d] }).filter(Boolean)
-      if (['comercio', 'food', 'oficina', 'servico'].indexOf(R.ramo) >= 0) pk.push('emissao-fiscal-ia')
-      if (pk.length >= 2) add('kit-dono-de-negocio')
-      l = l.concat(pk); add('ia-no-seu-negocio', 'pack-agentes', 'prompts')
-    } else if (R.perfil === 'B') {
-      if (R.objetivo === 'cargo') add('carreira-ia')
-      if (R.dev === 'sim') add('engenharia-software-ia')
-      add.apply(null, { financeiro: ['documentos-corporativos', 'business-intelligence-ia'], ti: ['engenharia-de-ia', 'kit-dados'], vendas: ['pack-agentes', 'prompts'],
-        atendimento: ['atendimento-omnicanal-ia', 'prompts'], operacao: ['business-intelligence-ia', 'automacao-de-navegador-ia'] }[R.area] || ['prompts', 'automacao-de-navegador-ia'])
-      if (R.objetivo === 'fora') add('claude-code')
-      add('carreira-ia', 'documentos-corporativos', 'claude-code')
-    } else {
-      if (R.hoje === 'dev') add('kit-dev-profissional', 'engenharia-de-ia')
-      add.apply(null, { produto: ['caixai-sem-ia', 'atende', 'cortai'], softwarehouse: ['kit-dev-profissional', 'caixai-sem-ia'], producao: ['engenharia-software-ia', 'publicacao-apps-lojas'],
-        aprender: ['claude-code', 'carreira-ia'] }[R.quer] || ['claude-code'])
-      if (R.usa_ia === 'nunca') add('prompts')
-      add('pack-agentes', 'carreira-ia')
-    }
-    add('claude-code', 'kit-agentes', 'prompts') // fim da fila: sempre sobra uma porta de entrada barata
-    var barato = R.investe === 'ate100' || R.investe === 'ate1k', fora = { prospeccao: 'prospeccao-ia', gesthor: 'gesthor-essencial', claude: 'claude-code', caixai: 'caixai' }[k], vistos = {}
-    return l.filter(function (s) {
-      if (!LOJA[s] || vistos[s] || s === fora || s === (oferta && oferta.slug)) return false
-      if (barato && LOJA[s].v > (R.investe === 'ate100' ? 100 : 1000)) return false
-      vistos[s] = 1; return true
-    }).slice(0, 3)
-  }
-  function prontosHtml(k) {
-    var l = prontos(k)
+  function prontosHtml() {
+    var l = RX.prontos(R, precos())
     if (!l.length) return ''
-    return '<div class="card prontos"><h3>' + (oferta.call ? 'Prefere fazer você mesmo? Comece hoje, sem call' : 'Quem está no seu caso também leva') + '</h3>' +
-      '<div class="pr-l">' + l.map(function (s) {
-        var x = LOJA[s]
-        return '<a class="pr" href="/loja/' + s + '/?utm_source=raiox&amp;utm_medium=resultado" data-s="' + s + '"><img src="' + x.i + '" alt="" loading="lazy" width="120" height="80">' +
-          '<span><b>' + esc(x.n) + '</b><small>' + esc(x.c) + '</small><em>' + brl(x.v) + '</em></span></a>' }).join('') + '</div></div>'
+    return '<details class="card prontos"><summary>Prefere fazer sozinho? ' + l.length + ' prontos para o seu caso</summary><div class="pr-l">' + l.map(function (s) {
+      var x = LOJA[s]
+      return '<a class="pr" href="/loja/' + s + '/?utm_source=raiox&amp;utm_medium=resultado" data-s="' + s + '"><img src="' + x.i + '" alt="" loading="lazy" width="120" height="80">' +
+        '<span><b>' + esc(x.n) + '</b><small>' + esc(x.c) + '</small><em>' + brl(x.v) + '</em></span></a>' }).join('') + '</div></details>'
   }
-  var BUMPS = {}
-  try { BUMPS = JSON.parse(($('#rx-bumps') || {}).textContent || '{}') } catch (e) {}
+  // segunda opção: uma só, com botão direto para o checkout
+  function planoBHtml() {
+    var k = RX.planoB(R), b = montaOferta(k), x = LOJA[k.indexOf('gesthor') === 0 ? 'gesthor-essencial' : k] || (k === 'mentoria-whatsapp' ? { i: '/lucas/img/lucas-rosto.webp' } : {})
+    return '<div class="card plano-b"><h3>' + (oferta.call ? 'Quer começar hoje, sem esperar a call?' : 'Prefere outro caminho?') + '</h3><div class="pb">' + (x.i ? '<img src="' + x.i + '" alt="" width="120" height="80">' : '') +
+      '<div><b>' + esc(b.gesthor ? 'Gesthor ' + PLANOS[k][0] : x.n || b.h) + '</b><p>' + esc(POR_QUE[k] || (b.gesthor ? 'Caixa, estoque, nota e a IA avisando onde o dinheiro escapa.' : x.c || b.p)) + '</p></div></div>' +
+      '<a class="btn sec" id="plano-b" data-s="' + k + '" href="' + linkCheckout(b.slug, k) + '">' + (b.gesthor ? '3 dias grátis, depois ' + reais(b.valor) + '/mês' : 'Quero este por ' + b.preco) + '</a></div>'
+  }
 
   function captura() {
     var nomeTit = R.perfil === 'C' || R.objetivo === 'fora' ? 'Seu Raio-X está pronto' : 'Seu Raio-X está pronto'
@@ -923,61 +926,54 @@
     linhas.push('Caminho: ' + oferta.h)
     return 'https://wa.me/' + ZAP + '?text=' + encodeURIComponent(linhas.join('\n'))
   }
-  function linkCheckout(slug, extras) {
-    var p = new URLSearchParams({ w: lead.whatsapp, nome: lead.nome, utm_source: 'raiox', utm_content: R.perfil + '-' + oferta.k })
-    if (extras && extras.length) p.set('extras', extras.join(','))
+  // leva para o checkout o que oferecer depois da compra (upsell, downsell e recorrência), escolhido pelas respostas
+  function linkCheckout(slug, k) {
+    var p = new URLSearchParams({ w: lead.whatsapp, nome: lead.nome, utm_source: 'raiox', utm_content: R.perfil + '-' + oferta.k, pos: RX.pos(R, k, precos()).join(',') }), rec = RX.rec(R, k)
+    if (rec) p.set('rec', rec)
     return '/checkout/' + slug + '/?' + p.toString()
   }
-  function marcados() { return [].slice.call(document.querySelectorAll('.bumps input:checked')).map(function (c) { return c.getAttribute('data-k') }) }
 
+  var vigia = null
   function resultado() {
-    var o = oferta, pdf = pdfDe(), bs = o.slug ? (BUMPS[o.slug] || []) : []
+    var o = oferta, pdf = pdfDe(), extra = !o.call && RX.callExtra(R)
     rt('RaioXResultado', { oferta: o.k, ramo: R.perfil, valor: numero.v })
     if (o.call) volta.guarda()
-    var corpoOferta
+    var corpo
     if (o.call) {
-      corpoOferta = '<div class="preco"><s>R$ 997</s><strong>R$ 0</strong><span>call de 30 min · só até ' + dataFim() + '</span></div>' +
-        '<div class="acoes" style="margin-top:12px"><button class="btn ouro" type="button" id="agendar">Escolher meu horário grátis</button>' +
-        '<a class="btn zap" href="' + zapLink() + '" target="_blank" rel="noopener" id="zap">Prefiro falar no WhatsApp</a></div>'
+      corpo = '<div class="preco"><s>R$ 997</s><strong>R$ 0</strong><span>call de 30 min comigo</span></div><p class="vagas-l"><i></i><span class="vagas">' + txVagas() + '</span></p>' +
+        '<div class="acoes"><button class="btn ouro" type="button" id="agendar">Escolher meu horário grátis</button></div><p class="inv">' + esc(o.inv) + '</p>'
     } else {
-      corpoOferta = '<div class="preco">' + (o.de ? '<s>' + o.de + '</s>' : '') + '<strong>' + o.preco + '</strong><span>' + o.unid + '</span></div>' +
-        (bs.length ? '<div class="bumps"><p class="bumps-tit">Sugestão minha para acelerar o resultado</p>' + bs.map(function (b) {
-          return '<label class="bump"><input type="checkbox" data-k="' + b.k + '"><span><b>Sugiro acrescentar: ' + esc(b.nome) + '</b>' + esc(b.texto) + ' <em>' + (b.de ? '<s>' + b.de + '</s> ' : '') + '+ ' + b.preco + '</em></span></label>' }).join('') + '</div>' : '') +
-        (o.pos ? '<p class="num-sub" style="margin-top:8px">' + esc(o.pos) + '</p>' : '') +
-        '<div class="acoes" style="margin-top:12px"><a class="btn ouro" id="comprar" href="' + (o.slug ? linkCheckout(o.slug) : o.link) + '">' + o.cta + '</a>' +
-        (o.alt ? '<a class="btn sec" id="comprar-alt" href="' + linkCheckout(o.alt.slug) + '">' + esc(o.alt.t) + '</a>' : '') +
-        '<a class="btn zap" href="' + zapLink() + '" target="_blank" rel="noopener" id="zap">Prefiro falar no WhatsApp</a></div>' +
-        '<div class="garantia" style="margin-top:10px"><span>Pagamento seguro</span><span>Garantia de 7 dias</span>' + (o.slug ? '<span>Pix ou cartão</span>' : '') + '</div>'
+      corpo = '<div class="preco">' + (o.de ? '<s>' + o.de + '</s>' : '') + '<strong>' + o.preco + '</strong><span>' + o.unid + '</span></div>' +
+        '<div class="acoes"><a class="btn ouro" id="comprar" href="' + linkCheckout(o.slug, o.k) + '">' + o.cta + '</a>' +
+        (extra ? '<button class="btn sec" type="button" id="agendar">Falar comigo antes, 30 min grátis</button>' : '') + '</div>' +
+        '<div class="garantia"><span>Garantia de 7 dias</span><span>' + (o.gesthor ? 'Cancele quando quiser' : 'Pix ou cartão') + '</span></div>'
     }
-    var provas = provasDaOferta(o.k).map(provaHtml).join('')
-    var inclui = INCLUI[o.k] ? '<ul class="inclui">' + INCLUI[o.k].map(function (t) { return '<li>' + esc(t) + '</li>' }).join('') + '</ul>' : ''
-    mostra('<div class="faixa"><span>' + (o.call ? 'Raio-X grátis só até ' + dataFim() : 'Condição do Raio-X vale até ' + dataFim()) + '</span><b class="cont">--</b></div>' +
-      '<div class="res"><div>' + seloHtml() + numeroHtml() + '</div>' + perdaHtml() +
+    var provas = provasDaOferta(o).map(provaHtml).join(''), inc = INCLUI[o.gesthor ? 'gesthor' : o.k]
+    mostra('<div class="res"><div>' + seloHtml() + numeroHtml() + '</div>' + perdaHtml() +
+      '<div class="card oferta"><div class="of-tipo">' + esc(o.tipo) + '</div><h2>' + esc(o.h) + '</h2><p>' + esc(o.p) + '</p>' +
+      (inc ? '<ul class="inclui">' + inc.map(function (x) { return '<li>' + esc(x) + '</li>' }).join('') + '</ul>' : '') + corpo + '</div>' +
       '<div class="card"><h3>O que eu faria no seu lugar</h3><div class="lista"><div>' + passosIA.map(esc).join('</div><div>') + '</div></div></div>' +
-      '<p class="vira">Dá para parar de perder isso. É assim que eu faço:</p>' +
-      '<div class="card oferta"><div class="of-tipo">' + esc(o.tipo) + '</div><h2>' + esc(o.h) + '</h2><p>' + esc(o.p) + '</p>' + inclui +
-      (provas ? '<div class="provas-of"><span>O que eu já fiz</span><div>' + provas + '</div></div>' : '') + corpoOferta + '</div>' +
-      prontosHtml(o.k) +
+      '<div class="provas-of"><span>O que eu já fiz</span><div>' + provas + '</div></div>' +
+      planoBHtml() + prontosHtml() +
       '<a class="pdf" href="' + pdf.url + '" target="_blank" rel="noopener" id="pdf"><span class="cap"></span><span><b>Presente: ' + esc(pdf.t) + '</b>Guia prático com exemplos reais, liberado para você</span></a>' +
-      '</div>')
-    tic(); tickHoje()
+      '<p class="apoio">Ficou com dúvida? <a href="' + zapLink() + '" target="_blank" rel="noopener" id="zap">Fala comigo no WhatsApp</a></p></div>' +
+      '<div class="compra-fixa" id="fixa" hidden><span><small>' + esc(o.call ? 'Call de 30 min comigo' : o.gesthor ? 'Gesthor' : o.tipo) + '</small><b>' + (o.call ? 'Grátis' : o.preco) + '</b></span><button class="btn ouro" type="button">' + esc(o.call ? 'Escolher horário' : o.cta) + '</button></div>')
+    if (o.call || extra) buscaAgenda().catch(function () {})
+    tickHoje()
     var alvo = numero.v, el = $('#num'), ini = performance.now()
     ;(function f(t) { var k = Math.min(1, (t - ini) / 1600), e = 1 - Math.pow(1 - k, 3); el.textContent = brl(alvo * e); if (k < 1) requestAnimationFrame(f) })(ini)
     setTimeout(function () { el.textContent = brl(alvo) }, 1700) // aba em segundo plano não roda requestAnimationFrame
     $('#pdf').onclick = function () { rt('RaioXPdf', { ramo: R.perfil }) }
     ;[].slice.call(document.querySelectorAll('.prontos .pr')).forEach(function (a) { a.onclick = function () { rt('RaioXPronto', { oferta: o.k, produto: a.getAttribute('data-s') }) } })
     $('#zap').onclick = function () { rt('Contact', { oferta: o.k }, { servidor: true }) }
-    if (o.call) $('#agendar').onclick = agenda
-    var comprar = $('#comprar'), alt = $('#comprar-alt')
-    ;[].slice.call(document.querySelectorAll('.bumps input')).forEach(function (c) {
-      c.onchange = function () {
-        var ks = marcados()
-        if (comprar && o.slug) comprar.href = linkCheckout(o.slug, ks)
-        if (alt) alt.href = linkCheckout(o.alt.slug, ks)
-        rt(c.checked ? 'bump_marcado' : 'bump_desmarcado', { oferta: o.k, bump: c.getAttribute('data-k') })
-      }
-    })
-    if (comprar) comprar.onclick = function () { rt('RaioXOferta', { oferta: o.k, bumps: marcados().join(',') }) }
+    $('#plano-b').onclick = function () { rt('RaioXPlanoB', { oferta: o.k, produto: this.getAttribute('data-s') }) }
+    var ag = $('#agendar'), comprar = $('#comprar'), alvoB = comprar || ag, fixa = $('#fixa')
+    if (ag) ag.onclick = agenda
+    if (comprar) comprar.onclick = function () { rt('RaioXOferta', { oferta: o.k }) }
+    // o botão acompanha a rolagem: aparece quando o principal sai da tela
+    fixa.querySelector('button').onclick = function () { alvoB.click() }
+    if (vigia) vigia.disconnect()
+    if (window.IntersectionObserver) { vigia = new IntersectionObserver(function (e) { fixa.hidden = e[0].isIntersecting }); vigia.observe(alvoB) }
   }
 
   // ------------------------------------------------------------------ agenda dentro do chat (API, sem sair do site)
@@ -985,11 +981,11 @@
   function agenda() {
     rt('RaioXAgenda', { oferta: oferta.k })
     mostra('<div class="meta"><span>Marcar o seu Raio-X</span>' + seloHtml() + '</div>' +
-      '<div class="fala" style="margin:14px 0"><div class="av p"></div><div class="bal">Escolhe o melhor horário. São 30 minutos por vídeo, comigo.</div></div>' +
+      '<div class="fala" style="margin:14px 0"><div class="av p"></div><div class="bal">Escolhe o melhor horário. São 30 minutos por vídeo, comigo.</div></div><p class="vagas-l"><i></i><span class="vagas">' + txVagas() + '</span></p>' +
       '<div id="ag"><p class="carregando">Buscando os horários livres...</p></div>' +
       '<p class="mini" style="margin-top:14px"><a href="#" id="volta-res">voltar ao resultado</a></p>')
     $('#volta-res').onclick = function (e) { e.preventDefault(); resultado() }
-    var pr = dias ? Promise.resolve({ dias: dias }) : fetch('/api/raiox/horarios').then(function (r) { if (!r.ok) throw new Error(); return r.json() })
+    var pr = buscaAgenda()
     pr.then(function (j) {
       dias = (j.dias || []).filter(function (d) { return d.horarios && d.horarios.length })
       if (!dias.length) throw new Error()
@@ -1023,7 +1019,7 @@
       post('/api/raiox/agendar', { nome: lead.nome, whatsapp: lead.whatsapp, email: email, inicio: horaSel, respostas: Object.assign({}, R), rotulos: ROT, oferta: oferta.k + ' · ' + oferta.h, sessao: sessao, event_id: ev, url: location.href, fbp: rt.cookie ? rt.cookie('_fbp') : '', fbc: rt.cookie ? rt.cookie('_fbc') : '' }, 20000)
         .then(function (j) { marcado(j) })
         .catch(function (er) {
-          if (er.status === 409) { dias = null; $('#ag-erro').innerHTML = '<div class="erro">' + esc(er.message) + ' Escolhe outro, por favor.</div>'; setTimeout(agenda, 1800); return }
+          if (er.status === 409) { dias = null; agendaPronta = null; $('#ag-erro').innerHTML = '<div class="erro">' + esc(er.message) + ' Escolhe outro, por favor.</div>'; setTimeout(agenda, 1800); return }
           b.disabled = false; b.textContent = 'Tentar de novo'
           $('#ag-erro').innerHTML = '<div class="erro">' + esc(er.message && er.message !== 'erro' ? er.message : 'Não consegui marcar agora.') + '</div><a class="btn zap" href="' + zapLink() + '" target="_blank" rel="noopener">Marcar pelo WhatsApp</a>'
         })
@@ -1031,7 +1027,7 @@
   }
   function marcado(j) {
     var pdf = pdfDe()
-    volta.marcou()
+    volta.marcou(); agendaPronta = null
     mostra('<div class="centro" style="margin-top:20px"><div class="ok-grande"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6"><path d="M5 12l5 5 9-10"/></svg></div>' +
       '<h2 class="q" style="margin:0 0 8px">Marcado, ' + esc(lead.nome.split(' ')[0]) + '.</h2><p class="de" style="font-size:17px"><b style="color:var(--tx)">' + esc(j.quando) + '</b> (horário de Brasília)</p></div>' +
       '<div class="card" style="margin-top:20px"><h3>O que acontece agora</h3><div class="lista"><div>O convite com o link da chamada chegou no seu e-mail ' + esc(lead.email) + '</div><div>Eu já recebi as suas respostas e chego na call sabendo onde mexer</div><div>Se precisar mudar, me chama no WhatsApp</div></div></div>' +
@@ -1082,5 +1078,5 @@
 
   rt('ViewContent', { content_name: 'raiox' }, { servidor: true })
   abertura()
-  window.__raiox = { R: R, rotear: rotear, calcula: calcula, get oferta() { return oferta } } // para o teste por CDP
+  window.__raiox = { get R() { return R }, set R(v) { R = v }, regras: RX, precos: precos, provas: PROVAS, provasDe: provasDaOferta, monta: montaOferta, get oferta() { return oferta } } // para o teste por CDP
 })()

@@ -526,3 +526,12 @@ main:has(.barra-compra) { padding-bottom: 76px; }
 .ck-pos-preco b { color: var(--ck); font-size: 18px; }
 .ck-pos-fim .botao { display: block; text-align: center; }
 .ck-pos-fim a.ck-pos-nao { display: block; text-align: center; }
+/* spec 114: depois da compra e assinaturas */
+.ck-pos-preco { font-size: 15px !important; } .ck-pos-preco s { color: var(--ck-suave); } .ck-pos-preco b { font-size: 26px; }
+.ck-pos-fecha { font-size: 12.5px !important; text-align: center; margin: 8px 0 0 !important; }
+.ck-pos a.ck-botao { display: block; text-align: center; }
+.ck-hosp-l { list-style: none; margin: 14px 0; padding: 0; display: grid; gap: 12px; }
+.ck-hosp-l li { display: flex; gap: 12px; align-items: flex-start; color: var(--ck-texto); font-size: 15px; line-height: 1.45; }
+.ck-hosp-l b { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; color: var(--ck); background: color-mix(in srgb, var(--ck) 14%, transparent); }
+.ck-hosp-aviso { font-size: 14px; color: var(--ck-suave); background: color-mix(in srgb, var(--ck) 8%, transparent); border-radius: 12px; padding: 12px 14px; margin: 0 0 14px; }
+.ck-hosp a.ck-botao { display: block; text-align: center; }

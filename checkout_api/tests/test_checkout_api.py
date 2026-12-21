@@ -102,13 +102,14 @@ def test_empresa_compra_com_cnpj_no_cartao_parcelado(ck):
     assert "cardNumber" not in json.dumps(corpo)
 
 
-def test_teste_gratis_so_aceita_cartao_e_assinatura_nao_parcela(ck):
+def test_assinatura_e_teste_gratis_so_na_pagina_da_cakto(ck):
     c, fake = ck
     r = c.post("/api/checkout/gesthor-essencial-teste/pagar", json={"metodo": "pix", "cliente": cliente(), "fingerprint": "fp-abcdef123"})
     assert r.status_code == 400 and not fake.pagamentos
-    c.post("/api/checkout/gesthor-essencial/pagar", json={"metodo": "credit_card", "cliente": cliente(), "fingerprint": "fp-abcdef123",
-                                                         "card_token": "ctk_1", "antifraude": "ref-1", "parcelas": 12})
-    assert fake.pagamentos[-1]["installments"] == 1 and fake.pagamentos[-1]["items"][0]["offerId"] == "copquj9"
+    # assinatura nunca passa pela nossa cobrança: a API de pagamento cobraria uma vez só e não criaria a mensalidade (spec 114)
+    r = c.post("/api/checkout/gesthor-essencial/pagar", json={"metodo": "credit_card", "cliente": cliente(), "fingerprint": "fp-abcdef123",
+                                                             "card_token": "ctk_1", "antifraude": "ref-1", "parcelas": 12})
+    assert r.status_code == 400 and not fake.pagamentos
 
 
 @pytest.mark.parametrize("muda,erro", [({"documento": "111.111.111-11"}, "CPF ou CNPJ"), ({"nome": "Ana"}, "nome completo"),

@@ -4,6 +4,7 @@ gerado pelo mesmo build.py, então o preço da página e o cobrado vêm da mesma
 from __future__ import annotations
 
 import asyncio
+import html
 import json
 import logging
 import os
@@ -70,6 +71,7 @@ def criar_app(client_id: str | None = None, client_secret: str | None = None, tr
     sec = os.environ.get("CAKTO_CLIENT_SECRET", "") if client_secret is None else client_secret
     pag = pagamento.Cakto(cid, sec, transport)
     tentativas: dict[str, list[float]] = {}
+    calls_dia = int(os.environ.get("RAIOX_CALLS_DIA") or 6)
     taxas: dict = {"em": 0.0, "juros": {}, "taxa": 0.0}
 
     def produto(slug: str) -> dict:
@@ -181,7 +183,8 @@ def criar_app(client_id: str | None = None, client_secret: str | None = None, tr
         if not agenda.ligada:
             raise HTTPException(503, "agenda indisponível")
         try:
-            return {"dias": await asyncio.to_thread(agenda.horarios)}
+            dias, vagas = agenda.com_limite(await asyncio.to_thread(agenda.horarios), await asyncio.to_thread(banco.calls_por_dia), calls_dia)
+            return {"dias": dias, "vagas": vagas, "por_dia": calls_dia}
         except (RuntimeError, httpx.HTTPError) as e:
             log.error("agenda horarios: %s", e)
             raise HTTPException(503, "agenda indisponível")
@@ -203,6 +206,8 @@ def criar_app(client_id: str | None = None, client_secret: str | None = None, tr
             inicio = raiox.horario_valido(str(j.get("inicio") or ""))
         except ValueError as e:
             raise HTTPException(400, str(e) if str(e) else "Horário inválido.")
+        if (await asyncio.to_thread(banco.calls_por_dia)).get(inicio.strftime("%Y-%m-%d"), 0) >= calls_dia:
+            raise HTTPException(409, "Esse dia já fechou.")
         resp = j.get("respostas") if isinstance(j.get("respostas"), dict) else {}
         n = raiox.nota(resp)
         lead = {**j, "nome": nome, "respostas": resp, "origem": f"{str(j.get('url') or '')[:160]} · IP {ip}"}
@@ -249,6 +254,20 @@ def criar_app(client_id: str | None = None, client_secret: str | None = None, tr
             if por_oferta.get(str((d.get("offer") or {}).get("id") or "")):
                 em_segundo_plano(aluno.estorno, str(d["id"]))  # spec 113: some o botão de baixar na área do cliente
             return {"ok": True, "estorno": True}
+        if str(j.get("event") or "").startswith("subscription_") and isinstance(d, dict):
+            # assinatura (acompanhamento mensal): a Cakto cobra sozinha; aqui só avisa o Lucas para abrir, manter ou encerrar o atendimento
+            que = {"subscription_created": "Assinatura nova", "subscription_renewed": "Assinatura renovada", "subscription_canceled": "Assinatura cancelada",
+                   "subscription_renewal_refused": "Cobrança da assinatura recusada"}.get(str(j["event"]), "Assinatura")
+            chave = f"{j['event']}:{d.get('id')}"
+            slug = por_oferta.get(str((d.get("offer") or {}).get("id") or ""))
+            if slug and chave not in webhooks_vistos:
+                webhooks_vistos.add(chave)
+                cli = d.get("customer") or {}
+                nome_, tel_ = html.escape(str(cli.get("name") or "")[:80]), re.sub(r"\D", "", str(cli.get("phone") or ""))
+                correio.enviar(f"[{que}] {OFERTAS[slug]['nome']} · {str(cli.get('name') or '')[:60]}",
+                               f"<p><b>{nome_}</b> · {html.escape(str(cli.get('email') or ''))}</p><p>{html.escape(OFERTAS[slug]['nome'])}</p>"
+                               + (f"<p><a href='https://wa.me/55{tel_[-11:]}'>Chamar no WhatsApp</a></p>" if len(tel_) >= 10 else ""))
+            return {"ok": True, "assinatura": bool(slug)}
         if j.get("event") != "purchase_approved" or not isinstance(d, dict):
             return {"ok": True, "ignorado": True}
         pid = str(d.get("id") or "")

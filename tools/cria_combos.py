@@ -71,6 +71,25 @@ def main() -> None:
                     print("ok", slug, preco, j["id"])
                 else:
                     print("ERRO", slug, st, str(j)[:300])
+    # spec 114: preço exclusivo da tela depois da compra
+    for s in build.POS_CATALOGO:
+        slug, c = s + "-pos", build.CHECKOUTS[s]
+        if slug in feito:
+            continue
+        preco = build.preco_pos(c["valor"])
+        if SECO:
+            print("criaria", slug, c["valor"], "->", preco)
+            continue
+        st, base = api("GET", f"/public_api/offers/{c['oferta']}/")
+        assert st == 200, (s, st)
+        st, j = api("POST", "/public_api/offers/", {"name": (c["nome"] + " · preço da tela depois da compra")[:250], "price": preco, "product": base["product"], "default": False,
+                                                    "status": "active", **{x: base[x] for x in CAMPOS if x in base}})
+        if st in (200, 201) and isinstance(j, dict) and j.get("id"):
+            feito[slug] = j["id"]
+            arq.write_text(json.dumps(feito, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+            print("ok", slug, preco, j["id"])
+        else:
+            print("ERRO", slug, st, str(j)[:300])
     arq.write_text(json.dumps(feito, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     print("total", len(feito))
 

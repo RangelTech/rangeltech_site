@@ -52,7 +52,7 @@ def link(caminho: str, estudo: str) -> str:
 
 
 PRODUTOS = {
-    "raiox": ("Raio-X de IA da sua empresa, comigo", "Call de 30 min · de R$ 997 por R$ 0 até domingo", "/diagnostico/"),
+    "raiox": ("Raio-X de IA da sua empresa, comigo", "Call de 30 min · de R$ 997 por R$ 0 · no máximo 6 por dia", "/diagnostico/"),
     "recep": ("Recepcionista de IA no seu WhatsApp", "Responde e agenda 24 h · a partir de R$ 29,90/mês", "/ofertas/recepcionista/"),
     "gesthor": ("Gesthor: caixa, estoque e nota com IA", "R$ 129,90/mês · teste 3 dias grátis", "/checkout/gesthor-essencial-teste/"),
     "impl": ("Implantação de IA na empresa em 90 dias", "Feita por mim e pela minha equipe", "/diagnostico/"),
@@ -191,7 +191,7 @@ def paginas(e: dict) -> list[str]:
              f'<p class="fonte">Fonte: <b>{nome}</b>, {data}.<br><a href="{url}">{url[:95]}{"…" if len(url) > 95 else ""}</a></p></div>')
     p.append('<div class="e3"><span class="tag">O que isso significa para você</span><h2>Três coisas que <em>esse número</em> mostra</h2>'
              + "".join(bm.card(h, x) for h, x in e["signif"])
-             + f'<div class="calc"><div><b>Quanto isso custa na sua empresa?</b><span>Eu calculo com você, em reais, no Raio-X de IA. De R$ 997 por R$ 0 só até domingo.</span></div>'
+             + f'<div class="calc"><div><b>Quanto isso custa na sua empresa?</b><span>Eu calculo com você, em reais, no Raio-X de IA. De R$ 997 por R$ 0, no máximo 6 por dia.</span></div>'
                f'<a href="{link("/diagnostico/", e["id"])}">Calcular agora →</a></div></div>')
     p.append('<span class="tag">Dicas gerais</span><h2>Por onde <em>começar a pensar</em></h2>'
              '<p class="lead" style="font-size:12pt">Não é o passo a passo completo: são os pontos que separam quem ganha dinheiro com IA de quem só testa.</p>'
