@@ -26,6 +26,11 @@ CACHE_TAXAS = 6 * 3600
 NOMES_ENTREGA = {"claude": "Guia Claude Code (PDF)", "prompts": "100 prompts (PDF)", "agentes3": "Kit 3 agentes (PDF)", "agentes9": "Pack 9 agentes (PDF)"}
 
 
+def nome_entrega(item: str) -> str:
+    """Nome do link de acesso: os 4 PDFs antigos têm nome próprio; os produtos da loja (spec 112 §6) usam o nome do checkout."""
+    return NOMES_ENTREGA.get(item) or OFERTAS.get(item, {}).get("nome") or item
+
+
 def _env_json(nome: str) -> dict:
     try:
         v = json.loads(os.environ.get(nome) or "{}")
@@ -99,7 +104,7 @@ def criar_app(client_id: str | None = None, client_secret: str | None = None, tr
         return j
 
     def links(slug: str) -> list[dict]:
-        return [{"nome": NOMES_ENTREGA.get(i, i), "url": entregas[i]} for i in OFERTAS.get(slug, {}).get("itens", []) if entregas.get(i)]
+        return [{"nome": nome_entrega(i), "url": entregas[i]} for i in OFERTAS.get(slug, {}).get("itens", []) if entregas.get(i)]
 
     # ------------------------------------------------------------ chat Raio-X (spec 111 §18)
     @app.post("/api/raiox/fala")
@@ -248,7 +253,7 @@ def criar_app(client_id: str | None = None, client_secret: str | None = None, tr
             return {"ok": True, "fora": True}
         principal = OFERTAS[slug]
         banco.venda(pid, slug, oferta, float(d.get("amount") or 0), str(cli.get("email") or ""), str(cli.get("phone") or ""))
-        extras = [{"nome": NOMES_ENTREGA.get(i, i), "url": entregas[i]} for i in principal.get("extras", []) if entregas.get(i)]
+        extras = [{"nome": nome_entrega(i), "url": entregas[i]} for i in principal.get("extras", []) if entregas.get(i)]
         if cli.get("email") and extras:
             itens = "".join(f"<li><a href='{x['url']}'>{x['nome']}</a></li>" for x in extras)
             correio.enviar(f"Seu acesso: {principal['nome']}", f"<p>Oi, {str(cli.get('name') or '').split(' ')[0]}! Obrigado pela compra.</p>"

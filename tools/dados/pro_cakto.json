@@ -1,0 +1,167 @@
+{
+ "ia-no-seu-negocio": {
+  "produto": "757a93bc-7797-40da-8ed6-bd5444ed62f6",
+  "oferta": "53eu249",
+  "combos": {
+   "documentos-corporativos": "ngvnbph"
+  }
+ },
+ "emissao-fiscal-ia": {
+  "produto": "3a9a9b43-287a-4085-86ad-5d3a0e22f144",
+  "oferta": "3bk75g2",
+  "combos": {
+   "documentos-corporativos": "3d67tpj"
+  }
+ },
+ "pix-boleto-api-bancaria": {
+  "produto": "d05f342c-3afc-4423-a5ce-f959ec26749e",
+  "oferta": "ipre6tu",
+  "combos": {
+   "documentos-corporativos": "32ffebo"
+  }
+ },
+ "atendimento-omnicanal-ia": {
+  "produto": "ba1f6cbb-10a3-4033-9bbe-ed03436180a1",
+  "oferta": "5qgv25k",
+  "combos": {
+   "documentos-corporativos": "8ph869p"
+  }
+ },
+ "engenharia-de-ia": {
+  "produto": "dc32cba7-0bf8-4724-a99f-d6ed1c40f523",
+  "oferta": "kfmq2d4",
+  "combos": {
+   "carreira-ia": "3dxwnoo"
+  }
+ },
+ "engenharia-de-dados": {
+  "produto": "5a539ac5-11be-418f-8de0-e3cf8112f472",
+  "oferta": "33mtm4p",
+  "combos": {
+   "carreira-dados": "t8khft3"
+  }
+ },
+ "engenharia-software-ia": {
+  "produto": "caa796ae-fdf6-48db-bb55-dca7b3a31efa",
+  "oferta": "vwwbzve",
+  "combos": {
+   "automacao-de-navegador-ia": "ophkc3v"
+  }
+ },
+ "publicacao-apps-lojas": {
+  "produto": "33687cbe-55f7-47bb-9c7f-34b03847459e",
+  "oferta": "o7ytrp2",
+  "combos": {
+   "pix-boleto-api-bancaria": "crmrq9s"
+  }
+ },
+ "llm-proprio": {
+  "produto": "16ad1b82-5cb1-45b9-98e7-b2162fb590bf",
+  "oferta": "p9rker4",
+  "combos": {
+   "gateway-de-ia": "8xsvzmv"
+  }
+ },
+ "edicao-de-video-ia": {
+  "produto": "38dddde0-9d64-4ef6-861a-35ea977a0830",
+  "oferta": "x6ukjxm",
+  "combos": {
+   "producao-de-midia-ia": "phixcho"
+  }
+ },
+ "business-intelligence-ia": {
+  "produto": "1b58e3d0-a14d-450c-9183-3d12446b44f8",
+  "oferta": "39u73uh",
+  "combos": {
+   "carreira-dados": "pz5od2r"
+  }
+ },
+ "gateway-de-ia": {
+  "produto": "c09816db-91f1-46ac-9fb3-16638c599cfb",
+  "oferta": "7nmiecw",
+  "combos": {
+   "documentos-corporativos": "66bhwdf"
+  }
+ },
+ "automacao-de-navegador-ia": {
+  "produto": "40c0b621-ffe5-424d-819f-7a1fdcd73079",
+  "oferta": "q7x8e2f",
+  "combos": {
+   "documentos-corporativos": "qbnvju2"
+  }
+ },
+ "bancos-de-dados-rag": {
+  "produto": "f1ba6cf2-7ba6-4f68-b0f2-adab96c79fd0",
+  "oferta": "dn79y7c",
+  "combos": {
+   "carreira-dados": "384s6bs"
+  }
+ },
+ "ia-sem-restricoes": {
+  "produto": "154ec841-8a9f-4956-9221-aec4f087ae3d",
+  "oferta": "3jcb3ru",
+  "combos": {
+   "producao-de-midia-ia": "ju9tk7g"
+  }
+ },
+ "producao-de-midia-ia": {
+  "produto": "03b3175e-e8fb-4d0a-8b91-d9b8b31a597e",
+  "oferta": "ya7wu3v",
+  "combos": {
+   "documentos-corporativos": "zxiooxx"
+  }
+ },
+ "documentos-corporativos": {
+  "produto": "955bcd94-d17b-4d8a-a37c-b377a4b1baf4",
+  "oferta": "3ei8ti6",
+  "combos": {
+   "carreira-ia": "burwfh3"
+  }
+ },
+ "carreira-ia": {
+  "produto": "02337678-8809-4357-8375-2b31e45c5953",
+  "oferta": "j4ymrm3",
+  "combos": {
+   "documentos-corporativos": "38wyyqh"
+  }
+ },
+ "carreira-dados": {
+  "produto": "3071220b-c9a1-4495-ab85-cbfc841357af",
+  "oferta": "nshabir",
+  "combos": {
+   "documentos-corporativos": "pwob4xr"
+  }
+ },
+ "visao-cameras": {
+  "produto": "80def4cf-d972-4947-89d2-cf69389339dc",
+  "oferta": "3az8smj",
+  "combos": {
+   "atendimento-omnicanal-ia": "bhhnryg"
+  }
+ },
+ "kit-dono-de-negocio": {
+  "produto": "a3b8fc0f-b26f-485c-8dda-5ff013e8e4c0",
+  "oferta": "hy8xx4d",
+  "combos": {}
+ },
+ "kit-dev-profissional": {
+  "produto": "851e6745-1012-4320-83b8-c9167ad768fd",
+  "oferta": "3bnzo6t",
+  "combos": {}
+ },
+ "kit-dados": {
+  "produto": "af3d320f-7fc4-4d02-913a-ccdc90da1c43",
+  "oferta": "zha8f66",
+  "combos": {}
+ },
+ "kit-criador": {
+  "produto": "cf8ad46f-fab4-480b-b609-88072971a128",
+  "oferta": "txgeusp",
+  "combos": {}
+ },
+ "colecao-completa": {
+  "produto": "efdbe366-9fce-4d07-b060-c99bf23291de",
+  "oferta": "qfav4mz",
+  "combos": {}
+ }
+}

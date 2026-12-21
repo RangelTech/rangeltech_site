@@ -117,7 +117,7 @@ CASOS = [
      "Fechamento que levava 8 dias agora sai em 3. A equipe é a mesma, só que fazendo o que importa.", "Patrícia S., contabilidade · Aparecida de Goiânia, GO", ("03_contabilidade_patricia.webp", 1040, 1056)),
 ]
 
-RODAPE = f'<footer class="rodape"><div class="w">Lucas Rangel · Rangel Tech · {CNPJ} · <a href="https://avaliacoes.rangeltech.net/">Avaliações</a> · <a href="/privacidade/">Privacidade</a> · © <span data-ano></span></div></footer>'
+RODAPE = f'<footer class="rodape"><div class="w">Lucas Rangel · Rangel Tech · {CNPJ} · <a href="https://avaliacoes.rangeltech.net/">Avaliações</a> · <a href="/privacidade/">Privacidade</a> · <a href="/loja/">Loja</a> · © <span data-ano></span></div></footer>'
 
 
 # =============================================================== /lucas/ (link da bio)
@@ -147,7 +147,7 @@ def pagina_lucas() -> None:
 {logos_html()}
 <div class="mini-dep">{''.join(dep(*d) for d in DEP_MENTORIA[:2])}</div>
 </main>
-<p class="rod">Rangel Tech · {CNPJ}<br><a href="/privacidade/">Privacidade</a> · © <span data-ano></span></p>"""
+<p class="rod">Rangel Tech · {CNPJ}<br><a href="/privacidade/">Privacidade</a> · <a href="/loja/">Todos os produtos</a> · © <span data-ano></span></p>"""
     grava("/lucas/", doc("Lucas Rangel · IA rodando dentro da sua empresa", "Diagnóstico grátis, implantação de IA em 90 dias, mentoria e produtos de IA do Lucas Rangel.", corpo, og="/lucas/img/lucas.webp", canonical="/lucas/", classe="pg-links", ld=LUCAS_LD))
 
 
@@ -195,7 +195,7 @@ def pagina_diagnostico() -> None:
 <div class="rx-app">
 <header class="rx-topo"><button class="rx-quem" type="button" data-gaveta><span class="av"></span><span><b>Lucas Rangel</b><small>online agora</small></span></button><button class="rx-chip" type="button" data-gaveta>Quem é o Lucas?</button></header>
 <main class="rx-tela" id="tela" aria-live="polite"><section class="rx-estatico"><h1>Descubra quanto dinheiro você está perdendo sem IA</h1><p>Raio-X grátis do Lucas Rangel: 7 perguntas, 2 minutos, e você vê em reais quanto perde com cliente indo pro concorrente, hora jogada no lixo e salário parado. Serve pra dono de empresa, CLT e dev. De R$ 997 por R$ 0 até domingo à meia-noite, com call de diagnóstico comigo.</p></section><noscript><p class="carregando">Ative o JavaScript para fazer o Raio-X, ou fale comigo no <a href="https://wa.me/5562999671998">WhatsApp</a>.</p></noscript></main>
-<footer class="rx-rod">{CNPJ} · Goiânia, GO<br><a href="/privacidade/">Privacidade e termos</a></footer>
+<footer class="rx-rod">{CNPJ} · Goiânia, GO<br><a href="/privacidade/">Privacidade e termos</a> · <a href="/loja/">Loja</a></footer>
 </div>
 <div class="st" id="st" hidden role="dialog" aria-modal="true" aria-label="Quem é o Lucas Rangel"></div>
 <script type="application/json" id="st-dados">{st_dados}</script>

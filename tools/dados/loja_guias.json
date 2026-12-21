@@ -1,0 +1,458 @@
+{
+ "atendimento-omnicanal-ia": {
+  "caps": [
+   "Antes de tudo: o que é atender com IA",
+   "Os três caminhos até o WhatsApp e o Instagram",
+   "Como uma mensagem viaja, explicado sem mistério",
+   "As regras do negócio: o manual da sua recepcionista",
+   "Testar antes de ligar: a prova da recepcionista",
+   "Manual do caminho oficial (Meta)",
+   "Manual da ponte própria (WhatsApp e Instagram no seu servidor)",
+   "Gente no circuito: quando e como uma pessoa assume",
+   "Grupos de WhatsApp que se cuidam sozinhos",
+   "Segurança, LGPD e como não ter o número bloqueado",
+   "Operar, medir e vender atendimento com IA"
+  ],
+  "skills": [
+   "atendente-ia",
+   "atendimento-ia",
+   "grupos-whatsapp",
+   "inbox-chatwoot",
+   "meta-oficial",
+   "ponte-matrix",
+   "webhook-seguro"
+  ],
+  "titulo": "Atendimento Omnicanal com IA: seu WhatsApp e Instagram atendendo 24 horas"
+ },
+ "automacao-de-navegador-ia": {
+  "caps": [
+   "Quando o agente precisa de mãos",
+   "Ligar o seu navegador ao agente (uma conexão, uma aprovação)",
+   "Ler a página e agir como gente",
+   "Receitas de escritório",
+   "O navegador do agente: perfis salvos e tarefas sozinhas",
+   "QA com evidência: o relatório que o cliente entende",
+   "Contas, logins e segurança",
+   "Programas sem API: print, clique e teclado",
+   "Operar no dia a dia (e vender como serviço)"
+  ],
+  "skills": [
+   "controle-da-tela",
+   "navegador-cdp",
+   "navegador-ia",
+   "navegador-isolado",
+   "qa-por-navegador"
+  ],
+  "titulo": "Automação de Navegador com IA: controle total, com segurança"
+ },
+ "bancos-de-dados-rag": {
+  "caps": [
+   "O banco embaixo do produto",
+   "Tabelas que aguentam crescer",
+   "Por que a consulta ficou lenta",
+   "O check-up do banco",
+   "Mudar o banco com o site no ar",
+   "Busca por significado no Postgres",
+   "RAG em produção",
+   "Bilhões de linhas em segundos",
+   "Backup que volta, e o projeto do começo ao fim"
+  ],
+  "skills": [
+   "backup-restauracao",
+   "bancos-de-dados",
+   "clickhouse-analitico",
+   "migracoes-sem-parar",
+   "pgvector-rag",
+   "postgres-producao"
+  ],
+  "titulo": "Bancos de Dados e RAG: o banco que aguenta o produto crescer"
+ },
+ "business-intelligence-ia": {
+  "caps": [
+   "O painel em que a diretoria confia",
+   "Um indicador, uma definição",
+   "O SQL por trás do gráfico",
+   "Metabase pela API sem apagar o trabalho de ninguém",
+   "Quando o lake muda de nome: 791 cartões de uma vez",
+   "Power BI como código",
+   "Modelo e DAX que não mentem",
+   "O painel que se entende sozinho",
+   "A IA no BI e o projeto do começo ao fim"
+  ],
+  "skills": [
+   "bi-com-ia",
+   "metabase-api-segura",
+   "metricas-kpi",
+   "painel-que-se-entende",
+   "powerbi-codigo",
+   "sql-analitico"
+  ],
+  "titulo": "Business Intelligence com IA: o painel em que a diretoria confia"
+ },
+ "documentos-corporativos": {
+  "caps": [
+   "O arquivo que sai da sua mão",
+   "O relatório em Word que nasce de um texto",
+   "A proposta que se preenche sozinha",
+   "A planilha simples que já nasce certa",
+   "O total que mente",
+   "A apresentação que sai dos dados",
+   "O texto que não cabe no slide",
+   "O PDF em que a tarja apaga de verdade",
+   "O Office de verdade e o projeto do começo ao fim"
+  ],
+  "skills": [
+   "documentos-corporativos",
+   "excel-planilhas",
+   "office-automacao",
+   "pdf-documentos",
+   "powerpoint-apresentacoes",
+   "word-documentos"
+  ],
+  "titulo": "Documentos Corporativos com IA: Word, Excel, PowerPoint e PDF que saem certos"
+ },
+ "edicao-de-video-ia": {
+  "caps": [
+   "Código, corte e voz primeiro; IA generativa por último",
+   "O padrão de qualidade que a rede premia",
+   "Cortes de vídeo longo: o motor de produção",
+   "As armadilhas do download (e como o motor já desvia)",
+   "Legenda palavra a palavra: de onde vem o tempo de cada palavra",
+   "Motion graphics por código: cada quadro é uma função do tempo",
+   "Reel narrado: do roteiro ao MP4 sem aparecer",
+   "Desenho animado programado",
+   "Copiar a estrutura de um viral (sem copiar o vídeo)",
+   "Operar em volume e vender edição"
+  ],
+  "skills": [
+   "cortes-virais",
+   "desenho-animado",
+   "edicao-video-ia",
+   "motion-por-codigo",
+   "reel-narrado"
+  ],
+  "titulo": "Edição de Vídeo e Motion com IA: o estúdio inteiro no seu computador"
+ },
+ "emissao-fiscal-ia": {
+  "caps": [
+   "Por que emitir direto (e por que agora é viável)",
+   "Preparando o terreno",
+   "Primeiro contato com a SEFAZ",
+   "Anatomia da NF-e e da NFC-e",
+   "Impostos da nota sem mistério",
+   "Assinar, autorizar e guardar",
+   "NFC-e no caixa: QR Code, contingência e impressão",
+   "NFS-e Nacional, passo a passo",
+   "Eventos: cancelar, corrigir e inutilizar",
+   "Reforma tributária na prática: IBS e CBS",
+   "Notas recebidas e o fechamento do mês",
+   "Usando tudo isso com IA"
+  ],
+  "skills": [
+   "certificado-a1",
+   "danfe-e-auxiliares",
+   "eventos-e-contingencia",
+   "fiscal-pro",
+   "nfe-nfce",
+   "nfse-nacional",
+   "notas-recebidas-dfe",
+   "obrigacoes-acessorias",
+   "reforma-tributaria",
+   "tributacao-icms-pis-cofins"
+  ],
+  "titulo": "Emissão Fiscal com IA: NF-e, NFC-e e NFS-e direto na SEFAZ"
+ },
+ "engenharia-de-dados": {
+  "caps": [
+   "O número que precisa bater",
+   "Camadas: onde cada coisa mora",
+   "Ingestão: trazer tudo, uma vez só",
+   "Orquestração: o maestro das cargas",
+   "Qualidade: contrato e prova",
+   "Reconciliação: bate com a fonte?",
+   "Custo: medir antes de cortar",
+   "Linhagem e catálogo: quem depende de quem",
+   "MLOps: prever, provar e vigiar",
+   "IA sobre os dados, e o projeto completo"
+  ],
+  "skills": [
+   "catalogo-linhagem",
+   "custo-warehouse",
+   "dados-com-ia",
+   "engenharia-dados",
+   "lakehouse-camadas",
+   "mlops-previsao",
+   "pipelines-orquestracao",
+   "qualidade-contratos"
+  ],
+  "titulo": "Engenharia de Dados com IA: do arquivo solto ao número em que a diretoria confia"
+ },
+ "engenharia-de-ia": {
+  "caps": [
+   "Do protótipo ao produto",
+   "A arquitetura de referência",
+   "Agentes e ferramentas",
+   "RAG: responder com base nos documentos",
+   "Avaliação: saber se melhorou de verdade",
+   "Custo e latência",
+   "Segurança e dado pessoal",
+   "Operar em produção",
+   "Projeto completo: assistente de atendimento"
+  ],
+  "skills": [
+   "agentes-ferramentas",
+   "avaliacao-llm",
+   "custo-latencia",
+   "engenharia-ia",
+   "guardrails-seguranca",
+   "observabilidade-ia",
+   "rag-producao"
+  ],
+  "titulo": "Engenharia de IA: do protótipo ao produto com LLM em produção"
+ },
+ "engenharia-software-ia": {
+  "caps": [
+   "O que a IA não faz sozinha (e por que o seu código quebra em produção)",
+   "Instalando o pacote e o primeiro projeto",
+   "Spec viva: o contrato com a IA",
+   "Arquitetura que uma pessoa consegue manter",
+   "Testes que pegam bug",
+   "Front-end com cara de produto",
+   "Segurança: os 14 furos",
+   "CI/CD: do commit à produção com volta automática",
+   "QA com evidência",
+   "Operação, backup e custo",
+   "Projeto completo, do áudio ao sistema no ar",
+   "Checklists e prompts prontos"
+  ],
+  "skills": [
+   "arquitetura-certa",
+   "ci-cd-deploy",
+   "dev-pro",
+   "front-premium",
+   "operacao-e-custo",
+   "qa-com-evidencia",
+   "revisao-de-codigo",
+   "seguranca-de-app",
+   "spec-primeiro",
+   "testes-que-pegam-bug"
+  ],
+  "titulo": "Engenharia de Software com IA: do spec ao deploy, do jeito sênior"
+ },
+ "gateway-de-ia": {
+  "caps": [
+   "Por que um roteador muda a sua conta de IA",
+   "Instalando no seu computador",
+   "Contas, rodízio e combos",
+   "Ligando Claude Code, Codex, Cursor e Roo",
+   "Na VPS, com HTTPS e a API travada",
+   "Economia de tokens: o modelo certo para cada trabalho",
+   "Seu modelo próprio como reserva (e como mão de obra)",
+   "O roteador como API dos seus apps",
+   "Quando dá errado",
+   "Montagem completa, do zero ao uso diário"
+  ],
+  "skills": [
+   "api-para-seus-apps",
+   "contas-e-combos",
+   "diagnostico-roteador",
+   "economia-de-tokens",
+   "ligar-ferramentas",
+   "roteador-ia",
+   "roteador-local",
+   "roteador-vps"
+  ],
+  "titulo": "Gateway de IA: todos os seus modelos atrás de um endereço só"
+ },
+ "ia-no-seu-negocio": {
+  "caps": [
+   "Antes de começar",
+   "O que a IA faz bem, e o que não faz",
+   "O raio-x: onde o tempo e o dinheiro vão embora",
+   "Quanto custa e quanto devolve",
+   "O primeiro piloto",
+   "Receitas por ramo",
+   "Os números do negócio, toda segunda-feira",
+   "A equipe usando de verdade",
+   "Regras claras e a LGPD",
+   "Depois dos 90 dias"
+  ],
+  "skills": [
+   "automacoes-por-ramo",
+   "equipe-com-ia",
+   "ia-no-negocio",
+   "numeros-do-negocio",
+   "raio-x-processos",
+   "regras-e-lgpd",
+   "retorno-da-ia"
+  ],
+  "titulo": "IA no seu Negócio: onde a inteligência artificial economiza tempo e dinheiro na sua empresa"
+ },
+ "ia-sem-restricoes": {
+  "caps": [
+   "Por que uma IA sem restrições (e o que isso não é)",
+   "Como um modelo aprende a recusar, e como os pesos sem recusa são feitos",
+   "Escolher os pesos e subir o servidor",
+   "Medir a recusa (e provar para o cliente)",
+   "A trava por intenção, em três níveis",
+   "Produtos que dá para montar",
+   "Jurídico e limites (leia antes de abrir para clientes)",
+   "Montagem guiada com o seu agente"
+  ],
+  "skills": [
+   "escolher-pesos",
+   "ia-sem-censura",
+   "medir-recusa",
+   "servir-sem-recusa",
+   "trava-por-intencao"
+  ],
+  "titulo": "IA Sem Restrições: o modelo responde, você decide"
+ },
+ "llm-proprio": {
+  "caps": [
+   "Por que ter uma IA própria (e quando não ter)",
+   "Como um LLM roda na placa (o mínimo que muda suas decisões)",
+   "Escolher o modelo e a quantização",
+   "Escolher a placa: a matriz que eu medi",
+   "Subir o servidor (vLLM, llama.cpp, Ollama)",
+   "Alugar GPU sem susto na fatura",
+   "Medir: velocidade, capacidade e acerto",
+   "Publicar a API com segurança",
+   "Embeddings, RAG e voz na mesma infraestrutura",
+   "Bastidores: a campanha de benchmark e as decisões que saíram dela",
+   "Montagem guiada: do zero à API em um dia"
+  ],
+  "skills": [
+   "alugar-gpu",
+   "api-propria",
+   "embeddings-e-voz",
+   "escolher-modelo-e-gpu",
+   "ia-propria",
+   "medir-e-avaliar",
+   "servir-modelo"
+  ],
+  "titulo": "LLM Próprio em GPU: modelo aberto, na sua placa, com números de verdade"
+ },
+ "pix-boleto-api-bancaria": {
+  "caps": [
+   "O que este manual resolve",
+   "Como o banco conversa com o seu sistema",
+   "Qual banco, qual caminho",
+   "Pix que dá baixa sozinho",
+   "Boleto sem trabalho manual",
+   "Conciliação: o extrato que se confere sozinho",
+   "Pagar contas com aprovação",
+   "Aviso na hora, sem cair em aviso falso",
+   "O certificado do banco",
+   "Testar sem medo",
+   "Operar, cobrar e proteger"
+  ],
+  "skills": [
+   "boleto-api",
+   "certificados-mtls",
+   "conciliacao-bancaria",
+   "pagamentos-bancarios",
+   "pagar-contas",
+   "pix-cobranca",
+   "webhook-bancario"
+  ],
+  "titulo": "Pix e Boleto via API Bancária: o banco do seu cliente conversando com o seu sistema"
+ },
+ "producao-de-midia-ia": {
+  "caps": [
+   "As quatro rotas para gerar mídia (e quando cada uma ganha)",
+   "Imagem com qualidade de anúncio",
+   "Vídeo que presta, pelo menor custo",
+   "Voz, clonagem e dublagem",
+   "GPU própria sob demanda: o \"serverless caseiro\"",
+   "Precificar mídia para clientes e planos",
+   "Montagem guiada: do criativo avulso ao estúdio dentro do seu produto"
+  ],
+  "skills": [
+   "gpu-sob-demanda",
+   "imagem-ia",
+   "midia-barata",
+   "precificar-midia",
+   "video-ia"
+  ],
+  "titulo": "Produção de Imagem e Vídeo com IA: o menor custo que ainda presta"
+ },
+ "publicacao-apps-lojas": {
+  "caps": [
+   "Antes de começar",
+   "Como um site vira aplicativo",
+   "As contas das lojas e quem é o dono",
+   "Empacotar o sistema com o Capacitor",
+   "Gerar o app na nuvem, sem Mac",
+   "Testar no computador como se fosse um celular",
+   "Publicar na Google Play",
+   "Publicar na App Store",
+   "Uma ficha que vende",
+   "Atualizar sem depender da loja",
+   "Operar no dia a dia"
+  ],
+  "skills": [
+   "app-store",
+   "build-nuvem",
+   "capacitor-app",
+   "google-play",
+   "loja-que-converte",
+   "publicar-apps",
+   "teste-celular"
+  ],
+  "titulo": "Publicação de Apps nas Lojas: do sistema web à Google Play e à App Store, sem Mac"
+ },
+ "visao-cameras": {
+  "caps": [
+   "A câmera que já está na parede",
+   "O caminho de um quadro",
+   "Como o sistema enxerga e segue",
+   "As regras: linha, área, tempo e lotação",
+   "Do quadro salvo ao arquivo pronto",
+   "Eventos, alertas e o painel",
+   "Placa e rosto: identificar com os pés no chão",
+   "LGPD: a câmera também é responsabilidade",
+   "Implantação: do orçamento ao sistema rodando sozinho"
+  ],
+  "skills": [
+   "cameras-implantacao",
+   "cameras-placa-rosto-lgpd",
+   "cameras-regras",
+   "visao-cameras"
+  ],
+  "titulo": "Visão Computacional para Câmeras: o código que faz a câmera enxergar"
+ },
+ "carreira-dados": {
+  "caps": [
+   "O mapa da carreira em dados",
+   "Oito empresas, muitas pilhas: o que eu aprendi",
+   "Fundamentos de dados que você vai usar a vida toda",
+   "A pilha moderna de dados",
+   "O plano de 26 semanas",
+   "Portfólio de dados com dados públicos reais",
+   "Certificações que valem para dados",
+   "Currículo e entrevista de dados",
+   "A ponte entre dados e IA",
+   "Renda extra com dados e o checklist final"
+  ],
+  "skills": [],
+  "titulo": "Carreira em Dados: do SQL ao engenheiro de dados sênior"
+ },
+ "carreira-ia": {
+  "caps": [
+   "O mapa da carreira em IA em 2026",
+   "Do Delphi aos agentes: o que doze anos me ensinaram",
+   "Fundamentos que não caducam",
+   "A pilha do engenheiro de IA em 2026",
+   "O plano de 26 semanas",
+   "O portfólio que faz o recrutador parar",
+   "Certificações e cursos: quais valem a pena",
+   "Currículo, LinkedIn e entrevista técnica",
+   "Transição: vindo de outra área",
+   "Ganhar dinheiro com IA além do emprego",
+   "Use a IA para acelerar a sua própria carreira"
+  ],
+  "skills": [],
+  "titulo": "Carreira em IA: do primeiro passo à vaga de engenheiro de IA"
+ }
+}

@@ -840,6 +840,7 @@ produtos = cabeca_pagina(
 
 # --------------------------------------------------------------- LANDING DE CADA PRODUTO (código-fonte)
 from produtos_dados import PRODUTOS, FAQ_COMUM  # noqa: E402
+import loja  # noqa: E402  (prateleira /loja, spec 112 §6)
 
 
 def landing(slug: str, p: dict) -> str:
@@ -1019,6 +1020,7 @@ def _checkouts() -> dict:
                                      "valor": 129.90, "metodos": ["credit_card"], "max_parcelas": 1,
                                      "nota": "Depois, R$ 129,90 por mês no cartão. Cancele antes do 4º dia e não paga nada."}
     cks.update(_checkouts_lucas())
+    cks.update(loja.checkouts_pro())  # linha Rangel Tech Pro + combos do bump (spec 112 §6)
     # bump do código do Gesthor (spec 111 §18.6): Pack 9 agentes na mesma cobrança
     for slug, combo, oferta, valor in (("caixai", "caixai-agentes", "33g8we2", 6187.0), ("caixai-sem-ia", "caixai-sem-ia-agentes", "384qrad", 2687.0)):
         cks[slug]["itens"] = []
@@ -1075,6 +1077,10 @@ POS_CADEIA = {
     "caixai": ["acompanhamento", "pack-agentes"], "caixai-sem-ia": ["acompanhamento", "pack-agentes"],
     "gesthor-essencial": ["kit-agentes", "prompts"], "gesthor-essencial-teste": ["kit-agentes", "prompts"],
 }
+# spec 112 §6: pacote → kit da persona → S12; kit → Coleção; no funil: Claude Code → S1 e Pack 9 agentes → S17
+POS_CADEIA.update(loja.pos_cadeia())
+POS_CADEIA["claude-code"] = ["engenharia-software-ia", "pack-agentes"]
+POS_CADEIA["pack-agentes"] = ["ia-no-seu-negocio", "acompanhamento"]
 POS_TXT = {
     "claude-code": ("Espera: quer construir o seu próprio sistema com IA?", "O guia Claude Code te leva do primeiro comando ao sistema no ar, com o seu domínio. Sem preencher nada de novo."),
     "kit-agentes": ("Então leva só os 3 agentes essenciais", "Atendente de WhatsApp, vendedor de follow-up e criador de conteúdo, prontos para colar no Claude ou no ChatGPT."),
@@ -1084,6 +1090,7 @@ POS_TXT = {
     "mentoria-whatsapp": ("Quer que eu te leve até o primeiro sistema de IA rodando?", "Mentoria comigo: você monta IA com o seu caso real, eu reviso tudo e te destravo. Quem faz comigo termina e coloca no ar."),
     "software-house": ("Quer vender IA como dono, não como freela?", "Software house pronta: sistemas com IA com a sua marca, o Caixaí (ERP com IA) para revender e mentoria para fechar os primeiros clientes."),
 }
+POS_TXT.update(loja.pos_txt())
 # §22: quem escolhe o pacote menor vê o maior antes de pagar (troca de página, mesmo checkout)
 UPGRADE = {"kit-agentes": ("pack-agentes", "Por mais R$ 150 você leva os 9 agentes, não só 3: financeiro, contratos, recrutador e mais."),
            "acompanhamento": ("mentoria-whatsapp", "Em vez de só tirar dúvida, a mentoria te leva até o sistema rodando, comigo revisando. 12x de R$ 99,70."),
@@ -1372,6 +1379,7 @@ if __name__ == "__main__":
             continue
         pagina(f"/checkout/{_slug}/", f"Comprar {_c['nome']} | Rangel Tech", f"Finalize a compra do {_c['nome']}.", checkout(_slug, _c),
                cabeca='\n<meta name="robots" content="noindex">', scripts='\n<script src="https://cakto-sdk.pages.dev/cakto-sdk.min.js" defer></script>\n<script src="/assets/rastro.js?v=1" defer></script>\n<script src="/assets/checkout.js?v=5" defer></script>\n<script src="/assets/saida.js?v=6" defer></script>')
+    ROTAS_LOJA = loja.gerar(RAIZ, CHECKOUTS, PRODUTOS)
     pagina("/segmentos/", "Sistemas com IA por segmento | Rangel Tech", "Sistemas e IA para varejo, restaurante e delivery, serviços, distribuição, educação e saúde: caixa, nota fiscal, atendimento e relatórios no mesmo lugar.", segmentos)
     pagina("/empresa/", "A empresa | Rangel Tech, software e IA em Goiânia", "Missão, valores, liderança e dados institucionais da Rangel Tech, empresa de software, dados e inteligência artificial fundada por Lucas Rangel em Goiânia, GO.", empresa)
     pagina("/contato/", "Contato | Rangel Tech", "Fale com a Rangel Tech pelo WhatsApp ou e-mail: sistemas com IA, implantação de IA na empresa, software sob medida e dados. Resposta no mesmo dia útil.", contato)
@@ -1381,6 +1389,7 @@ if __name__ == "__main__":
     pagina("/404", "Página não encontrada | Rangel Tech", "Página não encontrada.", erro404, arquivo="404.html")
     ROTAS = ["/", "/diagnostico/", "/solucoes/", "/produtos/"] + [f"/produtos/{k}/" for k in PRODUTOS] + [ "/servicos/", "/segmentos/", "/empresa/", "/contato/", "/privacidade/"]
     # funis (build_funis.py) que valem busca; checkout e personas de anúncio ficam fora
+    ROTAS += ROTAS_LOJA
     ROTAS += ["/consultoria-ia-goiania/", "/lucas/", "/lucas/implantacao/", "/lucas/7-processos/", "/gesthor/", "/ofertas/", "/ofertas/prompts/", "/ofertas/agentes-prontos/", "/ofertas/claude-code/",
               "/ofertas/foto-pro/", "/ofertas/video-zap/", "/ofertas/nota-zap/", "/ofertas/recepcionista/"]
     hoje = __import__("datetime").date.today().isoformat()

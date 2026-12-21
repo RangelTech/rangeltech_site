@@ -332,3 +332,20 @@ def test_ofertas_leve3_e_cadeia_pos():
     assert o["kit-agentes"]["pos_cadeia"] == ["pack-agentes", "prompts"] and o["acompanhamento"]["pos_cadeia"][0] == "mentoria-whatsapp"
     for k, v in o.items():
         assert all(p in o for p in v["pos_cadeia"]), k
+
+
+def test_produto_da_loja_entrega_principal_e_bump_com_nome(rx):
+    """spec 112 §6: pacote da loja + bump na mesma cobrança mostra os dois links com o nome do produto."""
+    c, f, _ = rx
+    app = c.app
+    combo = "emissao-fiscal-ia--documentos-corporativos"
+    assert combo in api.OFERTAS and api.OFERTAS[combo]["itens"] == ["emissao-fiscal-ia", "documentos-corporativos"]
+    assert api.OFERTAS["emissao-fiscal-ia"]["bump"] == combo and api.OFERTAS["emissao-fiscal-ia"]["valor"] == 297.0
+    assert api.OFERTAS[combo]["valor"] == 334.0
+    f.pedido_oferta = api.OFERTAS[combo]["oferta"]
+    c2 = TestClient(api.criar_app("cid", "sec", httpx.MockTransport(f.cakto), meta=app.state.meta, correio=app.state.correio,
+                                  entregas={"emissao-fiscal-ia": "https://e/fiscal/", "documentos-corporativos": "https://e/docs/"},
+                                  segredo_webhook="wh", banco=raiox.Banco("")))
+    e = c2.get(f"/api/checkout/status/11111111-2222-3333-4444-555555555555?p={combo}").json()
+    assert e["pago"] and e["entregas"] == [{"nome": "Emissão Fiscal com IA", "url": "https://e/fiscal/"},
+                                           {"nome": "Documentos Corporativos com IA", "url": "https://e/docs/"}]
