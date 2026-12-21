@@ -1,0 +1,129 @@
+{
+ "perguntas": {
+  "perfil": "Quem é você?",
+  "ramo": "Qual é o ramo da empresa?",
+  "fatura": "Quanto a empresa fatura por mês?",
+  "folha": "Quanto sai por mês com a equipe?",
+  "investe": "Quanto você investiria para resolver isso de vez?",
+  "dores": "Onde o dinheiro escapa hoje?",
+  "perda": "Quanto você acha que perde por mês com isso?",
+  "objetivo": "O que você quer com IA?",
+  "area": "Em que área você trabalha?",
+  "dev": "Você já fez algum sistema com IA que quer pôr no ar?",
+  "trava": "O que trava hoje?",
+  "fatura_empresa": "Quanto a empresa fatura, mais ou menos?",
+  "hoje": "Hoje você é:",
+  "quer": "O que você quer?",
+  "usa_ia": "Já programa ou usa IA no dia a dia?",
+  "prazo": "Em quanto tempo quer o primeiro cliente?"
+ },
+ "valores": {
+  "perfil": {
+   "dono": "Sou dono ou sócio",
+   "gestor": "Sou diretor ou gestor",
+   "func": "Trabalho numa empresa",
+   "ganhar": "Quero ganhar dinheiro com IA"
+  },
+  "ramo": {
+   "comercio": "Comércio ou loja",
+   "food": "Restaurante, lanchonete ou delivery",
+   "servico": "Serviços: clínica, escritório, agência",
+   "oficina": "Oficina ou autopeças",
+   "industria": "Indústria ou distribuidora",
+   "outro": "Outro"
+  },
+  "fatura": {
+   "ate20k": "Até R$ 20 mil",
+   "ate50k": "R$ 20 a 50 mil",
+   "ate200k": "R$ 50 a 200 mil",
+   "ate1m": "R$ 200 mil a 1 milhão",
+   "1mmais": "Mais de R$ 1 milhão"
+  },
+  "folha": {
+   "so": "Sou só eu, sem equipe",
+   "ate10k": "Até R$ 10 mil",
+   "ate30k": "R$ 10 a 30 mil",
+   "ate100k": "R$ 30 a 100 mil",
+   "100kmais": "Mais de R$ 100 mil",
+   "naosei": "Não sei"
+  },
+  "investe": {
+   "ate1k": "Até R$ 1.000",
+   "ate6k": "Até R$ 6.000",
+   "ate15k": "Até R$ 15.000",
+   "15kmais": "R$ 15 mil ou mais",
+   "ate100": "Até R$ 100"
+  },
+  "dores": {
+   "prospeccao": "Falta cliente novo chegando",
+   "atendimento": "WhatsApp que ninguém dá conta",
+   "vendas": "Venda que escapa por falta de retorno",
+   "compras": "Estoque e compras no chute",
+   "caixa": "Não sei quanto vou faturar",
+   "manual": "Digitação, planilha e processo caro",
+   "dados": "Informação espalhada, cada uma num lugar"
+  },
+  "perda": {
+   "ate2k": "Até R$ 2 mil",
+   "ate10k": "R$ 2 a 10 mil",
+   "ate50k": "R$ 10 a 50 mil",
+   "50kmais": "Mais de R$ 50 mil",
+   "naosei": "Não faço ideia"
+  },
+  "objetivo": {
+   "empresa": "Melhorar a empresa onde trabalho",
+   "cargo": "Subir de cargo e de salário",
+   "fora": "Ganhar dinheiro por fora"
+  },
+  "area": {
+   "vendas": "Vendas",
+   "financeiro": "Financeiro",
+   "operacao": "Operação ou logística",
+   "ti": "TI ou sistemas",
+   "atendimento": "Atendimento",
+   "outra": "Outra"
+  },
+  "dev": {
+   "sim": "Sim, já fiz e quero pôr no ar",
+   "nao": "Ainda não"
+  },
+  "trava": {
+   "deploy": "Servidor e deploy",
+   "banco": "Banco de dados e login",
+   "pagamento": "Pagamento",
+   "seguranca": "Segurança",
+   "ninguem": "Está no ar, mas ninguém usa"
+  },
+  "fatura_empresa": {
+   "naosei": "Não sei",
+   "ate20k": "Até R$ 20 mil",
+   "ate50k": "R$ 20 a 50 mil",
+   "ate200k": "R$ 50 a 200 mil",
+   "ate1m": "R$ 200 mil a 1 milhão",
+   "1mmais": "Mais de R$ 1 milhão"
+  },
+  "hoje": {
+   "clt": "CLT",
+   "autonomo": "Autônomo ou freela",
+   "dev": "Dev ou agência",
+   "negocio": "Tenho um negócio"
+  },
+  "quer": {
+   "aprender": "Aprender a fazer",
+   "producao": "Já fiz um sistema com IA e quero pôr no ar",
+   "softwarehouse": "Ter minha software house",
+   "produto": "Ter um produto pronto para vender já",
+   "conteudo": "Criar vídeo e conteúdo com IA"
+  },
+  "usa_ia": {
+   "nunca": "Nunca",
+   "pouco": "Um pouco",
+   "bastante": "Bastante"
+  },
+  "prazo": {
+   "30d": "Em 30 dias",
+   "90d": "Em 90 dias",
+   "sempressa": "Sem pressa"
+  }
+ }
+}

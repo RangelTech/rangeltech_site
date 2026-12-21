@@ -485,6 +485,15 @@ create table if not exists venda (
 create index if not exists raiox_sessao_criado on raiox_sessao (criado);
 create table if not exists raiox_regua (
   lead_id bigint not null, etapa text not null, enviado timestamptz not null default now(), primary key (lead_id, etapa));
+alter table venda add column if not exists nome text;
+create table if not exists painel_sessao (
+  token text primary key, criado timestamptz not null default now(), expira timestamptz not null, ip text);
+create table if not exists painel_zap (
+  id int primary key, conexao text, estado text, numero text, segredo text, atualizado timestamptz not null default now());
+create table if not exists painel_msg (
+  id bigserial primary key, criado timestamptz not null default now(), direcao text not null, telefone text, nome text,
+  texto text not null, conversa text, chave text unique, status text);
+create index if not exists painel_msg_tel on painel_msg (telefone, criado);
 """
 
 
@@ -530,9 +539,34 @@ class Banco:
         self._exec("insert into raiox_agendamento (sessao, inicio, nome, whatsapp, email, nota, evento_id, meet) values (%s,%s,%s,%s,%s,%s,%s,%s)",
                    (sessao, inicio, nome, whatsapp, email or None, nota_, evento, meet))
 
-    def venda(self, pedido: str, slug: str, oferta: str, valor: float, email: str, telefone: str) -> None:
-        self._exec("insert into venda (pedido, slug, oferta, valor, email, telefone) values (%s,%s,%s,%s,%s,%s) on conflict do nothing",
-                   (pedido, slug, oferta, valor, email, telefone))
+    def venda(self, pedido: str, slug: str, oferta: str, valor: float, email: str, telefone: str, nome: str = "") -> None:
+        self._exec("insert into venda (pedido, slug, oferta, valor, email, telefone, nome) values (%s,%s,%s,%s,%s,%s,%s) on conflict do nothing",
+                   (pedido, slug, oferta, valor, email, telefone, nome or None))
+
+    def linhas(self, sql: str, params: tuple | dict = ()) -> list[dict]:
+        """Consulta do painel (spec 116): devolve dicts; sem banco, lista vazia."""
+        if not self.ligado:
+            return []
+        import psycopg
+        from psycopg.rows import dict_row
+        with self._trava:
+            for tentativa in (1, 2):
+                c = getattr(self, "_painel_c", None)
+                if c is None or c.closed:
+                    c = self._painel_c = psycopg.connect(self.url, connect_timeout=5, autocommit=True, row_factory=dict_row)
+                try:
+                    if not self._pronto:
+                        c.execute(ESQUEMA)
+                        self._pronto = True
+                    cur = c.execute(sql, params)
+                    return cur.fetchall() if cur.description else []
+                except (psycopg.OperationalError, psycopg.InterfaceError):
+                    # conexão do painel caiu (reinício do Postgres): reabre uma vez
+                    self._painel_c = None
+                    c.close()
+                    if tentativa == 2:
+                        raise
+            return []
 
     # §22 régua: leads dos últimos 8 dias que não marcaram call (um por WhatsApp, o mais recente)
     def sem_call(self) -> list[dict]:

@@ -17,6 +17,7 @@ import segno
 from fastapi import FastAPI, HTTPException, Request
 
 import pagamento
+import painel
 import raiox
 
 log = logging.getLogger("checkout")
@@ -44,7 +45,7 @@ def _env_json(nome: str) -> dict:
 def criar_app(client_id: str | None = None, client_secret: str | None = None, transport: httpx.BaseTransport | None = None,
               ia: raiox.IA | None = None, meta: raiox.Meta | None = None, correio: raiox.Correio | None = None,
               entregas: dict | None = None, segredo_webhook: str | None = None, agenda: raiox.Agenda | None = None,
-              banco: raiox.Banco | None = None, aluno: raiox.Aluno | None = None) -> FastAPI:
+              banco: raiox.Banco | None = None, aluno: raiox.Aluno | None = None, painel_opcoes: dict | None = None) -> FastAPI:
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
     ia = ia or raiox.IA(os.environ.get("RAIOX_IA_URL", ""), os.environ.get("RAIOX_IA_CHAVE", ""))
     meta = meta or raiox.Meta(os.environ.get("META_PIXEL_ID", ""), os.environ.get("META_CAPI_TOKEN", ""))
@@ -279,7 +280,7 @@ def criar_app(client_id: str | None = None, client_secret: str | None = None, tr
         if not slug:
             return {"ok": True, "fora": True}
         principal = OFERTAS[slug]
-        banco.venda(pid, slug, oferta, float(d.get("amount") or 0), str(cli.get("email") or ""), str(cli.get("phone") or ""))
+        banco.venda(pid, slug, oferta, float(d.get("amount") or 0), str(cli.get("email") or ""), str(cli.get("phone") or ""), str(cli.get("name") or "")[:120])
         itens_area = [{"slug": i, "nome": nome_entrega(i), "url": entregas[i]} for i in dict.fromkeys(principal.get("itens", []) + principal.get("extras", [])) if entregas.get(i)]
         if itens_area:  # spec 113: a compra aparece em "Minhas compras" (login e senha vão por e-mail para quem é novo)
             em_segundo_plano(aluno.compra, {"pedido": pid, "slug": slug, "nome": principal["nome"], "valor": float(d.get("amount") or 0),
@@ -354,6 +355,7 @@ def criar_app(client_id: str | None = None, client_secret: str | None = None, tr
         log.info("checkout: %s %s %s -> %s", slug, corpo["paymentMethod"], r.get("id"), r.get("status"))
         return r
 
+    painel.registrar(app, banco, agenda, OFERTAS, ip_de, limite, corpo_json, **(painel_opcoes or {}))  # spec 116
     return app
 
 
