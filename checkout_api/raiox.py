@@ -38,7 +38,7 @@ FATOS = (
     "mostra o caminho certo para a pessoa, com preço quando for produto. Os prints de clientes estão no botão Quem é o Lucas."
 )
 EVENTOS = {"ViewContent", "Lead", "Schedule", "InitiateCheckout", "Contact", "StartQuiz", "RaioXPasso", "RaioXResultado", "RaioXSemCall", "RaioXVoltou"}
-FAIXAS = {"ate100": 5, "ate1k": 15, "ate6k": 30, "ate15k": 45, "15kmais": 60}
+FAIXAS = {"ate100": 5, "ate400": 10, "ate1k": 15, "ate6k": 30, "ate15k": 45, "15kmais": 60}
 FATURA = {"ate20k": 4, "ate50k": 8, "ate200k": 14, "ate1m": 18, "1mmais": 20}
 
 
@@ -352,7 +352,7 @@ class Correio:
 ROTULOS = {
     "perfil": "Quem é", "ramo": "Ramo", "fatura": "Faturamento/mês", "investe": "Investiria", "dores": "Onde perde",
     "perda": "Perde por mês", "objetivo": "Quer", "area": "Área", "hoje": "Hoje é", "quer": "Objetivo", "usa_ia": "Usa IA",
-    "prazo": "1º cliente em", "trava": "O que trava", "fatura_empresa": "Faturamento da empresa",
+    "prazo": "1º cliente em", "trava": "O que trava", "sonho": "Quer conquistar", "fatura_empresa": "Faturamento da empresa",
 }
 
 

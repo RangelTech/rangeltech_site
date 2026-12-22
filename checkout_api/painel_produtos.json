@@ -218,7 +218,7 @@
   "loja": "https://rangeltech.net/loja/kit-dev-profissional/",
   "checkout": "https://rangeltech.net/checkout/kit-dev-profissional/",
   "link": "https://rangeltech.net/loja/kit-dev-profissional/",
-  "onde": "upsell, plano B, downsell, prontos, loja"
+  "onde": "plano B, upsell, downsell, prontos, loja"
  },
  {
   "slug": "kit-dados",
@@ -231,7 +231,7 @@
   "loja": "https://rangeltech.net/loja/kit-dados/",
   "checkout": "https://rangeltech.net/checkout/kit-dados/",
   "link": "https://rangeltech.net/loja/kit-dados/",
-  "onde": "upsell, plano B, loja"
+  "onde": "principal, plano B, upsell, loja"
  },
  {
   "slug": "ia-no-seu-negocio",
@@ -244,7 +244,7 @@
   "loja": "https://rangeltech.net/loja/ia-no-seu-negocio/",
   "checkout": "https://rangeltech.net/checkout/ia-no-seu-negocio/",
   "link": "https://rangeltech.net/loja/ia-no-seu-negocio/",
-  "onde": "prontos, bump, upsell, plano B, loja"
+  "onde": "prontos, bump, plano B, upsell, loja"
  },
  {
   "slug": "gesthor-pro",
@@ -283,7 +283,7 @@
   "loja": "https://rangeltech.net/loja/pix-boleto-api-bancaria/",
   "checkout": "https://rangeltech.net/checkout/pix-boleto-api-bancaria/",
   "link": "https://rangeltech.net/loja/pix-boleto-api-bancaria/",
-  "onde": "prontos, bump, loja"
+  "onde": "prontos, bump, principal, loja"
  },
  {
   "slug": "atendimento-omnicanal-ia",
@@ -296,7 +296,7 @@
   "loja": "https://rangeltech.net/loja/atendimento-omnicanal-ia/",
   "checkout": "https://rangeltech.net/checkout/atendimento-omnicanal-ia/",
   "link": "https://rangeltech.net/loja/atendimento-omnicanal-ia/",
-  "onde": "prontos, bump, upsell, plano B, loja"
+  "onde": "prontos, bump, principal, plano B, upsell, loja"
  },
  {
   "slug": "engenharia-de-ia",
@@ -309,7 +309,7 @@
   "loja": "https://rangeltech.net/loja/engenharia-de-ia/",
   "checkout": "https://rangeltech.net/checkout/engenharia-de-ia/",
   "link": "https://rangeltech.net/loja/engenharia-de-ia/",
-  "onde": "bump, prontos, loja"
+  "onde": "bump, principal, prontos, loja"
  },
  {
   "slug": "engenharia-de-dados",
@@ -348,7 +348,7 @@
   "loja": "https://rangeltech.net/loja/kit-criador/",
   "checkout": "https://rangeltech.net/checkout/kit-criador/",
   "link": "https://rangeltech.net/loja/kit-criador/",
-  "onde": "plano B, downsell, prontos, loja"
+  "onde": "principal, plano B, downsell, prontos, loja"
  },
  {
   "slug": "pack-agentes",
@@ -361,7 +361,7 @@
   "loja": "https://rangeltech.net/loja/pack-agentes/",
   "checkout": "https://rangeltech.net/checkout/pack-agentes/",
   "link": "https://rangeltech.net/loja/pack-agentes/",
-  "onde": "prontos, bump, downsell, plano B, upsell, loja"
+  "onde": "prontos, bump, downsell, principal, plano B, upsell, loja"
  },
  {
   "slug": "engenharia-software-ia",
@@ -374,7 +374,7 @@
   "loja": "https://rangeltech.net/loja/engenharia-software-ia/",
   "checkout": "https://rangeltech.net/checkout/engenharia-software-ia/",
   "link": "https://rangeltech.net/loja/engenharia-software-ia/",
-  "onde": "bump, prontos, loja"
+  "onde": "bump, prontos, principal, loja"
  },
  {
   "slug": "publicacao-apps-lojas",
@@ -387,7 +387,7 @@
   "loja": "https://rangeltech.net/loja/publicacao-apps-lojas/",
   "checkout": "https://rangeltech.net/checkout/publicacao-apps-lojas/",
   "link": "https://rangeltech.net/loja/publicacao-apps-lojas/",
-  "onde": "bump, prontos, downsell, loja"
+  "onde": "principal, bump, prontos, downsell, loja"
  },
  {
   "slug": "llm-proprio",
@@ -413,7 +413,7 @@
   "loja": "https://rangeltech.net/loja/edicao-de-video-ia/",
   "checkout": "https://rangeltech.net/checkout/edicao-de-video-ia/",
   "link": "https://rangeltech.net/loja/edicao-de-video-ia/",
-  "onde": "upsell, bump, prontos, loja"
+  "onde": "downsell, bump, prontos, loja"
  },
  {
   "slug": "business-intelligence-ia",
@@ -465,7 +465,7 @@
   "loja": "https://rangeltech.net/loja/claude-code/",
   "checkout": "https://rangeltech.net/checkout/claude-code/",
   "link": "https://rangeltech.net/loja/claude-code/",
-  "onde": "bump, downsell, prontos, principal, loja"
+  "onde": "bump, downsell, prontos, principal, plano B, loja"
  },
  {
   "slug": "gateway-de-ia",
@@ -491,7 +491,7 @@
   "loja": "https://rangeltech.net/loja/automacao-de-navegador-ia/",
   "checkout": "https://rangeltech.net/checkout/automacao-de-navegador-ia/",
   "link": "https://rangeltech.net/loja/automacao-de-navegador-ia/",
-  "onde": "bump, prontos, principal, loja"
+  "onde": "bump, prontos, principal, plano B, loja"
  },
  {
   "slug": "bancos-de-dados-rag",
@@ -504,7 +504,7 @@
   "loja": "https://rangeltech.net/loja/bancos-de-dados-rag/",
   "checkout": "https://rangeltech.net/checkout/bancos-de-dados-rag/",
   "link": "https://rangeltech.net/loja/bancos-de-dados-rag/",
-  "onde": "prontos, bump, loja"
+  "onde": "prontos, bump, principal, loja"
  },
  {
   "slug": "ia-sem-restricoes",
@@ -517,7 +517,7 @@
   "loja": "https://rangeltech.net/loja/ia-sem-restricoes/",
   "checkout": "https://rangeltech.net/checkout/ia-sem-restricoes/",
   "link": "https://rangeltech.net/loja/ia-sem-restricoes/",
-  "onde": "prontos, downsell, bump, loja"
+  "onde": "prontos, bump, loja"
  },
  {
   "slug": "producao-de-midia-ia",
@@ -530,7 +530,7 @@
   "loja": "https://rangeltech.net/loja/producao-de-midia-ia/",
   "checkout": "https://rangeltech.net/checkout/producao-de-midia-ia/",
   "link": "https://rangeltech.net/loja/producao-de-midia-ia/",
-  "onde": "principal, prontos, bump, loja"
+  "onde": "principal, plano B, prontos, bump, loja"
  },
  {
   "slug": "kit-agentes",
@@ -543,7 +543,7 @@
   "loja": "https://rangeltech.net/loja/kit-agentes/",
   "checkout": "https://rangeltech.net/checkout/kit-agentes/",
   "link": "https://rangeltech.net/loja/kit-agentes/",
-  "onde": "principal, bump, prontos, plano B, loja"
+  "onde": "principal, bump, plano B, prontos, loja"
  },
  {
   "slug": "documentos-corporativos",

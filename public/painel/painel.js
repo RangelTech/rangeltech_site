@@ -112,7 +112,7 @@
       if (R.area === 'ti') { b.push('dev'); if (R.dev === 'sim') return b.concat(['trava', 'investeBC']) }
       return b.concat(['fatura_empresa', 'doresB', 'investeBC'])
     }
-    var c = R.perfil === 'B' ? ['perfil', 'objetivo'] : ['perfil', 'hoje']
+    var c = R.perfil === 'B' ? ['perfil', 'objetivo', 'sonho'] : ['perfil', 'sonho'].concat(R.sonho === 'recomeco' ? [] : ['hoje'])
     return c.concat(['quer', R.quer === 'producao' ? 'trava' : 'usa_ia', 'prazo', 'investeBC'])
   }
   function chaveDe(id) { return CHAVE[id] || id }

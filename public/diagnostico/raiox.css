@@ -412,3 +412,12 @@ details.prontos[open] summary{margin-bottom:12px}
 .rx-quem b,.rx-chip{white-space:nowrap}
 @media (max-width:420px){.rx-dir{gap:6px}.rx-chip{padding:7px 10px;font-size:12px}.rx-lj{width:28px;height:28px}.rx-topo{gap:6px}.rx-quem{gap:8px}}
 @media (max-width:380px){.rx-chip{padding:6px 8px;font-size:11.5px}.rx-dir{gap:4px}.rx-lj{width:26px;height:26px}.rx-quem b{font-size:14px}}
+/* §14 conta da liberdade (quem quer renda) */
+.meta-sub b{color:var(--ganho)}
+.meta-viva{border-color:rgba(63,191,155,.35);background:linear-gradient(180deg,rgba(63,191,155,.08),rgba(20,20,24,.94) 70%)}
+.meta-viva .pv-tiles div{border-color:rgba(63,191,155,.25)}
+.meta-viva .pv-tiles b{color:var(--ganho)}
+.caminho{margin-top:14px}
+.caminho h4{margin:0 0 8px;font-size:14px;color:var(--tx)}
+.caminho ol{margin:0;padding-left:20px;display:grid;gap:6px;font-size:14px;color:var(--tx2,#c9c9d1)}
+.caminho li::marker{color:var(--ganho);font-weight:700}

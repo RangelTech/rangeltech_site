@@ -6,7 +6,7 @@
   else raiz.RX_REGRAS = f()
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict'
-  var TETO = { ate100: 100, ate1k: 1000, ate6k: 6000, ate15k: 15000, '15kmais': 1e9 }
+  var TETO = { ate100: 100, ate400: 400, ate1k: 1000, ate6k: 6000, ate15k: 15000, '15kmais': 1e9 }
   // o que não está no catálogo da loja (call, assinaturas)
   var PRECO = { individual: 5000, agentes: 4900, projeto: 12000, projetoBC: 12000, 'mentoria-whatsapp': 997, 'software-house': 9900,
     'gesthor-essencial': 129.9, 'gesthor-pro': 349.9, 'gesthor-avancado': 849.9, 'gesthor-empresa': 1299.9, recepcionista: 29.9, 'acompanhamento-mensal': 97, acompanhamento: 197 }
@@ -30,6 +30,19 @@
   function kitDaArea(r) { return r.area === 'ti' ? 'kit-dev-profissional' : em(r.area, ['financeiro', 'operacao']) ? 'kit-dados' : em(r.area, ['vendas', 'atendimento']) ? 'atendimento-omnicanal-ia' : 'ia-no-seu-negocio' }
   var TRAVA = { deploy: 'publicacao-apps-lojas', banco: 'bancos-de-dados-rag', pagamento: 'pix-boleto-api-bancaria', seguranca: 'engenharia-software-ia', ninguem: 'pack-agentes' }
 
+  // §14 faixa de até R$ 400 (CLT e quem quer começar): [principal, segunda opção], as duas dentro dos R$ 400
+  function c400(r) {
+    if (r.quer === 'conteudo') return ['kit-criador', 'producao-de-midia-ia']
+    if (r.quer === 'producao') { var t = TRAVA[r.trava] || 'pack-agentes'; return [t, t === 'bancos-de-dados-rag' ? 'prompts' : 'claude-code'] }
+    // o curso ensina a montar exatamente o serviço da conta do resultado: uma IA atendendo o WhatsApp de um pequeno negócio
+    return ['atendimento-omnicanal-ia', 'pack-agentes']
+  }
+  function b400(r) {
+    if (r.area === 'ti') { if (r.dev === 'sim') return c400({ quer: 'producao', trava: r.trava }); return ['engenharia-de-ia', 'claude-code'] }
+    if (em(r.area, ['financeiro', 'operacao'])) return ['kit-dados', 'automacao-de-navegador-ia']
+    if (em(r.area, ['vendas', 'atendimento'])) return ['atendimento-omnicanal-ia', 'kit-agentes']
+    return ['pack-agentes', r.objetivo === 'cargo' ? 'carreira-ia' : 'automacao-de-navegador-ia']
+  }
   function principal(r) {
     var i = r.investe, p = perfil(r)
     if (p === 'A') {
@@ -38,11 +51,13 @@
     }
     if (p === 'B') {
       if (i === 'ate100') return r.area === 'ti' ? 'claude-code' : em(r.area, ['vendas', 'atendimento']) ? 'kit-agentes' : 'automacao-de-navegador-ia'
+      if (i === 'ate400') return b400(r)[0]
       if (i === 'ate1k') return 'mentoria-whatsapp'
       if (i === 'ate15k' && r.objetivo === 'empresa' && r.dev !== 'sim') return 'agentes'
       return i === '15kmais' ? 'projetoBC' : 'individual'
     }
     if (i === 'ate100') return r.quer === 'conteudo' ? 'producao-de-midia-ia' : 'claude-code'
+    if (i === 'ate400') return c400(r)[0]
     if (i === 'ate1k') return 'mentoria-whatsapp'
     if (i === '15kmais') return 'projetoBC'
     if (em(r.quer, ['produto', 'softwarehouse'])) return i === 'ate15k' ? 'software-house' : 'caixai'
@@ -57,9 +72,11 @@
     }
     if (p === 'B') {
       if (i === 'ate100') return r.objetivo === 'cargo' && principal(r) !== 'kit-agentes' ? 'carreira-ia' : r.area === 'financeiro' ? 'documentos-corporativos' : 'prompts'
+      if (i === 'ate400') return b400(r)[1]
       return i === 'ate1k' ? kitDaArea(r) : 'colecao-completa'
     }
     if (i === 'ate100') return r.quer === 'conteudo' ? 'prompts' : 'kit-agentes'
+    if (i === 'ate400') return c400(r)[1]
     if (r.quer === 'conteudo') return i === 'ate1k' ? 'kit-criador' : 'cortai'
     if (i === 'ate1k') return r.quer === 'aprender' && r.hoje !== 'dev' ? 'pack-agentes' : 'kit-dev-profissional'
     if (em(r.quer, ['produto', 'softwarehouse'])) return { ate6k: 'caixai-sem-ia', ate15k: 'caixai', '15kmais': 'software-house' }[i]
@@ -82,7 +99,7 @@
       add('documentos-corporativos')
     } else {
       add({ produto: ['caixai-sem-ia', 'shape', 'atende', 'cortai'], softwarehouse: ['atende', 'shape', 'kit-dev-profissional'], producao: [TRAVA[r.trava], 'engenharia-software-ia', 'gateway-de-ia'],
-        aprender: ['claude-code', 'engenharia-de-ia', 'carreira-ia'], conteudo: ['kit-criador', 'edicao-de-video-ia', 'producao-de-midia-ia', 'ia-sem-restricoes'] }[r.quer]); add('pack-agentes')
+        aprender: ['claude-code', 'engenharia-de-ia', 'carreira-ia'], descobrir: ['pack-agentes', 'claude-code', 'carreira-ia', 'kit-agentes'], conteudo: ['kit-criador', 'edicao-de-video-ia', 'producao-de-midia-ia', 'ia-sem-restricoes'] }[r.quer]); add('pack-agentes')
     }
     add(['claude-code', 'kit-agentes', 'prompts', 'carreira-ia', 'documentos-corporativos'])
     var m = principal(r), b = planoB(r), vistos = {}
@@ -107,12 +124,12 @@
       return [u, c === 'kit-dono-de-negocio' || u === 'kit-dono-de-negocio' ? 'pack-agentes' : 'kit-dono-de-negocio']
     }
     if (p === 'B') {
-      if (barato) return [kitDaArea(r), c === 'kit-agentes' ? 'documentos-corporativos' : 'pack-agentes']
+      // §14: o upsell de quem trabalha sempre tenta a mentoria; o downsell é barato
       if (c === 'mentoria-whatsapp') return [kitDaArea(r), 'documentos-corporativos']
-      return ['mentoria-whatsapp', 'pack-agentes']
+      return ['mentoria-whatsapp', c === 'pack-agentes' ? 'claude-code' : 'pack-agentes']
     }
-    if (r.quer === 'conteudo') return barato ? ['edicao-de-video-ia', 'ia-sem-restricoes'] : [c === 'cortai' ? 'mentoria-whatsapp' : 'cortai', c === 'kit-criador' ? 'pack-agentes' : 'kit-criador']
-    if (barato) return ['kit-dev-profissional', 'engenharia-software-ia']
+    // §14: quem quer renda também é levado para a mentoria depois de comprar
+    if (r.quer === 'conteudo') return c === 'mentoria-whatsapp' ? ['cortai', 'kit-criador'] : ['mentoria-whatsapp', barato ? 'edicao-de-video-ia' : c === 'kit-criador' ? 'pack-agentes' : 'kit-criador']
     if (c === 'software-house') return ['colecao-completa', 'pack-agentes']
     if (c === 'caixai') return ['atende', 'pack-agentes']
     if (c === 'caixai-sem-ia') return ['mentoria-whatsapp', 'pack-agentes']

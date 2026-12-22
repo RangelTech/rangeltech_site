@@ -15,7 +15,8 @@
   "hoje": "Hoje você é:",
   "quer": "O que você quer?",
   "usa_ia": "Já programa ou usa IA no dia a dia?",
-  "prazo": "Em quanto tempo quer o primeiro cliente?"
+  "prazo": "Em quanto tempo quer o primeiro cliente?",
+  "sonho": "O que quer conquistar"
  },
  "valores": {
   "perfil": {
@@ -52,7 +53,8 @@
    "ate6k": "Até R$ 6.000",
    "ate15k": "Até R$ 15.000",
    "15kmais": "R$ 15 mil ou mais",
-   "ate100": "Até R$ 100"
+   "ate100": "Até R$ 100",
+   "ate400": "Até R$ 400"
   },
   "dores": {
    "prospeccao": "Falta cliente novo chegando",
@@ -113,7 +115,8 @@
    "producao": "Já fiz um sistema com IA e quero pôr no ar",
    "softwarehouse": "Ter minha software house",
    "produto": "Ter um produto pronto para vender já",
-   "conteudo": "Criar vídeo e conteúdo com IA"
+   "conteudo": "Criar vídeo e conteúdo com IA",
+   "descobrir": "Ainda não sei, quer descobrir"
   },
   "usa_ia": {
    "nunca": "Nunca",
@@ -124,6 +127,12 @@
    "30d": "Em 30 dias",
    "90d": "Em 90 dias",
    "sempressa": "Sem pressa"
+  },
+  "sonho": {
+   "extra": "Renda extra",
+   "familia": "Mais tempo com a família",
+   "largar": "Largar o emprego",
+   "recomeco": "Recomeçar (sem trabalho)"
   }
  }
 }
