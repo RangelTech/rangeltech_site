@@ -82,7 +82,7 @@
       '<button class="st-seta ant" type="button" aria-label="Tópico anterior"' + (ti ? '' : ' disabled') + '><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>' +
       '<div class="st-card" id="st-card">' +
       '<div class="st-barras">' + t.cards.map(function () { return '<i><b></b></i>' }).join('') + '</div>' +
-      '<div class="st-topo"><span class="st-av"></span><b>lucasrangel</b><span class="st-tp">' + esc(t.nome) + '</span>' +
+      '<div class="st-topo"><span class="st-av"></span><b>lucasranngels</b><span class="st-tp">' + esc(t.nome) + '</span>' +
       '<button class="st-pausa" type="button" aria-label="Pausar">' + IC.pausa + '</button><button class="st-x" type="button" aria-label="Fechar">' +
       '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>' +
       '<div class="st-cont" id="st-cont"></div>' +
