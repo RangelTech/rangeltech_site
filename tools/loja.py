@@ -289,8 +289,7 @@ def evidencia_cameras() -> str:
 <div class="evid-n"><strong>7 de 7</strong><p>pessoas contadas na porta, com três entrando juntas e uma correndo. Vídeo analisado quadro a quadro e conferido à mão.</p>
 <p class="mini">Ao vivo, com 4 câmeras no mesmo notebook, deu de 4 a 7. O guia mostra como medir no local e quanto computador a porta pede.</p></div></div>
 <figure class="evid-painel"><img src="/loja/img/evid-cam-painel.webp" alt="Painel do sistema com quatro câmeras ao vivo e a lista dos últimos eventos com foto" width="1800" height="900" loading="lazy"><figcaption>O painel que vem no pacote: câmeras ao vivo, contagem e cada evento com foto, no computador e no celular.</figcaption></figure>
-<div class="evid-fotos">{fotos}</div>
-<p class="mini">Vídeos de teste: Intel IoT DevKit, sample-videos (CC BY 4.0), com as marcações do sistema por cima.</p></section>"""
+<div class="evid-fotos">{fotos}</div></section>"""
 
 
 def gerar(raiz: Path, checkouts: dict, codigo: dict, faq_codigo: list) -> list[str]:
