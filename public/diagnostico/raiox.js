@@ -21,6 +21,8 @@
   var origem = { ref: document.referrer.slice(0, 160), aparelho: /iphone|ipad/i.test(navigator.userAgent) ? 'iPhone' : /android/i.test(navigator.userAgent) ? 'Android' : 'computador' }
   ;['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'ramo', 'jornada', 'fbclid'].forEach(function (k) { if (q.get(k)) origem[k] = q.get(k).slice(0, 120) })
   // §14 (spec 114): quem chega pelo post de família ou pelo link de liberdade vê a abertura de quem quer ganhar com IA
+  // spec 120: veio pelo link que o Lucas mandou no Instagram (utm_content=ig-<codigo>): o servidor ja sabe quem e
+  var IG = /^ig-[A-Za-z0-9]{4,20}$/.test(origem.utm_content || '') ? origem.utm_content.slice(3) : '', CONHECIDO = null
   var LIB = q.get('jornada') === 'liberdade' || /familia|liberdade/i.test(q.get('utm_campaign') || '')
   var rt = function (n, d, o) { try { return window.rt ? window.rt(n, d, o) : '' } catch (e) { return '' } }
 
@@ -59,7 +61,7 @@
     document.querySelectorAll('.cont').forEach(function (e) { e.textContent = t })
   }
   setInterval(tic, 1000)
-  function ctx() { return { nome: lead.nome.split(' ')[0], perfil: ramoNome(), ramo: ROT.ramo || ROT.area || '', objetivo: ROT.objetivo || ROT.quer || '', respostas: ROT } }
+  function ctx() { return { ig: IG, nome: (lead.nome || (CONHECIDO && CONHECIDO.primeiro_nome) || '').split(' ')[0], perfil: ramoNome(), ramo: ROT.ramo || ROT.area || '', objetivo: ROT.objetivo || ROT.quer || '', respostas: ROT } }
   function ramoNome() { return { A: 'dono ou gestor de empresa', B: 'trabalha numa empresa', C: 'quer ganhar dinheiro com IA' }[R.perfil] || '' }
 
   // ------------------------------------------------------------------ perguntas e falas prontas (§18.3 e §18.5)
@@ -243,6 +245,12 @@
       : { at: 'Enquanto você lê isso, seu concorrente já usa IA', h: 'Descubra quanto dinheiro você está <em>perdendo</em>.',
         sub: 'Cliente indo pro concorrente. Hora jogada no lixo. Salário parado. <b>Em 2 minutos eu te mostro, em reais, quanto isso já te custou.</b>', cta: 'Quero saber quanto eu perco',
         fala: '<b>Essa conversa é com a minha IA.</b> Treinei ela pra falar igual eu. Se ela te convence em 2 minutos, imagina o que faz na sua empresa.' }
+    var CN = CONHECIDO && CONHECIDO.primeiro_nome ? esc(CONHECIDO.primeiro_nome) : '', CU = CONHECIDO && CONHECIDO.usuario ? esc(CONHECIDO.usuario) : ''
+    if (CONHECIDO) {
+      if (CU) T.at = 'Feito pra você, @' + CU
+      if (CN) T.h = CN + ', ' + T.h.charAt(0).toLowerCase() + T.h.slice(1)
+      T.fala = '<b>Que bom que você veio' + (CN ? ', ' + CN : '') + '!</b> Continuando o nosso papo do Instagram: essa conversa é com a minha IA, e ela já sabe o que a gente falou por lá.'
+    }
     mostra(volta.faixa() + '<div class="ab-hero" role="img" aria-label="Lucas Rangel"><span class="ab-ataque"><i></i>' + T.at + '</span></div>' +
       '<div class="ab-tx"><h1>' + T.h + '</h1>' +
       '<p class="ab-sub">' + T.sub + '</p></div>' +
@@ -975,6 +983,7 @@
       '<div class="campo"><label for="c-zap">Seu WhatsApp com DDD</label><input id="c-zap" inputmode="tel" autocomplete="tel" placeholder="(62) 99999-9999" required><small>Mando o resultado e o seu guia grátis. Sem spam: quem fala com você sou eu.</small></div>' +
       '<div id="c-erro"></div><button class="btn ouro" id="c-ok">Ver meu resultado</button></form>' +
       '<p class="priv">Seus dados ficam com a Rangel Tech e não vão para mais ninguém. <a href="/privacidade/" target="_blank" rel="noopener">Privacidade</a></p>')
+    if (CONHECIDO && CONHECIDO.primeiro_nome && !$('#c-nome').value) $('#c-nome').value = CONHECIDO.primeiro_nome
     var z = $('#c-zap')
     z.addEventListener('input', function () {
       var d = z.value.replace(/\D/g, '').slice(0, 11)
@@ -1094,7 +1103,7 @@
       lead.email = email
       var b = $('#ag-ok'); b.disabled = true; b.textContent = 'Marcando...'
       var ev = rt('Schedule', { oferta: oferta.k })
-      post('/api/raiox/agendar', { nome: lead.nome, whatsapp: lead.whatsapp, email: email, inicio: horaSel, respostas: Object.assign({}, R), rotulos: ROT, oferta: oferta.k + ' · ' + oferta.h, sessao: sessao, event_id: ev, url: location.href, fbp: rt.cookie ? rt.cookie('_fbp') : '', fbc: rt.cookie ? rt.cookie('_fbc') : '' }, 20000)
+      post('/api/raiox/agendar', { nome: lead.nome, whatsapp: lead.whatsapp, email: email, inicio: horaSel, respostas: Object.assign({}, R), rotulos: ROT, oferta: oferta.k + ' · ' + oferta.h, sessao: sessao, event_id: ev, url: location.href, fbp: rt.cookie ? rt.cookie('_fbp') : '', fbc: rt.cookie ? rt.cookie('_fbc') : '', origem: origem }, 20000)
         .then(function (j) { marcado(j) })
         .catch(function (er) {
           if (er.status === 409) { dias = null; agendaPronta = null; $('#ag-erro').innerHTML = '<div class="erro">' + esc(er.message) + ' Escolhe outro, por favor.</div>'; setTimeout(agenda, 1800); return }
@@ -1155,6 +1164,12 @@
   rede($('#rede'))
 
   rt('ViewContent', { content_name: 'raiox' }, { servidor: true })
-  abertura()
+  if (IG) {
+    // quem veio pelo Instagram: pergunta ao servidor so o primeiro nome e o @ (no maximo 1,5 s; falhou, abre normal)
+    var feito = false, abre = function () { if (!feito) { feito = true; abertura() } }
+    setTimeout(abre, 1500)
+    fetch('/api/raiox/conhecido?ig=' + encodeURIComponent(IG)).then(function (r) { return r.ok ? r.json() : null })
+      .then(function (j) { if (j && !feito) CONHECIDO = j; abre() }).catch(abre)
+  } else abertura()
   window.__raiox = { get R() { return R }, set R(v) { R = v }, regras: RX, precos: precos, provas: PROVAS, provasDe: provasDaOferta, monta: montaOferta, get oferta() { return oferta } } // para o teste por CDP
 })()

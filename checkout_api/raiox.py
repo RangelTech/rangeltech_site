@@ -114,6 +114,74 @@ def _json_de(t: str) -> dict:
         return {}
 
 
+IG_CODIGO = re.compile(r"[A-Za-z0-9]{4,20}")
+
+
+def codigo_ig(*fontes) -> str:
+    """Codigo do link rastreado do operador do Instagram (ctx.ig ou utm_content=ig-<codigo>)."""
+    for f in fontes:
+        if not isinstance(f, dict):
+            continue
+        v = str(f.get("ig") or "") or (str(f.get("utm_content") or "")[3:] if str(f.get("utm_content") or "").startswith("ig-") else "")
+        if IG_CODIGO.fullmatch(v):
+            return v
+    return ""
+
+
+class Operador:
+    """Operador do Instagram (spec 120): quem veio pelo link da DM/carta ja e conhecido. Fala servidor a servidor pela
+    rede interna (ig-web:8772/interno); o contexto nunca vai para o navegador, so o primeiro nome."""
+
+    def __init__(self, url: str, transport: httpx.BaseTransport | None = None):
+        self.url = url.rstrip("/")
+        self.transport = transport
+        self._cache: dict[str, tuple[float, dict | None]] = {}
+
+    @property
+    def ligado(self) -> bool:
+        return bool(self.url)
+
+    def contexto(self, codigo: str) -> dict | None:
+        if not (self.ligado and codigo):
+            return None
+        hit = self._cache.get(codigo)
+        if hit and time.time() - hit[0] < 1800:
+            return hit[1]
+        try:
+            with httpx.Client(timeout=3, transport=self.transport) as h:
+                r = h.get(f"{self.url}/interno/funil/{codigo}")
+            c = r.json() if r.status_code == 200 else None
+        except (httpx.HTTPError, ValueError) as e:
+            log.info("operador contexto %s: %s", codigo, e)
+            return None  # sem cache: tenta de novo na proxima
+        self._cache[codigo] = (time.time(), c)
+        return c
+
+    def evento(self, codigo: str, tipo: str, dados: dict | None = None) -> None:
+        if not (self.ligado and codigo):
+            return
+
+        def manda():
+            try:
+                with httpx.Client(timeout=5, transport=self.transport) as h:
+                    h.post(f"{self.url}/interno/funil/{codigo}/evento", json={"tipo": tipo, "dados": dados or {}})
+            except httpx.HTTPError as e:
+                log.info("operador evento %s %s: %s", codigo, tipo, e)
+        threading.Thread(target=manda, daemon=True).start()
+
+    def enriquecer(self, ctx: dict) -> dict:
+        """ctx do navegador + o que o operador sabe (so no servidor). Chave _conhecido vinda do navegador e descartada."""
+        ctx = {k: v for k, v in (ctx or {}).items() if not str(k).startswith("_")}
+        c = self.contexto(codigo_ig(ctx))
+        if c:
+            ctx["_conhecido"] = c.get("contexto") or ""
+            if c.get("cidade") and not ctx.get("cidade"):
+                ctx["cidade"] = c["cidade"]
+            if c.get("primeiro_nome") and not ctx.get("nome"):
+                ctx["nome"] = c["primeiro_nome"]
+        return ctx
+
+
 def contexto_txt(ctx: dict) -> str:
     partes = []
     for k, rotulo in (("nome", "nome"), ("perfil", "perfil"), ("ramo", "ramo"), ("cidade", "cidade"), ("objetivo", "objetivo")):
@@ -123,7 +191,10 @@ def contexto_txt(ctx: dict) -> str:
     if isinstance(resp, dict):
         for k, v in list(resp.items())[:12]:
             partes.append(f"{_curto(k, 40)}: {_curto(v if not isinstance(v, list) else ', '.join(map(str, v)), 120)}")
-    return "; ".join(partes)
+    txt = "; ".join(partes)
+    if ctx.get("_conhecido"):
+        txt += "\nJa conhecemos esta pessoa (veio pelo link que o Lucas mandou no Instagram):\n" + str(ctx["_conhecido"])[:2200]
+    return txt
 
 
 # ------------------------------------------------------------------ loop agêntico leve: gera, revisa por regra, refaz 1 vez

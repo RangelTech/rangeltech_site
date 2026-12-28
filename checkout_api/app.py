@@ -45,7 +45,8 @@ def _env_json(nome: str) -> dict:
 def criar_app(client_id: str | None = None, client_secret: str | None = None, transport: httpx.BaseTransport | None = None,
               ia: raiox.IA | None = None, meta: raiox.Meta | None = None, correio: raiox.Correio | None = None,
               entregas: dict | None = None, segredo_webhook: str | None = None, agenda: raiox.Agenda | None = None,
-              banco: raiox.Banco | None = None, aluno: raiox.Aluno | None = None, painel_opcoes: dict | None = None) -> FastAPI:
+              banco: raiox.Banco | None = None, aluno: raiox.Aluno | None = None, painel_opcoes: dict | None = None,
+              operador: raiox.Operador | None = None) -> FastAPI:
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
     ia = ia or raiox.IA(os.environ.get("RAIOX_IA_URL", ""), os.environ.get("RAIOX_IA_CHAVE", ""))
     meta = meta or raiox.Meta(os.environ.get("META_PIXEL_ID", ""), os.environ.get("META_CAPI_TOKEN", ""))
@@ -59,6 +60,8 @@ def criar_app(client_id: str | None = None, client_secret: str | None = None, tr
     segredo_webhook = os.environ.get("CAKTO_WEBHOOK_SECRET", "") if segredo_webhook is None else segredo_webhook
     aluno = aluno or raiox.Aluno(os.environ.get("ALUNO_URL", "https://user.rangeltech.net"), os.environ.get("ALUNO_API_TOKEN", ""))
     app.state.aluno = aluno
+    # spec 120: quem veio pelo link do operador do Instagram ja e conhecido (funil personalizado)
+    operador = operador or raiox.Operador(os.environ.get("IG_OPERADOR_URL", "http://ig-web:8772"))
     tarefas: set = set()
 
     def em_segundo_plano(fn, *a) -> None:
@@ -124,7 +127,8 @@ def criar_app(client_id: str | None = None, client_secret: str | None = None, tr
         base = str(j.get("base") or "")
         if not base:
             raise HTTPException(400, "sem fala")
-        return {"texto": await asyncio.to_thread(raiox.fala, ia, base, j.get("contexto") or {})}
+        ctx = await asyncio.to_thread(operador.enriquecer, j.get("contexto") or {})
+        return {"texto": await asyncio.to_thread(raiox.fala, ia, base, ctx)}
 
     @app.post("/api/raiox/livre")
     async def raiox_livre(request: Request):
@@ -134,14 +138,25 @@ def criar_app(client_id: str | None = None, client_secret: str | None = None, tr
         texto = str(j.get("texto") or "").strip()
         if not texto:
             raise HTTPException(400, "sem texto")
-        r = await asyncio.to_thread(raiox.livre, ia, str(j.get("pergunta") or ""), opcoes, texto, j.get("contexto") or {})
+        ctx = await asyncio.to_thread(operador.enriquecer, j.get("contexto") or {})
+        r = await asyncio.to_thread(raiox.livre, ia, str(j.get("pergunta") or ""), opcoes, texto, ctx)
         return r
 
     @app.post("/api/raiox/resultado")
     async def raiox_resultado(request: Request):
         limite("ia", ip_de(request), 120)
         j = await corpo_json(request)
-        return {"passos": await asyncio.to_thread(raiox.resultado, ia, j.get("contexto") or {}, str(j.get("oferta") or ""))}
+        ctx = await asyncio.to_thread(operador.enriquecer, j.get("contexto") or {})
+        return {"passos": await asyncio.to_thread(raiox.resultado, ia, ctx, str(j.get("oferta") or ""))}
+
+    @app.get("/api/raiox/conhecido")
+    async def raiox_conhecido(request: Request, ig: str = ""):
+        """Abertura personalizada: so o primeiro nome e o @ (o resto do contexto fica no servidor)."""
+        limite("conhecido", ip_de(request), 30)
+        c = await asyncio.to_thread(operador.contexto, raiox.codigo_ig({"ig": ig}))
+        if not c:
+            raise HTTPException(404, "desconhecido")
+        return {"primeiro_nome": c.get("primeiro_nome") or "", "usuario": c.get("usuario") or ""}
 
     @app.post("/api/raiox/lead")
     async def raiox_lead(request: Request):
@@ -160,6 +175,8 @@ def criar_app(client_id: str | None = None, client_secret: str | None = None, tr
         meta.evento("Lead", str(j.get("event_id") or ""), str(j.get("url") or ""), ip, request.headers.get("user-agent", ""),
                     str(j.get("fbp") or ""), str(j.get("fbc") or ""), tel, nome.split()[0], str(j.get("email") or ""),
                     {"content_name": str(j.get("oferta") or "")[:80], "nota": n, "perfil": str(resp.get("perfil") or "")})
+        operador.evento(raiox.codigo_ig(j.get("origem") if isinstance(j.get("origem"), dict) else {}, j.get("contexto") if isinstance(j.get("contexto"), dict) else {}),
+                        "lead", {"nome": nome, "whatsapp": tel, "oferta": str(j.get("oferta") or "")[:120], "nota": n})
         log.info("lead raiox nota=%s perfil=%s oferta=%s", n, resp.get("perfil"), j.get("oferta"))
         return {"ok": True, "nota": n}
 
@@ -175,6 +192,9 @@ def criar_app(client_id: str | None = None, client_secret: str | None = None, tr
         origem = {k: str(v)[:160] for k, v in list(origem.items())[:12]}
         await asyncio.to_thread(banco.progresso, sessao, int(j.get("passo") or 0), str(j.get("perfil") or "")[:4],
                                 str(j.get("oferta") or "")[:120], resp, origem, bool(j.get("concluiu")))
+        cod = raiox.codigo_ig(origem)
+        if cod and (bool(j.get("concluiu")) or int(j.get("passo") or 0) == 1):
+            operador.evento(cod, "concluiu" if j.get("concluiu") else "comecou", {"oferta": str(j.get("oferta") or "")[:120]})
         return {"ok": True}
 
     @app.get("/api/raiox/horarios")
@@ -221,6 +241,8 @@ def criar_app(client_id: str | None = None, client_secret: str | None = None, tr
         sessao = str(j.get("sessao") or "")[:64]
         await asyncio.to_thread(banco.agendamento, sessao, inicio, nome, tel, email, n, str(ev.get("id")), str(ev.get("meet") or ""))
         quando = f"{raiox.DIAS[inicio.weekday()]}, {inicio.day:02d}/{inicio.month:02d} às {inicio.strftime('%H:%M')}"
+        operador.evento(raiox.codigo_ig(j.get("origem") if isinstance(j.get("origem"), dict) else {}), "agendou",
+                        {"inicio": quando, "oferta": str(j.get("oferta") or "")[:120]})
         correio.enviar(f"[Call marcada {n}] {nome} · {quando}", raiox.ficha_html(lead, n).replace("Lead do Raio-X", f"Call marcada {quando}:"))
         meta.evento("Schedule", str(j.get("event_id") or ""), str(j.get("url") or ""), ip, request.headers.get("user-agent", ""),
                     str(j.get("fbp") or ""), str(j.get("fbc") or ""), tel, nome.split()[0], email, {"nota": n})
