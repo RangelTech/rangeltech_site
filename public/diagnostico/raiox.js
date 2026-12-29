@@ -545,11 +545,11 @@
     }
     if (k === 'investe' && dono) return {
       ate1k: { h: 'Até R$ 1.000 já fecha um vazamento ainda este mês.', p: 'Só 5% de venda perdida somam ' + brl(fatMes() * 0.05) + ' por mês ' + emp('n') + '.', eu: 'A gente começa pelo que paga o resto. O primeiro ponto banca o segundo.', pv: ['rafael', 'numeros'], g: 'sebrae' },
-      ate6k: { h: 'Até R$ 6.000 resolve uma dor inteira, do começo ao fim.', p: 'Só 5% de venda perdida somam ' + brl(fatMes() * 0.05) + ' por mês ' + emp('n') + '.', eu: 'Eu escolho com você a dor que devolve primeiro e a gente ataca só ela.', pv: ['rafael', 'numeros'], g: 'mck' },
-      ate15k: { h: 'Com até R$ 15 mil, a IA é feita do jeito ' + emp('d') + '.', p: 'Só 5% de venda perdida somam ' + brl(fatMes() * 0.6) + ' por ano.', eu: 'Agentes sob medida, ligados ao seu WhatsApp e ao sistema que você já usa.', pv: ['rafael', 'numeros'], g: 'mck' },
-      '15kmais': { h: 'Você trata IA como investimento. É assim que ela rende.', p: 'Só 5% de venda perdida somam ' + brl(fatMes() * 0.6) + ' por ano.', eu: 'Projeto completo, comigo e com a minha equipe dentro da operação. A conta vem antes.', pv: ['numeros', 'rafael'], g: 'mck' } }[v]
+      ate6k: { h: 'Até R$ 6.000 resolve uma dor inteira, do começo ao fim.', p: 'Só 5% de venda perdida somam ' + brl(fatMes() * 0.05) + ' por mês ' + emp('n') + '.', eu: 'Um agente sob medida na dor que devolve primeiro. Eu instalo, ligo no seu WhatsApp e deixo rodando.', pv: ['rafael', 'numeros'], g: 'mck' },
+      ate15k: { h: 'Com até R$ 15 mil, a IA é feita do jeito ' + emp('d') + '.', p: 'Só 5% de venda perdida somam ' + brl(fatMes() * 0.6) + ' por ano.', eu: 'Em 90 dias eu coloco a IA para rodar na sua operação, ligada ao seu WhatsApp e ao sistema que você já usa. A conta vem antes.', pv: ['rafael', 'numeros'], g: 'mck' },
+      '15kmais': { h: 'Você trata IA como investimento. É assim que ela rende.', p: 'Só 5% de venda perdida somam ' + brl(fatMes() * 0.6) + ' por ano.', eu: 'Seis meses comigo e com a minha equipe dentro da operação, uma frente de cada vez. A conta vem antes.', pv: ['numeros', 'rafael'], g: 'mck' } }[v]
     if (k === 'investe') {
-      var vende = R.quer === 'softwarehouse' || R.quer === 'produto', C = R.quer === 'conteudo'
+      var vende = R.quer === 'softwarehouse' || R.quer === 'produto', C = R.quer === 'conteudo', alvo = RX.principal(Object.assign({}, R, { investe: v }))
       return {
         ate100: C ? { h: 'Menos de R$ 100 já tira a edição das suas costas.', eu: 'Eu te dou o passo a passo que eu uso para fazer vídeo e imagem com IA.', pv: ['videos', 'juliana'], g: 'jeitos' }
           : RX.perfil(R) === 'B' && R.area !== 'ti' ? { h: 'Menos de R$ 100 já tira a tarefa mais chata da sua semana.', eu: 'Eu te dou o robô e o passo a passo. Ele faz, e o tempo volta para você.', pv: R.area === 'vendas' || R.area === 'atendimento' ? ['z_fabio', 'juliana'] : ['z_daniela', 'juliana'], g: 'cargos' }
@@ -559,7 +559,8 @@
             : { h: 'Até R$ 400 já te ensina a montar o serviço que você vai cobrar todo mês.', eu: 'Uma IA atendendo o WhatsApp de um negócio do seu bairro. Eu te mostro como montar, e o primeiro cliente paga o que você investiu.', pv: ['conversa', 'z_fabio'], g: 'jeitos' },
         ate1k: { h: vende ? 'Um cliente só já pode pagar o que você investir agora.' : 'É o preço de parar de tentar sozinho.', eu: 'Você monta com o seu caso real, comigo no WhatsApp. Travou, manda o print, eu destravo.', pv: ['juliana', 'numeros'], g: B ? 'cargos' : 'jeitos' },
         ate6k: { h: vende ? 'Com até R$ 6.000 você já vende um sistema com a sua marca.' : 'Com até R$ 6.000 você sai com algo grande rodando.', eu: vende ? 'Código do sistema, instalação e o caminho para fechar a primeira empresa.' : 'Plano semana a semana, comigo revisando o que você construir.', pv: [vende ? 'pdv' : C ? 'videos' : 'juliana', 'treino', 'numeros'], g: B ? 'cargos' : 'jeitos' },
-        ate15k: { h: vende ? 'Com até R$ 15 mil a sua software house começa pronta.' : 'Com até R$ 15 mil você tem a minha atenção individual.', eu: vende ? 'Vários sistemas com a sua marca e eu do lado na primeira venda.' : 'Eu olho o seu caso, monto o plano e acompanho até o resultado aparecer.', pv: [vende ? 'videos' : 'rafael', 'numeros'], g: B ? 'cargos' : 'jeitos' },
+        ate15k: { h: vende ? 'Com até R$ 15 mil a sua software house começa pronta.' : alvo === 'projetoBC' ? 'Com até R$ 15 mil eu termino o seu sistema e coloco no ar.' : alvo === 'agentes' ? 'Com até R$ 15 mil a sua área ganha um agente feito por mim.' : 'Com até R$ 15 mil você tem seis meses da minha atenção individual.',
+          eu: vende ? 'Vários sistemas com a sua marca e eu do lado na primeira venda.' : alvo === 'projetoBC' ? 'Escopo e prazo fechados: eu e a minha equipe terminamos o que travou.' : alvo === 'agentes' ? 'Eu monto o agente que tira o trabalho repetido da sua área e deixo rodando.' : 'Eu olho o seu caso, monto o plano e acompanho até o resultado aparecer.', pv: [vende ? 'videos' : 'rafael', 'numeros'], g: B ? 'cargos' : 'jeitos' },
         '15kmais': { h: 'Isso é orçamento de quem quer produto, não teste.', eu: 'Eu e a minha equipe construímos o seu sistema sob medida e colocamos no ar.', pv: ['numeros', 'treino'], g: B ? 'mck' : 'jeitos' } }[v]
     }
     if (k === 'dores') {
@@ -728,12 +729,15 @@
   try { LOJA = JSON.parse(($('#rx-loja') || {}).textContent || '{}') } catch (e) {}
   var PLANOS = { 'gesthor-essencial': ['Essencial', '1 loja, 1 caixa e 3 usuários'], 'gesthor-pro': ['Pro', '1 loja, 3 caixas e 10 usuários'], 'gesthor-avancado': ['Avançado', '2 lojas, 5 caixas e 30 usuários'], 'gesthor-empresa': ['Empresa', '2 lojas, 10 caixas e usuários sem limite'] }
   var OF = {
-    projeto: { tipo: 'Projeto sob medida', h: 'Eu construo a IA da sua empresa', p: 'Na call de 30 minutos eu faço o Raio-X ao vivo e te mostro o projeto: o que a IA assume, em quanto tempo e quanto volta.', inv: 'Projetos a partir de R$ 12.000, em até 12x. Você decide depois da call.' },
-    agentes: { tipo: 'Agentes sob medida', h: 'Agentes de IA feitos para a sua operação', p: 'Na call eu te mostro quais agentes resolvem primeiro onde o dinheiro escapa, com prazo e retorno.', inv: 'Projetos a partir de R$ 4.900, em até 12x. Você decide depois da call.' },
-    individual: { tipo: 'Mentoria individual', h: 'Mentoria individual comigo', p: 'Eu e você, no seu caso. Antes eu converso com você para ver se faz sentido, e a call já é o Raio-X da sua situação.', inv: 'A mentoria individual custa R$ 5.000, em até 12x. Você decide depois da call.' },
-    projetoBC: { tipo: 'Projeto sob medida', h: 'Eu construo o seu sistema sob medida', p: 'Na call eu entendo o que você quer construir e te mostro o projeto: escopo, prazo e como ele começa a dar dinheiro.', inv: 'Projetos a partir de R$ 12.000, em até 12x. Você decide depois da call.' },
+    projeto: { tipo: 'Implantação acompanhada', h: 'Eu coloco a IA para rodar na sua empresa em 90 dias', p: 'Na call de 30 minutos eu faço o Raio-X ao vivo e te mostro o plano: o que a IA assume primeiro, em quanto tempo e quanto volta.', inv: 'Implantação de 90 dias a partir de R$ 14.997, em até 12x. Depois, a operação mensal cuida de tudo. Você decide depois da call.' },
+    'implantacao-6m': { tipo: 'Implantação completa', h: 'IA na operação inteira, comigo do lado por 6 meses', p: 'Na call eu faço o Raio-X ao vivo e te mostro as frentes: vendas, atendimento, compras, caixa e números, uma depois da outra.', inv: 'Implantação de 6 meses a partir de R$ 29.997, em até 12x. Operações maiores são orçadas na call. Você decide depois.' },
+    agentes: { tipo: 'Agente sob medida', h: 'Um agente de IA resolvendo a dor que mais te custa', p: 'Na call eu te mostro qual agente resolve primeiro onde o dinheiro escapa, com prazo e retorno.', inv: 'A partir de R$ 5.997, em até 12x, com a operação mensal a partir de R$ 997. Você decide depois da call.' },
+    individual: { tipo: 'Mentoria individual', h: 'Mentoria individual comigo, por 3 meses', p: 'Eu e você, no seu caso. Antes eu converso com você para ver se faz sentido, e a call já é o Raio-X da sua situação.', inv: '3 meses por R$ 4.997, em até 12x. Quer ir mais longe? 6 meses por R$ 9.997. Você decide depois da call.' },
+    'individual-6m': { tipo: 'Mentoria individual', h: 'Mentoria individual comigo, por 6 meses', p: 'Eu e você, no seu caso, até o resultado aparecer. Antes eu converso com você para ver se faz sentido, e a call já é o Raio-X da sua situação.', inv: '6 meses por R$ 9.997, em até 12x. Você decide depois da call.' },
+    projetoBC: { tipo: 'Projeto de escopo fechado', h: 'Eu construo o seu sistema, com escopo e prazo fechados', p: 'Na call eu entendo o que você quer construir e te mostro o projeto: escopo, prazo e como ele começa a dar dinheiro.', inv: 'Projetos de escopo fechado a partir de R$ 9.997, em até 12x. Você decide depois da call.' },
     gesthor: { tipo: 'Sistema com IA para a sua empresa', p: 'O sistema que eu criei para comércio: vende, controla o estoque, emite nota e a IA te avisa onde o dinheiro escapa.', cta: 'Começar meus 3 dias grátis' },
-    'mentoria-whatsapp': { tipo: 'Mentoria no WhatsApp', h: 'Mentoria comigo no WhatsApp, por 3 meses', p: 'Você monta a sua IA comigo, no seu caso real. Travou, manda o print, eu destravo.', de: 1997, cta: 'Quero a mentoria' },
+    'mentoria-whatsapp': { tipo: 'Mentoria no WhatsApp', h: 'Mentoria comigo no WhatsApp, por 3 meses', p: 'Você monta a sua IA comigo, no seu caso real. Travou, manda o print, eu destravo. A comunidade inteira vem junto.', de: 1497, cta: 'Quero a mentoria' },
+    'mentoria-grupo': { tipo: 'Mentoria em grupo', h: 'Mentoria comigo em grupo, por 6 meses', p: 'Seis meses montando a sua IA com o meu método, no seu caso real. Travou, manda o print, eu destravo. A comunidade inteira vem liberada.', de: 2997, cta: 'Quero a mentoria' },
     'claude-code': { tipo: 'Comece hoje', h: 'Claude Code: do zero ao sistema no ar', p: 'O passo a passo que eu uso para construir sistema com IA, do primeiro comando até o sistema funcionando.', de: 297, cta: 'Quero o Claude Code' },
     'atendimento-omnicanal-ia': { tipo: 'Comece hoje', h: 'Monte uma IA que atende o WhatsApp de um negócio', p: 'O passo a passo para colocar uma IA atendendo no WhatsApp com as regras do negócio, e gente assumindo quando precisa. É o serviço que você vende todo mês.', cta: 'Quero aprender a montar' },
     'pack-agentes': { tipo: 'Comece hoje', h: '9 agentes de IA prontos para dividir o trabalho', p: 'Atendente, vendedor, financeiro, contratos, recrutador e mais quatro: as instruções prontas para colar no Claude ou no ChatGPT.', cta: 'Quero os 9 agentes' },
@@ -746,7 +750,7 @@
   }
   // por que a segunda opção faz sentido para esta pessoa
   var POR_QUE = {
-    'mentoria-whatsapp': 'Você faz, eu te guio no WhatsApp por 3 meses.', 'kit-dono-de-negocio': 'Tudo pronto para você mesmo colocar a IA para rodar na empresa.', 'prospeccao-ia': 'O agente que acha empresa na sua região e traz o contato.',
+    'mentoria-whatsapp': 'Você faz, eu te guio no WhatsApp por 3 meses.', 'mentoria-grupo': 'Você faz, eu te guio por 6 meses, com a comunidade inteira liberada.', 'kit-dono-de-negocio': 'Tudo pronto para você mesmo colocar a IA para rodar na empresa.', 'prospeccao-ia': 'O agente que acha empresa na sua região e traz o contato.',
     'colecao-completa': 'As 19 áreas de uma vez, para você aprender no seu ritmo.', 'caixai-sem-ia': 'O mesmo sistema, sem a IA, para começar a vender gastando menos.', cortai: 'O sistema de cortes de vídeo com a sua marca, para usar ou vender.'
   }
   function precos() { var p = {}, k; for (k in LOJA) p[k] = LOJA[k].v; for (k in RX.PRECO) p[k] = RX.PRECO[k]; return p }
@@ -823,6 +827,9 @@
       projeto: ['Mapear onde o dinheiro escapa, com os números da sua operação', 'Colocar a IA no processo que mais perde, medindo o ganho toda semana', 'Expandir para as outras áreas com o que já se pagou'],
       agentes: ['Escolher o processo que mais perde dinheiro hoje', 'Colocar um agente nele, ligado aos seus sistemas e ao WhatsApp', 'Medir o ganho no primeiro mês e só então ampliar'],
       individual: ['Entender exatamente onde você está e aonde quer chegar', 'Montar um plano individual, com o que fazer em cada semana', 'Executar com acompanhamento direto comigo'],
+      'individual-6m': ['Entender exatamente onde você está e aonde quer chegar', 'Montar um plano individual, com o que fazer em cada semana', 'Executar comigo até o resultado aparecer'],
+      'implantacao-6m': ['Mapear onde o dinheiro escapa em cada área', 'Colocar a IA na frente que mais perde e medir o ganho', 'Ir para a próxima frente todo mês, com o que já se pagou'],
+      'mentoria-grupo': ['Escolher um problema real para resolver com IA', 'Montar a solução comigo, passo a passo, no grupo', 'Colocar para rodar, mostrar o resultado e cobrar'],
       projetoBC: ['Desenhar o sistema e o que ele precisa fazer para dar dinheiro', 'Construir com a minha equipe, com entregas semanais', 'Colocar no ar e te ensinar a operar e vender'],
       'mentoria-whatsapp': ['Escolher um problema real para resolver com IA', 'Montar a solução comigo, passo a passo, no WhatsApp', 'Colocar para rodar e mostrar o resultado'],
       'claude-code': ['Instalar o Claude Code e fazer o primeiro sistema simples', 'Resolver um problema real seu ou da empresa com ele', 'Mostrar o resultado e cobrar por isso'],
@@ -921,6 +928,7 @@
   // prova do que está sendo vendido: cada lista só tem o que combina com a oferta (nada de prova de um produto vendendo outro)
   var PROVAS_OF = {
     gesthor: ['pdv', 'socio', 'estoque'], 'mentoria-whatsapp': ['rafael', 'juliana', 'numeros'], individual: ['rafael', 'juliana', 'numeros'],
+    'individual-6m': ['rafael', 'juliana', 'numeros'], 'mentoria-grupo': ['rafael', 'juliana', 'numeros'], 'implantacao-6m': ['z_marcelo', 'z_patricia', 'numeros'],
     agentes: ['socio', 'conversa', 'z_patricia', 'numeros'], projeto: ['z_marcelo', 'z_patricia', 'numeros'], projetoBC: ['videos', 'treino', 'pdv', 'numeros'],
     'claude-code': ['z_renata', 'juliana', 'treino'], 'kit-agentes': ['z_fabio', 'conversa'],
     'atendimento-omnicanal-ia': ['conversa', 'z_carla', 'numeros'], 'pack-agentes': ['z_fabio', 'numeros'], 'kit-criador': ['videos', 'numeros'],
@@ -946,10 +954,13 @@
     projeto: ['Raio-X ao vivo, com os números da sua operação', 'O mapa do que a IA assume primeiro e quanto volta', 'Prazo e investimento na mesa'],
     agentes: ['Quais agentes resolvem primeiro onde o dinheiro escapa', 'Ligados ao seu WhatsApp e aos sistemas que você já usa', 'Prazo e retorno esperado de cada um'],
     individual: ['Plano semana a semana, feito para o seu caso', 'Eu reviso o que você construir', 'Você sai da call com o próximo passo, feche ou não'],
+    'individual-6m': ['Plano semana a semana, feito para o seu caso', 'Eu reviso o que você construir, por 6 meses', 'Você sai da call com o próximo passo, feche ou não'],
+    'implantacao-6m': ['Raio-X ao vivo, com os números da sua operação', 'O mapa das frentes, mês a mês, e quanto cada uma volta', 'Prazo e investimento na mesa'],
+    'mentoria-grupo': ['6 meses de grupo comigo e com a equipe', 'A comunidade inteira liberada: skills, guias e aulas', 'Resposta em até 1 dia útil'],
     projetoBC: ['Escopo do sistema que você quer construir', 'Prazo e como ele começa a dar dinheiro', 'Projeto feito por mim e pela minha equipe'],
     gesthor: ['Caixa, estoque, Pix e nota fiscal nos 27 estados', 'O Sócio de IA avisando onde o dinheiro escapa', 'Vende até sem internet'],
     'claude-code': ['Instalação em 5 minutos', 'A fórmula do pedido que a IA acerta de primeira', 'Do primeiro sistema até publicar de verdade'],
-    'mentoria-whatsapp': ['Grupo comigo e com a equipe, por 3 meses', 'Aulas gravadas na plataforma', 'Resposta em até 1 dia útil'],
+    'mentoria-whatsapp': ['Grupo comigo e com a equipe, por 3 meses', 'A comunidade liberada enquanto durar a mentoria', 'Resposta em até 1 dia útil'],
     'atendimento-omnicanal-ia': ['IA atendendo no WhatsApp, Instagram e Messenger', 'Regras do negócio em português e gente assumindo quando precisa', 'Os cuidados para o número não ser bloqueado'],
     'pack-agentes': ['Atendente, vendedor, financeiro, contratos, recrutador e mais quatro', 'Instruções prontas para colar no Claude, ChatGPT ou Gemini', 'Acesso na hora, no e-mail'],
     'kit-agentes': ['Atendente de WhatsApp, vendedor de follow-up e criador de conteúdo', 'Texto pronto: você só troca o que está entre colchetes'],

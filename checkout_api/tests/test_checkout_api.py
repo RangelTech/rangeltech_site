@@ -58,11 +58,11 @@ def test_dados_do_produto_com_parcelas_iguais_as_da_cakto(ck):
     c, _ = ck
     assert c.get("/health").json() == {"ok": True}
     d = c.get("/api/checkout/agentes").json()
-    assert d["valor"] == 4900.0 and d["sdk_client_id"] == "cid-rt" and d["ativo"] and d["taxa_servico"] == 0.99
+    assert d["valor"] == 5997.0 and d["sdk_client_id"] == "cid-rt" and d["ativo"] and d["taxa_servico"] == 0.99
     ps = {p["n"]: p for p in d["parcelas"]}
-    assert ps[1] == {"n": 1, "parcela": 4900.0, "total": 4900.0}       # à vista sem juro
-    assert ps[2]["parcela"] == 2670.26 and ps[12]["parcela"] == 506.09  # mesmos números do checkout da Cakto
-    assert ps[5]["parcela"] == 1126.91                                  # a Cakto arredonda a parcela para cima
+    assert ps[1] == {"n": 1, "parcela": 5997.0, "total": 5997.0}       # à vista sem juro
+    assert ps[2]["parcela"] == 3268.07 and ps[12]["parcela"] == 619.4  # mesmos números do checkout da Cakto
+    assert ps[5]["parcela"] == 1379.2                                  # a Cakto arredonda a parcela para cima
     assert len(d["parcelas"]) == 12
     assert c.get("/api/checkout/nao-existe").status_code == 404
 

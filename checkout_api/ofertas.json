@@ -67,7 +67,7 @@
  "agentes": {
   "nome": "Agentes de IA sob medida",
   "oferta": "os9kkng",
-  "valor": 4900.0,
+  "valor": 5997.0,
   "metodos": [
    "pix",
    "credit_card"
@@ -131,6 +131,36 @@
   "nome": "Acompanhamento individual, mês a mês",
   "oferta": "i4m95vs",
   "valor": 97.0,
+  "metodos": [],
+  "max_parcelas": 1,
+  "itens": [],
+  "extras": [],
+  "bump": ""
+ },
+ "comunidade": {
+  "nome": "Comunidade Rangel Tech Pro",
+  "oferta": "cqswv98",
+  "valor": 97.0,
+  "metodos": [],
+  "max_parcelas": 1,
+  "itens": [],
+  "extras": [],
+  "bump": ""
+ },
+ "comunidade-anual": {
+  "nome": "Comunidade Rangel Tech Pro",
+  "oferta": "6ubv3fk",
+  "valor": 797.0,
+  "metodos": [],
+  "max_parcelas": 1,
+  "itens": [],
+  "extras": [],
+  "bump": ""
+ },
+ "comunidade-fundador": {
+  "nome": "Comunidade Rangel Tech Pro",
+  "oferta": "6kh6uh3",
+  "valor": 47.0,
   "metodos": [],
   "max_parcelas": 1,
   "itens": [],
@@ -246,6 +276,19 @@
   "itens": [
    "prompts"
   ],
+  "extras": [],
+  "bump": ""
+ },
+ "mentoria-grupo": {
+  "nome": "Mentoria em grupo com o Lucas Rangel · 6 meses",
+  "oferta": "t9cgrhr",
+  "valor": 1997.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [],
   "extras": [],
   "bump": ""
  },
@@ -843,7 +886,7 @@
  "agentes--acompanhamento": {
   "nome": "Agentes de IA sob medida + Acompanhamento comigo no WhatsApp por 3 meses",
   "oferta": "we8ftcf",
-  "valor": 5097.0,
+  "valor": 6194.0,
   "metodos": [
    "pix",
    "credit_card"
@@ -856,7 +899,7 @@
  "agentes--claude": {
   "nome": "Agentes de IA sob medida + Guia Claude Code: do zero ao sistema no ar",
   "oferta": "362oy2s",
-  "valor": 4997.0,
+  "valor": 6094.0,
   "metodos": [
    "pix",
    "credit_card"
@@ -873,7 +916,7 @@
  "agentes--prompts": {
   "nome": "Agentes de IA sob medida + 100 prompts que fazem o trabalho da sua equipe",
   "oferta": "h5f5nfi",
-  "valor": 4927.0,
+  "valor": 6024.0,
   "metodos": [
    "pix",
    "credit_card"
@@ -890,7 +933,7 @@
  "agentes--acompanhamento-claude": {
   "nome": "Agentes de IA sob medida + Acompanhamento comigo no WhatsApp por 3 meses + Guia Claude Code: do zero ao sistema no ar",
   "oferta": "c8v923y",
-  "valor": 5194.0,
+  "valor": 6291.0,
   "metodos": [
    "pix",
    "credit_card"
@@ -907,7 +950,7 @@
  "agentes--acompanhamento-prompts": {
   "nome": "Agentes de IA sob medida + Acompanhamento comigo no WhatsApp por 3 meses + 100 prompts que fazem o trabalho da sua equipe",
   "oferta": "zq4ookc",
-  "valor": 5124.0,
+  "valor": 6221.0,
   "metodos": [
    "pix",
    "credit_card"
@@ -924,7 +967,7 @@
  "agentes--claude-prompts": {
   "nome": "Agentes de IA sob medida + Guia Claude Code: do zero ao sistema no ar + 100 prompts que fazem o trabalho da sua equipe",
   "oferta": "d68grab",
-  "valor": 5024.0,
+  "valor": 6121.0,
   "metodos": [
    "pix",
    "credit_card"
@@ -943,7 +986,7 @@
  "agentes--acompanhamento-claude-prompts": {
   "nome": "Agentes de IA sob medida + Acompanhamento comigo no WhatsApp por 3 meses + Guia Claude Code: do zero ao sistema no ar + 100 prompts que fazem o trabalho da sua equipe",
   "oferta": "h8dww6k",
-  "valor": 5221.0,
+  "valor": 6318.0,
   "metodos": [
    "pix",
    "credit_card"
@@ -962,7 +1005,7 @@
  "agentes--tudo": {
   "nome": "Agentes de IA sob medida + Acompanhamento comigo no WhatsApp por 3 meses + Guia Claude Code: do zero ao sistema no ar + 100 prompts que fazem o trabalho da sua equipe (leve os 3)",
   "oferta": "wxh3ams",
-  "valor": 5117.0,
+  "valor": 6217.0,
   "metodos": [
    "pix",
    "credit_card"
@@ -1568,6 +1611,156 @@
    "prompts"
   ],
   "bump": "mentoria-whatsapp-agentes"
+ },
+ "mentoria-grupo--agentes9": {
+  "nome": "Mentoria em grupo com o Lucas Rangel · 6 meses + Pack 9 agentes de IA prontos",
+  "oferta": "3awujky",
+  "valor": 2194.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "agentes9"
+  ],
+  "extras": [
+   "agentes9"
+  ],
+  "bump": ""
+ },
+ "mentoria-grupo--claude": {
+  "nome": "Mentoria em grupo com o Lucas Rangel · 6 meses + Guia Claude Code: do zero ao sistema no ar",
+  "oferta": "wywwjhh",
+  "valor": 2094.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "claude"
+  ],
+  "extras": [
+   "claude"
+  ],
+  "bump": ""
+ },
+ "mentoria-grupo--prompts": {
+  "nome": "Mentoria em grupo com o Lucas Rangel · 6 meses + 100 prompts que fazem o trabalho da sua equipe",
+  "oferta": "e39mxwn",
+  "valor": 2024.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "prompts"
+  ],
+  "extras": [
+   "prompts"
+  ],
+  "bump": ""
+ },
+ "mentoria-grupo--agentes9-claude": {
+  "nome": "Mentoria em grupo com o Lucas Rangel · 6 meses + Pack 9 agentes de IA prontos + Guia Claude Code: do zero ao sistema no ar",
+  "oferta": "hg2bzek",
+  "valor": 2291.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "agentes9",
+   "claude"
+  ],
+  "extras": [
+   "agentes9",
+   "claude"
+  ],
+  "bump": ""
+ },
+ "mentoria-grupo--agentes9-prompts": {
+  "nome": "Mentoria em grupo com o Lucas Rangel · 6 meses + Pack 9 agentes de IA prontos + 100 prompts que fazem o trabalho da sua equipe",
+  "oferta": "o7cv3br",
+  "valor": 2221.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "agentes9",
+   "prompts"
+  ],
+  "extras": [
+   "agentes9",
+   "prompts"
+  ],
+  "bump": ""
+ },
+ "mentoria-grupo--claude-prompts": {
+  "nome": "Mentoria em grupo com o Lucas Rangel · 6 meses + Guia Claude Code: do zero ao sistema no ar + 100 prompts que fazem o trabalho da sua equipe",
+  "oferta": "raobya4",
+  "valor": 2121.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "claude",
+   "prompts"
+  ],
+  "extras": [
+   "claude",
+   "prompts"
+  ],
+  "bump": ""
+ },
+ "mentoria-grupo--agentes9-claude-prompts": {
+  "nome": "Mentoria em grupo com o Lucas Rangel · 6 meses + Pack 9 agentes de IA prontos + Guia Claude Code: do zero ao sistema no ar + 100 prompts que fazem o trabalho da sua equipe",
+  "oferta": "qig6k5m",
+  "valor": 2318.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "agentes9",
+   "claude",
+   "prompts"
+  ],
+  "extras": [
+   "agentes9",
+   "claude",
+   "prompts"
+  ],
+  "bump": ""
+ },
+ "mentoria-grupo--tudo": {
+  "nome": "Mentoria em grupo com o Lucas Rangel · 6 meses + Pack 9 agentes de IA prontos + Guia Claude Code: do zero ao sistema no ar + 100 prompts que fazem o trabalho da sua equipe (leve os 3)",
+  "oferta": "5fxipaw",
+  "valor": 2217.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "agentes9",
+   "claude",
+   "prompts"
+  ],
+  "extras": [
+   "agentes9",
+   "claude",
+   "prompts"
+  ],
+  "bump": ""
  },
  "acompanhamento--prompts": {
   "nome": "Acompanhamento no WhatsApp, 3 meses + 100 prompts que fazem o trabalho da sua equipe",

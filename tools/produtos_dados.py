@@ -163,7 +163,7 @@ PRODUTOS = {
         "faq": [("O app receita remédio?", "Não. Dose é decisão do médico. O app lê a receita, organiza o calendário e explica o que está prescrito.")],
     },
     "agentes": {
-        "nome": "Agentes de IA sob medida", "art": "os", "oferta": "os9kkng", "preco": "4.900", "categoria": "Arquitetura de agentes de IA",
+        "nome": "Agentes de IA sob medida", "art": "os", "oferta": "os9kkng", "preco": "5.997", "categoria": "Arquitetura de agentes de IA",
         "h1": "Tem um problema que a IA resolve? A gente monta os agentes para ele.",
         "lead": "Desenhamos e construímos a arquitetura de agentes de IA da sua empresa, do jeito que você quiser: quantos agentes precisar, cada um com a sua função, ligados aos seus sistemas e rodando no seu servidor. Com a IA de mercado que você escolher ou com a nossa IA própria, sem travas de recusa.",
         "hero": "arquitetura",

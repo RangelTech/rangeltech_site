@@ -295,6 +295,36 @@ def mentoria(c: dict) -> str:
                    selo_garantia="Acesso logo depois do pagamento", volta=("#comigo", "Fazer comigo"))
 
 
+def mentoria_grupo(c: dict) -> str:
+    slug = "mentoria-grupo"
+    oque = o_que_e("É acompanhamento, não é curso: por 6 meses você fica no grupo comigo e com a minha equipe, traz o seu caso e constrói com a gente revisando. A comunidade inteira vem liberada.", c["recebe"],
+                   ["Não é aula gravada e tchau", "Não é promessa de ficar rico", "Não precisa saber programar"],
+                   [("Você entra", "O acesso à área do aluno chega no e-mail e a equipe te chama no WhatsApp."), ("A gente escolhe o projeto", "O que mais resolve para você agora."),
+                    ("Você constrói, eu reviso", "Travou, manda o print. Resposta em até 1 dia útil, por 6 meses.")])
+    return landing(slug, "Mentoria em grupo com o Lucas · 6 meses", "Mentoria", "/lucas/img/lucas.webp", c["valor"], oque, de=2997, cta="Quero a mentoria",
+                   cta2=("Prefiro 3 meses por R$ 997", "/loja/mentoria-whatsapp/"), selo_garantia="Comunidade inteira liberada", volta=("#comigo", "Fazer comigo"))
+
+
+def comunidade(c: dict) -> str:
+    slug = "comunidade"
+    trilha = "".join(f'<div class="cmp-l{" cmp-eu" if i == 0 else ""}"><b>{e(a)}</b><span>{e(b)}</span><strong>{e(m)}</strong></div>' for i, (m, a, b) in enumerate((
+        ("Mês 1", "IA no seu dia a dia", "prompts, agentes prontos, Claude Code e o primeiro sistema"),
+        ("Mês 2", "IA vendendo e atendendo", "atendimento no WhatsApp, prospecção, documentos"),
+        ("Mês 3", "IA na sua empresa", "nota fiscal, cobrança por Pix e boleto, números e painéis"),
+        ("Mês 4", "Construa sistemas", "engenharia de IA, software, bancos de dados, publicar app"),
+        ("Mês 5", "Mídia e conteúdo", "vídeo, imagem, voz e cortes com IA"),
+        ("Mês 6+", "Nível avançado e novidades", "IA própria, roteador de modelos, automação de navegador e o que sair no mês"))))
+    meio = (f'<section class="secao w-medio"><div class="secao-t"><h2>Uma trilha, não uma pasta de arquivos</h2>'
+            f'<p>Todo mês libera a próxima etapa. Você ganha nível e conquistas a cada passo, e as novidades entram para todo mundo na hora.</p></div><div class="cmp">{trilha}</div></section>')
+    planos = (f'<p class="mini">Prefere pagar uma vez por ano? <a href="/checkout/comunidade-anual/">Anual por R$ 797</a> (o mesmo que 8 meses, e a trilha começa com 3 meses liberados).</p>')
+    oque = o_que_e("É uma assinatura: enquanto você for membro, a sua área do aluno tem o acervo da Rangel Tech liberado numa trilha mês a mês, o grupo da comunidade e uma live por mês comigo.", c["recebe"],
+                   ["Não é mentoria individual: eu não reviso o seu projeto", "Não tem fidelidade", "Não é pasta de arquivos jogada: é uma trilha com progresso"],
+                   [("Você assina", "Na página segura da Cakto, em 1 minuto."), ("Recebe o acesso", "O login da área do aluno chega no seu e-mail."), ("Segue a trilha", "O mês 1 já está liberado. Todo mês libera o próximo.")])
+    return landing(slug, "Comunidade Rangel Tech Pro", "Assinatura mensal", J.img(slug), None, oque, meio=meio, preco_txt="R$ 97", preco_sub="por mês, cancele quando quiser",
+                   cta="Quero entrar na comunidade", cta2=("Plano anual: R$ 797", "/checkout/comunidade-anual/"), extra_preco=planos, garantia=True,
+                   selo_garantia="Cancele quando quiser", volta=("#comigo", "Fazer comigo"), fixo_txt="R$ 97/mês")
+
+
 def software_house(c: dict) -> str:
     slug = "software-house"
     oque = o_que_e("É o pacote para você abrir a sua empresa de software já com produto: sistemas com IA instalados com a sua marca, o código na sua mão e a minha mentoria para vender.", c["recebe"],
@@ -314,4 +344,6 @@ def todas(checkouts: dict, produtos: dict, faq_comum: list) -> dict[str, str]:
     out["prospeccao-ia"] = prospeccao()
     out["mentoria-whatsapp"] = mentoria(checkouts["mentoria-whatsapp"])
     out["software-house"] = software_house(checkouts["software-house"])
+    out["mentoria-grupo"] = mentoria_grupo(checkouts["mentoria-grupo"])
+    out["comunidade"] = comunidade(checkouts["comunidade"])
     return out

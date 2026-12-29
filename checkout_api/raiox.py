@@ -664,7 +664,7 @@ class Banco:
 VOLTA = "https://rangeltech.net/diagnostico/?utm_source=regua&utm_medium=email&utm_campaign=sem_call"
 
 
-CALLS = ("individual", "agentes", "projeto", "projetoBC", "prospeccao")
+CALLS = ("individual", "individual-6m", "agentes", "projeto", "implantacao-6m", "projetoBC", "prospeccao")
 
 
 def etapa_regua(criado: datetime, feitas: list[str], agora: datetime) -> tuple[str, list[str]]:

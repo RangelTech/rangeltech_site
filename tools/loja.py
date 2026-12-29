@@ -242,7 +242,9 @@ def loja_index(checkouts: dict, codigo: dict) -> str:
                                  "R$ 129,90", "Assinatura, sem código", "por mês, 3 dias grátis", "Testar"))
     comigo = "".join((
         card_simples("/loja/prospeccao-ia/", "/checkout/prospeccao-ia/", img("prospeccao-ia"), "Agente de prospecção com IA", chamada("prospeccao-ia"), "R$ 1.997", "Implantação na sua empresa", f"uma vez só, sem mensalidade, ou até {parcela(1997)} no cartão", "Quero"),
-        card_simples("/loja/agentes/", "/checkout/agentes/", capa("agentes"), "Agentes de IA sob medida", chamada("agentes"), "R$ 4.900", "Projeto", "projeto base", "Contratar"),
+        card_simples("/loja/comunidade/", "/checkout/comunidade/", img("comunidade"), "Comunidade Rangel Tech Pro", chamada("comunidade"), "R$ 97", "Assinatura", "por mês, cancele quando quiser", "Entrar"),
+        card_simples("/loja/mentoria-grupo/", "/checkout/mentoria-grupo/", img("mentoria-grupo"), "Mentoria em grupo comigo · 6 meses", chamada("mentoria-grupo"), "R$ 1.997", "Mentoria", f"no Pix, ou até {parcela(1997)} no cartão", "Quero"),
+        card_simples("/loja/agentes/", "/checkout/agentes/", capa("agentes"), "Agente de IA sob medida", chamada("agentes"), "R$ 5.997", "Projeto", "a partir de", "Contratar"),
         card_simples("/loja/mentoria-whatsapp/", "/checkout/mentoria-whatsapp/", img("mentoria-whatsapp"), "Mentoria no WhatsApp comigo", chamada("mentoria-whatsapp"), "R$ 997", "Mentoria", f"no Pix, ou até {parcela(997)} no cartão", "Quero"),
         card_simples("/loja/software-house/", "/checkout/software-house/", img("software-house"), "Software house pronta", chamada("software-house"), "R$ 9.900", "Código + marca + mentoria", f"no Pix, ou até {parcela(9900)} no cartão", "Quero")))
     mosaico = "".join(f'<a href="/loja/{s}/" tabindex="-1"><img src="{img(s)}" alt="" width="600" height="400"></a>'

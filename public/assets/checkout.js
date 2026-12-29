@@ -97,8 +97,9 @@
   if (bumpSlug) carregar(bumpSlug).catch(function () {})
   var caixaBump = $('ck-bump')
   if (caixaBump) caixaBump.addEventListener('change', function () {
-    produto = caixaBump.checked ? bumpSlug : base
-    carregar(produto).then(aplicar).catch(function () { msg('Não consegui carregar o pagamento. Recarregue a página.') })
+    var alvo = caixaBump.checked ? bumpSlug : base
+    produto = alvo
+    carregar(alvo).then(function (j) { if (produto === alvo) aplicar(j) }).catch(function () { msg('Não consegui carregar o pagamento. Recarregue a página.') })
     rastro(caixaBump.checked ? 'bump_marcado' : 'bump_desmarcado')
   })
   // vindo do chat Raio-X com a caixinha marcada: já abre com o bump
@@ -117,8 +118,9 @@
   }
   function trocaCombo(k, marcou) {
     if (leve3) leve3.checked = caixas.length > 0 && caixas.every(function (c) { return c.checked })
-    produto = alvoCombo()
-    carregar(produto).then(function (j) { if (produto === alvoCombo()) aplicar(j) }).catch(function () { msg('Não consegui carregar o pagamento. Recarregue a página.') })
+    var alvo = alvoCombo()  // resposta atrasada de uma combinação anterior não pode sobrescrever o total da atual
+    produto = alvo
+    carregar(alvo).then(function (j) { if (alvo === alvoCombo()) aplicar(j) }).catch(function () { if (alvo === alvoCombo()) msg('Não consegui carregar o pagamento. Recarregue a página.') })
     if (k) rastro(marcou ? 'bump_marcado' : 'bump_desmarcado', { bump: k })
   }
   caixas.forEach(function (c) { c.addEventListener('change', function () { trocaCombo(c.getAttribute('data-k'), c.checked) }) })
@@ -231,9 +233,10 @@
     }
     var recorrencia = function () {
       var id = q.get('rec')
-      if (id === null) id = /^(mentoria-whatsapp|software-house|acompanhamento|gesthor)/.test(principal) ? '' : 'acompanhamento-mensal'
+      // spec 123: a recorrência padrão é a comunidade; quem levou mentoria já tem a comunidade dentro
+      if (id === null) id = /^(mentoria|software-house|acompanhamento|gesthor|comunidade)/.test(principal) ? '' : 'comunidade'
       var r = CAT.rec[id]
-      if (!r || (id === 'acompanhamento-mensal' && comprados.some(function (x) { return x === 'acompanhamento' || x === 'mentoria-whatsapp' }))) return fim()
+      if (!r || comprados.some(function (x) { return /^(mentoria|comunidade|acompanhamento)/.test(x) })) return fim()
       var u = new URLSearchParams(), c = ultimoCliente || {}
       if (r.l.indexOf('http') === 0) { u.set('name', c.nome || ''); u.set('email', c.email || ''); u.set('phone', dig(c.whatsapp)) }
       u.set('utm_source', 'checkout'); u.set('utm_medium', 'recorrencia')

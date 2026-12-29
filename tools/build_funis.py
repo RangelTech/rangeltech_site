@@ -167,7 +167,7 @@ def pagina_diagnostico() -> None:
 <script type="application/json" id="rx-loja">{rx_loja}</script>
 <script src="/assets/rastro.js?v=1" defer></script>
 <script src="/diagnostico/stories.js?v=10" defer></script>
-<script src="/diagnostico/regras.js?v=2" defer></script>
+<script src="/diagnostico/regras.js?v=3" defer></script>
 <script src="/diagnostico/raiox.js?v=23" defer></script>
 <script src="/assets/saida.js?v=9" defer></script>
 </body>
@@ -401,7 +401,7 @@ FAQ_LOCAL = [
     ("Quem faz consultoria de inteligência artificial em Goiânia?", "A Rangel Tech, do Lucas Rangel, especialista em IA e dados com 12 anos de experiência e passagem por Bradesco, Cielo e Drogasil. A empresa fica em Trindade, na Grande Goiânia, e implanta IA dentro de empresas de 5 a 200 pessoas."),
     ("Vocês atendem em Trindade e na Grande Goiânia?", "Sim. Goiânia, Trindade, Aparecida de Goiânia, Senador Canedo, Goianira e Anápolis com visita presencial quando o projeto pede. O resto do Brasil é atendido on-line."),
     ("O que a consultoria de IA entrega?", "Primeiro o Raio-X: eu meço quanto cada processo custa e mostro os 3 que a IA assume primeiro. Depois minha equipe implanta em até 90 dias: atendimento no WhatsApp, pedidos, documentos, cobrança e relatórios rodando com IA."),
-    ("Quanto custa?", "O Raio-X de IA sai de R$ 997 por R$ 0 até domingo à meia-noite. A implantação acompanhada parte de R$ 12.000 em até 12x, com o valor final definido no Raio-X."),
+    ("Quanto custa?", "O Raio-X de IA sai de R$ 997 por R$ 0 até domingo à meia-noite. A implantação acompanhada parte de R$ 14.997 em até 12x, com o valor final definido no Raio-X."),
     ("Preciso trocar meu sistema?", "Não. A IA trabalha em cima do que a empresa já usa: WhatsApp, ERP, planilha e e-mail."),
     ("Você também ensina IA?", "Sim, separado da consultoria: tenho mentoria individual no WhatsApp para quem quer aprender a construir com IA. Os detalhes ficam em rangeltech.net/lucas."),
 ]

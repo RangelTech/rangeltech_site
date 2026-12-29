@@ -131,6 +131,8 @@ Contato: WhatsApp +55 62 99967-1998 · comercial@rangeltech.net · CNPJ 65.505.6
 
 ## Aprender IA
 - [Mentoria no WhatsApp](https://rangeltech.net/loja/mentoria-whatsapp/): monte a sua IA com o Lucas Rangel
+- [Mentoria em grupo, 6 meses](https://rangeltech.net/loja/mentoria-grupo/): seis meses com o Lucas Rangel e a comunidade liberada
+- [Comunidade Rangel Tech Pro](https://rangeltech.net/loja/comunidade/): o acervo inteiro numa trilha mês a mês, R$ 97 por mês
 - [Guia dos 7 processos](https://rangeltech.net/7-processos/): grátis, o que a IA assume na empresa e quanto custa hoje
 - [Produtos de IA](https://rangeltech.net/ofertas/): prompts, agentes prontos e guia de Claude Code
 
@@ -669,7 +671,7 @@ CODIGO_FONTE = [
         "titulo": "A gente monta os agentes de IA para o problema da sua empresa",
         "texto": "Desenhamos e construímos a arquitetura de agentes do seu jeito: quantos agentes precisar, cada um com a sua função, ligados aos seus sistemas e rodando no seu servidor.",
         "itens": ["Vários agentes trabalhando juntos, com supervisor", "Ligados ao seu ERP, CRM, planilhas e WhatsApp", "Nossa IA própria, sem recusa, na sua máquina", "Ou mais de 40 IAs de mercado, com as suas contas", "Nada roda na nossa infraestrutura"],
-        "preco": "4.900", "parcela": "12x", "oferta": "os9kkng", "rotulo": "Projeto base, a partir de", "ver": "Ver como a gente monta",
+        "preco": "5.997", "parcela": "12x", "oferta": "os9kkng", "rotulo": "Projeto base, a partir de", "ver": "Ver como a gente monta",
     },
     {
         "id": "caixai", "nome": "Caixaí", "selo": "Mais vendido", "img": "caixai",
@@ -1068,6 +1070,22 @@ def _assinaturas() -> dict:
             "cta": "Quero o acompanhamento", "aviso": "O pagamento e a renovação ficam na página segura da Cakto.",
             "passos": ["Você assina na página segura da Cakto", "A equipe chama no seu WhatsApp em até 1 dia útil", "O seu grupo é criado e a gente começa"],
             "depois": "Assim que a Cakto confirmar, a equipe cria o seu grupo e chama você no WhatsApp em até 1 dia útil."}
+    # spec 123: Comunidade Rangel Tech Pro (assinatura na página da Cakto; a área do aluno libera a trilha e tira no cancelamento)
+    com = dict(nome="Comunidade Rangel Tech Pro", img="/loja/img/comunidade.webp", voltar="/loja/comunidade/", tema="lucas", hospedado=True, metodos=[], max_parcelas=1,
+               recebe=["O acervo da Rangel Tech na sua área do aluno: skills, guias e cursos rápidos", "Trilha mês a mês, com progresso, nível e conquistas",
+                       "As novidades de todo mês, liberadas para todo mundo na hora", "Grupo da comunidade", "Uma live por mês com o Lucas"],
+               aviso="O pagamento e a renovação ficam na página segura da Cakto.",
+               passos=["Você assina na página segura da Cakto", "O login da área do aluno chega no seu e-mail", "O mês 1 da trilha já está liberado"],
+               depois="Assim que a Cakto confirmar, o login da área do aluno chega no seu e-mail com a trilha do mês 1 liberada.")
+    if "comunidade" in arq:
+        out["comunidade"] = {**com, "oferta": arq["comunidade"], "tipo": "Assinatura mensal", "preco": "R$ 97", "ciclo": "por mês", "valor": 97.0,
+                             "nota": "Sem fidelidade: cancele quando quiser. Garantia de 7 dias.", "cta": "Quero entrar na comunidade"}
+    if "comunidade-anual" in arq:
+        out["comunidade-anual"] = {**com, "oferta": arq["comunidade-anual"], "tipo": "Assinatura anual", "preco": "R$ 797", "ciclo": "por ano", "valor": 797.0,
+                                   "nota": "O mesmo que 8 meses, e a trilha começa com os 3 primeiros meses liberados. Garantia de 7 dias.", "cta": "Quero o plano anual"}
+    if "comunidade-fundador" in arq:  # link só para os 100 primeiros (não aparece na loja)
+        out["comunidade-fundador"] = {**com, "oferta": arq["comunidade-fundador"], "tipo": "Fundadores", "preco": "R$ 47", "ciclo": "por mês, para sempre", "valor": 47.0, "oculto": True,
+                                      "nota": "Preço de fundador: R$ 47 por mês enquanto você for membro. Só para os 100 primeiros.", "cta": "Quero a vaga de fundador"}
     return out
 
 
@@ -1087,7 +1105,7 @@ BUMPS = {
 }
 BUMPS_DE = {"prompts": ["agentes3", "claude", "acompanhamento"], "agentes": ["acompanhamento", "claude", "prompts"], "kit-agentes": ["prompts", "claude", "acompanhamento"],
             "pack-agentes": ["prompts", "claude", "acompanhamento"], "claude-code": ["prompts", "agentes9", "acompanhamento"],
-            "mentoria-whatsapp": ["agentes9", "claude", "prompts"], "acompanhamento": ["prompts", "agentes3", "claude"],
+            "mentoria-whatsapp": ["agentes9", "claude", "prompts"], "mentoria-grupo": ["agentes9", "claude", "prompts"], "acompanhamento": ["prompts", "agentes3", "claude"],
             "software-house": ["agentes9", "claude", "prompts"], "caixai": ["agentes9", "acompanhamento", "claude"],
             "caixai-sem-ia": ["agentes9", "acompanhamento", "claude"],
             # spec 114: os que não tinham caixinha nenhuma
@@ -1149,6 +1167,9 @@ REC_TXT = {  # último passo: o que a pessoa usa todo mês
                         f"depois {brl_txt(v)} por mês", "Começar meus 3 dias grátis", f"https://pay.cakto.com.br/{o}") for p, (n, v, o, _) in GESTHOR_PLANOS.items()},
     "recepcionista": ("Quem atende enquanto você trabalha?", "Recepcionista de IA no WhatsApp da sua empresa: responde, agenda e tira dúvida 24 horas.", "R$ 29,90", "por mês, a partir de", "Ver os planos", "/ofertas/recepcionista/"),
 }
+if "comunidade" in CHECKOUTS_REC:  # spec 123: a recorrência do fim do funil
+    REC_TXT["comunidade"] = ("Quer continuar tendo tudo novo todo mês?", "Comunidade Rangel Tech Pro: o acervo inteiro numa trilha mês a mês, as novidades de todo mês, o grupo e uma live por mês comigo.",
+                             "R$ 97", "por mês, cancele quando quiser", "Quero entrar na comunidade", "/checkout/comunidade/")
 if "acompanhamento-mensal" in CHECKOUTS_REC:
     REC_TXT["acompanhamento-mensal"] = ("Quer continuar com alguém do lado?", "Acompanhamento individual comigo: um grupo só seu no WhatsApp, dúvida sem limite e resposta em até 1 dia útil. Sem fidelidade.", "R$ 97",
                                         "por mês, cancele quando quiser", "Quero o acompanhamento", "https://pay.cakto.com.br/" + CHECKOUTS_REC["acompanhamento-mensal"])
@@ -1261,6 +1282,11 @@ def _checkouts_lucas() -> dict:  # noqa: C901
                     "nota": "Guia com acesso imediato. Garantia de 7 dias.", "recebe": ["100 prompts em 10 áreas", "Quando usar cada um", "Funciona na versão grátis do ChatGPT e do Claude"],
                     "depois": LUCAS_DEPOIS},
     }
+    if "mentoria-grupo" in CHECKOUTS_REC:  # spec 123: 6 meses, com a comunidade liberada
+        cks["mentoria-grupo"] = {**cks["mentoria-whatsapp"], "nome": "Mentoria em grupo com o Lucas Rangel · 6 meses", "oferta": CHECKOUTS_REC["mentoria-grupo"], "valor": 1997.0,
+                                 "preco": "R$ 1.997", "voltar": "/loja/mentoria-grupo/", "nota": f"6 meses comigo. Pix ou até {loja.parcela(1997.0)} no cartão. Garantia de 7 dias.",
+                                 "recebe": ["6 meses de grupo com o Lucas e a equipe para montar a sua IA", "A comunidade inteira liberada nos 6 meses: skills, guias e aulas",
+                                            "Revisão do que você construir", "Resposta em até 1 dia útil", "Acesso por e-mail logo depois do pagamento"], "bump": {}}
     cks["claude-code-prompts"] = {**cks["claude-code"], "oferta": "3fp3mje", "valor": 124.0, "itens": ["claude", "prompts"], "extras": ["prompts"], "oculto": True}
     cks["mentoria-whatsapp-agentes"] = {**cks["mentoria-whatsapp"], "oferta": "i3gmej4", "valor": 1194.0, "itens": ["agentes9"], "extras": ["agentes9"], "oculto": True}
     return cks
@@ -1450,7 +1476,7 @@ if __name__ == "__main__":
         if _c.get("oculto"):
             continue
         pagina(f"/checkout/{_slug}/", f"Comprar {_c['nome']} | Rangel Tech", f"Finalize a compra do {_c['nome']}.", checkout(_slug, _c),
-               cabeca='\n<meta name="robots" content="noindex">', scripts='\n<script src="/assets/rastro.js?v=1" defer></script>\n<script src="/assets/hospedado.js?v=1" defer></script>\n<script src="/assets/saida.js?v=9" defer></script>' if _c.get("hospedado") else '\n<script src="https://cakto-sdk.pages.dev/cakto-sdk.min.js" defer></script>\n<script src="/assets/rastro.js?v=1" defer></script>\n<script src="/diagnostico/regras.js?v=2" defer></script>\n<script src="/assets/checkout.js?v=7" defer></script>\n<script src="/assets/saida.js?v=9" defer></script>')
+               cabeca='\n<meta name="robots" content="noindex">', scripts='\n<script src="/assets/rastro.js?v=1" defer></script>\n<script src="/assets/hospedado.js?v=1" defer></script>\n<script src="/assets/saida.js?v=9" defer></script>' if _c.get("hospedado") else '\n<script src="https://cakto-sdk.pages.dev/cakto-sdk.min.js" defer></script>\n<script src="/assets/rastro.js?v=1" defer></script>\n<script src="/diagnostico/regras.js?v=3" defer></script>\n<script src="/assets/checkout.js?v=8" defer></script>\n<script src="/assets/saida.js?v=9" defer></script>')
     ROTAS_LOJA = loja.gerar(RAIZ, CHECKOUTS, PRODUTOS, FAQ_COMUM)
     pagina("/segmentos/", "Sistemas com IA por segmento | Rangel Tech", "Sistemas e IA para varejo, restaurante e delivery, serviços, distribuição, educação e saúde: caixa, nota fiscal, atendimento e relatórios no mesmo lugar.", segmentos)
     pagina("/empresa/", "A empresa | Rangel Tech, software e IA em Goiânia", "Missão, valores, liderança e dados institucionais da Rangel Tech, empresa de software, dados e inteligência artificial fundada por Lucas Rangel em Goiânia, GO.", empresa)
