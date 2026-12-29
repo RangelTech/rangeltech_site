@@ -163,5 +163,33 @@
   "produto": "efdbe366-9fce-4d07-b060-c99bf23291de",
   "oferta": "qfav4mz",
   "combos": {}
+ },
+ "venda-sem-escapar": {
+  "produto": "d1fbfd8c-63a8-47b2-ad39-9107cecb8cb2",
+  "oferta": "p2nun8m",
+  "combos": {
+   "instagram-que-vende": "ygiapbt"
+  }
+ },
+ "instagram-que-vende": {
+  "produto": "6683423d-dde2-46eb-b825-0c4b4a1b1ee0",
+  "oferta": "rrpyw6j",
+  "combos": {
+   "venda-sem-escapar": "34b8pq2"
+  }
+ },
+ "estoque-e-compras-ia": {
+  "produto": "d654a4d3-b2d6-455c-a5d4-10f8d8925f99",
+  "oferta": "37rpewi",
+  "combos": {
+   "caixa-sem-susto": "zavgs76"
+  }
+ },
+ "caixa-sem-susto": {
+  "produto": "898f8f80-b98a-48b6-b793-b4c38000c5c1",
+  "oferta": "32r5ifu",
+  "combos": {
+   "estoque-e-compras-ia": "4csw476"
+  }
  }
 }

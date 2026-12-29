@@ -89,6 +89,63 @@
   ],
   "titulo": "Business Intelligence com IA: o painel em que a diretoria confia"
  },
+ "caixa-sem-susto": {
+  "caps": [
+   "Antes de começar",
+   "Por que o caixa aperta mesmo vendendo bem",
+   "O caixa das próximas 13 semanas",
+   "Cobrar sem constranger",
+   "A IA cobrando no seu WhatsApp",
+   "Boleto, comprovante e extrato",
+   "Margem e preço: o que cada produto deixa",
+   "Pró-labore e o resultado do mês",
+   "O caixa no seu WhatsApp",
+   "O plano das quatro semanas"
+  ],
+  "skills": [
+   "caixa-sem-susto",
+   "assistente-do-caixa",
+   "caixa-das-proximas-semanas",
+   "cobranca-com-ia",
+   "conciliacao-e-comprovante",
+   "margem-e-preco",
+   "pro-labore-e-dre"
+  ],
+  "titulo": "Caixa sem Susto: o dia do aperto antes dele chegar, a cobrança no WhatsApp e o preço que dá lucro"
+ },
+ "carreira-dados": {
+  "caps": [
+   "O mapa da carreira em dados",
+   "Oito empresas, muitas pilhas: o que eu aprendi",
+   "Fundamentos de dados que você vai usar a vida toda",
+   "A pilha moderna de dados",
+   "O plano de 26 semanas",
+   "Portfólio de dados com dados públicos reais",
+   "Certificações que valem para dados",
+   "Currículo e entrevista de dados",
+   "A ponte entre dados e IA",
+   "Renda extra com dados e o checklist final"
+  ],
+  "skills": [],
+  "titulo": "Carreira em Dados: do SQL ao engenheiro de dados sênior"
+ },
+ "carreira-ia": {
+  "caps": [
+   "O mapa da carreira em IA em 2026",
+   "Do Delphi aos agentes: o que doze anos me ensinaram",
+   "Fundamentos que não caducam",
+   "A pilha do engenheiro de IA em 2026",
+   "O plano de 26 semanas",
+   "O portfólio que faz o recrutador parar",
+   "Certificações e cursos: quais valem a pena",
+   "Currículo, LinkedIn e entrevista técnica",
+   "Transição: vindo de outra área",
+   "Ganhar dinheiro com IA além do emprego",
+   "Use a IA para acelerar a sua própria carreira"
+  ],
+  "skills": [],
+  "titulo": "Carreira em IA: do primeiro passo à vaga de engenheiro de IA"
+ },
  "documentos-corporativos": {
   "caps": [
    "O arquivo que sai da sua mão",
@@ -244,6 +301,33 @@
   ],
   "titulo": "Engenharia de Software com IA: do spec ao deploy, do jeito sênior"
  },
+ "estoque-e-compras-ia": {
+  "caps": [
+   "Antes de começar",
+   "O assistente no seu WhatsApp",
+   "Enxergar o estoque",
+   "Quanto comprar",
+   "Previsão com o erro medido",
+   "A nota que se lança sozinha",
+   "Cotação pelo WhatsApp e o custo de verdade",
+   "Prateleira, validade e perdas",
+   "A IA no sistema que você já usa",
+   "Ligar de verdade e os primeiros 30 dias"
+  ],
+  "skills": [
+   "estoque-sem-chute",
+   "assistente-no-whatsapp",
+   "compras-e-fornecedores",
+   "curva-abc-e-giro",
+   "estoque-por-ramo",
+   "perdas-e-validade",
+   "previsao-de-demanda",
+   "quanto-comprar",
+   "sistema-que-voce-ja-usa",
+   "visao-na-prateleira"
+  ],
+  "titulo": "Estoque sem Chute: a IA que cuida do estoque e das compras pelo WhatsApp"
+ },
  "gateway-de-ia": {
   "caps": [
    "Por que um roteador muda a sua conta de IA",
@@ -312,6 +396,29 @@
    "trava-por-intencao"
   ],
   "titulo": "IA Sem Restrições: o modelo responde, você decide"
+ },
+ "instagram-que-vende": {
+  "caps": [
+   "Você posta. E o direct não vira dinheiro.",
+   "O seu negócio numa página",
+   "Post que vende tem dor no gancho e palavra no fim",
+   "O comentário é a porta. Abra na hora.",
+   "A DM que vende enquanto você dorme",
+   "Ninguém some: a régua de retornos",
+   "O diagnóstico: a prova que vende",
+   "Curtida não paga boleto",
+   "Ligar, do zero ao primeiro lead"
+  ],
+  "skills": [
+   "instagram-que-vende",
+   "comentario-vira-conversa",
+   "diagnostico-que-qualifica",
+   "dm-que-vende",
+   "instagram-oficial",
+   "medir-o-que-vende",
+   "posts-que-vendem"
+  ],
+  "titulo": "Instagram que Vende: a IA que posta, responde e leva o seguidor até a compra"
  },
  "llm-proprio": {
   "caps": [
@@ -407,6 +514,32 @@
   ],
   "titulo": "Publicação de Apps nas Lojas: do sistema web à Google Play e à App Store, sem Mac"
  },
+ "venda-sem-escapar": {
+  "caps": [
+   "Antes de começar",
+   "Onde a venda escapa",
+   "Orçamento até fechar",
+   "Mensagens que fecham",
+   "Pix, carrinho e boleto: a venda quase feita",
+   "Clientes que sumiram e a segunda compra",
+   "Pós-venda, avaliação e indicação",
+   "A régua sem bloqueio",
+   "O vendedor com IA no WhatsApp",
+   "Medir e melhorar",
+   "O plano das quatro semanas"
+  ],
+  "skills": [
+   "venda-sem-escapar",
+   "clientes-que-sumiram",
+   "mensagens-que-fecham",
+   "orcamento-ate-fechar",
+   "pix-e-carrinho-abandonado",
+   "pos-venda-e-indicacao",
+   "regua-sem-bloqueio",
+   "vendedor-com-ia"
+  ],
+  "titulo": "Venda que Não Escapa: o dinheiro que já é seu, parado em orçamento, Pix e cliente esquecido"
+ },
  "visao-cameras": {
   "caps": [
    "A câmera que já está na parede",
@@ -426,38 +559,5 @@
    "visao-cameras"
   ],
   "titulo": "Visão Computacional para Câmeras: o código que faz a câmera enxergar"
- },
- "carreira-dados": {
-  "caps": [
-   "O mapa da carreira em dados",
-   "Oito empresas, muitas pilhas: o que eu aprendi",
-   "Fundamentos de dados que você vai usar a vida toda",
-   "A pilha moderna de dados",
-   "O plano de 26 semanas",
-   "Portfólio de dados com dados públicos reais",
-   "Certificações que valem para dados",
-   "Currículo e entrevista de dados",
-   "A ponte entre dados e IA",
-   "Renda extra com dados e o checklist final"
-  ],
-  "skills": [],
-  "titulo": "Carreira em Dados: do SQL ao engenheiro de dados sênior"
- },
- "carreira-ia": {
-  "caps": [
-   "O mapa da carreira em IA em 2026",
-   "Do Delphi aos agentes: o que doze anos me ensinaram",
-   "Fundamentos que não caducam",
-   "A pilha do engenheiro de IA em 2026",
-   "O plano de 26 semanas",
-   "O portfólio que faz o recrutador parar",
-   "Certificações e cursos: quais valem a pena",
-   "Currículo, LinkedIn e entrevista técnica",
-   "Transição: vindo de outra área",
-   "Ganhar dinheiro com IA além do emprego",
-   "Use a IA para acelerar a sua própria carreira"
-  ],
-  "skills": [],
-  "titulo": "Carreira em IA: do primeiro passo à vaga de engenheiro de IA"
  }
 }

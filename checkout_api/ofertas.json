@@ -342,6 +342,66 @@
   "extras": [],
   "bump": ""
  },
+ "venda-sem-escapar": {
+  "nome": "Venda que Não Escapa",
+  "oferta": "p2nun8m",
+  "valor": 197.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "venda-sem-escapar"
+  ],
+  "extras": [],
+  "bump": ""
+ },
+ "instagram-que-vende": {
+  "nome": "Instagram que Vende",
+  "oferta": "rrpyw6j",
+  "valor": 297.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "instagram-que-vende"
+  ],
+  "extras": [],
+  "bump": ""
+ },
+ "estoque-e-compras-ia": {
+  "nome": "Estoque sem Chute",
+  "oferta": "37rpewi",
+  "valor": 197.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "estoque-e-compras-ia"
+  ],
+  "extras": [],
+  "bump": ""
+ },
+ "caixa-sem-susto": {
+  "nome": "Caixa sem Susto",
+  "oferta": "32r5ifu",
+  "valor": 197.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "caixa-sem-susto"
+  ],
+  "extras": [],
+  "bump": ""
+ },
  "emissao-fiscal-ia": {
   "nome": "Emissão Fiscal com IA",
   "oferta": "3bk75g2",
@@ -5585,6 +5645,638 @@
    "ia-no-seu-negocio",
    "business-intelligence-ia",
    "automacao-de-navegador-ia"
+  ],
+  "bump": ""
+ },
+ "venda-sem-escapar--instagram-que-vende": {
+  "nome": "Venda que Não Escapa + Instagram que Vende",
+  "oferta": "mc8koft",
+  "valor": 344.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "venda-sem-escapar",
+   "instagram-que-vende"
+  ],
+  "extras": [
+   "instagram-que-vende"
+  ],
+  "bump": ""
+ },
+ "venda-sem-escapar--caixa-sem-susto": {
+  "nome": "Venda que Não Escapa + Caixa sem Susto",
+  "oferta": "mmoeobs",
+  "valor": 294.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "venda-sem-escapar",
+   "caixa-sem-susto"
+  ],
+  "extras": [
+   "caixa-sem-susto"
+  ],
+  "bump": ""
+ },
+ "venda-sem-escapar--atendimento-omnicanal-ia": {
+  "nome": "Venda que Não Escapa + Atendimento Omnicanal com IA",
+  "oferta": "67ut4vr",
+  "valor": 344.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "venda-sem-escapar",
+   "atendimento-omnicanal-ia"
+  ],
+  "extras": [
+   "atendimento-omnicanal-ia"
+  ],
+  "bump": ""
+ },
+ "venda-sem-escapar--instagram-que-vende-caixa-sem-susto": {
+  "nome": "Venda que Não Escapa + Instagram que Vende + Caixa sem Susto",
+  "oferta": "8ma8jnp",
+  "valor": 441.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "venda-sem-escapar",
+   "instagram-que-vende",
+   "caixa-sem-susto"
+  ],
+  "extras": [
+   "instagram-que-vende",
+   "caixa-sem-susto"
+  ],
+  "bump": ""
+ },
+ "venda-sem-escapar--instagram-que-vende-atendimento-omnicanal-ia": {
+  "nome": "Venda que Não Escapa + Instagram que Vende + Atendimento Omnicanal com IA",
+  "oferta": "36q8you",
+  "valor": 491.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "venda-sem-escapar",
+   "instagram-que-vende",
+   "atendimento-omnicanal-ia"
+  ],
+  "extras": [
+   "instagram-que-vende",
+   "atendimento-omnicanal-ia"
+  ],
+  "bump": ""
+ },
+ "venda-sem-escapar--caixa-sem-susto-atendimento-omnicanal-ia": {
+  "nome": "Venda que Não Escapa + Caixa sem Susto + Atendimento Omnicanal com IA",
+  "oferta": "3rbcech",
+  "valor": 441.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "venda-sem-escapar",
+   "caixa-sem-susto",
+   "atendimento-omnicanal-ia"
+  ],
+  "extras": [
+   "caixa-sem-susto",
+   "atendimento-omnicanal-ia"
+  ],
+  "bump": ""
+ },
+ "venda-sem-escapar--instagram-que-vende-caixa-sem-susto-atendimento-omnicanal-ia": {
+  "nome": "Venda que Não Escapa + Instagram que Vende + Caixa sem Susto + Atendimento Omnicanal com IA",
+  "oferta": "37pscce",
+  "valor": 588.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "venda-sem-escapar",
+   "instagram-que-vende",
+   "caixa-sem-susto",
+   "atendimento-omnicanal-ia"
+  ],
+  "extras": [
+   "instagram-que-vende",
+   "caixa-sem-susto",
+   "atendimento-omnicanal-ia"
+  ],
+  "bump": ""
+ },
+ "venda-sem-escapar--tudo": {
+  "nome": "Venda que Não Escapa + Instagram que Vende + Caixa sem Susto + Atendimento Omnicanal com IA (leve os 3)",
+  "oferta": "99q6e87",
+  "valor": 467.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "venda-sem-escapar",
+   "instagram-que-vende",
+   "caixa-sem-susto",
+   "atendimento-omnicanal-ia"
+  ],
+  "extras": [
+   "instagram-que-vende",
+   "caixa-sem-susto",
+   "atendimento-omnicanal-ia"
+  ],
+  "bump": ""
+ },
+ "instagram-que-vende--venda-sem-escapar": {
+  "nome": "Instagram que Vende + Venda que Não Escapa",
+  "oferta": "ibvmzud",
+  "valor": 394.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "instagram-que-vende",
+   "venda-sem-escapar"
+  ],
+  "extras": [
+   "venda-sem-escapar"
+  ],
+  "bump": ""
+ },
+ "instagram-que-vende--atendimento-omnicanal-ia": {
+  "nome": "Instagram que Vende + Atendimento Omnicanal com IA",
+  "oferta": "hj4xqkm",
+  "valor": 444.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "instagram-que-vende",
+   "atendimento-omnicanal-ia"
+  ],
+  "extras": [
+   "atendimento-omnicanal-ia"
+  ],
+  "bump": ""
+ },
+ "instagram-que-vende--producao-de-midia-ia": {
+  "nome": "Instagram que Vende + Produção de Imagem e Vídeo com IA",
+  "oferta": "37avad3",
+  "valor": 334.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "instagram-que-vende",
+   "producao-de-midia-ia"
+  ],
+  "extras": [
+   "producao-de-midia-ia"
+  ],
+  "bump": ""
+ },
+ "instagram-que-vende--venda-sem-escapar-atendimento-omnicanal-ia": {
+  "nome": "Instagram que Vende + Venda que Não Escapa + Atendimento Omnicanal com IA",
+  "oferta": "g7xrftn",
+  "valor": 541.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "instagram-que-vende",
+   "venda-sem-escapar",
+   "atendimento-omnicanal-ia"
+  ],
+  "extras": [
+   "venda-sem-escapar",
+   "atendimento-omnicanal-ia"
+  ],
+  "bump": ""
+ },
+ "instagram-que-vende--venda-sem-escapar-producao-de-midia-ia": {
+  "nome": "Instagram que Vende + Venda que Não Escapa + Produção de Imagem e Vídeo com IA",
+  "oferta": "xiqatr2",
+  "valor": 431.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "instagram-que-vende",
+   "venda-sem-escapar",
+   "producao-de-midia-ia"
+  ],
+  "extras": [
+   "venda-sem-escapar",
+   "producao-de-midia-ia"
+  ],
+  "bump": ""
+ },
+ "instagram-que-vende--atendimento-omnicanal-ia-producao-de-midia-ia": {
+  "nome": "Instagram que Vende + Atendimento Omnicanal com IA + Produção de Imagem e Vídeo com IA",
+  "oferta": "pznopac",
+  "valor": 481.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "instagram-que-vende",
+   "atendimento-omnicanal-ia",
+   "producao-de-midia-ia"
+  ],
+  "extras": [
+   "atendimento-omnicanal-ia",
+   "producao-de-midia-ia"
+  ],
+  "bump": ""
+ },
+ "instagram-que-vende--venda-sem-escapar-atendimento-omnicanal-ia-producao-de-midia-ia": {
+  "nome": "Instagram que Vende + Venda que Não Escapa + Atendimento Omnicanal com IA + Produção de Imagem e Vídeo com IA",
+  "oferta": "36tjew9",
+  "valor": 578.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "instagram-que-vende",
+   "venda-sem-escapar",
+   "atendimento-omnicanal-ia",
+   "producao-de-midia-ia"
+  ],
+  "extras": [
+   "venda-sem-escapar",
+   "atendimento-omnicanal-ia",
+   "producao-de-midia-ia"
+  ],
+  "bump": ""
+ },
+ "instagram-que-vende--tudo": {
+  "nome": "Instagram que Vende + Venda que Não Escapa + Atendimento Omnicanal com IA + Produção de Imagem e Vídeo com IA (leve os 3)",
+  "oferta": "7252a2d",
+  "valor": 487.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "instagram-que-vende",
+   "venda-sem-escapar",
+   "atendimento-omnicanal-ia",
+   "producao-de-midia-ia"
+  ],
+  "extras": [
+   "venda-sem-escapar",
+   "atendimento-omnicanal-ia",
+   "producao-de-midia-ia"
+  ],
+  "bump": ""
+ },
+ "estoque-e-compras-ia--caixa-sem-susto": {
+  "nome": "Estoque sem Chute + Caixa sem Susto",
+  "oferta": "3223o6z",
+  "valor": 294.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "estoque-e-compras-ia",
+   "caixa-sem-susto"
+  ],
+  "extras": [
+   "caixa-sem-susto"
+  ],
+  "bump": ""
+ },
+ "estoque-e-compras-ia--venda-sem-escapar": {
+  "nome": "Estoque sem Chute + Venda que Não Escapa",
+  "oferta": "nvxw7yi",
+  "valor": 294.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "estoque-e-compras-ia",
+   "venda-sem-escapar"
+  ],
+  "extras": [
+   "venda-sem-escapar"
+  ],
+  "bump": ""
+ },
+ "estoque-e-compras-ia--emissao-fiscal-ia": {
+  "nome": "Estoque sem Chute + Emissão Fiscal com IA",
+  "oferta": "7mbjwtg",
+  "valor": 344.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "estoque-e-compras-ia",
+   "emissao-fiscal-ia"
+  ],
+  "extras": [
+   "emissao-fiscal-ia"
+  ],
+  "bump": ""
+ },
+ "estoque-e-compras-ia--caixa-sem-susto-venda-sem-escapar": {
+  "nome": "Estoque sem Chute + Caixa sem Susto + Venda que Não Escapa",
+  "oferta": "t8954hf",
+  "valor": 391.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "estoque-e-compras-ia",
+   "caixa-sem-susto",
+   "venda-sem-escapar"
+  ],
+  "extras": [
+   "caixa-sem-susto",
+   "venda-sem-escapar"
+  ],
+  "bump": ""
+ },
+ "estoque-e-compras-ia--caixa-sem-susto-emissao-fiscal-ia": {
+  "nome": "Estoque sem Chute + Caixa sem Susto + Emissão Fiscal com IA",
+  "oferta": "33v6f22",
+  "valor": 441.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "estoque-e-compras-ia",
+   "caixa-sem-susto",
+   "emissao-fiscal-ia"
+  ],
+  "extras": [
+   "caixa-sem-susto",
+   "emissao-fiscal-ia"
+  ],
+  "bump": ""
+ },
+ "estoque-e-compras-ia--venda-sem-escapar-emissao-fiscal-ia": {
+  "nome": "Estoque sem Chute + Venda que Não Escapa + Emissão Fiscal com IA",
+  "oferta": "jndewzv",
+  "valor": 441.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "estoque-e-compras-ia",
+   "venda-sem-escapar",
+   "emissao-fiscal-ia"
+  ],
+  "extras": [
+   "venda-sem-escapar",
+   "emissao-fiscal-ia"
+  ],
+  "bump": ""
+ },
+ "estoque-e-compras-ia--caixa-sem-susto-venda-sem-escapar-emissao-fiscal-ia": {
+  "nome": "Estoque sem Chute + Caixa sem Susto + Venda que Não Escapa + Emissão Fiscal com IA",
+  "oferta": "3bxhjrn",
+  "valor": 538.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "estoque-e-compras-ia",
+   "caixa-sem-susto",
+   "venda-sem-escapar",
+   "emissao-fiscal-ia"
+  ],
+  "extras": [
+   "caixa-sem-susto",
+   "venda-sem-escapar",
+   "emissao-fiscal-ia"
+  ],
+  "bump": ""
+ },
+ "estoque-e-compras-ia--tudo": {
+  "nome": "Estoque sem Chute + Caixa sem Susto + Venda que Não Escapa + Emissão Fiscal com IA (leve os 3)",
+  "oferta": "aqarbaw",
+  "valor": 427.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "estoque-e-compras-ia",
+   "caixa-sem-susto",
+   "venda-sem-escapar",
+   "emissao-fiscal-ia"
+  ],
+  "extras": [
+   "caixa-sem-susto",
+   "venda-sem-escapar",
+   "emissao-fiscal-ia"
+  ],
+  "bump": ""
+ },
+ "caixa-sem-susto--estoque-e-compras-ia": {
+  "nome": "Caixa sem Susto + Estoque sem Chute",
+  "oferta": "m32wwuv",
+  "valor": 294.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "caixa-sem-susto",
+   "estoque-e-compras-ia"
+  ],
+  "extras": [
+   "estoque-e-compras-ia"
+  ],
+  "bump": ""
+ },
+ "caixa-sem-susto--venda-sem-escapar": {
+  "nome": "Caixa sem Susto + Venda que Não Escapa",
+  "oferta": "4ia4zzq",
+  "valor": 294.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "caixa-sem-susto",
+   "venda-sem-escapar"
+  ],
+  "extras": [
+   "venda-sem-escapar"
+  ],
+  "bump": ""
+ },
+ "caixa-sem-susto--pix-boleto-api-bancaria": {
+  "nome": "Caixa sem Susto + Pix e Boleto via API Bancária",
+  "oferta": "45wkp6r",
+  "valor": 344.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "caixa-sem-susto",
+   "pix-boleto-api-bancaria"
+  ],
+  "extras": [
+   "pix-boleto-api-bancaria"
+  ],
+  "bump": ""
+ },
+ "caixa-sem-susto--estoque-e-compras-ia-venda-sem-escapar": {
+  "nome": "Caixa sem Susto + Estoque sem Chute + Venda que Não Escapa",
+  "oferta": "3bdc8va",
+  "valor": 391.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "caixa-sem-susto",
+   "estoque-e-compras-ia",
+   "venda-sem-escapar"
+  ],
+  "extras": [
+   "estoque-e-compras-ia",
+   "venda-sem-escapar"
+  ],
+  "bump": ""
+ },
+ "caixa-sem-susto--estoque-e-compras-ia-pix-boleto-api-bancaria": {
+  "nome": "Caixa sem Susto + Estoque sem Chute + Pix e Boleto via API Bancária",
+  "oferta": "3c693vr",
+  "valor": 441.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "caixa-sem-susto",
+   "estoque-e-compras-ia",
+   "pix-boleto-api-bancaria"
+  ],
+  "extras": [
+   "estoque-e-compras-ia",
+   "pix-boleto-api-bancaria"
+  ],
+  "bump": ""
+ },
+ "caixa-sem-susto--venda-sem-escapar-pix-boleto-api-bancaria": {
+  "nome": "Caixa sem Susto + Venda que Não Escapa + Pix e Boleto via API Bancária",
+  "oferta": "3c4u7fc",
+  "valor": 441.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "caixa-sem-susto",
+   "venda-sem-escapar",
+   "pix-boleto-api-bancaria"
+  ],
+  "extras": [
+   "venda-sem-escapar",
+   "pix-boleto-api-bancaria"
+  ],
+  "bump": ""
+ },
+ "caixa-sem-susto--estoque-e-compras-ia-venda-sem-escapar-pix-boleto-api-bancaria": {
+  "nome": "Caixa sem Susto + Estoque sem Chute + Venda que Não Escapa + Pix e Boleto via API Bancária",
+  "oferta": "48ye8rs",
+  "valor": 538.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "caixa-sem-susto",
+   "estoque-e-compras-ia",
+   "venda-sem-escapar",
+   "pix-boleto-api-bancaria"
+  ],
+  "extras": [
+   "estoque-e-compras-ia",
+   "venda-sem-escapar",
+   "pix-boleto-api-bancaria"
+  ],
+  "bump": ""
+ },
+ "caixa-sem-susto--tudo": {
+  "nome": "Caixa sem Susto + Estoque sem Chute + Venda que Não Escapa + Pix e Boleto via API Bancária (leve os 3)",
+  "oferta": "naf2j3g",
+  "valor": 427.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "caixa-sem-susto",
+   "estoque-e-compras-ia",
+   "venda-sem-escapar",
+   "pix-boleto-api-bancaria"
+  ],
+  "extras": [
+   "estoque-e-compras-ia",
+   "venda-sem-escapar",
+   "pix-boleto-api-bancaria"
   ],
   "bump": ""
  },

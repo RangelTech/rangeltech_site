@@ -15,7 +15,7 @@
   var CALL = { individual: 1, 'individual-6m': 1, agentes: 1, projeto: 1, 'implantacao-6m': 1, projetoBC: 1 }
   // código-fonte e software house: só para quem disse que quer vender software ou conteúdo
   var CODIGO = { caixai: 1, 'caixai-sem-ia': 1, atende: 1, shape: 1, cortai: 1, 'software-house': 1 }
-  var PRO = ['ia-no-seu-negocio', 'emissao-fiscal-ia', 'pix-boleto-api-bancaria', 'atendimento-omnicanal-ia', 'engenharia-de-ia', 'engenharia-de-dados', 'engenharia-software-ia', 'publicacao-apps-lojas', 'llm-proprio', 'edicao-de-video-ia', 'business-intelligence-ia', 'gateway-de-ia', 'automacao-de-navegador-ia', 'bancos-de-dados-rag', 'ia-sem-restricoes', 'producao-de-midia-ia', 'documentos-corporativos', 'carreira-ia', 'carreira-dados']
+  var PRO = ['ia-no-seu-negocio', 'emissao-fiscal-ia', 'pix-boleto-api-bancaria', 'atendimento-omnicanal-ia', 'engenharia-de-ia', 'engenharia-de-dados', 'engenharia-software-ia', 'publicacao-apps-lojas', 'llm-proprio', 'edicao-de-video-ia', 'business-intelligence-ia', 'gateway-de-ia', 'automacao-de-navegador-ia', 'bancos-de-dados-rag', 'ia-sem-restricoes', 'producao-de-midia-ia', 'documentos-corporativos', 'carreira-ia', 'carreira-dados', 'venda-sem-escapar', 'estoque-e-compras-ia', 'caixa-sem-susto', 'instagram-que-vende']
   // o que já vem dentro de cada pacote: ninguém paga duas vezes pela mesma coisa
   var DENTRO = { 'kit-dono-de-negocio': PRO.slice(0, 4), 'kit-dev-profissional': ['engenharia-de-ia', 'engenharia-software-ia', 'llm-proprio', 'gateway-de-ia', 'automacao-de-navegador-ia'],
     'kit-dados': ['engenharia-de-dados', 'business-intelligence-ia', 'bancos-de-dados-rag', 'carreira-dados'], 'kit-criador': ['edicao-de-video-ia', 'ia-sem-restricoes', 'producao-de-midia-ia'],
@@ -91,9 +91,10 @@
   function prontos(r, preco) {
     var p = perfil(r), l = [], add = function (x) { l = l.concat(x || []) }
     if (p === 'A') {
-      var D = { atendimento: 'atendimento-omnicanal-ia', vendas: 'pack-agentes', prospeccao: 'prospeccao-ia', compras: 'business-intelligence-ia', caixa: 'pix-boleto-api-bancaria', manual: 'automacao-de-navegador-ia', dados: 'business-intelligence-ia' }
+      // spec 123 §7.8: cada dor do Raio-X tem o pacote com IA no centro que resolve ela
+      var D = { atendimento: 'atendimento-omnicanal-ia', vendas: 'venda-sem-escapar', prospeccao: ['instagram-que-vende', 'prospeccao-ia'], compras: 'estoque-e-compras-ia', caixa: 'caixa-sem-susto', manual: 'documentos-corporativos', dados: 'business-intelligence-ia' }
       if (em(r.ramo, ['comercio', 'industria']) && r.investe !== 'ate1k' && tem(r, 'compras', 'manual')) add('visao-cameras')
-      add((r.dores || []).map(function (d) { return D[d] })); add(['emissao-fiscal-ia', 'kit-dono-de-negocio', 'ia-no-seu-negocio', 'pack-agentes'])
+      ;(r.dores || []).forEach(function (d) { add(D[d]) }); add(['emissao-fiscal-ia', 'kit-dono-de-negocio', 'ia-no-seu-negocio', 'pack-agentes'])
     } else if (p === 'B') {
       if (r.dev === 'sim') add([TRAVA[r.trava], 'gateway-de-ia', 'engenharia-software-ia'])
       if (r.objetivo === 'cargo') add(em(r.area, ['financeiro', 'operacao']) ? 'carreira-dados' : 'carreira-ia')
@@ -102,7 +103,7 @@
       add('documentos-corporativos')
     } else {
       add({ produto: ['caixai-sem-ia', 'shape', 'atende', 'cortai'], softwarehouse: ['atende', 'shape', 'kit-dev-profissional'], producao: [TRAVA[r.trava], 'engenharia-software-ia', 'gateway-de-ia'],
-        aprender: ['claude-code', 'engenharia-de-ia', 'carreira-ia'], descobrir: ['pack-agentes', 'claude-code', 'carreira-ia', 'kit-agentes'], conteudo: ['kit-criador', 'edicao-de-video-ia', 'producao-de-midia-ia', 'ia-sem-restricoes'] }[r.quer]); add('pack-agentes')
+        aprender: ['claude-code', 'engenharia-de-ia', 'carreira-ia'], descobrir: ['pack-agentes', 'claude-code', 'carreira-ia', 'kit-agentes'], conteudo: ['instagram-que-vende', 'kit-criador', 'edicao-de-video-ia', 'producao-de-midia-ia', 'ia-sem-restricoes'] }[r.quer]); add(['pack-agentes', 'instagram-que-vende'])
     }
     add(['claude-code', 'kit-agentes', 'prompts', 'carreira-ia', 'documentos-corporativos'])
     var m = principal(r), b = planoB(r), vistos = {}

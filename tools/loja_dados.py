@@ -19,6 +19,38 @@ PRO = {
         tem=["7 skills que fazem o diagnóstico com você, passo a passo", "Planilha de retorno: quanto custa e quanto devolve cada automação", "9 cadernos de receitas por ramo (comércio, clínica, serviços e mais)", "6 bibliotecas de prompts por função da equipe", "Modelo de política de uso de IA e checklist de LGPD", "Guia de 28 páginas em linguagem de dono, sem jargão"],
         troca="Uma consultoria de diagnóstico custa milhares de reais. Aqui você tem o mesmo roteiro para aplicar sozinho.",
         bump=("documentos-corporativos", 37), kit="kit-dono-de-negocio"),
+    "venda-sem-escapar": dict(
+        codigo="S18", nome="Venda que Não Escapa", preco=197, de=597, cat="negocio", skills=8, paginas=37,
+        chamada="Uma IA no seu WhatsApp que chama de volta o orçamento parado, o Pix não pago e o cliente que sumiu.",
+        resumo="O dinheiro que já é seu, parado em orçamento sem retorno, Pix gerado e não pago, carrinho abandonado e cliente que comprava e sumiu. O pacote acha esse dinheiro nas planilhas que você já tem, monta a lista de quem chamar hoje e põe uma IA vendendo no seu WhatsApp oficial: chama no tempo certo, responde quem volta, contorna o \"achei caro\" sem inventar preço, marca o retorno e manda o link certo para fechar.",
+        para=["Dono de loja, clínica e serviço que manda orçamento e não acompanha", "Quem vende por Pix e link e vê pagamento ficar pela metade", "Quem tem cliente antigo que parou de comprar"],
+        tem=["8 skills: orçamento até fechar, mensagens, Pix e carrinho, clientes que sumiram, pós-venda, régua e vendedor com IA", "Vendedor com IA no WhatsApp oficial, com cerca de preço, desconto e link", "Lista \"chamar hoje\" em ordem de dinheiro com chance", "Régua sem bloqueio: janela 8h-20h, 1 mensagem por dia, SAIR para sempre", "A IA entra no seu sistema pelo navegador e baixa orçamentos e vendas", "113 testes com padrões plantados", "Guia de 37 páginas"],
+        troca="Vendedor que só faz retorno custa um salário por mês. Aqui a IA faz o retorno e você fecha.",
+        bump=("instagram-que-vende", 147), kit=""),
+    "instagram-que-vende": dict(
+        codigo="S19", nome="Instagram que Vende", preco=297, de=997, cat="negocio", skills=7, paginas=27,
+        chamada="A IA que planeja e escreve os posts, responde o comentário na hora e leva a conversa até a venda no direct.",
+        resumo="A mesma pilha que opera o Instagram da Rangel Tech, em pacote: o mês de posts pela dor do seu cliente, gancho e palavra-chave em cada post, resposta no comentário e no direct na hora, conversa de venda com cerca de preço e link, retorno de quem sumiu e a conta de quantas conversas e vendas cada post trouxe. Só pela API oficial do Instagram.",
+        para=["Negócio que posta e não vê o direct virar venda", "Quem demora para responder comentário e perde o cliente", "Criador e prestador de serviço que vende pelo Instagram"],
+        tem=["7 skills: estratégia, conteúdo, comentário que vira conversa, DM que vende, régua, diagnóstico e medir", "Operador com IA que responde comentário e direct pela API oficial", "Posts escritos e desenhados com as cores da sua marca, aprovados por você", "Diagnóstico (quiz) que vira lead com nota", "Medir: conversas por mil alcançados e vendas ligadas ao post", "103 testes", "Guia de 27 páginas"],
+        troca="Agência de social media cobra por mês e não responde o direct de madrugada. Aqui a IA é sua.",
+        bump=("venda-sem-escapar", 97), kit=""),
+    "estoque-e-compras-ia": dict(
+        codigo="S20", nome="Estoque sem Chute", preco=197, de=597, cat="negocio", skills=10, paginas=31,
+        chamada="A IA que cuida do estoque e das compras pelo WhatsApp: lança a nota, prevê o que vai faltar e pede cotação.",
+        resumo="Estoque que você enxerga e compra que não sai no chute: a IA no seu WhatsApp lê a nota por XML ou foto e lança depois do seu SIM, prevê a venda de cada produto com o erro medido, diz quanto comprar, pede cotação aos fornecedores pelo WhatsApp e lê a resposta, confere a prateleira por foto e entra no seu sistema pelo navegador.",
+        para=["Loja, mercado, farmácia, pet shop e restaurante", "Quem compra no olho e tem produto parado e produto faltando", "Quem perde tempo lançando nota e pedindo cotação"],
+        tem=["10 skills: assistente no WhatsApp, curva ABC, quanto comprar, previsão, nota, cotação, prateleira, perdas, ficha técnica e IA no sistema", "Nota de entrada por XML ou foto, com SIM antes de lançar", "Previsão com o erro medido nas últimas semanas", "Cotação pelo WhatsApp com a IA lendo a resposta solta do fornecedor", "Foto da prateleira: repor, pedir ou contar", "111 testes", "Guia de 31 páginas"],
+        troca="Produto parado é dinheiro na prateleira. Saber quanto comprar paga o pacote na primeira compra bem feita.",
+        bump=("caixa-sem-susto", 97), kit=""),
+    "caixa-sem-susto": dict(
+        codigo="S21", nome="Caixa sem Susto", preco=197, de=597, cat="negocio", skills=7, paginas=33,
+        chamada="O dia do aperto no caixa semanas antes de ele chegar, e uma IA cobrando no WhatsApp sem constranger ninguém.",
+        resumo="As 13 semanas do seu caixa dia a dia, no certo, na previsão e no pior caso, com o dia em que o saldo fura o mínimo e o que fazer com número na mão. Uma IA cobra no seu WhatsApp oficial com Pix, acordo dentro da sua regra e \"já paguei\" conferido; o extrato se confere com as contas; a margem de cada produto, o preço mínimo e o pró-labore que cabe no seu pior mês saem prontos.",
+        para=["Quem vende bem e mesmo assim aperta no dia do boleto", "Quem tem cliente devendo e não cobra por vergonha", "Quem tira pró-labore sem saber se sobrou"],
+        tem=["7 skills: caixa das próximas semanas, cobrança com IA, conciliação, margem e preço, pró-labore e resultado, assistente do caixa", "Cobrador com IA no WhatsApp oficial, com cerca do Código de Defesa do Consumidor", "O pior dia das próximas semanas, não só o fim da semana", "Margem por produto e simulação de imposto novo (reforma 2027) com a alíquota do seu contador", "Pergunte pelo WhatsApp: \"consigo pagar 12 mil dia 5?\"", "114 testes", "Guia de 33 páginas"],
+        troca="Um boleto pago com juros ou um empréstimo de emergência a menos já paga o pacote.",
+        bump=("estoque-e-compras-ia", 97), kit=""),
     "emissao-fiscal-ia": dict(
         codigo="S13", nome="Emissão Fiscal com IA", preco=297, de=997, cat="negocio", skills=10, paginas=44,
         chamada="Emita NF-e, NFC-e e NFS-e direto na SEFAZ, sem pagar API emissora todo mês.",
@@ -182,7 +214,7 @@ KITS = {
     "kit-criador": dict(nome="Kit Criador", preco=197, itens=["edicao-de-video-ia", "ia-sem-restricoes", "producao-de-midia-ia"],
                         chamada="O estúdio do criador: edição e cortes, mídia com IA barata e um modelo que não trava."),
     "colecao-completa": dict(nome="Coleção Completa Rangel Tech Pro", preco=1497, itens=[k for k, v in PRO.items() if v["cat"] != "fonte"],
-                             chamada="Os 19 produtos da linha Rangel Tech Pro: todos os pacotes e os dois guias de carreira."),
+                             chamada="Os 23 produtos da linha Rangel Tech Pro: todos os pacotes e os dois guias de carreira."),
 }
 for _k in KITS.values():
     _k["separados"] = sum(PRO[i]["preco"] for i in _k["itens"])
