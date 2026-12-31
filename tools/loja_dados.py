@@ -179,6 +179,14 @@ PRO = {
         tem=["7 skills: Word, Excel, PowerPoint, PDF, automação do Office e texto sem cara de IA", "Skill humanize: tira a cara de IA dos seus documentos e apresentações (clichê, ritmo de robô, exagero)", "5 programas próprios: relatório, proposta, planilha, slides e PDF", "Conferência do total da planilha antes de enviar", "Tarja de PDF que apaga de verdade (não só cobre)", "Proposta que se preenche sozinha a partir de um modelo", "Guia de 36 páginas"],
         troca="Uma tarde a menos de retrabalho por semana já paga o pacote.",
         bump=("carreira-ia", 27), kit=""),
+    "trabalho-no-automatico": dict(
+        codigo="S22", nome="Trabalho no Automático", preco=297, de=997, cat="trabalho", skills=7, paginas=20,
+        chamada="A IA que lê o Teams, o Slack e o Google Chat por você, acha vaga todo dia e testa antes de você entregar.",
+        resumo="Para quem trabalha em uma, duas ou dez empresas: a IA vigia os chats e avisa só o que é com você, já com a tarefa, o prazo e o rascunho da resposta; rotinas rodando 24 horas num servidor seu; vagas novas todo dia com nota e carta honesta; os dados da empresa no GCP, na AWS e no Databricks mapeados sem rodar consulta cara; plano de teste e relatório em PDF; e as mesmas skills em todo computador.",
+        para=["Quem trabalha para mais de uma empresa ao mesmo tempo", "CLT que perde mensagem do chefe no meio de dez grupos", "Dev, analista e QA que querem entregar mais em menos horas"],
+        tem=["7 skills: vigia de chat, rotinas 24h, agente de vagas, nuvem corporativa, agente testador e sincronia de skills", "Vigia do Teams, Google Chat, Slack e Discord: tarefa, prazo e rascunho, você aprova antes de enviar", "Servidor de rotinas (Airflow) pronto para subir, com a porta fechada para a internet", "Vagas da Gupy, do LinkedIn e de vagas remotas com nota e carta que não inventa experiência", "Mapa dos dados no GCP, AWS e Databricks com o custo da consulta antes de rodar", "Plano de teste a partir da spec e relatório em PDF com prints", "70 testes", "Guia de 20 páginas"],
+        troca="Uma mensagem do chefe que passou batido custa mais que o pacote. Uma vaga a mais no mês paga ele dezenas de vezes.",
+        bump=("automacao-de-navegador-ia", 47), kit=""),
     "carreira-ia": dict(
         codigo="G1", nome="Carreira em Inteligência Artificial", preco=47, de=97, cat="carreira", skills=0, paginas=34,
         chamada="Do primeiro passo à vaga de engenheiro de IA: o mapa honesto da profissão que mais cresce.",
@@ -214,7 +222,7 @@ KITS = {
     "kit-criador": dict(nome="Kit Criador", preco=197, itens=["edicao-de-video-ia", "ia-sem-restricoes", "producao-de-midia-ia"],
                         chamada="O estúdio do criador: edição e cortes, mídia com IA barata e um modelo que não trava."),
     "colecao-completa": dict(nome="Coleção Completa Rangel Tech Pro", preco=1497, itens=[k for k, v in PRO.items() if v["cat"] != "fonte"],
-                             chamada="Os 23 produtos da linha Rangel Tech Pro: todos os pacotes e os dois guias de carreira."),
+                             chamada="Os 24 produtos da linha Rangel Tech Pro: todos os pacotes e os dois guias de carreira."),
 }
 for _k in KITS.values():
     _k["separados"] = sum(PRO[i]["preco"] for i in _k["itens"])
@@ -223,6 +231,7 @@ CATS = [
     ("dev", "Para quem desenvolve", "Método, IA em produção, modelo próprio, apps e automação."),
     ("dados", "Dados e BI", "Pipelines, painéis e bancos que aguentam crescer."),
     ("criador", "Para criadores", "Vídeo, imagem e IA para conteúdo."),
+    ("trabalho", "Para o seu trabalho", "A IA lendo o chat, achando vaga, rodando rotina e testando antes de você entregar."),
     ("carreira", "Carreira", "O mapa da profissão, com salários e plano de estudo."),
     ("fonte", "Código-fonte", "Sistemas completos para implantar ou revender com a sua marca."),
 ]

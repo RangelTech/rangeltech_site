@@ -642,6 +642,21 @@
   "extras": [],
   "bump": ""
  },
+ "trabalho-no-automatico": {
+  "nome": "Trabalho no Automático",
+  "oferta": "435ovvz",
+  "valor": 297.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "trabalho-no-automatico"
+  ],
+  "extras": [],
+  "bump": ""
+ },
  "carreira-ia": {
   "nome": "Carreira em Inteligência Artificial",
   "oferta": "j4ymrm3",
@@ -6593,6 +6608,164 @@
    "engenharia-de-dados",
    "business-intelligence-ia",
    "bancos-de-dados-rag"
+  ],
+  "bump": ""
+ },
+ "trabalho-no-automatico--automacao-de-navegador-ia": {
+  "nome": "Trabalho no Automático + Automação de Navegador com IA",
+  "oferta": "qi8eujs",
+  "valor": 344.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "trabalho-no-automatico",
+   "automacao-de-navegador-ia"
+  ],
+  "extras": [
+   "automacao-de-navegador-ia"
+  ],
+  "bump": ""
+ },
+ "trabalho-no-automatico--carreira-ia": {
+  "nome": "Trabalho no Automático + Carreira em Inteligência Artificial",
+  "oferta": "39reg3h",
+  "valor": 324.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "trabalho-no-automatico",
+   "carreira-ia"
+  ],
+  "extras": [
+   "carreira-ia"
+  ],
+  "bump": ""
+ },
+ "trabalho-no-automatico--engenharia-software-ia": {
+  "nome": "Trabalho no Automático + Engenharia de Software com IA",
+  "oferta": "u7nnoq9",
+  "valor": 394.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "trabalho-no-automatico",
+   "engenharia-software-ia"
+  ],
+  "extras": [
+   "engenharia-software-ia"
+  ],
+  "bump": ""
+ },
+ "trabalho-no-automatico--automacao-de-navegador-ia-carreira-ia": {
+  "nome": "Trabalho no Automático + Automação de Navegador com IA + Carreira em Inteligência Artificial",
+  "oferta": "w6qa38j",
+  "valor": 371.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "trabalho-no-automatico",
+   "automacao-de-navegador-ia",
+   "carreira-ia"
+  ],
+  "extras": [
+   "automacao-de-navegador-ia",
+   "carreira-ia"
+  ],
+  "bump": ""
+ },
+ "trabalho-no-automatico--automacao-de-navegador-ia-engenharia-software-ia": {
+  "nome": "Trabalho no Automático + Automação de Navegador com IA + Engenharia de Software com IA",
+  "oferta": "q9ridrh",
+  "valor": 441.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "trabalho-no-automatico",
+   "automacao-de-navegador-ia",
+   "engenharia-software-ia"
+  ],
+  "extras": [
+   "automacao-de-navegador-ia",
+   "engenharia-software-ia"
+  ],
+  "bump": ""
+ },
+ "trabalho-no-automatico--carreira-ia-engenharia-software-ia": {
+  "nome": "Trabalho no Automático + Carreira em Inteligência Artificial + Engenharia de Software com IA",
+  "oferta": "4yeijdo",
+  "valor": 421.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "trabalho-no-automatico",
+   "carreira-ia",
+   "engenharia-software-ia"
+  ],
+  "extras": [
+   "carreira-ia",
+   "engenharia-software-ia"
+  ],
+  "bump": ""
+ },
+ "trabalho-no-automatico--automacao-de-navegador-ia-carreira-ia-engenharia-software-ia": {
+  "nome": "Trabalho no Automático + Automação de Navegador com IA + Carreira em Inteligência Artificial + Engenharia de Software com IA",
+  "oferta": "rpdyaf5",
+  "valor": 468.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "trabalho-no-automatico",
+   "automacao-de-navegador-ia",
+   "carreira-ia",
+   "engenharia-software-ia"
+  ],
+  "extras": [
+   "automacao-de-navegador-ia",
+   "carreira-ia",
+   "engenharia-software-ia"
+  ],
+  "bump": ""
+ },
+ "trabalho-no-automatico--tudo": {
+  "nome": "Trabalho no Automático + Automação de Navegador com IA + Carreira em Inteligência Artificial + Engenharia de Software com IA (leve os 3)",
+  "oferta": "o487w3w",
+  "valor": 407.0,
+  "metodos": [
+   "pix",
+   "credit_card"
+  ],
+  "max_parcelas": 12,
+  "itens": [
+   "trabalho-no-automatico",
+   "automacao-de-navegador-ia",
+   "carreira-ia",
+   "engenharia-software-ia"
+  ],
+  "extras": [
+   "automacao-de-navegador-ia",
+   "carreira-ia",
+   "engenharia-software-ia"
   ],
   "bump": ""
  },

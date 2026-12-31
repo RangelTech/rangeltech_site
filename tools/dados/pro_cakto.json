@@ -191,5 +191,12 @@
   "combos": {
    "estoque-e-compras-ia": "4csw476"
   }
+ },
+ "trabalho-no-automatico": {
+  "produto": "f9f9ecea-14ea-4847-9146-8a85653048a8",
+  "oferta": "435ovvz",
+  "combos": {
+   "automacao-de-navegador-ia": "33mnay5"
+  }
  }
 }

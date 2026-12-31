@@ -559,5 +559,27 @@
    "visao-cameras"
   ],
   "titulo": "Visão Computacional para Câmeras: o código que faz a câmera enxergar"
+ },
+ "trabalho-no-automatico": {
+  "caps": [
+   "Antes de começar",
+   "O chat que não deixa passar nada",
+   "Rotinas 24 horas num servidor seu",
+   "Vaga boa antes dos outros",
+   "Os dados da empresa no bolso da IA",
+   "Testar antes de entregar",
+   "As mesmas skills em todo computador",
+   "O plano da primeira semana"
+  ],
+  "skills": [
+   "trabalho-no-automatico",
+   "vigia-de-chat",
+   "rotinas-24h",
+   "agente-de-vagas",
+   "nuvem-corporativa",
+   "agente-testador",
+   "sincronia-de-skills"
+  ],
+  "titulo": "Trabalho no Automático: a IA que vigia o chat, procura vaga, conhece os dados da empresa e testa antes de você entregar"
  }
 }

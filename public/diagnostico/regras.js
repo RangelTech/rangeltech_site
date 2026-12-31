@@ -15,7 +15,7 @@
   var CALL = { individual: 1, 'individual-6m': 1, agentes: 1, projeto: 1, 'implantacao-6m': 1, projetoBC: 1 }
   // código-fonte e software house: só para quem disse que quer vender software ou conteúdo
   var CODIGO = { caixai: 1, 'caixai-sem-ia': 1, atende: 1, shape: 1, cortai: 1, 'software-house': 1 }
-  var PRO = ['ia-no-seu-negocio', 'emissao-fiscal-ia', 'pix-boleto-api-bancaria', 'atendimento-omnicanal-ia', 'engenharia-de-ia', 'engenharia-de-dados', 'engenharia-software-ia', 'publicacao-apps-lojas', 'llm-proprio', 'edicao-de-video-ia', 'business-intelligence-ia', 'gateway-de-ia', 'automacao-de-navegador-ia', 'bancos-de-dados-rag', 'ia-sem-restricoes', 'producao-de-midia-ia', 'documentos-corporativos', 'carreira-ia', 'carreira-dados', 'venda-sem-escapar', 'estoque-e-compras-ia', 'caixa-sem-susto', 'instagram-que-vende']
+  var PRO = ['ia-no-seu-negocio', 'emissao-fiscal-ia', 'pix-boleto-api-bancaria', 'atendimento-omnicanal-ia', 'engenharia-de-ia', 'engenharia-de-dados', 'engenharia-software-ia', 'publicacao-apps-lojas', 'llm-proprio', 'edicao-de-video-ia', 'business-intelligence-ia', 'gateway-de-ia', 'automacao-de-navegador-ia', 'bancos-de-dados-rag', 'ia-sem-restricoes', 'producao-de-midia-ia', 'documentos-corporativos', 'carreira-ia', 'carreira-dados', 'venda-sem-escapar', 'estoque-e-compras-ia', 'caixa-sem-susto', 'instagram-que-vende', 'trabalho-no-automatico']
   // o que já vem dentro de cada pacote: ninguém paga duas vezes pela mesma coisa
   var DENTRO = { 'kit-dono-de-negocio': PRO.slice(0, 4), 'kit-dev-profissional': ['engenharia-de-ia', 'engenharia-software-ia', 'llm-proprio', 'gateway-de-ia', 'automacao-de-navegador-ia'],
     'kit-dados': ['engenharia-de-dados', 'business-intelligence-ia', 'bancos-de-dados-rag', 'carreira-dados'], 'kit-criador': ['edicao-de-video-ia', 'ia-sem-restricoes', 'producao-de-midia-ia'],
@@ -98,6 +98,8 @@
     } else if (p === 'B') {
       if (r.dev === 'sim') add([TRAVA[r.trava], 'gateway-de-ia', 'engenharia-software-ia'])
       if (r.objetivo === 'cargo') add(em(r.area, ['financeiro', 'operacao']) ? 'carreira-dados' : 'carreira-ia')
+      // spec 124 Super CLT: quem trabalha para uma ou várias empresas ganha a IA lendo o chat, achando vaga e testando
+      add('trabalho-no-automatico')
       add({ ti: ['engenharia-de-ia', 'llm-proprio', 'gateway-de-ia'], financeiro: ['business-intelligence-ia', 'documentos-corporativos'], operacao: ['engenharia-de-dados', 'business-intelligence-ia', 'bancos-de-dados-rag'],
         vendas: ['pack-agentes', 'atendimento-omnicanal-ia'], atendimento: ['atendimento-omnicanal-ia', 'pack-agentes'] }[r.area] || ['documentos-corporativos', 'automacao-de-navegador-ia'])
       add('documentos-corporativos')

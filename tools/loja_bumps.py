@@ -52,6 +52,8 @@ GANCHO = {
                              "A IA lança a nota, prevê o que vai faltar e pede cotação aos fornecedores pelo WhatsApp."),
     "caixa-sem-susto": ("Descobre o aperto no dia do boleto? Leve também Caixa sem Susto",
                         "O dia do aperto semanas antes, e uma IA cobrando quem deve no WhatsApp, com Pix e sem constranger."),
+    "trabalho-no-automatico": ("Mensagem do chefe perdida no meio de dez grupos? Leve também Trabalho no Automático",
+                               "A IA lê o Teams, o Slack e o Google Chat, avisa só o que é com você e já deixa a resposta pronta."),
     "carreira-ia": ("Quer saber qual vaga de IA paga mais? Leve também o guia Carreira em IA",
                     "O mapa da profissão, com salários e o plano de estudo."),
     "carreira-dados": ("Quer o mapa da carreira em dados? Leve também o guia Carreira em Dados",
@@ -83,6 +85,7 @@ BUMPS_PRO = {
     "caixa-sem-susto": ["estoque-e-compras-ia", "venda-sem-escapar", "pix-boleto-api-bancaria"],
     "carreira-ia": ["engenharia-de-ia", "engenharia-software-ia", "llm-proprio"],
     "carreira-dados": ["engenharia-de-dados", "business-intelligence-ia", "bancos-de-dados-rag"],
+    "trabalho-no-automatico": ["automacao-de-navegador-ia", "carreira-ia", "engenharia-software-ia"],
     "visao-cameras": ["atendimento-omnicanal-ia", "llm-proprio", "engenharia-de-ia"],
     # kits: o que ainda não está dentro do kit
     "kit-dono-de-negocio": ["documentos-corporativos", "automacao-de-navegador-ia", "business-intelligence-ia"],
